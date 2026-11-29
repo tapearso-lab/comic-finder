@@ -1,0 +1,66 @@
+# Operating system metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Local editor settings
+.idea/
+.vscode/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Temporary files and logs
+.tmp/
+tmp/
+*.tmp
+*.bak
+*.log
+logs/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+.ssh/
+.npmrc
+.netrc
+.git-credentials
+.pypirc
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets/
+
+# Private user data and settings exports
+/private-data/
+comic-finder-settings.json
+comic-finder-settings-*.json
+comic-finder-settings (*).json
+comic-finder-settings copy*.json
+
+# Future build and test artifacts
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

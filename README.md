@@ -1,0 +1,19 @@
+# Comic Finder
+
+Comic Finder is a planned personal, mobile-first comic book search and market research app. It targets iPhone first, with secondary support for Mac and Windows. Phase 1 will launch searches across selected dealers and marketplaces from one interface. Consolidated inventory is scheduled for Phase 2.
+
+This repository currently contains project documentation and a starter [dealer directory](data/dealers.json). All 17 homepages are candidates pending validation.
+
+## Project documentation
+
+- [Requirements](docs/REQUIREMENTS.md) defines Phase 1 functionality and security requirements.
+- [Architecture](docs/ARCHITECTURE.md) describes the approved stack and proposed module boundaries.
+- [Roadmap](docs/ROADMAP.md) describes all five phases.
+- [Decisions](docs/DECISIONS.md) records approved choices and open questions.
+- [Testing](docs/TESTING.md) lists acceptance cases and release checks.
+- [Changelog](CHANGELOG.md) records project changes.
+- [Agent instructions](AGENTS.md) defines ongoing development standards.
+
+## Repository privacy and licensing
+
+Review every file and staged diff before committing. Ignore rules help prevent accidental staging, but they do not protect previously tracked files or guarantee that sensitive data is excluded. Keep credentials, personal collection information, want lists and local settings exports outside the repository. Settings exports use `comic-finder-settings.json` and are personal data. If private files must be held in the checkout, keep them under the ignored root directory `private-data/`. Example environment files may contain placeholders only. The project has no explicit open-source license.
