@@ -1,0 +1,100 @@
+form	field	submitted_value	display_label	default	disabled
+advanced	publisher		Any Publisher	True	False
+advanced	publisher	1	DC / National	False	False
+advanced	publisher	2	Dell / Gold Key	False	False
+advanced	publisher	3	Image	False	False
+advanced	publisher	4	Marvel / Timely / Atlas	False	False
+advanced	publisher	6	Other Publishers	False	False
+advanced	publisher	5	Valiant	False	False
+advanced	signature_series	0	Regular and Signature Series products	True	False
+advanced	signature_series	1	Signature Series products only	False	False
+advanced	condition_min		Any	True	False
+advanced	condition_min	NG	No Grade	False	False
+advanced	condition_min	0.5	0.5 Poor	False	False
+advanced	condition_min	1.0	1.0 Fair	False	False
+advanced	condition_min	1.5	1.5 Fair / Good	False	False
+advanced	condition_min	1.8	1.8 Good-	False	False
+advanced	condition_min	2.0	2.0 Good	False	False
+advanced	condition_min	2.5	2.5 Good+	False	False
+advanced	condition_min	3.0	3.0 Good / Very Good	False	False
+advanced	condition_min	3.5	3.5 Very Good-	False	False
+advanced	condition_min	4.0	4.0 Very Good	False	False
+advanced	condition_min	4.5	4.5 Very Good+	False	False
+advanced	condition_min	5.0	5.0 Very Good / Fine	False	False
+advanced	condition_min	5.5	5.5 Fine-	False	False
+advanced	condition_min	6.0	6.0 Fine	False	False
+advanced	condition_min	6.5	6.5 Fine+	False	False
+advanced	condition_min	7.0	7.0 Fine / Very Fine	False	False
+advanced	condition_min	7.5	7.5 Very Fine-	False	False
+advanced	condition_min	8.0	8.0 Very Fine	False	False
+advanced	condition_min	8.5	8.5 Very Fine+	False	False
+advanced	condition_min	9.0	9.0 Very Fine / Near Mint	False	False
+advanced	condition_min	9.2	9.2 Near Mint-	False	False
+advanced	condition_min	9.4	9.4 Near Mint	False	False
+advanced	condition_min	9.6	9.6 Near Mint+	False	False
+advanced	condition_min	9.8	9.8 Near Mint / Mint	False	False
+advanced	condition_min	9.9	9.9 Mint	False	False
+advanced	condition_min	10.0	10.0 Gem Mint	False	False
+advanced	condition_max		Any	True	False
+advanced	condition_max	NG	No Grade	False	False
+advanced	condition_max	0.5	0.5 Poor	False	False
+advanced	condition_max	1.0	1.0 Fair	False	False
+advanced	condition_max	1.5	1.5 Fair / Good	False	False
+advanced	condition_max	1.8	1.8 Good-	False	False
+advanced	condition_max	2.0	2.0 Good	False	False
+advanced	condition_max	2.5	2.5 Good+	False	False
+advanced	condition_max	3.0	3.0 Good / Very Good	False	False
+advanced	condition_max	3.5	3.5 Very Good-	False	False
+advanced	condition_max	4.0	4.0 Very Good	False	False
+advanced	condition_max	4.5	4.5 Very Good+	False	False
+advanced	condition_max	5.0	5.0 Very Good / Fine	False	False
+advanced	condition_max	5.5	5.5 Fine-	False	False
+advanced	condition_max	6.0	6.0 Fine	False	False
+advanced	condition_max	6.5	6.5 Fine+	False	False
+advanced	condition_max	7.0	7.0 Fine / Very Fine	False	False
+advanced	condition_max	7.5	7.5 Very Fine-	False	False
+advanced	condition_max	8.0	8.0 Very Fine	False	False
+advanced	condition_max	8.5	8.5 Very Fine+	False	False
+advanced	condition_max	9.0	9.0 Very Fine / Near Mint	False	False
+advanced	condition_max	9.2	9.2 Near Mint-	False	False
+advanced	condition_max	9.4	9.4 Near Mint	False	False
+advanced	condition_max	9.6	9.6 Near Mint+	False	False
+advanced	condition_max	9.8	9.8 Near Mint / Mint	False	False
+advanced	condition_max	9.9	9.9 Mint	False	False
+advanced	condition_max	10.0	10.0 Gem Mint	False	False
+advanced	pedigree		Select	True	False
+advanced	pedigree	1	Andy Kubert Collection	False	False
+advanced	pedigree	26	Bethlehem Pedigree	False	False
+advanced	pedigree	2	Boston Pedigree	False	False
+advanced	pedigree	29	Circle 8	False	False
+advanced	pedigree	3	Curator Pedigree	False	False
+advanced	pedigree	30	"Davis Crippen ""D"" Copy"	False	False
+advanced	pedigree	31	Don Rosa Collection	False	False
+advanced	pedigree	32	Don/Maggie Thompson Collection	False	False
+advanced	pedigree	4	Dutch Valley/Super G Collection	False	False
+advanced	pedigree	5	Frank Miller Collection	False	False
+advanced	pedigree	22	Green River Pedigree	False	False
+advanced	pedigree	6	Key City Collection	False	False
+advanced	pedigree	25	Mass Copy	False	False
+advanced	pedigree	7	Mile High	False	False
+advanced	pedigree	36	Mohawk Valley	False	False
+advanced	pedigree	35	Murphy Anderson File Copy	False	False
+advanced	pedigree	8	North Georgia Marvel Collection	False	False
+advanced	pedigree	28	Northford Pedigree	False	False
+advanced	pedigree	9	Northland Pedigree	False	False
+advanced	pedigree	34	Oakland	False	False
+advanced	pedigree	27	Ohio	False	False
+advanced	pedigree	33	Okajima	False	False
+advanced	pedigree	10	Original Owner Marvel Collection	False	False
+advanced	pedigree	11	Pacific Coast Pedigree	False	False
+advanced	pedigree	20	Pacific Northwest Collection	False	False
+advanced	pedigree	23	Rockford Pedigree	False	False
+advanced	pedigree	12	Rocky Mountain Pedigree	False	False
+advanced	pedigree	13	Savannah Pedigree	False	False
+advanced	pedigree	14	Suscha News Pedigree	False	False
+advanced	pedigree	15	The Oasis Collection	False	False
+advanced	pedigree	24	The Promise Collection	False	False
+advanced	pedigree	16	Twin Cities Pedigree	False	False
+advanced	pedigree	17	Western Penn	False	False
+advanced	pedigree	18	White Mountain Pedigree	False	False
+advanced	pedigree	19	Winnipeg Pedigree	False	False

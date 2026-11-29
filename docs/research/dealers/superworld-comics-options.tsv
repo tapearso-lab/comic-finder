@@ -1,0 +1,97 @@
+form	field	submitted_value	display_label	default	disabled
+custom	publisher_id	0	(Any)	True	False
+custom	publisher_id	1	ACG	False	False
+custom	publisher_id	2	Archie	False	False
+custom	publisher_id	3	Charlton	False	False
+custom	publisher_id	4	DC	False	False
+custom	publisher_id	5	Dell / Gold Key	False	False
+custom	publisher_id	6	EC	False	False
+custom	publisher_id	7	Fawcett	False	False
+custom	publisher_id	8	Harvey	False	False
+custom	publisher_id	9	Marvel	False	False
+custom	publisher_id	10	Other	False	False
+custom	genre_id	0	(Any)	True	False
+custom	genre_id	1	Crime	False	False
+custom	genre_id	2	Good Girl	False	False
+custom	genre_id	3	Humor / Cartoon	False	False
+custom	genre_id	4	Romance	False	False
+custom	genre_id	5	Sci-Fi / Horror	False	False
+custom	genre_id	6	Sports	False	False
+custom	genre_id	7	Superhero	False	False
+custom	genre_id	8	TV & Film	False	False
+custom	genre_id	9	War	False	False
+custom	genre_id	10	Western	False	False
+custom	age_id	0	(Any)	True	False
+custom	age_id	1	Golden Age	False	False
+custom	age_id	2	Silver Age	False	False
+custom	tp_grader_id	0	(No Preference)	True	False
+custom	tp_grader_id	1	No Third-Party Grading	False	False
+custom	tp_grader_id	4	CBCS	False	False
+custom	tp_grader_id	2	CGC	False	False
+custom	tp_grader_id	3	CGG	False	False
+custom	tp_grader_id	5	PGX	False	False
+custom	tp_grader_id	6	PSA	False	False
+custom	min_grade_index	0	(None)	True	False
+custom	min_grade_index	10	Gem Mint	False	False
+custom	min_grade_index	9.9	Mint	False	False
+custom	min_grade_index	9.8	NM/M	False	False
+custom	min_grade_index	9.6	NM+	False	False
+custom	min_grade_index	9.5	NM/NM+	False	False
+custom	min_grade_index	9.4	NM	False	False
+custom	min_grade_index	9.3	NM-/NM	False	False
+custom	min_grade_index	9.2	NM-	False	False
+custom	min_grade_index	9	VF/NM	False	False
+custom	min_grade_index	8.5	VF+	False	False
+custom	min_grade_index	8.2	VF/VF+	False	False
+custom	min_grade_index	8	VF	False	False
+custom	min_grade_index	7.8	VF-/VF	False	False
+custom	min_grade_index	7.5	VF-	False	False
+custom	min_grade_index	7	F/VF	False	False
+custom	min_grade_index	6.5	F+	False	False
+custom	min_grade_index	6.2	F/F+	False	False
+custom	min_grade_index	6	F	False	False
+custom	min_grade_index	5.8	F-/F	False	False
+custom	min_grade_index	5.5	F-	False	False
+custom	min_grade_index	5	VG/F	False	False
+custom	min_grade_index	4.5	VG+	False	False
+custom	min_grade_index	4	VG	False	False
+custom	min_grade_index	3.5	VG-	False	False
+custom	min_grade_index	3	G/VG	False	False
+custom	min_grade_index	2.5	G+	False	False
+custom	min_grade_index	2	G	False	False
+custom	min_grade_index	1.8	G-	False	False
+custom	min_grade_index	1.5	Fr/G	False	False
+custom	min_grade_index	1	Fr	False	False
+custom	min_grade_index	0.5	Pr	False	False
+custom	max_grade_index	0	(None)	True	False
+custom	max_grade_index	10	Gem Mint	False	False
+custom	max_grade_index	9.9	Mint	False	False
+custom	max_grade_index	9.8	NM/M	False	False
+custom	max_grade_index	9.6	NM+	False	False
+custom	max_grade_index	9.5	NM/NM+	False	False
+custom	max_grade_index	9.4	NM	False	False
+custom	max_grade_index	9.3	NM-/NM	False	False
+custom	max_grade_index	9.2	NM-	False	False
+custom	max_grade_index	9	VF/NM	False	False
+custom	max_grade_index	8.5	VF+	False	False
+custom	max_grade_index	8.2	VF/VF+	False	False
+custom	max_grade_index	8	VF	False	False
+custom	max_grade_index	7.8	VF-/VF	False	False
+custom	max_grade_index	7.5	VF-	False	False
+custom	max_grade_index	7	F/VF	False	False
+custom	max_grade_index	6.5	F+	False	False
+custom	max_grade_index	6.2	F/F+	False	False
+custom	max_grade_index	6	F	False	False
+custom	max_grade_index	5.8	F-/F	False	False
+custom	max_grade_index	5.5	F-	False	False
+custom	max_grade_index	5	VG/F	False	False
+custom	max_grade_index	4.5	VG+	False	False
+custom	max_grade_index	4	VG	False	False
+custom	max_grade_index	3.5	VG-	False	False
+custom	max_grade_index	3	G/VG	False	False
+custom	max_grade_index	2.5	G+	False	False
+custom	max_grade_index	2	G	False	False
+custom	max_grade_index	1.8	G-	False	False
+custom	max_grade_index	1.5	Fr/G	False	False
+custom	max_grade_index	1	Fr	False	False
+custom	max_grade_index	0.5	Pr	False	False

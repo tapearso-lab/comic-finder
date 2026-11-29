@@ -1,0 +1,516 @@
+form	field	submitted_value	display_label	default	disabled
+advanced	era		All Eras	True	False
+advanced	era	Golden Age	Golden Age Comics	False	False
+advanced	era	Golden Age,Atomic Age	Golden/Atomic Age Comics	False	False
+advanced	era	Atomic Age	Atomic Age Comics	False	False
+advanced	era	Silver Age	Silver Age Comics	False	False
+advanced	era	Silver Age,Bronze Age	Silver/Bronze Age Comics	False	False
+advanced	era	Bronze Age	Bronze Age Comics	False	False
+advanced	era	Modern Age	Modern Age Comics	False	False
+advanced	txtsearchParamMan		All Publishers	True	False
+advanced	txtsearchParamMan	67	ACG	False	False
+advanced	txtsearchParamMan	73	Aardvark-Vanaheim	False	False
+advanced	txtsearchParamMan	236	Able	False	False
+advanced	txtsearchParamMan	235	Accepted	False	False
+advanced	txtsearchParamMan	50	Ace	False	False
+advanced	txtsearchParamMan	76	Ajax-Farrell	False	False
+advanced	txtsearchParamMan	218	Alan Light	False	False
+advanced	txtsearchParamMan	139	Albrecht	False	False
+advanced	txtsearchParamMan	129	All-Negro Comics	False	False
+advanced	txtsearchParamMan	264	Alter Ego	False	False
+advanced	txtsearchParamMan	230	America's Best	False	False
+advanced	txtsearchParamMan	213	Apex	False	False
+advanced	txtsearchParamMan	205	Apple	False	False
+advanced	txtsearchParamMan	103	Approved	False	False
+advanced	txtsearchParamMan	94	Aragon	False	False
+advanced	txtsearchParamMan	66	Archie	False	False
+advanced	txtsearchParamMan	89	Argo	False	False
+advanced	txtsearchParamMan	35	Atlas	False	False
+advanced	txtsearchParamMan	85	Atlas-Seaboard	False	False
+advanced	txtsearchParamMan	239	Aviation	False	False
+advanced	txtsearchParamMan	96	Avon	False	False
+advanced	txtsearchParamMan	173	BF Goodrich	False	False
+advanced	txtsearchParamMan	217	Bailey	False	False
+advanced	txtsearchParamMan	227	Bell	False	False
+advanced	txtsearchParamMan	256	Bilbara	False	False
+advanced	txtsearchParamMan	226	Bill Spicer	False	False
+advanced	txtsearchParamMan	162	Bimfort	False	False
+advanced	txtsearchParamMan	212	Blackthorne	False	False
+advanced	txtsearchParamMan	170	Brown Shoe Co.	False	False
+advanced	txtsearchParamMan	262	Bud Plant	False	False
+advanced	txtsearchParamMan	267	Calton	False	False
+advanced	txtsearchParamMan	211	Cambridge	False	False
+advanced	txtsearchParamMan	174	Capital	False	False
+advanced	txtsearchParamMan	191	Cartoon Book	False	False
+advanced	txtsearchParamMan	68	Centaur	False	False
+advanced	txtsearchParamMan	70	Charlton	False	False
+advanced	txtsearchParamMan	80	Chesler	False	False
+advanced	txtsearchParamMan	241	Chick	False	False
+advanced	txtsearchParamMan	197	Cima	False	False
+advanced	txtsearchParamMan	121	Civil Service	False	False
+advanced	txtsearchParamMan	149	Columbia	False	False
+advanced	txtsearchParamMan	224	Comic Media	False	False
+advanced	txtsearchParamMan	188	Comico	False	False
+advanced	txtsearchParamMan	110	Consolidated Mag	False	False
+advanced	txtsearchParamMan	69	Continental	False	False
+advanced	txtsearchParamMan	202	Continuity	False	False
+advanced	txtsearchParamMan	208	Crestwood	False	False
+advanced	txtsearchParamMan	132	Cross	False	False
+advanced	txtsearchParamMan	111	Croyden	False	False
+advanced	txtsearchParamMan	220	Curtis	False	False
+advanced	txtsearchParamMan	131	D.S.	False	False
+advanced	txtsearchParamMan	34	DC	False	False
+advanced	txtsearchParamMan	133	Dandy Mag	False	False
+advanced	txtsearchParamMan	247	Daniel	False	False
+advanced	txtsearchParamMan	214	Dark Horse	False	False
+advanced	txtsearchParamMan	58	David McKay	False	False
+advanced	txtsearchParamMan	59	Dell	False	False
+advanced	txtsearchParamMan	184	Deluxe	False	False
+advanced	txtsearchParamMan	105	Double A	False	False
+advanced	txtsearchParamMan	175	Dougherty	False	False
+advanced	txtsearchParamMan	43	EC	False	False
+advanced	txtsearchParamMan	185	Eagle	False	False
+advanced	txtsearchParamMan	56	Eastern Color	False	False
+advanced	txtsearchParamMan	192	Eclipse	False	False
+advanced	txtsearchParamMan	270	Eerie Publ.	False	False
+advanced	txtsearchParamMan	163	Elliot	False	False
+advanced	txtsearchParamMan	52	Enwil	False	False
+advanced	txtsearchParamMan	82	Essenkay	False	False
+advanced	txtsearchParamMan	176	Fact & Fiction	False	False
+advanced	txtsearchParamMan	223	Fago	False	False
+advanced	txtsearchParamMan	102	Famous Funnies	False	False
+advanced	txtsearchParamMan	193	Fantagraphics	False	False
+advanced	txtsearchParamMan	40	Fawcett	False	False
+advanced	txtsearchParamMan	33	Fiction House	False	False
+advanced	txtsearchParamMan	124	First	False	False
+advanced	txtsearchParamMan	130	Four Star	False	False
+advanced	txtsearchParamMan	38	Fox	False	False
+advanced	txtsearchParamMan	160	Frank Comunale	False	False
+advanced	txtsearchParamMan	88	Fuller	False	False
+advanced	txtsearchParamMan	222	Gemstone	False	False
+advanced	txtsearchParamMan	240	General Electric	False	False
+advanced	txtsearchParamMan	259	George A. Pflaum	False	False
+advanced	txtsearchParamMan	55	Gilberton	False	False
+advanced	txtsearchParamMan	199	Gilmore	False	False
+advanced	txtsearchParamMan	86	Gold Key	False	False
+advanced	txtsearchParamMan	169	Golfing	False	False
+advanced	txtsearchParamMan	90	Good	False	False
+advanced	txtsearchParamMan	254	Great	False	False
+advanced	txtsearchParamMan	49	Green	False	False
+advanced	txtsearchParamMan	243	Hallden	False	False
+advanced	txtsearchParamMan	183	Harris	False	False
+advanced	txtsearchParamMan	31	Harvey	False	False
+advanced	txtsearchParamMan	245	Hawley	False	False
+advanced	txtsearchParamMan	47	Hillman	False	False
+advanced	txtsearchParamMan	74	Holyoke	False	False
+advanced	txtsearchParamMan	97	Hugo Gernsback	False	False
+advanced	txtsearchParamMan	64	Humbug	False	False
+advanced	txtsearchParamMan	126	Humor	False	False
+advanced	txtsearchParamMan	146	IW	False	False
+advanced	txtsearchParamMan	261	Illus Feature	False	False
+advanced	txtsearchParamMan	81	Image	False	False
+advanced	txtsearchParamMan	198	Independent Pub.	False	False
+advanced	txtsearchParamMan	195	JC	False	False
+advanced	txtsearchParamMan	182	Jay Burtis	False	False
+advanced	txtsearchParamMan	172	K. K.	False	False
+advanced	txtsearchParamMan	234	Key	False	False
+advanced	txtsearchParamMan	150	King	False	False
+advanced	txtsearchParamMan	71	Kitchen Sink	False	False
+advanced	txtsearchParamMan	263	Last Gasp	False	False
+advanced	txtsearchParamMan	54	Lev Gleason	False	False
+advanced	txtsearchParamMan	244	Lightning	False	False
+advanced	txtsearchParamMan	135	Living Bible	False	False
+advanced	txtsearchParamMan	194	Lodestone	False	False
+advanced	txtsearchParamMan	250	M.F. Enterprises	False	False
+advanced	txtsearchParamMan	41	MLJ	False	False
+advanced	txtsearchParamMan	87	Magazine Enterprise	False	False
+advanced	txtsearchParamMan	178	Magazine Enterprises	False	False
+advanced	txtsearchParamMan	246	Magazine Village	False	False
+advanced	txtsearchParamMan	151	Mainline	False	False
+advanced	txtsearchParamMan	266	Malibu	False	False
+advanced	txtsearchParamMan	32	Marvel	False	False
+advanced	txtsearchParamMan	258	Master	False	False
+advanced	txtsearchParamMan	238	Mazie	False	False
+advanced	txtsearchParamMan	251	McCombs	False	False
+advanced	txtsearchParamMan	122	McNaught	False	False
+advanced	txtsearchParamMan	100	Megaton	False	False
+advanced	txtsearchParamMan	200	Merit	False	False
+advanced	txtsearchParamMan	77	Milt Gross	False	False
+advanced	txtsearchParamMan	166	Mirage Studio	False	False
+advanced	txtsearchParamMan	265	Modern	False	False
+advanced	txtsearchParamMan	60	Nedor	False	False
+advanced	txtsearchParamMan	260	Nesbit	False	False
+advanced	txtsearchParamMan	257	New Age	False	False
+advanced	txtsearchParamMan	1	No Manufacturer	False	False
+advanced	txtsearchParamMan	83	Novelty	False	False
+advanced	txtsearchParamMan	203	Now	False	False
+advanced	txtsearchParamMan	233	Orbit	False	False
+advanced	txtsearchParamMan	207	Our	False	False
+advanced	txtsearchParamMan	209	P.L.	False	False
+advanced	txtsearchParamMan	189	Pacific Comics	False	False
+advanced	txtsearchParamMan	109	Palace	False	False
+advanced	txtsearchParamMan	168	Parents' Mag	False	False
+advanced	txtsearchParamMan	219	Paul Cochran	False	False
+advanced	txtsearchParamMan	106	Pentagon	False	False
+advanced	txtsearchParamMan	255	Premier	False	False
+advanced	txtsearchParamMan	91	Premium	False	False
+advanced	txtsearchParamMan	42	Prize	False	False
+advanced	txtsearchParamMan	242	Progressive	False	False
+advanced	txtsearchParamMan	51	Quality	False	False
+advanced	txtsearchParamMan	136	RB Leffingwell	False	False
+advanced	txtsearchParamMan	161	Radio	False	False
+advanced	txtsearchParamMan	101	Realistic	False	False
+advanced	txtsearchParamMan	99	Red Circle	False	False
+advanced	txtsearchParamMan	206	Ribage	False	False
+advanced	txtsearchParamMan	157	Rip Off	False	False
+advanced	txtsearchParamMan	134	Round	False	False
+advanced	txtsearchParamMan	53	Rural Home	False	False
+advanced	txtsearchParamMan	221	Russ Cochran	False	False
+advanced	txtsearchParamMan	57	Seaboard	False	False
+advanced	txtsearchParamMan	215	Skywald	False	False
+advanced	txtsearchParamMan	63	Spark	False	False
+advanced	txtsearchParamMan	249	Special Action	False	False
+advanced	txtsearchParamMan	228	Spire Christian	False	False
+advanced	txtsearchParamMan	201	Spotlight	False	False
+advanced	txtsearchParamMan	112	St John	False	False
+advanced	txtsearchParamMan	78	Standard	False	False
+advanced	txtsearchParamMan	268	Stanley Morse	False	False
+advanced	txtsearchParamMan	237	Stanmor	False	False
+advanced	txtsearchParamMan	61	Star	False	False
+advanced	txtsearchParamMan	232	Sterling	False	False
+advanced	txtsearchParamMan	204	Story	False	False
+advanced	txtsearchParamMan	79	Street & Smith	False	False
+advanced	txtsearchParamMan	248	Sun	False	False
+advanced	txtsearchParamMan	44	Superior	False	False
+advanced	txtsearchParamMan	216	Thorpe & Porter	False	False
+advanced	txtsearchParamMan	36	Timely	False	False
+advanced	txtsearchParamMan	210	Timor	False	False
+advanced	txtsearchParamMan	116	Toby	False	False
+advanced	txtsearchParamMan	253	Top Comics	False	False
+advanced	txtsearchParamMan	153	Top Quality	False	False
+advanced	txtsearchParamMan	252	Top Spot	False	False
+advanced	txtsearchParamMan	115	Tower	False	False
+advanced	txtsearchParamMan	179	Toytown	False	False
+advanced	txtsearchParamMan	196	Trojan	False	False
+advanced	txtsearchParamMan	127	True	False	False
+advanced	txtsearchParamMan	229	Tundra	False	False
+advanced	txtsearchParamMan	45	United Feature	False	False
+advanced	txtsearchParamMan	108	Universal Pheonix	False	False
+advanced	txtsearchParamMan	186	Unknown	False	False
+advanced	txtsearchParamMan	190	Valiant	False	False
+advanced	txtsearchParamMan	107	Vic Verity	False	False
+advanced	txtsearchParamMan	231	Vital	False	False
+advanced	txtsearchParamMan	128	Walt Disney	False	False
+advanced	txtsearchParamMan	225	Wanted	False	False
+advanced	txtsearchParamMan	138	Warren	False	False
+advanced	txtsearchParamMan	156	Western Publishing	False	False
+advanced	txtsearchParamMan	141	Whitman	False	False
+advanced	txtsearchParamMan	143	Wise	False	False
+advanced	txtsearchParamMan	177	Youthful Mag	False	False
+advanced	txtsearchParamMan	48	Ziff-Davis	False	False
+advanced	txtsearchParamMan	187	`	False	False
+advanced	txtsearchParamMan	269	eerie	False	False
+advanced	genre		All Genres	True	False
+advanced	genre	Adventure	Adventure	False	False
+advanced	genre	Crime	Crime	False	False
+advanced	genre	Horror	Horror	False	False
+advanced	genre	Humor	Humor	False	False
+advanced	genre	Romance	Romance	False	False
+advanced	genre	Sci Fi	Sci Fi	False	False
+advanced	genre	Strip	Strip	False	False
+advanced	genre	Strip Reprint	Strip Reprint	False	False
+advanced	genre	Superhero	Superhero	False	False
+advanced	genre	Teen Humor	Teen Humor	False	False
+advanced	genre	TV	TV	False	False
+advanced	genre	Underground	Underground	False	False
+advanced	genre	War	War	False	False
+advanced	genre	Western	Western	False	False
+advanced	pedigree			True	False
+advanced	pedigree	_ALL_	All Pedigrees/Special Collections	False	False
+advanced	pedigree	<b>Double Cover</b>	<b>Double Cover</b>	False	False
+advanced	pedigree	12c Price Variant	12c Price Variant	False	False
+advanced	pedigree	2nd Printing	2nd Printing	False	False
+advanced	pedigree	3 Pack Variant	3 Pack Variant	False	False
+advanced	pedigree	30c Variant	30c Variant	False	False
+advanced	pedigree	35c Variant	35c Variant	False	False
+advanced	pedigree	3rd Printing	3rd Printing	False	False
+advanced	pedigree	5th Printing	5th Printing	False	False
+advanced	pedigree	Al Williamson File Copy	Al Williamson File Copy	False	False
+advanced	pedigree	Allentown Copy	Allentown Copy	False	False
+advanced	pedigree	Atlantic City Collection Copy	Atlantic City Collection Copy	False	False
+advanced	pedigree	Aurora Copy	Aurora Copy	False	False
+advanced	pedigree	Bethlehem Copy	Bethlehem Copy	False	False
+advanced	pedigree	Bethlehem Copy/CVA Exceptional	Bethlehem Copy/CVA Exceptional	False	False
+advanced	pedigree	Big Apple Copy	Big Apple Copy	False	False
+advanced	pedigree	Big Apple Copy/CVA Exceptional	Big Apple Copy/CVA Exceptional	False	False
+advanced	pedigree	Biljo White Copy	Biljo White Copy	False	False
+advanced	pedigree	Bill Elder File Copy	Bill Elder File Copy	False	False
+advanced	pedigree	Billy Wright Copy	Billy Wright Copy	False	False
+advanced	pedigree	Bobby Blue Copy	Bobby Blue Copy	False	False
+advanced	pedigree	Boland Brothers Copy	Boland Brothers Copy	False	False
+advanced	pedigree	Boland Brothers Copy/30c Variant	Boland Brothers Copy/30c Variant	False	False
+advanced	pedigree	Boston Copy	Boston Copy	False	False
+advanced	pedigree	Boston Copy/CVA Exceptional	Boston Copy/CVA Exceptional	False	False
+advanced	pedigree	Bowling Green Copy	Bowling Green Copy	False	False
+advanced	pedigree	Bowling Green/Double Cover Copy	Bowling Green/Double Cover Copy	False	False
+advanced	pedigree	Brad Squared Copy	Brad Squared Copy	False	False
+advanced	pedigree	Brad Squared Copy/CVA Exceptional	Brad Squared Copy/CVA Exceptional	False	False
+advanced	pedigree	Canadian Edition	Canadian Edition	False	False
+advanced	pedigree	Canadian Variant	Canadian Variant	False	False
+advanced	pedigree	Cape Cod Copy	Cape Cod Copy	False	False
+advanced	pedigree	Capital City Copy	Capital City Copy	False	False
+advanced	pedigree	Capital City Copy/CVA Exceptional	Capital City Copy/CVA Exceptional	False	False
+advanced	pedigree	Carson City Copy	Carson City Copy	False	False
+advanced	pedigree	CBCS Rated - Exceptional Copy	CBCS Rated - Exceptional Copy	False	False
+advanced	pedigree	Central Valley Copy	Central Valley Copy	False	False
+advanced	pedigree	CGC Signature Series	CGC Signature Series	False	False
+advanced	pedigree	Chicago Copy	Chicago Copy	False	False
+advanced	pedigree	Chicago Wizard Con Variant	Chicago Wizard Con Variant	False	False
+advanced	pedigree	Chicorel Copy	Chicorel Copy	False	False
+advanced	pedigree	Christie's Copy	Christie's Copy	False	False
+advanced	pedigree	Christine Farrell DC Collection	Christine Farrell DC Collection	False	False
+advanced	pedigree	Circle 8 Copy	Circle 8 Copy	False	False
+advanced	pedigree	Cleveland Copy	Cleveland Copy	False	False
+advanced	pedigree	Cleveland Copy/CVA Exceptional	Cleveland Copy/CVA Exceptional	False	False
+advanced	pedigree	Collector's Edition	Collector's Edition	False	False
+advanced	pedigree	Cookeville Copy	Cookeville Copy	False	False
+advanced	pedigree	Cosmic Aeroplane Copy	Cosmic Aeroplane Copy	False	False
+advanced	pedigree	Cosmic Aeroplane Copy/CVA Exceptional	Cosmic Aeroplane Copy/CVA Exceptional	False	False
+advanced	pedigree	Cosmic Aeroplane/Harlan Ellison Copy	Cosmic Aeroplane/Harlan Ellison Copy	False	False
+advanced	pedigree	Crazy Ed Copy	Crazy Ed Copy	False	False
+advanced	pedigree	"Crippen/""D"" Copy"	"Crippen/""D"" Copy"	False	False
+advanced	pedigree	"Crippen/""D"" Copy/CVA Exceptional"	"Crippen/""D"" Copy/CVA Exceptional"	False	False
+advanced	pedigree	"Crippen/""D"" Copy/Jon Berk Collection"	"Crippen/""D"" Copy/Jon Berk Collection"	False	False
+advanced	pedigree	Crowley Copy	Crowley Copy	False	False
+advanced	pedigree	Crowley Copy/CVA Exceptional	Crowley Copy/CVA Exceptional	False	False
+advanced	pedigree	Curator Copy	Curator Copy	False	False
+advanced	pedigree	CVA Rated - Exceptional Copy	CVA Rated - Exceptional Copy	False	False
+advanced	pedigree	David Toth Copy	David Toth Copy	False	False
+advanced	pedigree	David Toth Copy/CVA Exceptional	David Toth Copy/CVA Exceptional	False	False
+advanced	pedigree	David Toth/Mark Jeweler Insert Copy	David Toth/Mark Jeweler Insert Copy	False	False
+advanced	pedigree	Detroit Trolley Copy	Detroit Trolley Copy	False	False
+advanced	pedigree	Diamond Run Copy	Diamond Run Copy	False	False
+advanced	pedigree	Don & Maggie Copy	Don & Maggie Copy	False	False
+advanced	pedigree	Don Rosa Copy	Don Rosa Copy	False	False
+advanced	pedigree	Don Rosa Copy/CVA Exceptional	Don Rosa Copy/CVA Exceptional	False	False
+advanced	pedigree	Don Rosa Copy/Newsstand	Don Rosa Copy/Newsstand	False	False
+advanced	pedigree	Double Cover	Double Cover	False	False
+advanced	pedigree	Dutch Edtion/File Copy	Dutch Edtion/File Copy	False	False
+advanced	pedigree	Edenwald Copy	Edenwald Copy	False	False
+advanced	pedigree	Edgar Church (Mile High) Copy	Edgar Church (Mile High) Copy	False	False
+advanced	pedigree	Edgar Church (Mile High) Copy/CBCS Exceptional	Edgar Church (Mile High) Copy/CBCS Exceptional	False	False
+advanced	pedigree	Edgar Church (Mile High) Copy/CVA Exceptional	Edgar Church (Mile High) Copy/CVA Exceptional	False	False
+advanced	pedigree	Edgar Church (Mile High) Copy/Jon Berk Collection	Edgar Church (Mile High) Copy/Jon Berk Collection	False	False
+advanced	pedigree	Eldon Copy	Eldon Copy	False	False
+advanced	pedigree	Elmhurst Copy	Elmhurst Copy	False	False
+advanced	pedigree	Error Version	Error Version	False	False
+advanced	pedigree	Fairborn-Ohio Copy	Fairborn-Ohio Copy	False	False
+advanced	pedigree	Fantast Collection	Fantast Collection	False	False
+advanced	pedigree	Feedstore Copy	Feedstore Copy	False	False
+advanced	pedigree	File Copy	File Copy	False	False
+advanced	pedigree	File Copy/CVA Exceptional	File Copy/CVA Exceptional	False	False
+advanced	pedigree	File Copy/Jon Berk Collection	File Copy/Jon Berk Collection	False	False
+advanced	pedigree	File Newsstand Copy	File Newsstand Copy	False	False
+advanced	pedigree	File/Double Cover Copy	File/Double Cover Copy	False	False
+advanced	pedigree	File/Variant Copy	File/Variant Copy	False	False
+advanced	pedigree	Fire Lake Copy	Fire Lake Copy	False	False
+advanced	pedigree	Fire Mountain Copy	Fire Mountain Copy	False	False
+advanced	pedigree	Frank Brunner File Copy	Frank Brunner File Copy	False	False
+advanced	pedigree	Gaines File Copy	Gaines File Copy	False	False
+advanced	pedigree	Gaines File Copy/CBCS Exceptional	Gaines File Copy/CBCS Exceptional	False	False
+advanced	pedigree	Gaines File Copy/CVA Exceptional	Gaines File Copy/CVA Exceptional	False	False
+advanced	pedigree	Gold Edition	Gold Edition	False	False
+advanced	pedigree	Golden State Copy	Golden State Copy	False	False
+advanced	pedigree	Golden State Copy/CVA Exceptional	Golden State Copy/CVA Exceptional	False	False
+advanced	pedigree	Golden State/Double Cover Copy	Golden State/Double Cover Copy	False	False
+advanced	pedigree	Green Cover Variant	Green Cover Variant	False	False
+advanced	pedigree	Green River Copy	Green River Copy	False	False
+advanced	pedigree	Greenwich Collection	Greenwich Collection	False	False
+advanced	pedigree	Hap Langlie Copy	Hap Langlie Copy	False	False
+advanced	pedigree	Harlan Ellison Collection	Harlan Ellison Collection	False	False
+advanced	pedigree	Harlan Ellison Collection/Big Apple Pedigree	Harlan Ellison Collection/Big Apple Pedigree	False	False
+advanced	pedigree	Harlan Ellison Collection/Canadian	Harlan Ellison Collection/Canadian	False	False
+advanced	pedigree	Harlan Ellison Collection/Cookeville Pedigree	Harlan Ellison Collection/Cookeville Pedigree	False	False
+advanced	pedigree	Harlan Ellison Collection/Crippen Pedigree	Harlan Ellison Collection/Crippen Pedigree	False	False
+advanced	pedigree	Harlan Ellison Collection/Double Cover	Harlan Ellison Collection/Double Cover	False	False
+advanced	pedigree	Harlan Ellison Collection/Mile High Pedigree	Harlan Ellison Collection/Mile High Pedigree	False	False
+advanced	pedigree	Harlan Ellison Collection/New Hampshire Pedigree	Harlan Ellison Collection/New Hampshire Pedigree	False	False
+advanced	pedigree	Harold Curtis Copy	Harold Curtis Copy	False	False
+advanced	pedigree	Hawkeye Copy	Hawkeye Copy	False	False
+advanced	pedigree	Heartland Copy	Heartland Copy	False	False
+advanced	pedigree	Henschel Copy	Henschel Copy	False	False
+advanced	pedigree	Hollywood Copy	Hollywood Copy	False	False
+advanced	pedigree	IRS Collection	IRS Collection	False	False
+advanced	pedigree	John Celardo File Copy	John Celardo File Copy	False	False
+advanced	pedigree	John Forte  File Copy	John Forte File Copy	False	False
+advanced	pedigree	John G. Fantucchio	John G. Fantucchio	False	False
+advanced	pedigree	John G. Fantucchio/CVA Exceptional	John G. Fantucchio/CVA Exceptional	False	False
+advanced	pedigree	John G. Fantucchio/Double Cover	John G. Fantucchio/Double Cover	False	False
+advanced	pedigree	John Severiin File Copy	John Severiin File Copy	False	False
+advanced	pedigree	Johnny Craig File Copy	Johnny Craig File Copy	False	False
+advanced	pedigree	Jon Berk Collection	Jon Berk Collection	False	False
+advanced	pedigree	Jon Berk/Newsstand Copy	Jon Berk/Newsstand Copy	False	False
+advanced	pedigree	Kubert Collection	Kubert Collection	False	False
+advanced	pedigree	Kubert Collection/Newsstand Edit.	Kubert Collection/Newsstand Edit.	False	False
+advanced	pedigree	Kubert Collection/Signature	Kubert Collection/Signature	False	False
+advanced	pedigree	Kurtzman File Copy	Kurtzman File Copy	False	False
+advanced	pedigree	Larson Copy	Larson Copy	False	False
+advanced	pedigree	Larson Copy/Jon Berk Collection	Larson Copy/Jon Berk Collection	False	False
+advanced	pedigree	LBCole Estate Copy	LBCole Estate Copy	False	False
+advanced	pedigree	Library of Congress Copy	Library of Congress Copy	False	False
+advanced	pedigree	Lloyd Jacquet File Copy	Lloyd Jacquet File Copy	False	False
+advanced	pedigree	Logo Variant	Logo Variant	False	False
+advanced	pedigree	Lost Valley Copy	Lost Valley Copy	False	False
+advanced	pedigree	Manitoba Copy	Manitoba Copy	False	False
+advanced	pedigree	Manufacturing Error Variant	Manufacturing Error Variant	False	False
+advanced	pedigree	Marin County Copy	Marin County Copy	False	False
+advanced	pedigree	Mark Jeweler Insert Version	Mark Jeweler Insert Version	False	False
+advanced	pedigree	Mark Jeweler/Newsstand	Mark Jeweler/Newsstand	False	False
+advanced	pedigree	Marv Wolfman File Copy	Marv Wolfman File Copy	False	False
+advanced	pedigree	Marv Wolfman File/Newsstand Copy	Marv Wolfman File/Newsstand Copy	False	False
+advanced	pedigree	Marvel Art Review Copy	Marvel Art Review Copy	False	False
+advanced	pedigree	Mass. Copy	Mass. Copy	False	False
+advanced	pedigree	Mile High II Copy	Mile High II Copy	False	False
+advanced	pedigree	Mohawk Valley Copy	Mohawk Valley Copy	False	False
+advanced	pedigree	Monterey Copy	Monterey Copy	False	False
+advanced	pedigree	Mound City Copy	Mound City Copy	False	False
+advanced	pedigree	Mound City Copy/CVA Exceptional	Mound City Copy/CVA Exceptional	False	False
+advanced	pedigree	Mound City/Double Cover Copy	Mound City/Double Cover Copy	False	False
+advanced	pedigree	Murphy Anderson Pedigree	Murphy Anderson Pedigree	False	False
+advanced	pedigree	National Diamond Insert Version	National Diamond Insert Version	False	False
+advanced	pedigree	New Hampshire Copy	New Hampshire Copy	False	False
+advanced	pedigree	New Hampshire Copy/CVA Exceptional	New Hampshire Copy/CVA Exceptional	False	False
+advanced	pedigree	Newport News/Christie's Copy	Newport News/Christie's Copy	False	False
+advanced	pedigree	Newsboy Copy	Newsboy Copy	False	False
+advanced	pedigree	Newsstand Edition	Newsstand Edition	False	False
+advanced	pedigree	Newsstand Mint Copy	Newsstand Mint Copy	False	False
+advanced	pedigree	Nicolas Cage Copy	Nicolas Cage Copy	False	False
+advanced	pedigree	Northford Copy	Northford Copy	False	False
+advanced	pedigree	Northland Copy	Northland Copy	False	False
+advanced	pedigree	Nova Scotia Copy	Nova Scotia Copy	False	False
+advanced	pedigree	Oakland Copy	Oakland Copy	False	False
+advanced	pedigree	Ohio Copy	Ohio Copy	False	False
+advanced	pedigree	Okajima Copy	Okajima Copy	False	False
+advanced	pedigree	Okajima/Double Cover Copy	Okajima/Double Cover Copy	False	False
+advanced	pedigree	Olympia Copy	Olympia Copy	False	False
+advanced	pedigree	Oregon Coast Copy	Oregon Coast Copy	False	False
+advanced	pedigree	Oregon Copy	Oregon Copy	False	False
+advanced	pedigree	Oregon Copy/CVA Exceptional	Oregon Copy/CVA Exceptional	False	False
+advanced	pedigree	Original Louisiana Owner Copy	Original Louisiana Owner Copy	False	False
+advanced	pedigree	Original Michigan Owner Copy	Original Michigan Owner Copy	False	False
+advanced	pedigree	Overstreet Copy	Overstreet Copy	False	False
+advanced	pedigree	PA Dutch Copy	PA Dutch Copy	False	False
+advanced	pedigree	Pacific Coast Copy	Pacific Coast Copy	False	False
+advanced	pedigree	Pacific Coast Copy/CVA Exceptional	Pacific Coast Copy/CVA Exceptional	False	False
+advanced	pedigree	Palo Alto Copy	Palo Alto Copy	False	False
+advanced	pedigree	Paul Copy	Paul Copy	False	False
+advanced	pedigree	Pennsylvania Copy	Pennsylvania Copy	False	False
+advanced	pedigree	Peter Kuper Copy	Peter Kuper Copy	False	False
+advanced	pedigree	Peter Kuper Copy/CVA Exceptional	Peter Kuper Copy/CVA Exceptional	False	False
+advanced	pedigree	Peter Kuper/Double Cover Copy	Peter Kuper/Double Cover Copy	False	False
+advanced	pedigree	Pinnacle Hill Copy	Pinnacle Hill Copy	False	False
+advanced	pedigree	Polybagged Silver Edition	Polybagged Silver Edition	False	False
+advanced	pedigree	Portsmouth Copy	Portsmouth Copy	False	False
+advanced	pedigree	Printed Error Version	Printed Error Version	False	False
+advanced	pedigree	Printing Error Version	Printing Error Version	False	False
+advanced	pedigree	Promise Armand Collection	Promise Armand Collection	False	False
+advanced	pedigree	Promise Collection	Promise Collection	False	False
+advanced	pedigree	Promise Collection/CVA Exceptional	Promise Collection/CVA Exceptional	False	False
+advanced	pedigree	QES Rated - Exceptional Copy	QES Rated - Exceptional Copy	False	False
+advanced	pedigree	Recil Macon Copy	Recil Macon Copy	False	False
+advanced	pedigree	Red Foil Edition	Red Foil Edition	False	False
+advanced	pedigree	Reprint	Reprint	False	False
+advanced	pedigree	River City Copy	River City Copy	False	False
+advanced	pedigree	Rockford Copy	Rockford Copy	False	False
+advanced	pedigree	Rockford Copy/Jon Berk Collection	Rockford Copy/Jon Berk Collection	False	False
+advanced	pedigree	Rocky Mountain Copy	Rocky Mountain Copy	False	False
+advanced	pedigree	Rocky Mountain Copy/CVA Exceptional	Rocky Mountain Copy/CVA Exceptional	False	False
+advanced	pedigree	Rocky Mountain/Double Cover Copy	Rocky Mountain/Double Cover Copy	False	False
+advanced	pedigree	Roy Krenkel File Copy	Roy Krenkel File Copy	False	False
+advanced	pedigree	Ruben Blades Collection	Ruben Blades Collection	False	False
+advanced	pedigree	Saginaw Copy	Saginaw Copy	False	False
+advanced	pedigree	Salida Copy	Salida Copy	False	False
+advanced	pedigree	San Francisco/Tom Reilly Copy	San Francisco/Tom Reilly Copy	False	False
+advanced	pedigree	Savannah Copy	Savannah Copy	False	False
+advanced	pedigree	Savannah Copy/CVA Exceptional	Savannah Copy/CVA Exceptional	False	False
+advanced	pedigree	Savannah Newsstand Copy	Savannah Newsstand Copy	False	False
+advanced	pedigree	Savannah/Double Cover Copy	Savannah/Double Cover Copy	False	False
+advanced	pedigree	Savannah/Mark Jeweler Copy	Savannah/Mark Jeweler Copy	False	False
+advanced	pedigree	Seattle Copy	Seattle Copy	False	False
+advanced	pedigree	Shasta Lake Copy	Shasta Lake Copy	False	False
+advanced	pedigree	Sherwood Copy	Sherwood Copy	False	False
+advanced	pedigree	Sid's Luncheonette Copy	Sid's Luncheonette Copy	False	False
+advanced	pedigree	Signature Series	Signature Series	False	False
+advanced	pedigree	Signed by Jack Kirby	Signed by Jack Kirby	False	False
+advanced	pedigree	Signed by John Romita	Signed by John Romita	False	False
+advanced	pedigree	Signed by Murphy Anderson.	Signed by Murphy Anderson.	False	False
+advanced	pedigree	Signed by Neal Adams	Signed by Neal Adams	False	False
+advanced	pedigree	Signed by Ray Bradbury	Signed by Ray Bradbury	False	False
+advanced	pedigree	Signed by Stan Lee	Signed by Stan Lee	False	False
+advanced	pedigree	Signed by Todd McFarlane	Signed by Todd McFarlane	False	False
+advanced	pedigree	Slobodian Copy	Slobodian Copy	False	False
+advanced	pedigree	Southern Cal Copy	Southern Cal Copy	False	False
+advanced	pedigree	Special Collector's Edition	Special Collector's Edition	False	False
+advanced	pedigree	Spokane Copy	Spokane Copy	False	False
+advanced	pedigree	Stan Lee File Copy	Stan Lee File Copy	False	False
+advanced	pedigree	Suscha News Copy	Suscha News Copy	False	False
+advanced	pedigree	Three Rivers Copy	Three Rivers Copy	False	False
+advanced	pedigree	Toledo Copy	Toledo Copy	False	False
+advanced	pedigree	Toronto Copy	Toronto Copy	False	False
+advanced	pedigree	Toronto/Canadian Edition	Toronto/Canadian Edition	False	False
+advanced	pedigree	Triple Cover	Triple Cover	False	False
+advanced	pedigree	Twilight Copy	Twilight Copy	False	False
+advanced	pedigree	Twin Cities Copy	Twin Cities Copy	False	False
+advanced	pedigree	Twin Cities Copy/CVA Exceptional	Twin Cities Copy/CVA Exceptional	False	False
+advanced	pedigree	UK Edition	UK Edition	False	False
+advanced	pedigree	Valparaiso Copy	Valparaiso Copy	False	False
+advanced	pedigree	Van Buren Copy	Van Buren Copy	False	False
+advanced	pedigree	Vancouver Copy	Vancouver Copy	False	False
+advanced	pedigree	Vancouver Copy/CVA Exceptional	Vancouver Copy/CVA Exceptional	False	False
+advanced	pedigree	Variant	Variant	False	False
+advanced	pedigree	Variant Cover	Variant Cover	False	False
+advanced	pedigree	Variant Edition	Variant Edition	False	False
+advanced	pedigree	Walt & Louise Simonson File Copy	Walt & Louise Simonson File Copy	False	False
+advanced	pedigree	Walt & Louise Simonson Newsstand File Copy	Walt & Louise Simonson Newsstand File Copy	False	False
+advanced	pedigree	Walt & Louise Simonson/Newsstand Copy	Walt & Louise Simonson/Newsstand Copy	False	False
+advanced	pedigree	Walt Gibson File Copy	Walt Gibson File Copy	False	False
+advanced	pedigree	Western Mass. Copy	Western Mass. Copy	False	False
+advanced	pedigree	Western Penn Copy	Western Penn Copy	False	False
+advanced	pedigree	Western Penn Copy/CVA Exceptional	Western Penn Copy/CVA Exceptional	False	False
+advanced	pedigree	Western Penn/30c Variant Copy	Western Penn/30c Variant Copy	False	False
+advanced	pedigree	Western Penn/Double Cover Copy	Western Penn/Double Cover Copy	False	False
+advanced	pedigree	White Mountain Copy	White Mountain Copy	False	False
+advanced	pedigree	Whitman Variant	Whitman Variant	False	False
+advanced	pedigree	Williamsport Copy	Williamsport Copy	False	False
+advanced	pedigree	Windy City Copy	Windy City Copy	False	False
+advanced	pedigree	Winnipeg Copy	Winnipeg Copy	False	False
+advanced	pedigree	Winnipeg Copy/CVA Exceptional	Winnipeg Copy/CVA Exceptional	False	False
+advanced	grade			True	False
+advanced	grade	_ALL_	Any Grades	False	False
+advanced	grade	9.9	9.9+	False	False
+advanced	grade	9.8,9.9	9.8+	False	False
+advanced	grade	9.6,9.8,9.9	9.6+	False	False
+advanced	grade	9.4,9.6,9.8,9.9	9.4+	False	False
+advanced	grade	9.2,9.4,9.6,9.8,9.9	9.2+	False	False
+advanced	grade	9.0,9.2,9.4,9.6,9.8,9.9	9.0+	False	False
+advanced	grade	8.5,9.0,9.2,9.4,9.6,9.8,9.9	8.5+	False	False
+advanced	grade	8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	8.0+	False	False
+advanced	grade	7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	7.5+	False	False
+advanced	grade	7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	7.0+	False	False
+advanced	grade	6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	6.5+	False	False
+advanced	grade	6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	6.0+	False	False
+advanced	grade	5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	5.5+	False	False
+advanced	grade	5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	5.0+	False	False
+advanced	grade	4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	4.5+	False	False
+advanced	grade	4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	4.0+	False	False
+advanced	grade	3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	3.5+	False	False
+advanced	grade	3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	3.0+	False	False
+advanced	grade	2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	2.5+	False	False
+advanced	grade	2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	2.0+	False	False
+advanced	grade	1.8,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	1.8+	False	False
+advanced	grade	1.5,1.8,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	1.5+	False	False
+advanced	grade	1.0,1.5,1.8,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	1.0+	False	False
+advanced	grade	0.5,1.0,1.5,1.8,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9	0.5+	False	False
+advanced	txtsearchParamType	ALL	All words	True	False
+advanced	txtsearchParamType	ANY	Any words	False	False
+advanced	txtsearchParamType	Exact	Exact phrase	False	False
