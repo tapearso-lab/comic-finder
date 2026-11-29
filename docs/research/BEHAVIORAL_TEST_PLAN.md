@@ -1,0 +1,153 @@
+# Dealer behavioral validation plan
+
+**Status: prepared offline from the existing November 29, 2026 research. All URLs are unexecuted test candidates.** No search outcome or inventory is asserted. Sources are the saved dealer reports and exact TSV mappings.
+
+## Standard tests and coverage
+
+| Case | Requested search |
+| --- | --- |
+| T01 | Amazing Heroes #192, any grade |
+| T02 | Incredible Hulk #340, CGC 9.8 exactly |
+| T03 | Fantastic Four #48, any certified company, 4.0–6.0 inclusive |
+| T04 | Amazing Spider-Man #129, raw, 6.0–8.0 inclusive |
+| T05 | CGC 9.9 exactly, with no title |
+| T06 | Batman, raw, minimum 4.0, maximum price $100 |
+
+**E** means all requested inputs have a matching control. **A** means keyword approximation. **P** means the link can express only a subset of the requested criteria or range of companies. E describes the form representation only. Equal grade or issue bounds, inclusive endpoints, and blank-title support still require behavioral confirmation. No wholly equivalent URL exists where a row is marked P or A.
+
+| Dealer | T01 | T02 | T03 | T04 | T05 | T06 |
+| --- | --- | --- | --- | --- | --- | --- |
+| QualityComix | E | E | E | E | E | E |
+| ComicConnect | E | E | P (certified) | E | E | P (price) |
+| Reece’s Rare Comics | E | E | P (company subset) | P (raw) | E | P (raw) |
+| Superworld Comics | E | E | P (certified) | E | E | P (price) |
+| Dale Roberts Comics | A (issue) | A (issue) | P (company subset) + A (issue) | A (issue) | E | E |
+
+## How to run the tests
+
+1. Use a fresh private session or isolated browser profile for the first prioritized URL for each dealer. Paste the URL directly before visiting any dealer page. Record the final URL, redirect or errors, visible filter labels, and a small sample of result titles, issues, grades, grading companies and prices. Stop on access restrictions and leave inventory status unknown.
+2. If the first link fails or loses filters, submit the same criteria from the public form in that session and compare the resulting URL and filters. If normal submission works, replay its URL in another fresh session. Record whether a prior visit, JS, omitted fields, submit button or cookie appears relevant. Cookie presence alone does not show dependence. Do not record cookie values.
+3. Check grade and price boundary behavior with actual visible examples. The presence of a boundary example is useful evidence, while its absence is inconclusive. Check equal bounds against adjacent grades, and a minimum-only result against grades above and below the threshold. Check issue match against nearby issues and raw/certified provenance against listing labels.
+4. If a result is empty, use the same dealer’s Batman title-only control below. If that works, broaden the empty search one filter at a time. For title cases try title without issue or grade. For T05 widen the CGC grade range while keeping title blank, or add a title that the control showed to have a matching certified listing. A working control shows the route works for that input and leaves the original case inconclusive until filter application is visible.
+5. Remaining cases can share the initial session. Repeat a specific URL fresh only if its behavior differs, or if independently replaying it matters. Record date, observed criteria, and pass/fail/inconclusive per criterion. Do not classify an ignored or empty criterion as verified.
+
+The links model successful GET form controls using recorded defaults, including blank and sentinel values. Unchecked boxes are omitted. ComicConnect deliberately selects the evidenced Comics category and retains its hidden advanced flag. Named submit buttons are included where recorded. Spaces use form encoding, and literal hash signs and square brackets are percent encoded.
+
+## Dealer test URLs
+
+### QualityComix
+
+[Research report](dealers/qualitycomix.md) · [Extracted options](dealers/qualitycomix-options.tsv)
+
+Fresh session for T02 direct replay. Use a warmed session for later rows unless the general replay procedure calls for a fresh comparison.
+
+| Search | Expected visible criteria, result checks and representation | Empty-result control |
+| --- | --- | --- |
+| [T01](https://www.qualitycomix.com/comics/search?title=Amazing+Heroes&min_issue=192&max_issue=192&grading_company=&min_comic_grade_id=0&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0) | Exact inputs. Title and issue bounds 192–192, Grading All, no grade bounds. Expect matching title and issue across grades. | Batman, then same title with fewer criteria |
+| [T02](https://www.qualitycomix.com/comics/search?title=Incredible+Hulk&min_issue=340&max_issue=340&grading_company=CGC&min_comic_grade_id=4&max_comic_grade_id=4&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0) | Exact inputs. Title and issue bounds 340–340, CGC, both grade selectors at 9.8 (ID 4). Expect CGC 9.8 only. | Batman, then same title with fewer criteria |
+| [T03](https://www.qualitycomix.com/comics/search?title=Fantastic+Four&min_issue=48&max_issue=48&grading_company=Certified&min_comic_grade_id=18&max_comic_grade_id=14&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0) | Exact inputs. Title and issue bounds 48–48, Certified, 4.0–6.0 (IDs 18 and 14). Expect certified issues at and between the endpoints. | Batman, then same title with fewer criteria |
+| [T04](https://www.qualitycomix.com/comics/search?title=Amazing+Spider-Man&min_issue=129&max_issue=129&grading_company=Raw+Books&min_comic_grade_id=14&max_comic_grade_id=10&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0) | Exact inputs. Title and issue bounds 129–129, Raw Books, 6.0–8.0 (IDs 14 and 10). Expect raw issues within the range. | Batman, then same title with fewer criteria |
+| [T05](https://www.qualitycomix.com/comics/search?title=&min_issue=&max_issue=&grading_company=CGC&min_comic_grade_id=3&max_comic_grade_id=3&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0) | Exact inputs. CGC and both bounds 9.9 (ID 3), blank title and issue. Expect CGC 9.9 across titles if blank titles are accepted. | Batman, then relax the title-free grade bounds |
+| [T06](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&restored=1&pending=0) | Exact inputs. Batman, Raw Books, minimum 4.0 (ID 18), maximum grade unset (0), maximum price $100. Check price and grade independently. | Batman, then same title with fewer criteria |
+
+Expect Include Restored Yes and Include Pending No by form default. Check whether results and filter displays honor both. Grade IDs run in the opposite direction from the numeric grades in these cases. Compare displayed grades, including 4.0 and 6.0, independently of ID ordering.
+
+### ComicConnect
+
+[Research report](dealers/comicconnect.md) · [Extracted options](dealers/comicconnect-options.tsv)
+
+Fresh session for T02 direct replay. Use a warmed session for later rows unless the general replay procedure calls for a fresh comparison.
+
+| Search | Expected visible criteria, result checks and representation | Empty-result control |
+| --- | --- | --- |
+| [T01](https://www.comicconnect.com/browse/?filtertype=Comics&title=Amazing+Heroes&issue=192&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=&max_grade=&listing_type=&grader=999&button=&advanced_search_on=1) | Exact inputs. Comics category, title, issue 192, All Graders and blank grade bounds. Expect matching comics across grades. | Batman, then same title with fewer criteria |
+| [T02](https://www.comicconnect.com/browse/?filtertype=Comics&title=Incredible+Hulk&issue=340&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.80&max_grade=9.80&listing_type=&grader=2&button=&advanced_search_on=1) | Exact inputs. Comics, title, issue 340, CGC (2), both bounds 9.80. Expect only CGC 9.8 in scope. | Batman, then same title with fewer criteria |
+| [T03](https://www.comicconnect.com/browse/?filtertype=Comics&title=Fantastic+Four&issue=48&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=4.00&max_grade=6.00&listing_type=&grader=999&button=&advanced_search_on=1) | Partial. Comics, title, issue 48 and 4.00–6.00. All Graders (999) may include raw, so certification is unrepresented. Check whether raw appears or whether the site silently narrows the category. | Batman, then same title with fewer criteria |
+| [T04](https://www.comicconnect.com/browse/?filtertype=Comics&title=Amazing+Spider-Man&issue=129&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=6.00&max_grade=8.00&listing_type=&grader=1&button=&advanced_search_on=1) | Exact inputs. Comics, title, issue 129, Raw (1), 6.00–8.00. Expect raw copies within the range. | Batman, then same title with fewer criteria |
+| [T05](https://www.comicconnect.com/browse/?filtertype=Comics&title=&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.90&max_grade=9.90&listing_type=&grader=2&button=&advanced_search_on=1) | Exact inputs. Comics, CGC (2), both bounds 9.90, blank title and issue. Expect CGC 9.9 across titles if the endpoint accepts blank title. | Batman, then relax the title-free grade bounds |
+| [T06](https://www.comicconnect.com/browse/?filtertype=Comics&title=Batman&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=4.00&max_grade=&listing_type=&grader=1&button=&advanced_search_on=1) | Partial. Comics, Batman, Raw (1), minimum 4.00, blank maximum. No price field was found. Expect raw copies at or above 4.0, possibly above $100. | Batman, then same title with fewer criteria |
+
+Show sold is unchecked, and listing type is blank. Check applied filters and search handling for current inventory independently of the default. Ignore card-scale grade options for these comic searches.
+
+### Reece’s Rare Comics
+
+[Research report](dealers/reeces-rare-comics.md) · [Extracted options](dealers/reeces-rare-comics-options.tsv)
+
+Fresh session for T02 direct replay. Use a warmed session for later rows unless the general replay procedure calls for a fresh comparison.
+
+| Search | Expected visible criteria, result checks and representation | Empty-result control |
+| --- | --- | --- |
+| [T01](https://reececomics.com/search?title=Amazing+Heroes&issue_number=192&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=) | Exact inputs. Title, issue 192, grade bounds blank and no grading-company checkboxes. Expect matching title and issue across grades. | Batman, then same title with fewer criteria |
+| [T02](https://reececomics.com/search?title=Incredible+Hulk&issue_number=340&publisher=&signature_series=0&page_quality=&condition_min=9.8&condition_max=9.8&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC) | Exact inputs. Title, issue 340, CGC checked and both bounds 9.8. Expect CGC 9.8 only. | Batman, then same title with fewer criteria |
+| [T03](https://reececomics.com/search?title=Fantastic+Four&issue_number=48&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.0&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC&grading_company%5B%5D=CBCS&grading_company%5B%5D=PSA) | Partial. Title, issue 48, 4.0–6.0 and CGC, CBCS and PSA checked. Expect a subset of certified companies if the checkboxes combine with OR semantics. Other is excluded because its scope is unknown. | Batman, then same title with fewer criteria |
+| [T04](https://reececomics.com/search?title=Amazing+Spider-Man&issue_number=129&publisher=&signature_series=0&page_quality=&condition_min=6.0&condition_max=8.0&price_min=&price_max=&since=&pedigree=) | Partial. Title, issue 129 and 6.0–8.0. Raw is unrepresented because there is no evidenced raw value. Expect a range potentially including graded copies. | Batman, then same title with fewer criteria |
+| [T05](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.9&condition_max=9.9&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC) | Exact inputs. CGC checked, both bounds 9.9 and blank title and issue. Expect CGC 9.9 across titles if blank titles are accepted. | Batman, then relax the title-free grade bounds |
+| [T06](https://reececomics.com/search?title=Batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=&price_min=&price_max=100&since=&pedigree=) | Partial. Batman, minimum 4.0 and maximum price $100. Raw is unrepresented. Expect copies meeting the grade and price limits, potentially including certified copies. | Batman, then same title with fewer criteria |
+
+Signature Series defaults to regular and Signature Series together. The repeated array keys in T03 represent three observed checkbox values. Verify how multiple selections combine before treating that link as a company subset.
+
+### Superworld Comics
+
+[Research report](dealers/superworld-comics.md) · [Extracted options](dealers/superworld-comics-options.tsv)
+
+Fresh session for T04 direct replay. Use a warmed session for later rows unless the general replay procedure calls for a fresh comparison.
+
+| Search | Expected visible criteria, result checks and representation | Empty-result control |
+| --- | --- | --- |
+| [T01](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Amazing+Heroes&issue_numbers=192&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&submit=Search) | Exact inputs. Title contains Amazing Heroes and issue list contains 192, no grade or grader preference. Expect matching title and issue across grades. | Batman, then same title with fewer criteria |
+| [T02](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Incredible+Hulk&issue_numbers=340&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=2&min_grade_index=9.8&max_grade_index=9.8&submit=Search) | Exact inputs. Title contains Incredible Hulk, issue 340, CGC (2) and both grade bounds 9.8. Expect CGC 9.8 only. | Batman, then same title with fewer criteria |
+| [T03](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Fantastic+Four&issue_numbers=48&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=0&min_grade_index=4&max_grade_index=6&submit=Search) | Partial. Title contains Fantastic Four, issue 48, grades 4–6 and grader No Preference (0). A single grader field has no any-certified option. Raw results may appear. | Batman, then same title with fewer criteria |
+| [T04](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Amazing+Spider-Man&issue_numbers=129&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=6&max_grade_index=8&submit=Search) | Exact inputs. Title contains Amazing Spider-Man, issue 129, No Third-Party Grading (1), grades 6–8. Expect raw copies in range if that option means raw only. | Batman, then same title with fewer criteria |
+| [T05](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=2&min_grade_index=9.9&max_grade_index=9.9&submit=Search) | Exact inputs. CGC (2) and both bounds 9.9. Title and issue blank. The captured client validation permits a non-title criterion. Expect CGC 9.9 across titles if the server accepts it. | Batman, then relax the title-free grade bounds |
+| [T06](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Batman&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=4&max_grade_index=0&submit=Search) | Partial. Title contains Batman, No Third-Party Grading (1), minimum 4 and maximum unset (0). No price control. Expect raw copies at or above 4.0, possibly above $100. | Batman, then same title with fewer criteria |
+
+Title Contains is a substring criterion. Verify actual series in the results. Compare the form submit with direct replay if client validation affects behavior. A directly pasted GET does not exercise the form’s inline validator.
+
+### Dale Roberts Comics
+
+[Research report](dealers/dale-roberts-comics.md) · [Extracted options](dealers/dale-roberts-comics-options.tsv)
+
+Fresh session for T02 direct replay. Use a warmed session for later rows unless the general replay procedure calls for a fresh comparison.
+
+| Search | Expected visible criteria, result checks and representation | Empty-result control |
+| --- | --- | --- |
+| [T01](https://www.dalerobertscomics.com/advanced-search?q=Amazing+Heroes+%23192&title=&publisher=&age=&label=&condition=&condition_max=&pedigree=&price=&price_max=&genre=) | Approximate. Simple Search receives Amazing Heroes #192, with title and grade controls blank. Check whether it resolves the issue or merely matches the text. | Batman, then same title with fewer criteria |
+| [T02](https://www.dalerobertscomics.com/advanced-search?q=Incredible+Hulk+%23340&title=&publisher=&age=&label=cgc&condition=9.8&condition_max=9.8&pedigree=&price=&price_max=&genre=) | Approximate issue. Simple Search receives Incredible Hulk #340, Label CGC Only and both grade bounds 9.8. Verify that the issue text and advanced controls apply together. | Batman, then same title with fewer criteria |
+| [T03](https://www.dalerobertscomics.com/advanced-search?q=Fantastic+Four+%2348&title=&publisher=&age=&label=cgc_cbcs&condition=4.0&condition_max=6.0&pedigree=&price=&price_max=&genre=) | Partial. Simple Search receives Fantastic Four #48, Label CGC & CBCS Only and both bounds 4.0–6.0. Issue is approximate and certified companies are limited to CGC and CBCS. | Batman, then same title with fewer criteria |
+| [T04](https://www.dalerobertscomics.com/advanced-search?q=Amazing+Spider-Man+%23129&title=&publisher=&age=&label=raw&condition=6.0&condition_max=8.0&pedigree=&price=&price_max=&genre=) | Approximate issue. Simple Search receives Amazing Spider-Man #129, Label Unslabbed Only and 6.0–8.0. Expect raw copies in range if the combined keyword and filter path works. | Batman, then same title with fewer criteria |
+| [T05](https://www.dalerobertscomics.com/advanced-search?q=&title=&publisher=&age=&label=cgc&condition=9.9&condition_max=9.9&pedigree=&price=&price_max=&genre=) | Exact inputs. Label CGC Only and both bounds 9.9, with keyword and title blank. Expect CGC 9.9 across titles if the server honours filter-only requests. | Batman, then relax the title-free grade bounds |
+| [T06](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=raw&condition=4.0&condition_max=&pedigree=&price=&price_max=100&genre=) | Exact inputs. Title Batman, Label Unslabbed Only, minimum 4.0 and maximum price $100. Grade maximum blank. Expect raw books at grade 4.0 or better and $100 or less. | Batman, then same title with fewer criteria |
+
+For issue cases use the evidenced Simple Search field with a literal # before the issue as a candidate keyword query. The syntax and interaction with advanced fields are unverified. If this branch returns unexpected results, submit the same filters manually and compare with title-only input.
+
+## Targeted controls and follow-ups
+
+### Route and one-sided grade controls
+
+The Batman title-only probes retain dealer form defaults. Run one only when the prioritized link is empty, loses filters, or needs a baseline.
+
+| Dealer | Positive-control candidate | One-sided grade check |
+| --- | --- | --- |
+| QualityComix | [Batman, all grades](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=&min_comic_grade_id=0&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0) | [Batman, maximum 6.0 only](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=&min_comic_grade_id=0&max_comic_grade_id=14&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0). Compare with T06 for the minimum-only path. |
+| ComicConnect | [Batman, all grades](https://www.comicconnect.com/browse/?filtertype=Comics&title=Batman&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=&max_grade=&listing_type=&grader=999&button=&advanced_search_on=1) | [Batman, maximum 6.0 only](https://www.comicconnect.com/browse/?filtertype=Comics&title=Batman&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=&max_grade=6.00&listing_type=&grader=999&button=&advanced_search_on=1). Compare with T06 for the minimum-only path. |
+| Reece’s Rare Comics | [Batman, all grades](https://reececomics.com/search?title=Batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=) | [Batman, maximum 6.0 only](https://reececomics.com/search?title=Batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=6.0&price_min=&price_max=&since=&pedigree=). Compare with T06 for the minimum-only path. |
+| Superworld Comics | [Batman, all grades](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Batman&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&submit=Search) | [Batman, maximum 6.0 only](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Batman&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=6&submit=Search). Compare with T06 for the minimum-only path. |
+| Dale Roberts Comics | [Batman, all grades](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=&condition=&condition_max=&pedigree=&price=&price_max=&genre=) | [Batman, maximum 6.0 only](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=&condition=&condition_max=6.0&pedigree=&price=&price_max=&genre=). Compare with T06 for the minimum-only path. |
+
+### QualityComix restoration and replay
+
+- Compare [T06 with the recorded restored default Yes](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&restored=1&pending=0) with [the same search with Include Restored No](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&restored=0&pending=0). Keep Pending No and other fields fixed. Look for the reflected switch and any visibly restored example excluded by No. Identical samples without a restored example are inconclusive. If needed, repeat the comparison with a broader title-only search.
+- If deciding whether the adapter may omit the parameter, test [the same URL with restored omitted](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&pending=0) in a fresh session. Omission is a targeted hypothesis and differs from a normal form submission. Compare its visible state and restored examples with the explicit Yes and No runs.
+- For every dealer, use the first prioritized URL as the session-independent replay probe. A separate replay link would duplicate that check.
+
+## Smallest practical starting set
+
+Start with these probes, with the first link per dealer opened fresh. Add controls only for ambiguous results. This set screens the core parameter paths. Use the full matrix to close remaining criteria before marking capabilities verified.
+
+| Dealer | Starting probes | Why |
+| --- | --- | --- |
+| QualityComix | [T02](https://www.qualitycomix.com/comics/search?title=Incredible+Hulk&min_issue=340&max_issue=340&grading_company=CGC&min_comic_grade_id=4&max_comic_grade_id=4&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0), [T05](https://www.qualitycomix.com/comics/search?title=&min_issue=&max_issue=&grading_company=CGC&min_comic_grade_id=3&max_comic_grade_id=3&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0), [T06](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&restored=1&pending=0) | Issue and equal grade bounds, title-free search, and raw minimum plus price. Reuse T06 for the restored toggle comparison. |
+| ComicConnect | [T02](https://www.comicconnect.com/browse/?filtertype=Comics&title=Incredible+Hulk&issue=340&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.80&max_grade=9.80&listing_type=&grader=2&button=&advanced_search_on=1), [T04](https://www.comicconnect.com/browse/?filtertype=Comics&title=Amazing+Spider-Man&issue=129&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=6.00&max_grade=8.00&listing_type=&grader=1&button=&advanced_search_on=1) | Issue with CGC and equal bounds, then raw and unequal bounds. |
+| Reece’s Rare Comics | [T02](https://reececomics.com/search?title=Incredible+Hulk&issue_number=340&publisher=&signature_series=0&page_quality=&condition_min=9.8&condition_max=9.8&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC), [T06](https://reececomics.com/search?title=Batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=&price_min=&price_max=100&since=&pedigree=) | Issue with an array-valued grader and exact grade, then one-sided grade and price. |
+| Superworld Comics | [T04](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Amazing+Spider-Man&issue_numbers=129&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=6&max_grade_index=8&submit=Search), [T05](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=2&min_grade_index=9.9&max_grade_index=9.9&submit=Search) | Raw with issue and both bounds, then title-free certified exact grade. |
+| Dale Roberts Comics | [T02](https://www.dalerobertscomics.com/advanced-search?q=Incredible+Hulk+%23340&title=&publisher=&age=&label=cgc&condition=9.8&condition_max=9.8&pedigree=&price=&price_max=&genre=), [T06](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=raw&condition=4.0&condition_max=&pedigree=&price=&price_max=100&genre=) | Issue-keyword and CGC interaction, then native raw, minimum and price controls. |

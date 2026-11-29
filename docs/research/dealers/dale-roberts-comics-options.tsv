@@ -1,0 +1,150 @@
+form	field	submitted_value	display_label	default	disabled
+advanced	publisher		All Publishers	True	False
+advanced	publisher	259	DC	False	False
+advanced	publisher	264	Marvel	False	False
+advanced	publisher		-------------------	False	False
+advanced	publisher	10990	Ace Magazines	False	False
+advanced	publisher	10923	ACG - America Comics Group	False	False
+advanced	publisher	11077	Ajax/ Farrell	False	False
+advanced	publisher	11572	Archie Publications	False	False
+advanced	publisher	10769	Atlas & Timely	False	False
+advanced	publisher	11060	Atlas/Seaboard	False	False
+advanced	publisher	10962	Avon Periodicals	False	False
+advanced	publisher	11607	Bongo Comics Group	False	False
+advanced	publisher	11690	Caliber Press	False	False
+advanced	publisher	11376	Capitol Publications	False	False
+advanced	publisher	297	Charlton	False	False
+advanced	publisher	11231	Chesler	False	False
+advanced	publisher	11049	Continental	False	False
+advanced	publisher	11071	Curtis Publications	False	False
+advanced	publisher	267	Dell	False	False
+advanced	publisher	10886	E.C. Comics	False	False
+advanced	publisher	270	Eclipse	False	False
+advanced	publisher	11404	Eerie Publications	False	False
+advanced	publisher	11477	Elliot Publishing	False	False
+advanced	publisher	10898	Fawcett	False	False
+advanced	publisher	10787	Fiction House	False	False
+advanced	publisher	11015	Fox Features Syndicate	False	False
+advanced	publisher	271	Gold Key	False	False
+advanced	publisher	272	Harvey	False	False
+advanced	publisher	11007	Hillman Periodicals	False	False
+advanced	publisher	11229	Holyoke publishing (1944)	False	False
+advanced	publisher	10761	Image Comics	False	False
+advanced	publisher	11748	Kirby Publications	False	False
+advanced	publisher	10994	Lev Gleason Publications	False	False
+advanced	publisher	11147	Magazine Enterprises	False	False
+advanced	publisher	11120	Master - Merit Publications	False	False
+advanced	publisher	11372	Media Publications	False	False
+advanced	publisher	292	MLJ / Archie Publications	False	False
+advanced	publisher	10928	Nedor/Better Publications/Standard	False	False
+advanced	publisher	11893	Our Publications	False	False
+advanced	publisher	276	Pacific Comics	False	False
+advanced	publisher	11952	Parents Magazine Press	False	False
+advanced	publisher	11792	Pines	False	False
+advanced	publisher	10957	Prize (Crestwood) Publications	False	False
+advanced	publisher	10804	Quality	False	False
+advanced	publisher	11479	Realistic Comics	False	False
+advanced	publisher	11301	Skywald	False	False
+advanced	publisher	10983	St. John	False	False
+advanced	publisher	11402	Stanley Publications	False	False
+advanced	publisher	11001	Stanmor Publications	False	False
+advanced	publisher	10921	Star Publications	False	False
+advanced	publisher	11126	Story Comics (1951)	False	False
+advanced	publisher	10986	Street & Smith Publications	False	False
+advanced	publisher	11912	Street Enterprises	False	False
+advanced	publisher	11019	Superior Comics	False	False
+advanced	publisher	10974	Toby Press	False	False
+advanced	publisher	11505	Tower Comics	False	False
+advanced	publisher	10980	Trojan Magazines	False	False
+advanced	publisher	11239	United Features Syndicate	False	False
+advanced	publisher	10166	Warren	False	False
+advanced	publisher	10999	Youthful Magazines	False	False
+advanced	publisher	11128	Ziff Davis	False	False
+advanced	publisher	11943	Civil Service Publishing	False	False
+advanced	age		All Ages	True	False
+advanced	age	19	Modern Age (1993-)	False	False
+advanced	age	20	Copper Age (1984-1992)	False	False
+advanced	age	21	Bronze Age (1970-1983)	False	False
+advanced	age	22	Silver Age (1956-1969)	False	False
+advanced	age	23	Golden Age (1938-1955)	False	False
+advanced	label		Any Label	True	False
+advanced	label	raw	Unslabbed Only	False	False
+advanced	label	cgc	CGC Only	False	False
+advanced	label	cbcs	CBCS Only	False	False
+advanced	label	cgc_cbcs	CGC & CBCS Only	False	False
+advanced	condition		Any Grade	True	False
+advanced	condition	10.0	Gem Mint (10.0)	False	False
+advanced	condition	9.9	Mint (9.9)	False	False
+advanced	condition	9.8	NM/M (9.8)	False	False
+advanced	condition	9.6	NM+ (9.6)	False	False
+advanced	condition	9.4	NM (9.4)	False	False
+advanced	condition	9.2	NM- (9.2)	False	False
+advanced	condition	9.0	VF/NM (9.0)	False	False
+advanced	condition	8.5	VF+ (8.5)	False	False
+advanced	condition	8.0	VF (8.0)	False	False
+advanced	condition	7.5	VF- (7.5)	False	False
+advanced	condition	7.0	F/VF (7.0)	False	False
+advanced	condition	6.5	F+ (6.5)	False	False
+advanced	condition	6.0	F (6.0)	False	False
+advanced	condition	5.5	F- (5.5)	False	False
+advanced	condition	5.0	VG/F (5.0)	False	False
+advanced	condition	4.5	VG+ (4.5)	False	False
+advanced	condition	4.0	VG (4.0)	False	False
+advanced	condition	3.5	VG- (3.5)	False	False
+advanced	condition	3.0	G/VG (3.0)	False	False
+advanced	condition	2.5	G+ (2.5)	False	False
+advanced	condition	2.0	G (2.0)	False	False
+advanced	condition	1.8	G- (1.8)	False	False
+advanced	condition	1.5	Fair/G (1.5)	False	False
+advanced	condition	1.0	Fair (1.0)	False	False
+advanced	condition	0.5	Poor (0.5)	False	False
+advanced	condition	0.1	No Grade (NG)	False	False
+advanced	condition_max		Any Grade	True	False
+advanced	condition_max	10.0	Gem Mint (10.0)	False	False
+advanced	condition_max	9.9	Mint (9.9)	False	False
+advanced	condition_max	9.8	NM/M (9.8)	False	False
+advanced	condition_max	9.6	NM+ (9.6)	False	False
+advanced	condition_max	9.4	NM (9.4)	False	False
+advanced	condition_max	9.2	NM- (9.2)	False	False
+advanced	condition_max	9.0	VF/NM (9.0)	False	False
+advanced	condition_max	8.5	VF+ (8.5)	False	False
+advanced	condition_max	8.0	VF (8.0)	False	False
+advanced	condition_max	7.5	VF- (7.5)	False	False
+advanced	condition_max	7.0	F/VF (7.0)	False	False
+advanced	condition_max	6.5	F+ (6.5)	False	False
+advanced	condition_max	6.0	F (6.0)	False	False
+advanced	condition_max	5.5	F- (5.5)	False	False
+advanced	condition_max	5.0	VG/F (5.0)	False	False
+advanced	condition_max	4.5	VG+ (4.5)	False	False
+advanced	condition_max	4.0	VG (4.0)	False	False
+advanced	condition_max	3.5	VG- (3.5)	False	False
+advanced	condition_max	3.0	G/VG (3.0)	False	False
+advanced	condition_max	2.5	G+ (2.5)	False	False
+advanced	condition_max	2.0	G (2.0)	False	False
+advanced	condition_max	1.8	G- (1.8)	False	False
+advanced	condition_max	1.5	Fair/G (1.5)	False	False
+advanced	condition_max	1.0	Fair (1.0)	False	False
+advanced	condition_max	0.5	Poor (0.5)	False	False
+advanced	condition_max	0.1	No Grade (NG)	False	False
+advanced	pedigree		All Pedigrees	True	False
+advanced	pedigree	only	Pedigrees Only	False	False
+advanced	pedigree		-------------------	False	False
+advanced	pedigree	10035	Don Rosa	False	False
+advanced	pedigree	10046	Massachusetts	False	False
+advanced	pedigree	10052	Northland	False	False
+advanced	pedigree	10055	Ohio	False	False
+advanced	pedigree	10885	Overstreet File copy	False	False
+advanced	pedigree	10065	Savannah	False	False
+advanced	pedigree	10073	White Mountain	False	False
+advanced	pedigree	10076	Winnipeg	False	False
+advanced	genre		All Genres	True	False
+advanced	genre	10925	Adventure	False	False
+advanced	genre	10918	Crime	False	False
+advanced	genre	10914	Horror/Sci Fi	False	False
+advanced	genre	10920	Humor/Funny Animal	False	False
+advanced	genre	10917	Jungle	False	False
+advanced	genre	10926	Movie, Cartoon, TV	False	False
+advanced	genre	10915	Romance	False	False
+advanced	genre	10913	Super-Heroes	False	False
+advanced	genre	10916	War	False	False
+advanced	genre	10919	Western	False	False

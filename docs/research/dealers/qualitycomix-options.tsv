@@ -1,0 +1,414 @@
+field	submitted_value	display_label	default
+grading_company		All	True
+grading_company	Certified	Certified	False
+grading_company	Raw Books	Raw Books	False
+grading_company	CGC	CGC	False
+grading_company	CBCS	CBCS	False
+min_comic_grade_id	0	--------------	True
+min_comic_grade_id	1	None	False
+min_comic_grade_id	2	Mint 10.0	False
+min_comic_grade_id	3	Mint 9.9	False
+min_comic_grade_id	4	NM/M 9.8	False
+min_comic_grade_id	5	NM+ 9.6	False
+min_comic_grade_id	6	NM 9.4	False
+min_comic_grade_id	7	NM- 9.2	False
+min_comic_grade_id	8	VF/NM 9.0	False
+min_comic_grade_id	9	VF+ 8.5	False
+min_comic_grade_id	10	VF 8.0	False
+min_comic_grade_id	11	VF- 7.5	False
+min_comic_grade_id	12	FN/VF 7.0	False
+min_comic_grade_id	13	FN+ 6.5	False
+min_comic_grade_id	14	FN 6.0	False
+min_comic_grade_id	15	FN- 5.5	False
+min_comic_grade_id	16	VG/FN 5.0	False
+min_comic_grade_id	17	VG+ 4.5	False
+min_comic_grade_id	18	VG 4.0	False
+min_comic_grade_id	19	VG- 3.5	False
+min_comic_grade_id	20	GD/VG 3.0	False
+min_comic_grade_id	21	GD+ 2.5	False
+min_comic_grade_id	22	GD 2.0	False
+min_comic_grade_id	23	GD- 1.8	False
+min_comic_grade_id	24	FA/GD 1.5	False
+min_comic_grade_id	25	Fair 1.0	False
+min_comic_grade_id	26	P 0.5	False
+min_comic_grade_id	35	Inc 0.3	False
+min_comic_grade_id	36	CV 0.1	False
+max_comic_grade_id	0	--------------	True
+max_comic_grade_id	1	None	False
+max_comic_grade_id	2	Mint 10.0	False
+max_comic_grade_id	3	Mint 9.9	False
+max_comic_grade_id	4	NM/M 9.8	False
+max_comic_grade_id	5	NM+ 9.6	False
+max_comic_grade_id	6	NM 9.4	False
+max_comic_grade_id	7	NM- 9.2	False
+max_comic_grade_id	8	VF/NM 9.0	False
+max_comic_grade_id	9	VF+ 8.5	False
+max_comic_grade_id	10	VF 8.0	False
+max_comic_grade_id	11	VF- 7.5	False
+max_comic_grade_id	12	FN/VF 7.0	False
+max_comic_grade_id	13	FN+ 6.5	False
+max_comic_grade_id	14	FN 6.0	False
+max_comic_grade_id	15	FN- 5.5	False
+max_comic_grade_id	16	VG/FN 5.0	False
+max_comic_grade_id	17	VG+ 4.5	False
+max_comic_grade_id	18	VG 4.0	False
+max_comic_grade_id	19	VG- 3.5	False
+max_comic_grade_id	20	GD/VG 3.0	False
+max_comic_grade_id	21	GD+ 2.5	False
+max_comic_grade_id	22	GD 2.0	False
+max_comic_grade_id	23	GD- 1.8	False
+max_comic_grade_id	24	FA/GD 1.5	False
+max_comic_grade_id	25	Fair 1.0	False
+max_comic_grade_id	26	P 0.5	False
+max_comic_grade_id	35	Inc 0.3	False
+max_comic_grade_id	36	CV 0.1	False
+comic_pedigree_id		-- SELECT --	False
+comic_pedigree_id	0	--------------	True
+comic_pedigree_id	1	None	False
+comic_pedigree_id	2	Pacific Coast	False
+comic_pedigree_id	3	Northland	False
+comic_pedigree_id	4	Curator	False
+comic_pedigree_id	5	White Mountain	False
+comic_pedigree_id	6	Green River	False
+comic_pedigree_id	7	Bethlehem	False
+comic_pedigree_id	8	Western Penn	False
+comic_pedigree_id	9	Circle 8	False
+comic_pedigree_id	10	Slobodian	False
+comic_pedigree_id	11	Massachusetts	False
+comic_pedigree_id	12	Mile High 2	False
+comic_pedigree_id	13	Edenwald	False
+comic_pedigree_id	14	Winnipeg	False
+comic_pedigree_id	15	Golden State	False
+comic_pedigree_id	16	Boston	False
+comic_pedigree_id	17	30 Cent Variant	False
+comic_pedigree_id	18	Cleveland	False
+comic_pedigree_id	19	Rockford	False
+comic_pedigree_id	20	Mile High	False
+comic_pedigree_id	21	Detroit Trolley	False
+comic_pedigree_id	22	Spokane	False
+comic_pedigree_id	23	Aurora	False
+comic_pedigree_id	24	Don Rosa	False
+comic_pedigree_id	25	Northford	False
+comic_pedigree_id	26	River City	False
+comic_pedigree_id	27	Bowling Green	False
+comic_pedigree_id	28	Crowley	False
+comic_pedigree_id	30	Chicago	False
+comic_pedigree_id	31	Larson	False
+comic_pedigree_id	32	River City	False
+comic_pedigree_id	33	Big Apple	False
+comic_pedigree_id	34	Mass	False
+comic_pedigree_id	35	Oakland	False
+comic_pedigree_id	36	Nova Scotia	False
+comic_pedigree_id	37	Diamond Run	False
+comic_pedigree_id	38	File Copy	False
+comic_pedigree_id	39	Lost Valley	False
+comic_pedigree_id	40	Davis Crippen	False
+comic_pedigree_id	41	Kubert	False
+comic_pedigree_id	42	Crippen Copy	False
+comic_pedigree_id	43	Don Rosa Collection	False
+comic_pedigree_id	44	Monterrey collection	False
+comic_pedigree_id	45	Crippen	False
+comic_pedigree_id	46	Mass Copy	False
+comic_pedigree_id	47	Massachussetts	False
+comic_pedigree_id	48	Mass. Copy	False
+comic_pedigree_id	49	Pennsylvania	False
+comic_pedigree_id	50	D Copy	False
+comic_pedigree_id	51	Windy City	False
+comic_pedigree_id	52	Windy City	False
+comic_pedigree_id	53	Ohio	False
+comic_pedigree_id	54	Rocky Mountain	False
+comic_pedigree_id	55	Ramey Collection	False
+comic_pedigree_id	56	Williamsport	False
+comic_pedigree_id	57	Don and Maggie Thompson Collection	False
+comic_pedigree_id	58	Gaines File Copy	False
+comic_pedigree_id	59	Harvey File Copy	False
+comic_pedigree_id	60	Canadian Edition	False
+comic_pedigree_id	61	Tongie Farm Collection	False
+comic_pedigree_id	62	Richard Brown Collection	False
+comic_pedigree_id	63	Savannah	False
+comic_title_publisher_id		-- SELECT --	True
+comic_title_publisher_id	173	3-D Zone	False
+comic_title_publisher_id	218	4th Wall	False
+comic_title_publisher_id	213	Absolute Comics	False
+comic_title_publisher_id	241	Abstract Studio	False
+comic_title_publisher_id	14	Ace Comics	False
+comic_title_publisher_id	64	Ace Magazines	False
+comic_title_publisher_id	162	Action Lab	False
+comic_title_publisher_id	155	Adventure Comics	False
+comic_title_publisher_id	201	Aircel	False
+comic_title_publisher_id	21	Ajax/Farrell	False
+comic_title_publisher_id	293	All-American/National/Dell/Harvey	False
+comic_title_publisher_id	161	Amalgam	False
+comic_title_publisher_id	177	America's Greatest Comics	False
+comic_title_publisher_id	61	American Comics Group	False
+comic_title_publisher_id	187	Amryl	False
+comic_title_publisher_id	223	Antarctic Press	False
+comic_title_publisher_id	126	Apex Novelties	False
+comic_title_publisher_id	124	Apple Press	False
+comic_title_publisher_id	151	Aragon	False
+comic_title_publisher_id	90	Archie	False
+comic_title_publisher_id	282	Archie Publ/Radio	False
+comic_title_publisher_id	86	Armed Services Edition	False
+comic_title_publisher_id	233	Arrow	False
+comic_title_publisher_id	190	Aspen	False
+comic_title_publisher_id	158	Athletic Comics	False
+comic_title_publisher_id	37	Atlas	False
+comic_title_publisher_id	265	Atlas/Marvel Comics	False
+comic_title_publisher_id	209	Atom Bomb	False
+comic_title_publisher_id	166	Avatar Press	False
+comic_title_publisher_id	96	Aviation Press	False
+comic_title_publisher_id	27	Avon	False
+comic_title_publisher_id	279	AyeDee Studio	False
+comic_title_publisher_id	34	Baily Publishing	False
+comic_title_publisher_id	195	Basement Comics	False
+comic_title_publisher_id	127	Big Dog Ink	False
+comic_title_publisher_id	196	Black Bull	False
+comic_title_publisher_id	262	Black Mask	False
+comic_title_publisher_id	108	Blackthorne	False
+comic_title_publisher_id	221	Blue Rainbow Books	False
+comic_title_publisher_id	168	Bongo	False
+comic_title_publisher_id	181	BOOM Studios	False
+comic_title_publisher_id	320	Boom! Studios	False
+comic_title_publisher_id	302	Brainstorm	False
+comic_title_publisher_id	191	Broadsword	False
+comic_title_publisher_id	170	Brown Shoe Co.	False
+comic_title_publisher_id	297	Cabbage	False
+comic_title_publisher_id	105	Caliber Press	False
+comic_title_publisher_id	222	Captain D's	False
+comic_title_publisher_id	227	Cartoon Books	False
+comic_title_publisher_id	111	Catechetical Guild Educational Society	False
+comic_title_publisher_id	247	Catholic Publications	False
+comic_title_publisher_id	47	Centaur	False
+comic_title_publisher_id	299	CFD Productions	False
+comic_title_publisher_id	51	Chaos! Comics	False
+comic_title_publisher_id	13	Charlton	False
+comic_title_publisher_id	84	Chesler / Dynamic	False
+comic_title_publisher_id	199	Coffin Comics	False
+comic_title_publisher_id	79	Columbia	False
+comic_title_publisher_id	276	Comic Art Groupie	False
+comic_title_publisher_id	59	Comic Media	False
+comic_title_publisher_id	92	Comico	False
+comic_title_publisher_id	87	Comics Magazine Company	False
+comic_title_publisher_id	29	Continental	False
+comic_title_publisher_id	130	Continum	False
+comic_title_publisher_id	254	Copra Press	False
+comic_title_publisher_id	154	Counterpoint	False
+comic_title_publisher_id	110	Cross Publications	False
+comic_title_publisher_id	143	Croydon Publishing Co.	False
+comic_title_publisher_id	104	Crusade Comics	False
+comic_title_publisher_id	167	Cry For Dawn Productions	False
+comic_title_publisher_id	226	Cult	False
+comic_title_publisher_id	133	Cupples & Leon	False
+comic_title_publisher_id	78	D.S. Publishing	False
+comic_title_publisher_id	100	Dark Horse	False
+comic_title_publisher_id	270	Dark Horse Comics	False
+comic_title_publisher_id	238	Dark Visions	False
+comic_title_publisher_id	66	David McKay	False
+comic_title_publisher_id	2	DC Comics	False
+comic_title_publisher_id	305	DC Comics (Wildstorm)	False
+comic_title_publisher_id	319	DC Comics/Dark Horse	False
+comic_title_publisher_id	287	DC Comics/Vertigo	False
+comic_title_publisher_id	193	Dead Dog Comics	False
+comic_title_publisher_id	7	Dell	False
+comic_title_publisher_id	271	Dell Publishing Co.	False
+comic_title_publisher_id	10	Dell/Gold key	False
+comic_title_publisher_id	288	Derfcity	False
+comic_title_publisher_id	274	Devil's Due	False
+comic_title_publisher_id	314	Disney	False
+comic_title_publisher_id	159	Dreamwave Productions	False
+comic_title_publisher_id	36	Dynamite Entertainment	False
+comic_title_publisher_id	313	E.C.	False
+comic_title_publisher_id	53	Eastern Color	False
+comic_title_publisher_id	106	EC	False
+comic_title_publisher_id	107	Eclipse	False
+comic_title_publisher_id	267	Eclipse Comics	False
+comic_title_publisher_id	95	Eerie Publications	False
+comic_title_publisher_id	74	Elliot	False
+comic_title_publisher_id	156	Epic Comics	False
+comic_title_publisher_id	231	Epic illustrated	False
+comic_title_publisher_id	318	Eternity	False
+comic_title_publisher_id	215	Evoluzione	False
+comic_title_publisher_id	99	Export Newspaper Service	False
+comic_title_publisher_id	113	Fago Magazines	False
+comic_title_publisher_id	246	Famous Funnies	False
+comic_title_publisher_id	197	FantaCo Enterprises	False
+comic_title_publisher_id	49	Fantagraphics	False
+comic_title_publisher_id	62	Farrell	False
+comic_title_publisher_id	6	Fawcett	False
+comic_title_publisher_id	23	Fiction House	False
+comic_title_publisher_id	198	Fire Man Press	False
+comic_title_publisher_id	88	First Funnies, Inc.	False
+comic_title_publisher_id	239	First Publishing	False
+comic_title_publisher_id	109	Fleming H. Revell Company	False
+comic_title_publisher_id	40	Fox	False
+comic_title_publisher_id	200	Fulci Comics	False
+comic_title_publisher_id	119	Full Bleed Studios	False
+comic_title_publisher_id	256	Funk-O-Tron	False
+comic_title_publisher_id	212	Gator Bait	False
+comic_title_publisher_id	128	Gemstone	False
+comic_title_publisher_id	83	General Comics	False
+comic_title_publisher_id	316	George A. Pflaum	False
+comic_title_publisher_id	144	Gerard Publishing Company	False
+comic_title_publisher_id	45	Gilberton	False
+comic_title_publisher_id	8	Gold Key	False
+comic_title_publisher_id	311	Gold Key/Whitman	False
+comic_title_publisher_id	55	Great Comics	False
+comic_title_publisher_id	132	Green Publishing	False
+comic_title_publisher_id	58	Grosset and Dunlap	False
+comic_title_publisher_id	30	H. John Edwards	False
+comic_title_publisher_id	285	Hamilton	False
+comic_title_publisher_id	303	Harris	False
+comic_title_publisher_id	175	Harris Comics	False
+comic_title_publisher_id	11	Harvey	False
+comic_title_publisher_id	122	Hawley	False
+comic_title_publisher_id	301	Head Press	False
+comic_title_publisher_id	39	Hell Comics	False
+comic_title_publisher_id	38	Hillman	False
+comic_title_publisher_id	44	Holyoke	False
+comic_title_publisher_id	214	Hound Comics	False
+comic_title_publisher_id	210	HyperVerse	False
+comic_title_publisher_id	93	I. W. Publishing; Super Comics	False
+comic_title_publisher_id	179	ICON	False
+comic_title_publisher_id	296	IDW Publishing	False
+comic_title_publisher_id	142	Iger	False
+comic_title_publisher_id	26	Image	False
+comic_title_publisher_id	298	Image/Top Cow	False
+comic_title_publisher_id	118	Innovation	False
+comic_title_publisher_id	306	JML Productions	False
+comic_title_publisher_id	129	John Berglund	False
+comic_title_publisher_id	148	K. G. Murray	False
+comic_title_publisher_id	242	Kaboom!	False
+comic_title_publisher_id	169	Key Publications	False
+comic_title_publisher_id	150	King	False
+comic_title_publisher_id	35	Kitchen Sink Press	False
+comic_title_publisher_id	121	Komos Publications	False
+comic_title_publisher_id	295	L.A. Comic Book Co.	False
+comic_title_publisher_id	165	Large Cow Comix	False
+comic_title_publisher_id	216	Larry Patrick Higgins	False
+comic_title_publisher_id	46	Last Gasp	False
+comic_title_publisher_id	17	Lev Gleason	False
+comic_title_publisher_id	52	Lightning Comics	False
+comic_title_publisher_id	145	Living Bible Corporation	False
+comic_title_publisher_id	138	M.F. Enterprises	False
+comic_title_publisher_id	20	Magazine Enterprises	False
+comic_title_publisher_id	171	Magazine Management	False
+comic_title_publisher_id	63	Malibu	False
+comic_title_publisher_id	3	Marvel	False
+comic_title_publisher_id	321	Marvel Comics (Epic)	False
+comic_title_publisher_id	291	Marvel Comics (Epic)/First	False
+comic_title_publisher_id	15	Master Comics	False
+comic_title_publisher_id	211	Maverick	False
+comic_title_publisher_id	81	Max C. Gaines	False
+comic_title_publisher_id	160	Maximum Press	False
+comic_title_publisher_id	137	Mayfair Publications	False
+comic_title_publisher_id	91	McCombs	False
+comic_title_publisher_id	249	Michel Publishing	False
+comic_title_publisher_id	202	Minoan	False
+comic_title_publisher_id	172	Mirage	False
+comic_title_publisher_id	275	Mirage Publ	False
+comic_title_publisher_id	286	Mirage Studios	False
+comic_title_publisher_id	189	MLJ	False
+comic_title_publisher_id	292	MLJ Magazines/Archie	False
+comic_title_publisher_id	232	Modern Comics	False
+comic_title_publisher_id	98	Moonstone	False
+comic_title_publisher_id	219	Mount Olympus	False
+comic_title_publisher_id	112	MU Press	False
+comic_title_publisher_id	153	Munsey Company	False
+comic_title_publisher_id	147	Nation-Wide Publishing	False
+comic_title_publisher_id	294	National Per.	False
+comic_title_publisher_id	290	National Per. Publ/DC	False
+comic_title_publisher_id	225	NEC	False
+comic_title_publisher_id	244	Nedor	False
+comic_title_publisher_id	1	None	False
+comic_title_publisher_id	67	Novelty / Premium / Curtis	False
+comic_title_publisher_id	16	Novelty Press	False
+comic_title_publisher_id	180	NOW	False
+comic_title_publisher_id	163	Oni Press	False
+comic_title_publisher_id	116	Orbit-Wanted	False
+comic_title_publisher_id	54	Pacific Comics	False
+comic_title_publisher_id	123	Palliard Press	False
+comic_title_publisher_id	32	Parents' Magazine Press	False
+comic_title_publisher_id	182	Parody Press	False
+comic_title_publisher_id	224	PC comics	False
+comic_title_publisher_id	259	Periodical House	False
+comic_title_publisher_id	68	Pines	False
+comic_title_publisher_id	258	Popular Publications	False
+comic_title_publisher_id	141	Power Comics Company	False
+comic_title_publisher_id	234	Premiere	False
+comic_title_publisher_id	277	Primetime Comics	False
+comic_title_publisher_id	31	Prize	False
+comic_title_publisher_id	22	Quality Comics	False
+comic_title_publisher_id	69	Register and Tribune Syndicate	False
+comic_title_publisher_id	97	Regor Company	False
+comic_title_publisher_id	317	Revolutionary	False
+comic_title_publisher_id	103	Ribage	False
+comic_title_publisher_id	134	Rich Buckler	False
+comic_title_publisher_id	125	Rip Off Press	False
+comic_title_publisher_id	73	Rural Home	False
+comic_title_publisher_id	89	Say-Bart Productions	False
+comic_title_publisher_id	217	Scattered	False
+comic_title_publisher_id	101	Seaboard	False
+comic_title_publisher_id	82	Seaboard Publishing / Famous Authors Illustrated	False
+comic_title_publisher_id	146	Sig Feuchtwanger	False
+comic_title_publisher_id	114	Simon and Schuster	False
+comic_title_publisher_id	229	Sirius Entertainment	False
+comic_title_publisher_id	57	Skywald	False
+comic_title_publisher_id	257	Slave Labor	False
+comic_title_publisher_id	260	SLG	False
+comic_title_publisher_id	278	Solson Publ	False
+comic_title_publisher_id	56	Spark Publications	False
+comic_title_publisher_id	157	Spoof	False
+comic_title_publisher_id	120	Spotlight Publishers	False
+comic_title_publisher_id	70	St. John	False
+comic_title_publisher_id	28	Standard	False
+comic_title_publisher_id	315	Standard Comics/Pines/Hallden	False
+comic_title_publisher_id	139	Stanhall	False
+comic_title_publisher_id	94	Stanley Morse	False
+comic_title_publisher_id	284	Star Comics/Marvel	False
+comic_title_publisher_id	72	Star Publications	False
+comic_title_publisher_id	220	Still Ill Princess	False
+comic_title_publisher_id	164	Stories, Layouts and Press Inc.	False
+comic_title_publisher_id	152	Story Comics	False
+comic_title_publisher_id	71	Street and Smith	False
+comic_title_publisher_id	48	Sun Publications	False
+comic_title_publisher_id	228	Super Comics	False
+comic_title_publisher_id	203	Superhero Enterprises	False
+comic_title_publisher_id	188	Superior	False
+comic_title_publisher_id	41	Temerson / Helnit / Continental	False
+comic_title_publisher_id	131	The Print Mint; Last Gasp	False
+comic_title_publisher_id	252	Thoughts and Images	False
+comic_title_publisher_id	9	Timely	False
+comic_title_publisher_id	183	Titan Comics	False
+comic_title_publisher_id	60	Toby	False
+comic_title_publisher_id	186	Top Cow	False
+comic_title_publisher_id	194	Topps Comics	False
+comic_title_publisher_id	50	Tower	False
+comic_title_publisher_id	80	Trojan Magazines	False
+comic_title_publisher_id	307	Ultracomics	False
+comic_title_publisher_id	102	United Feature	False
+comic_title_publisher_id	243	United Plankton Pictures, Inc	False
+comic_title_publisher_id	140	United States Army	False
+comic_title_publisher_id	42	US Pictorial	False
+comic_title_publisher_id	149	V.M. Publishing Company	False
+comic_title_publisher_id	308	Valiant	False
+comic_title_publisher_id	76	Valiant Entertainment	False
+comic_title_publisher_id	136	Valiant; Wizard	False
+comic_title_publisher_id	289	Vault	False
+comic_title_publisher_id	300	Verotik	False
+comic_title_publisher_id	176	Vertigo	False
+comic_title_publisher_id	174	Viz-Select	False
+comic_title_publisher_id	230	Walt Disney Productions	False
+comic_title_publisher_id	251	Warp	False
+comic_title_publisher_id	75	Warren	False
+comic_title_publisher_id	85	Watson-Guptill Publications	False
+comic_title_publisher_id	309	Welsh Publishing Group	False
+comic_title_publisher_id	65	Western	False
+comic_title_publisher_id	184	Wheaties	False
+comic_title_publisher_id	312	Whitman	False
+comic_title_publisher_id	115	Will Eisner	False
+comic_title_publisher_id	310	Wizard	False
+comic_title_publisher_id	135	Wizard Entertainment	False
+comic_title_publisher_id	253	Yentzer and Gonif	False
+comic_title_publisher_id	43	Youthful	False
+comic_title_publisher_id	192	Zenescope Entertainment	False
+comic_title_publisher_id	19	Ziff-Davis	False
