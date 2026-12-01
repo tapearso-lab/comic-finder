@@ -2,13 +2,21 @@
 
 ## Approved Phase 1 architecture
 
-Comic Finder will be a mobile-first Progressive Web App using HTML, CSS and vanilla JavaScript, with light and dark modes. GitHub will host the source and GitHub Pages will provide initial static hosting under `/comic-finder/`. The initial budget is $0. Phase 1 uses browser local storage for preferences and saved searches and has no backend, database, authentication or paid services. Keep dependencies to a minimum and obtain approval before introducing any.
+Comic Finder will be a mobile-first Progressive Web App using HTML, CSS and vanilla JavaScript, with light and dark modes. GitHub will host the source and GitHub Pages will provide initial static hosting under `/comic-finder/`. The initial budget is $0. Phase 1 uses browser local storage for preferences and saved searches and has no backend, database or authentication. See the approved dependency and paid-service policy below.
 
-The app will launch searches using verified native dealer links or external search queries and will keep dealer-specific behavior in modular adapters. Use project-relative resource and navigation paths so the app can run from the GitHub Pages project subdirectory.
+The app will launch searches using native dealer links or external search queries, with evidence-based disclosure for each criterion and will keep dealer-specific behavior in modular adapters. Use project-relative resource and navigation paths so the app can run from the GitHub Pages project subdirectory.
+
+## Approved dependency policy
+
+Use vanilla HTML, CSS and JavaScript and native browser capabilities wherever practical. Phase 1 currently plans no external runtime dependencies. Introducing one requires explicit product owner approval. Development and testing dependencies are permitted when justified and documented. Distinguish them from dependencies needed by the deployed application.
+
+Prefer established, actively maintained, appropriately licensed libraries and local bundles over CDN hosting. For every introduced dependency, record purpose, version, license, security implications, cost, alternatives considered, and whether it is runtime or development-only. Paid APIs, subscriptions, infrastructure and other paid services require separate product owner approval. The Phase 1 operating cost target is $0.
+
+Future phases may use external dependencies justified by approved requirements. Backend platforms, databases, automation tools and commercial services remain unselected.
 
 ## Proposed module boundaries
 
-- The interface gathers criteria, selects dealers and explains how each search uses the criteria.
+- The interface gathers and validates criteria, selects dealers and explains how each search uses the criteria. Each generated dealer link and its copy button use the same validated destination. Invalid price input prevents destination generation.
 - A search coordinator delegates URL generation to adapters and assembles combined external queries for selected dealers. A lightweight provider interface converts a query and optional site restrictions into a navigation URL. Google is the default. Providers are configurable, and searches use browser navigation without paid APIs, external backend services or authentication.
 - Dealer adapters interpret verified capabilities and construct search links. Shared configuration lives in [dealers.json](../data/dealers.json).
 - A storage module manages saved searches, preferences and local dealer edits, with versioned JSON export and a validate, preview and confirm flow before replacing settings.
@@ -16,11 +24,27 @@ The app will launch searches using verified native dealer links or external sear
 
 ## Proposed grading representation
 
-Normalize search criteria before passing them to adapters. Keep condition, certification company and company-specific label separate from the grade mode and its numeric value or bounds. Use a shared table of standard numeric grade points and traditional aliases so equivalent inputs produce the same canonical number. Combined adjectival aliases that identify one grade resolve to one number. An explicit range retains both bounds. Keep ungraded, incomplete and coverless as separate descriptors, with a missing numeric grade represented as absent. Keep dealer-assigned raw and third-party certified grades distinct even when their numeric values match.
+Normalize search criteria before passing them to adapters. Keep condition, the OR selection of certification companies and company-specific label separate from the grade mode and its numeric value or bounds. Use a shared table of standard numeric grade points and traditional aliases so equivalent inputs produce the same canonical number. Combined adjectival aliases that identify one grade resolve to one number. An explicit range retains both bounds. Keep ungraded, incomplete and coverless as separate descriptors, with a missing numeric grade represented as absent. Keep dealer-assigned raw and third-party certified grades distinct even when their numeric values match.
+
+## Approved dealer metadata architecture
+
+Use standardized, machine-readable, versioned metadata with selected declarative configuration and JavaScript adapters for complex dealer-specific behavior.
+
+> Metadata describes what a dealer supports. Adapters implement how to use it.
+
+Preserve stable dealer IDs and standardized identity information. Renaming an existing ID requires explicit approval. Track initial discovery, behavioral validation, adapter implementation, acceptance testing and production readiness independently. Distinguish discovery dates from behavioral validation dates and support capability-specific evidence dates. A dealer-level date cannot establish that every capability was checked on that date.
+
+Record each capability’s support and validation status independently. Distinguish unknown or unverified, observed or discovered, behaviorally validated, approximate or partially supported, and confirmed unsupported. Absence of evidence leaves support unknown. Scope validation to the tested method, inputs and conditions.
+
+Associate capability claims with dealer research reports, behavioral test IDs and supporting evidence. Support machine-readable limitations and user-facing warnings for approximate, unverified, unsupported or unenforced constraints.
+
+Store straightforward endpoints and parameter mappings declaratively where practical. Use JavaScript adapters for complex grade translations, unusual boundaries, conditional parameters, exceptions and fallback behavior. Keep declarative configuration limited to data and leave general-purpose rules to JavaScript.
+
+Production readiness requires adapter implementation and acceptance testing. A dealer can be ready with limited filter support when the application accurately communicates those limits. Version the schema for controlled evolution and keep its fields scoped to approved needs. The [approved schema specification](research/DEALER_METADATA_SCHEMA.md) defines method acceptance, criteria-aware selection, evidence applicability, currency, fixed-parameter safeguards and versioning for one consolidated metadata file. Prompt #018 migrated the directory to version 1.
 
 ## Dealer directory
 
-Each entry has a stable `id`, `displayName`, `homepageUrl`, `category`, `enabled`, `nativeSearchUrlTemplate`, `externalSearchFallback`, `searchMethod`, `supportedSearchCapabilities`, `integrationStatus`, `lastVerifiedDate`, `specialization` and `notes`. Unknown values are null or explicitly marked unknown. Use an ISO calendar date for `lastVerifiedDate` once a verification has occurred. The enabled flag expresses directory inclusion, independently of verification status.
+The [dealer directory](../data/dealers.json) uses the approved version 1 envelope. It stores identity, configured currency, separate lifecycle states, candidate methods, scoped capabilities and evidence. The enabled flag expresses directory inclusion. Method acceptance and production eligibility are independent checks. The legacy date field was empty for all 17 seed records, so discovery and behavioral dates come from research.
 
 ## Proposed dealer adapter contract
 
@@ -33,15 +57,19 @@ Use a shared URL-template adapter for ordinary native searches. Add a custom ada
 | Homepage-only navigation | Offer the approved homepage with a label that identifies it as navigation when search is unavailable. |
 | Custom adapter | Use the same inputs and output as the shared adapter for any future verified mechanism that requires custom logic. |
 
-Return a destination URL, method label and per-criterion classification, or a reason the action is unavailable. Encode substituted values for their URL component, preserve the configured origin and validate the final destination. Allow only approved HTTP or HTTPS destinations and prefer HTTPS. Document the fallback order per dealer. Use the external site-restricted search when configured and available, then offer homepage navigation if approved. Surface unavailable methods and unsupported criteria.
+Return a destination URL, method label and per-criterion classification, or a reason the action is unavailable. Encode substituted values for their URL component, preserve the configured origin and validate the final destination. Allow only approved HTTP or HTTPS destinations and prefer HTTPS. Document the fallback order per dealer. Use the [approved selection policy](research/DEALER_METADATA_SCHEMA.md#method-selection-and-disclosure) for eligible native and external routes. Offer homepage navigation separately when no meaningful search can be generated. Surface unavailable methods and distinguish behaviorally validated native filters, incompletely validated native filters, approximations and unenforced criteria. Allow a meaningful search to proceed with disclosures for any criteria it cannot enforce. Preserve OR for multiple graders when enforced. Use [configured currency](research/DEALER_METADATA_SCHEMA.md#currency) to gate USD parameters independently of price-filter support. Deferred conversion belongs in a shared application component.
 
-Track verification status, date, notes and known limitations for each method as the configuration evolves. A method is verified once its destination and expected behavior are manually checked in a browser with representative criteria, including whether each claimed native filter or keyword is applied. Record the observations and date. An external query check establishes query behavior and its site restriction, while index coverage and inventory remain unknown. Record unsupported or unavailable methods as completed investigation outcomes. The seed directory remains unverified.
+Record behavioral validation separately for each method and criterion. Manually check the destination and expected behavior in a browser with representative criteria and record the observations, scope, date and known limitations. Method acceptance is a separate result bound to the tested implementation and metadata revisions. An external query check establishes query behavior and its site restriction, while index coverage and inventory remain unknown. Record unsupported or unavailable methods as completed investigation outcomes. Migrated methods remain candidates until implemented and accepted.
 
 ### Grading capabilities
 
 Record capabilities per dealer and search method for raw versus certified condition, grading company, company-specific certification labels, numeric grades, traditional descriptions, exact grades, minimum grades, maximum grades, inclusive ranges and grade-related keyword searches. Record the supported values, verified parameter or keyword mappings, and any restrictions by condition, company or label. Keep unknown capabilities distinct from those confirmed unsupported.
 
-Translate canonical criteria using verified dealer-specific mappings. A native filter must preserve the requested meaning, including exactness or inclusive bounds. Report any partial support explicitly. For example, applying a supported minimum with no supported maximum leaves the maximum unsupported. Label grade terms in a free-text query as keyword approximations, including when submitted to a dealer's native search page. Never label keyword matching as a verified grade filter. If no suitable filter or keyword translation exists, report the criterion as unsupported. These capabilities govern search launch in Phase 1. Listing-level normalization and filtering may be added in Phase 2.
+Translate canonical criteria using documented dealer-specific mappings. Distinguish incomplete native validation from verified behavior. Disclose where the native filter cannot enforce the requested meaning, including exactness or inclusive bounds. Report any partial support explicitly. For example, applying a supported minimum with no supported maximum leaves the maximum unsupported. Label grade terms in a free-text query as keyword approximations, including when submitted to a dealer's native search page. Never label keyword matching as a verified grade filter. If no suitable filter or keyword translation exists, report the criterion as unsupported. These capabilities govern search launch in Phase 1. Listing-level normalization and filtering may be added in Phase 2.
+
+### Foreign-edition capabilities
+
+Pass the checkbox state as one search criterion. Keep dealer-specific edition rules in adapters. Record by search method whether foreign editions can be included or excluded through verified native behavior, approximated by keywords, or left unrestricted because the method cannot enforce the requested behavior. Preserve broad discovery without requiring market, language or edition inputs. Surface any coverage limits or unsupported exclusion in the method’s criterion disclosure. Phase 1 applies these rules when preparing search launches.
 
 ## Future architecture
 

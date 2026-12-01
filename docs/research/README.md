@@ -4,7 +4,7 @@ Discovery completed November 29, 2026 (US Central) for all 17 directory records.
 
 ## Method and evidence
 
-1. Start with official public documentation and the directory homepage. Use ordinary unauthenticated GET requests, limited to the homepage and selected search interfaces. Stop on a 403 or challenge. No result-page pagination, API calls, authenticated searches or search submissions were performed. Some public search interfaces include results by default. The investigation extracted form metadata only.
+1. Start with official public documentation and the directory homepage. Use ordinary unauthenticated GET requests, limited to the homepage and selected search interfaces. Stop on a 403 or challenge. Initial discovery used no result-page pagination, API calls, authenticated searches or search submissions. Some public search interfaces include results by default. The investigation extracted form metadata only.
 2. Parse public HTML locally. Record declared actions, methods, named controls, selected/default values, and relevant inline submission logic. Preserve dropdown order, duplicate labels, blank values and dealer-specific grade values. HTML entities are decoded and labels use browser-style whitespace normalization.
 3. Separate visible controls and published links from endpoint behavior. Cookie presence is recorded without values. No raw HTML, account data, session values or challenge material is included. Public taxonomy labels in dropdowns are recorded as shown, including publisher and creator credits.
 4. For release verification, check the dealer's access terms and use a small number of ordinary manual browser searches where permitted. Record the exact request, applied filters and any limitations by method and criterion. Report blocked access without trying to bypass it.
@@ -14,7 +14,7 @@ Discovery completed November 29, 2026 (US Central) for all 17 directory records.
 | Publicly documented | The cited dealer or platform describes the feature. Platform documentation alone establishes neither dealer access nor authorization. |
 | HTML confirmed | The returned form declares the control, value or action. A cookie-free request loaded the form, with search execution still untested. |
 | Observed URL | A public page or source supplies the link. The meaning and stability of its query parameters remain untested. |
-| Behaviorally verified | Browser testing confirmed how the search handles representative inputs. No dealer reached this status in this pass. |
+| Behaviorally verified | Browser testing confirmed how the search handles representative inputs. Scope this status to the tested criteria. |
 | Unverified | The evidence is insufficient. A missing control in the inspected form leaves other interfaces open. |
 | Unsupported | The cited interface or official documentation explicitly rules out the capability. |
 | Blocked | Direct HTTP returned an access denial or a challenge. Documentation findings can still be reported separately. |
@@ -27,6 +27,16 @@ The form tables use `""` for empty values. Checkbox values describe what would b
 2. **Use a shared keyword pattern for simpler forms.** WTC Comics, Gray Skull Hobbies, High Grade Comics and Harley Yee expose basic keyword GET forms. Keep fixed parameters where the form supplies them. Title and issue terms are keywords until verified separately.
 3. **Keep safe navigation options for unresolved access.** For blocked or app-first dealers, prefer an official homepage or a user-initiated external site-restricted search only after confirming the right domain. External search is index-dependent and provides no verified inventory filtering. An inaccessible search leaves inventory unknown.
 4. **Treat programmatic access separately.** eBay documents an OAuth-based Browse API with production approval. HipComic advertises a seller API with buyer-search access unresolved. Reece's terms discuss access to user data. Shopify and WooCommerce platform documentation establishes no dealer-specific integration. Use permitted browser navigation for Phase 1.
+
+## Manual validation progress
+
+Prompt #018 migrated the [dealer directory](../../data/dealers.json) to version 1. This records existing evidence and candidate methods. Release eligibility still requires implementation and method acceptance.
+
+ComicConnect grading investigation T08A–T08H is complete. Tested title-free and CGC behavior is documented alongside provisional grade translations, catalog inconsistencies and the required dealer warning. Broader ComicConnect verification remains open. [ComicConnect report](dealers/comicconnect.md)
+
+QualityComix advanced GET replay, filter recognition and title-free CGC 9.9 matching have browser evidence. Sampled results support equal CGC 9.8 bounds, raw grade filtering and the tested price cap. The existing mappings are complete, and deferred checks remain in the dealer report. [QualityComix test record](BEHAVIORAL_TEST_PLAN.md#qualitycomix-browser-outcomes)
+
+Reece’s Rare Comics direct GET replay loaded. Reported title-free counts support individual and combined CGC/CBCS filtering, exact grades, inclusive ranges and one-sided grade bounds. Priority testing is performed and documented, including visually verified exact issue and maximum-price matches, price-range count evidence and the Batman raw/mixed inventory controls. Priority behavioral validation is complete. On November 30, fresh private-session replay returned both expected Action Comics #520 listings with company unrestricted. Grader-specific fresh replay remains unconfirmed. The next dealer is pending selection. [Reece’s browser outcomes](BEHAVIORAL_TEST_PLAN.md#reeces-rare-comics-browser-outcomes)
 
 ## Manual validation still required
 

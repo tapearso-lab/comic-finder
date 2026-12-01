@@ -2,7 +2,7 @@
 
 ## Foundation checks available now
 
-- Parse the dealer JSON and confirm all 17 seed names and homepages match the source list, IDs are unique and search methods remain unverified.
+- Parse the version 1 dealer envelope and confirm all 17 names, homepages, IDs and inclusion settings against the seed directory. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
 - Resolve local documentation links and check representative ignored and visible paths with Git.
 - Review files intended for staging for credentials, personal collection information and private exports.
 
@@ -11,15 +11,21 @@
 | Case | Expected behavior |
 | --- | --- |
 | Amazing Heroes #192 | Launch an individual and a group search, with and without a variant criterion. Preserve title and issue across supported methods. |
-| Incredible Hulk #340 CGC 9.8 | Compare native and external searches. Show whether each criterion is a native filter, keyword or unsupported. |
+| Incredible Hulk #340 CGC 9.8 | Compare native and external searches. Show validated native, incompletely validated native, approximate and unenforced criteria. |
 | CGC 9.9 | Accept a grade-only search and launch a supported native or external keyword search without a title or issue. |
 | Adam Hughes variant and Golden Age Batman | Accept meaningful keyword searches. Reject empty or whitespace-only criteria. |
 
+- For each generated dealer search link, compare the exact copied string with the destination, including encoded and repeated parameters. Paste the copied URL into a private browser session. Evaluate dealer session dependence separately.
+- Verify that a meaningful search proceeds with a clear disclosure for each unenforced constraint. Check warning text against both the actual generated URL and the capability evidence.
 - Test titles and criteria containing spaces, apostrophes, ampersands, number signs and non-ASCII characters. Confirm the destination receives each literal value correctly and input cannot change the destination origin or add query parameters.
 - Check Google as the default and exercise a configured alternative. Confirm that outbound actions are clearly labeled and combined external queries target the selected dealers.
 - Test a missing native method with an available external fallback, homepage-only navigation and a dealer with no usable method. Surface unsupported criteria and distinguish homepage links from searches.
 - Simulate an observable launch failure, such as a blocked new window. Report the failure and leave inventory unknown. Explain that external search coverage depends on the provider's index, including when the destination shows no matches.
 - Before release, investigate the search mechanisms of all 17 seeded dealers individually. Record the date, behavior, supported criteria, verification notes and known limitations. Unsupported or unavailable mechanisms are valid documented outcomes.
+
+## Manual dealer validation
+
+ComicConnect grading investigation T08A–T08H was completed on November 29, 2026 (US Central). Reliable exact-grade and inclusive-range support remains unverified. QualityComix has recorded browser outcomes for T02, T05, T06, T07 and T09. Reece’s Rare Comics has completed priority browser evidence documentation for direct replay, title/issue, grading, price and raw/mixed inventory. Priority behavioral validation is complete. On November 30, fresh private-session replay and inventory matching passed for the unrestricted-grader Action Comics #520 query. Grader-specific fresh replay and other deferred capabilities remain open. See the [Reece’s browser outcomes](research/BEHAVIORAL_TEST_PLAN.md#reeces-rare-comics-browser-outcomes). [Dealer behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md#comicconnect-grading-investigation-t08at08h)
 
 ## Grading acceptance after implementation
 
@@ -36,8 +42,30 @@
 | Dealer without native grade filters | Label a supported grade keyword approximation as such and disclose unsupported criteria. Confirm the same handling for keyword input to a dealer's native search page. |
 
 - Check Any condition and Any grade leave their respective dimensions unrestricted. Test Maximum grade or lower as an inclusive upper bound with no minimum.
-- Test CGC, CBCS, PGX, Other and Any company. Confirm that labels follow company-specific mappings and unsupported company–label combinations do not become native filters.
+- Test CGC, CBCS, PGX, Other and Any company. For a multi-company request, exercise OR support and an unsupported dealer. Verify the unsupported case discloses the limitation without silently substituting AND or unrestricted company selection. Confirm that labels follow company-specific mappings and unsupported company–label combinations do not become native filters.
 - Verify the generated search action and criterion classifications using representative capability fixtures. For partially supported ranges, verify that the link carries only the supported bound and the other bound is disclosed as unsupported. Listing-level filtering belongs to later-phase testing.
+
+- For ComicConnect grade searches, verify that the dealer-specific warning explains boundary and catalog inconsistencies. Preserve inclusive inputs, including equal bounds, and disclose any unsupported or partial translation.
+
+- For Reece’s, verify that a raw-only request applies supported grade and price criteria and discloses that raw-only is unenforced. Display the [dealer warning](research/dealers/reeces-rare-comics.md#adapter-implementation-guidance).
+
+## Foreign-edition acceptance after implementation
+
+| Case | Expected behavior |
+| --- | --- |
+| Include foreign editions checked | Selected by default. Include where supported. Explain limitations without implying comprehensive coverage or requiring a country, language, edition or market. |
+| Checkbox cleared with verified dealer exclusion | Apply the verified exclusion and report it for that method. |
+| Checkbox cleared without verified exclusion | State that foreign editions may still appear. Exercise native and external methods and a group with mixed support. |
+| Limited discovery or keyword approximation | Explain the dealer or method’s coverage and identify any approximation. |
+| Keyboard and mobile interaction | Give the checkbox an accessible label and visible keyboard focus. Verify that both states can be selected. |
+
+## Price acceptance after implementation
+
+| Case | Expected behavior |
+| --- | --- |
+| Blank, minimum only, maximum only, or both | Leave blank boundaries unrestricted. Apply inclusive USD bounds where supported and accept equal bounds. |
+| Nonnumeric, negative, nonfinite, otherwise invalid, or reversed | Show a validation message and generate no search. |
+| Dealer filter uses a non-USD currency | Leave the USD constraint unenforced and disclose the limitation. Generate a meaningful search when possible. |
 
 ## Settings and offline acceptance after implementation
 
@@ -45,6 +73,23 @@
 - Export settings and verify the standard filename, JSON version and absence of credentials, API keys and authentication tokens. Import into a fresh profile, inspect the proposed changes and confirm. Verify that settings and saved searches are restored.
 - Try malformed JSON, unsupported schema versions, unsafe URL destinations and invalid search templates. Verify validation rejects them and existing settings remain intact. Cancel a valid preview and verify the same. Confirm that a valid preview leaves settings intact until explicit confirmation.
 - After an online visit, reopen offline and verify that the interface, static assets, bundled dealer directory and locally stored settings are available. Check that network-dependent searches are identified and no dealer inventory is shown as current. Inspect the cache to confirm it contains only application resources and the bundled directory.
+
+## Dependency and dealer metadata acceptance
+
+- Check that each introduced dependency has a recorded purpose, version, license, security implications, cost, alternatives and runtime or development classification. Confirm explicit product owner approval for runtime dependencies and separate approval for paid services. Check the deployed application for dependencies intended only for development or testing.
+- Validate the current version 1 file and schema examples now for required fields, valid enums, stable and unique IDs, and evidence references. Test application-side validation after implementation. Compare machine-readable capability claims and limits against dealer reports, behavioral test IDs and the capability matrix.
+- Verify that discovery, behavioral validation, adapter implementation, acceptance testing and production readiness are recorded independently. Check distinct discovery, behavior and capability evidence dates and scope each claim to tested conditions.
+- Check the five approved capability states, including the distinction between missing evidence and confirmed lack of support. Match warnings to the actual search for approximate, unverified, unsupported and unenforced constraints.
+- Verify that production readiness requires adapter implementation and acceptance evidence. Exercise a dealer with partial filter support and confirm that its limits are disclosed.
+
+### Approved schema refinement checks
+
+- Check that an unaccepted or stale method is ineligible even when the dealer is ready. Verify passing evidence refers to the correct method and current implementation and metadata revisions.
+- Compare eligible routes for enforced and approximate coverage, native preference and stable order ties. Verify a homepage action is disclosed as navigation and that an unenforced OR request never becomes a subset.
+- Exercise exact, reviewed conditional and reviewed general evidence scopes. Confirm an isolated test cannot expand its own applicability. Use an accepted method with a safe, incompletely validated native filter and verify the filter’s separate disclosure.
+- Test fixed USD, documented selectable USD, incompatible and unknown currency independently of price support. Verify that unsafe price amounts are withheld while other meaningful criteria can proceed.
+- Test fixed-parameter purposes and warnings. QualityComix test exclusions must not become approved application defaults. Confirm pending behavior on omission and disclose unresolved effects. Test omission independently of QualityComix’s historical T02, T05 and T09 outcomes. For ComicConnect, compare All, Comics, Foreign Books and category omission. Check route behavior and compatibility with Include foreign editions selected by default. Preserve an undecided category default until evidence supports a reviewed launch method.
+- Validate all records in the single versioned file. Reject unknown fixed-shape fields and unsupported versions. Test migration before replacement and preserve stable dealer IDs and inclusion flags. [Schema specification](research/DEALER_METADATA_SCHEMA.md)
 
 ## Browser and deployment acceptance after implementation
 

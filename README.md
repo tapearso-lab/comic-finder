@@ -2,9 +2,12 @@
 
 Comic Finder is a planned personal, mobile-first comic book search and market research app. It targets iPhone first, with secondary support for Mac and Windows. Phase 1 will launch searches across selected dealers and marketplaces from one interface. Consolidated inventory is scheduled for Phase 2.
 
-This repository currently contains project documentation and a starter [dealer directory](data/dealers.json). All 17 homepages are candidates pending validation.
+This repository currently contains project documentation and a version 1 [dealer directory](data/dealers.json) for 17 candidate dealers. Search methods remain candidates pending implementation and acceptance.
 
 ## Project documentation
+
+- [Project status](docs/PROJECT_STATUS.md) summarizes the approved scope, research progress and implementation readiness.
+- [Session handoff](docs/SESSION_HANDOFF.md) records the current stopping point and next actions.
 
 - [Requirements](docs/REQUIREMENTS.md) defines Phase 1 functionality and security requirements.
 - [Architecture](docs/ARCHITECTURE.md) describes the approved stack and proposed module boundaries.

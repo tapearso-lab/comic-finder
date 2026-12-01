@@ -14,20 +14,38 @@
 - Use Google by default through a lightweight, configurable external search provider interface. Launch searches through browser navigation. Phase 1 requires no paid APIs, external backend services or authentication.
 - Investigate search methods individually for all 17 seeded dealers before release. Record unsupported or unavailable mechanisms as valid outcomes.
 - Allow title-free searches when at least one meaningful criterion is supplied. Phase 1 launches searches, with comprehensive market research reserved for Phase 4.
-- Distinguish native dealer searches from external search engine searches. Classify criteria as native filters, keywords or unsupported. A failed or unavailable search leaves inventory unknown.
+- Distinguish native dealer searches from external search engine searches. Use the evidence-based classifications in the November 30 decisions below. A failed or unavailable search leaves inventory unknown.
 - Require validation, preview and explicit confirmation before replacing settings. Invalid or canceled imports preserve existing settings. Use versioned JSON and the standard filename `comic-finder-settings.json`.
 - Limit offline caching to application resources and the bundled dealer directory. Keep user settings in browser local storage and identify searches that require internet access when offline.
 
 ## Approved grading amendment
 
 - Support raw and certified grading criteria, including company-specific labels, standard numeric grades and traditional aliases, inclusive grade bounds and title-free grading searches.
-- Use verified dealer filter mappings for search launch. Identify keyword approximations and unsupported criteria. Phase 2 may normalize and filter retrieved listing grades.
+- Distinguish verified dealer filter mappings from incomplete evidence, keyword approximations and unenforced criteria. Phase 2 may normalize and filter retrieved listing grades.
+
+## Approved foreign-edition amendment
+
+- Use one **Include foreign editions** checkbox selected by default for broad discovery. Phase 1 excludes country, language, edition and market selection.
+- Disclose dealer-specific inclusion and exclusion limits. When a method cannot enforce exclusion, tell users that foreign editions may still appear.
+
+## Approved November 30, 2026 decisions
+
+- **F01–F03.** Copy the exact dealer search destination. Support one or more graders with OR and disclose dealer limits. Select Include foreign editions by default and disclose coverage and exclusion limits.
+- **F04–F08.** Support optional inclusive USD price bounds, including equal bounds. Block search generation with a validation message for invalid values and reversed ranges. Blank bounds are unrestricted. Defer other currencies and conversion.
+- **F09–F10.** Proceed when a meaningful search is possible and disclose unenforced constraints. Distinguish validated and incompletely validated native filtering, approximations, and unsupported or unenforced filtering. [Functional requirements](REQUIREMENTS.md#approved-phase-1-requirements)
+- **A01–A08.** Prefer native browser capabilities. No external runtime dependencies are planned. Require explicit runtime and separate paid-service approvals. Permit justified, documented development dependencies. Prefer maintained, licensed, locally bundled libraries, document their tradeoffs and keep future technology selections open. [Dependency policy](ARCHITECTURE.md#approved-dependency-policy)
+- **M01–M06.** Use versioned structured metadata. Preserve dealer identity and stable IDs. Track five independent lifecycle stages, separate discovery and behavioral dates, and scoped capability states. Prompt #016B supplied the approved M06 states.
+- **M07–M12.** Trace capability claims to evidence. Record machine-readable limits and user warnings. Use declarative mappings for straightforward cases and JavaScript for complex behavior. Require implementation and acceptance testing for production readiness, with accurate disclosure of any limits. Evolve the schema in a controlled manner for approved needs. [Metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
+- **Documentation ownership.** Keep detailed decisions and evidence in their assigned sources. Maintain matrix consistency until automated generation is implemented. [Ownership and maintenance](../AGENTS.md#documentation-ownership)
+
+## Approved schema refinements
+
+On November 30, 2026, the product owner approved the version 1 [dealer metadata schema](research/DEALER_METADATA_SCHEMA.md) with refinements R01–R08 in Prompt #017B. The refinements cover independent revision-bound method acceptance, criteria-aware selection, reviewed evidence applicability, safe incompletely validated native filters, configured currency, inventory safeguards, strict versioning and a single Phase 1 metadata file. USD is designated for ComicConnect, QualityComix and Reece’s Rare Comics. The product owner authorized migration separately in Prompt #018 on December 1, 2026.
 
 ## Open decisions
-
 - Query conventions and any additional providers.
-- Each dealer's canonical homepage, classification, specialization, supported search methods, and native filters.
+- Each dealer's canonical homepage, classification, specialization, supported search methods, and native filters, including Worldwide Comics’ canonical domain. The next research priority remains open.
 - Exact settings schema and version compatibility policy.
 - Cache versioning and update strategy.
-- Later-phase infrastructure. Python, FastAPI, PostgreSQL and Supabase remain provisional.
+- Future backend, database, monitoring and ComicBase infrastructure. Python, FastAPI, PostgreSQL and Supabase remain provisional.
 - Reference for the complete canonical grade table and alias spellings, including ambiguous aliases, and the initial company-specific label mappings. Dealer grading capabilities remain pending verification.
