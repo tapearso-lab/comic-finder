@@ -1,0 +1,90 @@
+# Project status
+
+**As of December 1, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+
+## Project objective and current development phase
+
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 is in foundation and dealer validation.** The repository contains planning documents, research and a 17-record version 1 dealer directory. Application implementation and application acceptance testing have yet to begin.
+
+## Approved architecture, stack and development environment
+
+Phase 1 is a static PWA using HTML, CSS, vanilla JavaScript and JSON, with browser local storage for preferences and saved searches. Use GitHub for source control and GitHub Pages under `/comic-finder/` for initial hosting. The initial budget is $0. Phase 1 requires only browser navigation and local storage, with no backend, database, authentication or paid services. No external runtime dependencies are planned. Runtime dependencies and paid services require explicit approval. Justified, documented development dependencies are permitted. The repository has no application dependency manifest or build or test runner.
+
+The continuity session used a local macOS Git checkout with zsh. Target verification includes Safari and Firefox, responsive mobile and desktop layouts, and installation on a physical iPhone. The proposed coordinator, shared URL-template adapter, custom adapter registry, grading representation and manifest/service-worker details are design guidance. Python, FastAPI, PostgreSQL and Supabase are provisional later-phase options. [Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md)
+
+## Approved functional requirements
+
+- Launch native and external keyword searches for individual dealers or selected groups, with Google as the configurable external default. Accept title and issue, or meaningful title-free criteria. Offer exact URL copying. Disclose validated or incompletely validated native filters, approximations and unenforced criteria. Failed searches leave inventory unknown.
+- Support raw and certified grading, OR company selection and applicable labels, grade descriptors and aliases, and exact, one-sided and inclusive range searches. Equal bounds are valid.
+- Provide a single **Include foreign editions** checkbox for broad discovery. Select it by default and disclose dealer-specific coverage and exclusion limits.
+- Support optional inclusive USD price bounds. Reject invalid inputs before generating a search. International currencies and conversion are deferred.
+- Save searches locally, support editable dealers and versioned settings import/export with validation, preview and confirmation, and limit offline caching to application resources and the dealer directory.
+- Support iPhone installation, accessible keyboard navigation, visible focus, responsive layouts and light and dark modes. Keep credentials, collections, want lists and private settings exports out of the repository.
+
+[Requirements](REQUIREMENTS.md) · [Approved decisions and open questions](DECISIONS.md)
+
+## Roadmap and completion status
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 | Search portal and local settings | Foundation and discovery complete. Browser validation and evidence reconciliation in progress. Application and release checks pending. |
+| 2 | Authorized consolidated listings, availability, sorting and filtering | Deferred |
+| 3 | Personal want lists, alerts and synchronization | Deferred |
+| 4 | Market research, deduplication, price history, listing formats and exports | Deferred |
+| 5 | ComicBase interoperability investigation | Deferred |
+
+[Roadmap](ROADMAP.md)
+
+## Dealer research progress and implementation findings
+
+Initial discovery is recorded for all 17 dealers. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+
+| Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
+| --- | --- | --- |
+| [eBay](research/dealers/ebay.md) | Direct discovery blocked by 403. Official search documentation reviewed. | Comics-specific facets and browser search unverified. API approval is separate. |
+| [MyComicShop](research/dealers/mycomicshop.md) | Direct advanced form inspection challenged. Official search guidance reviewed. | Verify issue syntax, grading and stock effects through ordinary permitted browsing. |
+| [ComicLink](research/dealers/comiclink.md) | Direct discovery blocked by 403. Auction and exchange documentation reviewed. | Auction and exchange search parameters and filters unverified. |
+| [ComicConnect](research/dealers/comicconnect.md) | Priority grading validation T08A–T08H complete. Title-free and CGC searches observed. | Equal bounds returned empty. Upper bound below 10.0 appears exclusive. High-grade catalog anomalies and the 10.0 exception require a dealer warning. Category requirements, omission and foreign-edition coverage remain open. Translations remain provisional. |
+| [Heritage Auctions](research/dealers/heritage-auctions.md) | Direct discovery blocked by 403. Public routes documented. | Live, archive, fixed-price and offer navigation needs behavioral verification. |
+| [Shortboxed](research/dealers/shortboxed.md) | Direct discovery blocked by 403. App capabilities documented. | Public web search route unresolved. |
+| [HipComic](research/dealers/hipcomic.md) | Direct discovery blocked by 403. Indexed search controls documented. | Browser facets and buyer search API scope unverified. |
+| [Raremarq](research/dealers/raremarq.md) | Direct discovery blocked by 403. Marketplace flows documented. | Public search route, filters and permitted access remain unresolved. |
+| [QualityComix](research/dealers/qualitycomix.md) | Priority browser validation complete and documented. Fresh advanced GET replay passed. Title-free exact CGC 9.9 observed. Raw grade and price behavior supported by samples. | Reuse preserved grade IDs. Equal CGC 9.8 bounds have sample evidence. Any-certified, CBCS, restoration, pending omission and maximum-only checks remain open. Historical replay and matches are scoped to the documented probes. |
+| [WTC Comics](research/dealers/wtc-comics.md) | Keyword GET form confirmed in HTML. | Keyword matching and result facets unverified. |
+| [Gray Skull Hobbies](research/dealers/gray-skull-hobbies.md) | Keyword GET and in-house catalog link found. | Matching and presale/stock navigation unverified. |
+| [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
+| [Worldwide Comics](research/dealers/worldwide-comics.md) | GET forms confirmed on a separate candidate domain. | Domain correction awaits approval. Explicit grade sets, CGC/NOT_CGC and other filters need validation. |
+| [Superworld Comics](research/dealers/superworld-comics.md) | Custom GET and issue list/range fields confirmed in HTML. | Validate issue matching, grader and bounds, including title-free searches. |
+| [High Grade Comics](research/dealers/high-grade-comics.md) | Native quick search and Google site search found. | Verify keyword matching, site restriction and facets. |
+| [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | Basic and advanced GET forms captured. | Verify issue keyword parsing and the holder-selection mapping labeled Label. |
+| [Harley Yee Rare Comics](research/dealers/harley-yee-rare-comics.md) | Product keyword GET confirmed in HTML. | Verify direct keyword navigation and result facets. |
+
+## Completed milestones
+
+- Established the Phase 1 foundation, grading amendment, foreign-edition checkbox decision and acceptance plan.
+- Seeded 17 unique dealer records and completed initial discovery, including recorded access barriers and six saved option extracts.
+- Recorded ComicConnect and QualityComix priority browser findings, and reconciled Reece’s replay, issue, grade, price and inventory evidence.
+- Established permanent status and session handoff documentation.
+- Recorded the November 30 functional and dependency decisions and the approved versioned metadata and adapter architecture.
+- Recorded November 30 product owner approval of the [dealer metadata schema specification](research/DEALER_METADATA_SCHEMA.md), including R01–R08.
+- Migrated all 17 dealer records to version 1 on December 1, preserving identity, inclusion and evidence.
+
+## Outstanding tasks and next milestone
+
+**Next milestone: authorized foundation commit.** Prompt #019 independently reviewed the #018 migration and identified three evidence and classification findings and two documentation findings. Prompt #020 corrected all five and repeated the static foundation checks. The milestone is ready for commit authorization. Dealer selection is still pending. Reece’s priority validation is complete, with grader-specific fresh replay and deferred capabilities still open.
+
+After dealer selection, continue the approved Phase 1 validation queue. Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
+
+## Deferred capabilities
+
+Consolidated retrieval and listing-level filtering, live availability, synchronized want lists, alerts, price history, market analysis and exports, and ComicBase interoperability belong to later phases. [Roadmap](ROADMAP.md)
+
+## Unresolved architectural and functional decisions
+
+Provider query conventions and additional providers, dealer canonical domains and supported methods, exact settings schema and compatibility policy, cache versioning, canonical grade and alias reference, initial company-label mappings and later-phase infrastructure remain open. Worldwide Comics also needs a domain decision. [Decision log](DECISIONS.md) · [Worldwide Comics evidence](research/dealers/worldwide-comics.md)
+
+## Known risks, limitations and current implementation readiness
+
+Dealer forms and result counts can change. Form controls, parameter reflection and sampled matches establish different levels of evidence. A failed search leaves inventory unknown, and a zero-result replay alone cannot prove matching. Search engine indexing limits coverage. Observe dealer access terms, stop at challenges and confirm authorization separately for any programmatic access.
+
+The approved foundation and preserved search mappings support future Phase 1 implementation planning. Production search templates, adapters, browser acceptance and deployment evidence are absent. Continuity documents summarize readiness at the capability level. Detailed gaps belong in the linked dealer or project records. [Session gap audit](SESSION_HANDOFF.md#documentation-gap-audit)

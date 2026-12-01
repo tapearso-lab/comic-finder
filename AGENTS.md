@@ -1,10 +1,31 @@
 # Instructions for coding agents
 
-- Read the relevant project documentation before making changes. Start with the README, requirements, architecture and decision log.
-- Follow the approved architecture. Keep implementations simple and modular. Obtain approval before adding dependencies or changing architectural direction. Implement only the approved phase and scope.
+- At the beginning of each working session, read [project status](docs/PROJECT_STATUS.md) and [session handoff](docs/SESSION_HANDOFF.md). Then read the README, requirements, architecture, decision log and task-specific documentation before making changes.
+- Update project status whenever meaningful status changes. Update the session handoff at the conclusion of each working session. Record incomplete work and unresolved decisions explicitly.
+- Preserve detailed requirements, design decisions and evidence in their authoritative documents. Keep durable project knowledge in the repository and never rely exclusively on conversation history.
+- Record manual browser validation evidence before moving to another dealer. Mark tasks complete only when supporting evidence is recorded.
+- Follow the approved architecture. Keep implementations simple and modular. Follow the [dependency policy](docs/ARCHITECTURE.md#approved-dependency-policy). Obtain approval before adding runtime dependencies, adopting paid services or changing architectural direction. Implement only the approved phase and scope.
 - Design mobile-first and maintain accessibility, including keyboard navigation and visible focus. Keep dealer-specific logic separate from application logic.
 - Treat all client-side code and configuration as public. Never expose API keys, passwords or other credentials. Never store personal want lists, collection information or private settings exports in the public repository.
 - Respect dealer terms of service and access restrictions. Never bypass website security or anti-bot protections. Treat failed searches as unknown inventory coverage. Distinguish verified facts from assumptions.
 - Update relevant documentation when approved functionality changes. Perform appropriate tests after changes.
 - Obtain explicit user authorization before committing, pushing, publishing or deploying.
 - Report changed files, tests performed, limitations and recommended next steps after every implementation task.
+
+## Documentation ownership
+
+| Source | Owns |
+| --- | --- |
+| [Dealer directory](data/dealers.json) | Machine-readable dealer capabilities and configuration. |
+| [Individual dealer reports](docs/research/README.md) | Detailed research and behavioral evidence. |
+| [Dealer capability matrix](docs/research/DEALER_CAPABILITY_MATRIX.md) | Cross-dealer comparison, eventually generated from metadata. |
+| JavaScript adapters | Dealer-specific search algorithms when implemented. |
+| [Requirements](docs/REQUIREMENTS.md) | Approved functional requirements. |
+| [Architecture](docs/ARCHITECTURE.md) | Technical architecture. |
+| [Decisions](docs/DECISIONS.md) | Decision history. |
+| [Testing](docs/TESTING.md) | Testing and acceptance criteria. |
+| [Project status](docs/PROJECT_STATUS.md) | Current project state. |
+| [Session handoff](docs/SESSION_HANDOFF.md) | Session continuity. |
+| AGENTS.md | Development governance. |
+
+Link to authoritative sources and avoid maintaining duplicate authoritative records. Keep the capability matrix consistent with the dealer directory and detailed evidence until automated generation is implemented.

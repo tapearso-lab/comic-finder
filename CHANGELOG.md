@@ -7,3 +7,16 @@
 - Seeded a configurable directory of 17 dealer and marketplace candidates pending verification.
 - Finalized Phase 1 search, offline and settings import requirements, documented the proposed dealer adapter contract, expanded acceptance coverage and refined private-file exclusions.
 - Expanded Phase 1 grading requirements, dealer adapter capabilities and acceptance coverage for raw, certified and title-free grade searches.
+- Recorded completed ComicConnect grading tests, provisional inclusive-grade translations and the need for a dealer-specific warning.
+- Reconciled QualityComix browser outcomes and deferred checks, and identified Reece’s Rare Comics as the next dealer for behavioral validation.
+- Approved a single Include foreign editions checkbox for broad discovery with dealer-specific capability disclosure.
+- Recorded Reece’s Rare Comics browser evidence for direct replay, title and issue, and CGC/CBCS grade filtering, including the grader checkbox display discrepancy.
+- Established permanent project status and session handoff documents and their maintenance rules.
+- Reconciled Reece’s exact issue, price and raw/mixed inventory evidence and recorded its adapter guidance and raw-only warning.
+- Completed Reece’s priority behavioral validation with fresh private-session replay and positive inventory matching for Action Comics #520. Recorded the documentation audit and proposed dealer metadata conventions for review.
+- Recorded the November 30 search, price, foreign-edition, dependency and hybrid dealer metadata approvals.
+- Completed the approved dealer metadata architecture, documentation ownership and future acceptance criteria for the versioned schema proposal.
+- Proposed a versioned dealer metadata schema with three evidence-scoped examples and a migration plan for product owner review.
+- Recorded November 30 approval of dealer metadata schema version 1 and refinements R01–R08. Migration awaits explicit instruction.
+- Migrated all 17 dealer records to approved metadata schema version 1, preserving seed identity and scoped research evidence. All search methods remain candidates.
+- Completed the independent foundation review and corrected ComicConnect evidence scope and category classification, QualityComix toggle evidence and acceptance checks, and continuity wording.

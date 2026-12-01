@@ -2,7 +2,11 @@
 
 ## Phase 1 — Search portal
 
-Launch native dealer searches and combined external keyword searches for individual dealers or selected groups. Offer title and issue searches and title-free searches with meaningful criteria, saved searches, editable dealers and local settings import and export. Provide iPhone installation, responsive layouts and light and dark modes. Distinguish native dealer searches from external keyword searches and identify unsupported criteria.
+Launch native dealer searches and combined external keyword searches for individual dealers or selected groups. Offer title and issue searches and title-free searches with meaningful criteria, saved searches, editable dealers and local settings import and export. Provide iPhone installation, responsive layouts and light and dark modes. Distinguish native dealer searches from external keyword searches and identify unsupported criteria. The [approved Phase 1 requirements](REQUIREMENTS.md#approved-phase-1-requirements) govern URL copying, OR grader selection, foreign editions and USD price filtering. International currency support and conversion are deferred.
+
+### Dealer metadata milestones
+
+Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. Obtain approval to commit and push before resuming dealer behavioral research. The next dealer remains undecided. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
 
 ## Phase 2 — Consolidated search results
 
