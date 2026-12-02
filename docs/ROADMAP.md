@@ -6,7 +6,7 @@ Launch native dealer searches and combined external keyword searches for individ
 
 ### Dealer metadata milestones
 
-Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. Obtain approval to commit and push before resuming dealer behavioral research. The next dealer remains undecided. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
+Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. Dale Roberts priority validation is complete and its closeout is awaiting commit authorization. Superworld Comics is the next priority dealer. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
 
 ## Phase 2 — Consolidated search results
 

@@ -54,9 +54,9 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 | [Gray Skull Hobbies](research/dealers/gray-skull-hobbies.md) | Keyword GET and in-house catalog link found. | Matching and presale/stock navigation unverified. |
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
 | [Worldwide Comics](research/dealers/worldwide-comics.md) | GET forms confirmed on a separate candidate domain. | Domain correction awaits approval. Explicit grade sets, CGC/NOT_CGC and other filters need validation. |
-| [Superworld Comics](research/dealers/superworld-comics.md) | Custom GET and issue list/range fields confirmed in HTML. | Validate issue matching, grader and bounds, including title-free searches. |
+| [Superworld Comics](research/dealers/superworld-comics.md) | Custom GET and issue list/range fields confirmed in HTML. | Next priority dealer. Validate its dedicated issue controls and different grading mappings, including title-free searches. |
 | [High Grade Comics](research/dealers/high-grade-comics.md) | Native quick search and Google site search found. | Verify keyword matching, site restriction and facets. |
-| [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | Basic and advanced GET forms captured. | Verify issue keyword parsing and the holder-selection mapping labeled Label. |
+| [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | December 1 priority browser validation complete. Matching basic and advanced searches, title-free and holder searches, inclusive observed grade behavior and scoped price boundaries recorded. | Issue searches use keywords. Combined holder covers CGC/CBCS. Expand series to inspect results. Fresh private replay and omitted blank keys confirmed for DRC-16. Fixed USD is owner-designated. Foreign-edition behavior remains open. |
 | [Harley Yee Rare Comics](research/dealers/harley-yee-rare-comics.md) | Product keyword GET confirmed in HTML. | Verify direct keyword navigation and result facets. |
 
 ## Completed milestones
@@ -69,11 +69,13 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 - Recorded November 30 product owner approval of the [dealer metadata schema specification](research/DEALER_METADATA_SCHEMA.md), including R01–R08.
 - Migrated all 17 dealer records to version 1 on December 1, preserving identity, inclusion and evidence.
 
+- Foundation milestone committed and pushed by the owner at `08067e1`. Prompt #021 prepared Dale Roberts tests and #022 recorded the completed priority run. Prompt #022B recorded the exact DRC-16 replay, owner-designated fixed USD and selection of Superworld Comics as the next priority.
+
 ## Outstanding tasks and next milestone
 
-**Next milestone: authorized foundation commit.** Prompt #019 independently reviewed the #018 migration and identified three evidence and classification findings and two documentation findings. Prompt #020 corrected all five and repeated the static foundation checks. The milestone is ready for commit authorization. Dealer selection is still pending. Reece’s priority validation is complete, with grader-specific fresh replay and deferred capabilities still open.
+**Next milestone: owner review of the Dale Roberts closeout.** The closeout awaits commit authorization. Superworld Comics is the next priority because its captured GET route offers dedicated issue-list and range controls and different grader and grade-bound mappings.
 
-After dealer selection, continue the approved Phase 1 validation queue. Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
+After closeout review, continue the approved Phase 1 validation queue with Superworld Comics. Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
 ## Deferred capabilities
 

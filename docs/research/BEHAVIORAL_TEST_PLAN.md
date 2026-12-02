@@ -1,6 +1,6 @@
 # Dealer behavioral validation plan
 
-**Status.** The standard URLs are offline test candidates based on saved dealer reports and exact TSV mappings. Recorded QualityComix, ComicConnect and Reece’s Rare Comics browser outcomes appear in their dealer sections.
+**Status.** The standard URLs are offline test candidates based on saved dealer reports and exact TSV mappings. Recorded QualityComix, ComicConnect, Reece’s Rare Comics and Dale Roberts Comics browser outcomes appear in their dealer sections.
 
 ## Standard tests and coverage
 
@@ -159,7 +159,7 @@ Title Contains is a substring criterion. Verify actual series in the results. Co
 
 [Research report](dealers/dale-roberts-comics.md) · [Extracted options](dealers/dale-roberts-comics-options.tsv)
 
-Fresh session for T02 direct replay. Use a warmed session for later rows unless the general replay procedure calls for a fresh comparison.
+Historical T01–T06 candidates are retained below. Prompt #021 started with an advanced title-only fresh-session probe. See the separate outcomes for the completed DRC run.
 
 | Search | Expected visible criteria, result checks and representation | Empty-result control |
 | --- | --- | --- |
@@ -171,6 +171,18 @@ Fresh session for T02 direct replay. Use a warmed session for later rows unless 
 | [T06](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=raw&condition=4.0&condition_max=&pedigree=&price=&price_max=100&genre=) | Exact inputs. Title Batman, Label Unslabbed Only, minimum 4.0 and maximum price $100. Grade maximum blank. Expect raw books at grade 4.0 or better and $100 or less. | Batman, then same title with fewer criteria |
 
 For issue cases use the evidenced Simple Search field with a literal # before the issue as a candidate keyword query. The syntax and interaction with advanced fields are unverified. If this branch returns unexpected results, submit the same filters manually and compare with title-only input.
+
+#### Dale Roberts December 1 outcomes
+
+Priority behavioral validation is complete for the owner-reported DRC-01–DRC-16 run. Native searches returned matching inventory, including Batman #130 via keywords. Title-free, holder and inclusive grade behavior were observed. Expand series rows when inspecting advanced results. The [dealer report](dealers/dale-roberts-comics.md#december-1-browser-outcomes) owns the detailed findings and remaining checks.
+
+| Final run ID | Outcome |
+| --- | --- |
+| DRC-14 | Maximum $99.99 revisit confirmed inclusivity for the three displayed raw Batman 4.0–5.0 matches. Supersedes the provisional result. |
+| DRC-15 | Minimum $129.99 included the floor among six displayed matches. |
+| DRC-16 | $129.99–$149.99 included both boundaries among four displayed matches. The [fresh private-session replay](dealers/dale-roberts-comics.md#fresh-private-session-drc-16-replay) retained all filters and reproduced all four matches with unused blank keys omitted for this URL. |
+
+The final IDs above take precedence over the draft #021 URL labels. The closeout supplies summarized findings for the earlier cases without a per-ID attribution or final URLs. See the [final price evidence](dealers/dale-roberts-comics.md#final-price-tests).
 
 ## Targeted controls and follow-ups
 
@@ -196,7 +208,7 @@ The Batman title-only probes retain dealer form defaults. Run one only when the 
 
 ## Smallest practical starting set
 
-The QualityComix and Reece’s Rare Comics starting probes are retained for reference with their outcomes recorded above.
+The QualityComix, Reece’s Rare Comics and Dale Roberts Comics starting probes are retained for reference with their outcomes recorded above.
 
 Start with these probes, with the first link per dealer opened fresh. Add controls only for ambiguous results. This set screens the core parameter paths. Use the full matrix to close remaining criteria before marking capabilities verified.
 
@@ -206,4 +218,4 @@ Start with these probes, with the first link per dealer opened fresh. Add contro
 | ComicConnect | [T02](https://www.comicconnect.com/browse/?filtertype=Comics&title=Incredible+Hulk&issue=340&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.80&max_grade=9.80&listing_type=&grader=2&button=&advanced_search_on=1), [T04](https://www.comicconnect.com/browse/?filtertype=Comics&title=Amazing+Spider-Man&issue=129&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=6.00&max_grade=8.00&listing_type=&grader=1&button=&advanced_search_on=1) | Issue with CGC and equal bounds, then raw and unequal bounds. |
 | Reece’s Rare Comics | [T02](https://reececomics.com/search?title=Incredible+Hulk&issue_number=340&publisher=&signature_series=0&page_quality=&condition_min=9.8&condition_max=9.8&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC), [T06](https://reececomics.com/search?title=Batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=&price_min=&price_max=100&since=&pedigree=) | Unrestricted-grader Action Comics #520 fresh replay passed. T02 loaded with a grader display discrepancy and inconclusive inventory matching. The planned T06 query remains open. Batman range controls are recorded above. |
 | Superworld Comics | [T04](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Amazing+Spider-Man&issue_numbers=129&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=6&max_grade_index=8&submit=Search), [T05](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=2&min_grade_index=9.9&max_grade_index=9.9&submit=Search) | Raw with issue and both bounds, then title-free certified exact grade. |
-| Dale Roberts Comics | [T02](https://www.dalerobertscomics.com/advanced-search?q=Incredible+Hulk+%23340&title=&publisher=&age=&label=cgc&condition=9.8&condition_max=9.8&pedigree=&price=&price_max=&genre=), [T06](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=raw&condition=4.0&condition_max=&pedigree=&price=&price_max=100&genre=) | Issue-keyword and CGC interaction, then native raw, minimum and price controls. |
+| Dale Roberts Comics | [T02](https://www.dalerobertscomics.com/advanced-search?q=Incredible+Hulk+%23340&title=&publisher=&age=&label=cgc&condition=9.8&condition_max=9.8&pedigree=&price=&price_max=&genre=), [T06](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=raw&condition=4.0&condition_max=&pedigree=&price=&price_max=100&genre=) | Historical issue-keyword and raw-price candidates. The completed DRC run is recorded above. |
