@@ -1,6 +1,6 @@
 # Dealer behavioral validation plan
 
-**Status.** The standard URLs are offline test candidates based on saved dealer reports and exact TSV mappings. Recorded QualityComix, ComicConnect, Reece’s Rare Comics and Dale Roberts Comics browser outcomes appear in their dealer sections.
+**Status.** The standard URLs are offline test candidates based on saved dealer reports and exact TSV mappings. Recorded QualityComix, ComicConnect, Reece’s Rare Comics, Dale Roberts Comics and Superworld Comics browser outcomes appear in their dealer sections.
 
 ## Standard tests and coverage
 
@@ -155,6 +155,30 @@ Fresh session for T04 direct replay. Use a warmed session for later rows unless 
 
 Title Contains is a substring criterion. Verify actual series in the results. Compare the form submit with direct replay if client validation affects behavior. A directly pasted GET does not exercise the form’s inline validator.
 
+#### Superworld December 1 test reconciliation
+
+The #023 proposal defined SWC-01–14. The #024 closeout supplied criteria and outcomes, plus explicit IDs for SWC-23 and SWC-24. The repository has no intervening run sheet for SWC-15–22. The table matches proposed probes by criteria and flags changes. Full observed results are in the [dealer report](dealers/superworld-comics.md#december-1-browser-outcomes).
+
+| Proposed or confirmed ID | Definition and reconciliation |
+| --- | --- |
+| SWC-01 | Unrestricted Batman baseline returned 152. Fresh replay and title mode were not independently specified for this baseline. |
+| SWC-02 | Batman single issue. The actual probe used #67 rather than proposed #130 and returned one matching listing. |
+| SWC-03 | Batman issue list. Three matches were #67, #72 and #78. The submitted literal was not supplied. |
+| SWC-04 | Batman issue range. Six matches were reported. Bounds and URL were not supplied. This is distinct from the nine-result SWC-24 replay. |
+| SWC-05 | Blank text-key omission. No outcome supplied. |
+| SWC-06 | Submit-key omission. No outcome supplied. |
+| SWC-07 | Raw Batman. All 150 results were confirmed raw. |
+| SWC-08 | Title-free CGC without grade bounds. 124 results. |
+| SWC-09 | CBCS. Six listings, all CBCS. The actual title setting and URL were not supplied. |
+| SWC-10 | Proposed CGC maximum 9.8. The supplied maximum-only evidence uses 4.0: all 28 qualified, including all seven exact 4.0 matches. |
+| SWC-11 | Proposed CGC 9.6–9.8 range. The 29-result range lacks its actual bounds and ID, so it cannot be attributed to this definition. The separately identified CGC 9.9–10.0 test returned one 9.9 listing. |
+| SWC-12 | Proposed CGC exact 9.8 matches the reported four listings by criteria. The closeout also reports seven exact 4.0 matches and one exact 9.9 match without explicit IDs. |
+| SWC-13 | Proposed CGC minimum 9.8. The supplied minimum-only evidence uses 4.0 and records 99 results. |
+| SWC-14 | Omit unset maximum. No outcome supplied. |
+| SWC-15–22 | Definitions and individual attribution were not supplied. Preserve the extra reported grade, raw and grader probes by criteria in the dealer report. |
+| SWC-23 | Confirmed PSA exact 9.6. Returned the same expected Spawn #1 observed in the PSA selector probe. |
+| SWC-24 | Confirmed [fresh private GET replay](dealers/superworld-comics.md#swc-24-fresh-private-session-replay). All nine listings matched the Batman prefix, issue range 66–120, raw holder and grades 4.0–5.0. The exact URL retained default and blank keys. |
+
 ### Dale Roberts Comics
 
 [Research report](dealers/dale-roberts-comics.md) · [Extracted options](dealers/dale-roberts-comics-options.tsv)
@@ -217,5 +241,5 @@ Start with these probes, with the first link per dealer opened fresh. Add contro
 | QualityComix | [T02](https://www.qualitycomix.com/comics/search?title=Incredible+Hulk&min_issue=340&max_issue=340&grading_company=CGC&min_comic_grade_id=4&max_comic_grade_id=4&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0), [T05](https://www.qualitycomix.com/comics/search?title=&min_issue=&max_issue=&grading_company=CGC&min_comic_grade_id=3&max_comic_grade_id=3&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1&pending=0), [T06](https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&restored=1&pending=0) | Replay and filter recognition passed for T02. T05 verified observed exact matches and T06 was sample-validated. The T06 restoration comparison remains open. |
 | ComicConnect | [T02](https://www.comicconnect.com/browse/?filtertype=Comics&title=Incredible+Hulk&issue=340&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.80&max_grade=9.80&listing_type=&grader=2&button=&advanced_search_on=1), [T04](https://www.comicconnect.com/browse/?filtertype=Comics&title=Amazing+Spider-Man&issue=129&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=6.00&max_grade=8.00&listing_type=&grader=1&button=&advanced_search_on=1) | Issue with CGC and equal bounds, then raw and unequal bounds. |
 | Reece’s Rare Comics | [T02](https://reececomics.com/search?title=Incredible+Hulk&issue_number=340&publisher=&signature_series=0&page_quality=&condition_min=9.8&condition_max=9.8&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC), [T06](https://reececomics.com/search?title=Batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=&price_min=&price_max=100&since=&pedigree=) | Unrestricted-grader Action Comics #520 fresh replay passed. T02 loaded with a grader display discrepancy and inconclusive inventory matching. The planned T06 query remains open. Batman range controls are recorded above. |
-| Superworld Comics | [T04](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Amazing+Spider-Man&issue_numbers=129&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=6&max_grade_index=8&submit=Search), [T05](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=2&min_grade_index=9.9&max_grade_index=9.9&submit=Search) | Raw with issue and both bounds, then title-free certified exact grade. |
+| Superworld Comics | [T04](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=Amazing+Spider-Man&issue_numbers=129&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=6&max_grade_index=8&submit=Search), [T05](https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=2&min_grade_index=9.9&max_grade_index=9.9&submit=Search) | Historical candidates. See the [completed December 1 run](#superworld-december-1-test-reconciliation). |
 | Dale Roberts Comics | [T02](https://www.dalerobertscomics.com/advanced-search?q=Incredible+Hulk+%23340&title=&publisher=&age=&label=cgc&condition=9.8&condition_max=9.8&pedigree=&price=&price_max=&genre=), [T06](https://www.dalerobertscomics.com/advanced-search?q=&title=Batman&publisher=&age=&label=raw&condition=4.0&condition_max=&pedigree=&price=&price_max=100&genre=) | Historical issue-keyword and raw-price candidates. The completed DRC run is recorded above. |

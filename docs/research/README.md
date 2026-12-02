@@ -42,7 +42,9 @@ Dale Roberts Comics priority validation is complete. Native matching, title-free
 
 ## Manual validation still required
 
-Superworld Comics is the next priority. Its dedicated issue-list and range control and distinct grading mappings are the focus of the next validation pass.
+Superworld Comics priority validation is complete. The owner recorded native issue probes, scoped grade boundaries and exact SWC-24 private replay. Omission, price and foreign-edition behavior remain open. [Superworld outcomes](dealers/superworld-comics.md#december-1-browser-outcomes)
+
+MyComicShop is recommended as the next priority, subject to owner selection. Its published issue syntax and grade-dependent stock behavior are useful next checks, provided ordinary permitted browsing reaches the search form.
 
 - Run narrow title-and-issue and grade-only searches, then repeat in a fresh session and, where appropriate, with JavaScript disabled. Verify whether visible controls survive submission and whether the destination applies them.
 - Check exact grades, either bound alone, equal bounds, inclusive endpoints, raw/certified and grader combinations, and special condition values. Confirm label semantics independently for each company. Check price, publisher and pedigree controls where observed.

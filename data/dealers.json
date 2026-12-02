@@ -2519,8 +2519,8 @@
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-01"
         },
         "implementation": {
           "status": "notStarted"
@@ -2542,36 +2542,95 @@
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "custom-form"
-              ]
+                "custom-form",
+                "issue-probes",
+                "swc-24-replay"
+              ],
+              "note": "Single issue, list and range behavior were observed. SWC-24 used 66-120. Exact list serialization remains unrecorded."
             },
             "gradingCompany": {
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "custom-form"
+                "custom-form",
+                "cgc-grade-probes",
+                "other-graders",
+                "psa-exact-96"
               ]
             },
             "gradeMinimum": {
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "custom-form"
+                "custom-form",
+                "cgc-grade-probes",
+                "swc-24-replay"
               ]
             },
             "gradeMaximum": {
               "support": "native",
-              "validation": "observed",
+              "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "custom-form"
-              ]
+                "custom-form",
+                "cgc-maximum-40",
+                "swc-24-replay"
+              ],
+              "note": "Inclusive behavior confirmed for the historical CGC maximum-only 4.0 case. Exact replay is recorded separately for the bounded SWC-24 raw query."
             },
             "title": {
               "support": "approximate",
               "validation": "observed",
               "evidenceIds": [
-                "custom-form"
-              ]
+                "custom-form",
+                "batman-baseline",
+                "swc-24-replay"
+              ],
+              "note": "The candidate binds Title Contains. SWC-24 used Title Starts With; it does not validate substring matching."
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "cgc-grade-probes"
+              ],
+              "note": "Observed for CGC; broader cases remain unverified."
+            },
+            "rawOnly": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "raw-batman",
+                "swc-24-replay"
+              ],
+              "note": "Observed in the historical Batman controls and exact SWC-24 replay."
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "cgc-grade-probes",
+                "raw-batman",
+                "psa-exact-96"
+              ],
+              "note": "Equal bounds matched the reported historical observations. Full URLs remain unrecorded."
+            },
+            "gradeRange": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "raw-batman",
+                "cgc-grade-probes",
+                "swc-24-replay"
+              ],
+              "note": "Scoped positive range observations; positive 10.0 matching and the bounds of the 29-result probe remain unverified."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "swc-24-replay"
+              ],
+              "note": "Exact URL only, including title prefix, issue range and captured defaults."
             }
           },
           "acceptance": {
@@ -2642,7 +2701,8 @@
               "CGC": "2",
               "CBCS": "4",
               "PGX": "5",
-              "PSA": "6"
+              "PSA": "6",
+              "CGG": "3"
             },
             "grade-min": {
               "10.0": "10",
@@ -2710,7 +2770,46 @@
               "1.0": "1",
               "0.5": "0.5"
             }
-          }
+          },
+          "limitations": [
+            {
+              "code": "no-combined-grader",
+              "criteria": [
+                "anyCertified",
+                "gradingCompaniesOr"
+              ],
+              "trigger": "unenforced",
+              "warning": "Superworld offers one grading-company selector. This search cannot apply an any-certified or multiple-company constraint.",
+              "evidenceIds": [
+                "custom-form"
+              ]
+            },
+            {
+              "code": "no-price-control",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "unenforced",
+              "warning": "The captured Superworld search has no price controls. Check prices in the results.",
+              "evidenceIds": [
+                "custom-form"
+              ]
+            },
+            {
+              "code": "foreign-edition-unverified",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "Superworld’s foreign-edition coverage is unverified. Foreign editions may still appear.",
+              "evidenceIds": [
+                "custom-form"
+              ]
+            }
+          ]
         },
         {
           "id": "site-search",
@@ -2770,9 +2869,154 @@
             "conditions": "Public HTML discovery. The mappings reflect submitted form values."
           },
           "finding": "Client-side validation was observed. Title Contains is a substring criterion; verify issue lists and grader and grade bounds in browser results."
+        },
+        "batman-baseline": {
+          "kind": "browser",
+          "coverage": "counts",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#december-1-browser-outcomes",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Owner-reported baseline. The exact URL and title mode are not recorded for this case.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": []
+            }
+          },
+          "finding": "Unrestricted-grader Batman returned 152 results."
+        },
+        "issue-probes": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#december-1-browser-outcomes",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Grouped historical issue probes. Submitted list literal, range endpoints and final URLs were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman"
+            }
+          },
+          "finding": "Batman #67 returned one match. The issue list returned #67, #72 and #78. The separate issue-range case returned six matches."
+        },
+        "raw-batman": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#december-1-browser-outcomes",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Grouped historical raw cases. Final URLs and ancillary settings were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "condition": "raw"
+            }
+          },
+          "finding": "All 150 returned Batman listings were confirmed raw. The raw 4.0–5.0 case returned 17 matching results. Exact raw 4.5 returned issues 72, 119 and 120."
+        },
+        "cgc-grade-probes": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#december-1-browser-outcomes",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Grouped owner-reported CGC cases. The unmatched 29-result range summary lacks recorded bounds and an actual test ID. Final URLs were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "Title-free CGC returned 124. Exact 4.0 returned seven. Minimum 4.0 returned 99. Exact 9.8 returned four. Exact 9.9 and 9.9–10.0 each returned the same Wonder Woman (2016) #750 at 750. Positive 10.0 matching remains unverified."
+        },
+        "cgc-maximum-40": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#december-1-browser-outcomes",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Owner-reported maximum-only 4.0 comparison. Full URL and ancillary settings were not supplied. Confirmation is limited to the historical query and inspected inventory.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "",
+              "gradeMax": "4.0"
+            }
+          },
+          "finding": "All 28 results were CGC 4.0 or below, including all seven exact 4.0 listings. The maximum was inclusive in this case."
+        },
+        "other-graders": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#grader-selections",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Grouped historical grader probes using the captured single selector. Full queries were not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "CBCS returned six CBCS listings. CGG and PGX returned zero, leaving positive matching unverified. PSA returned Spawn #1, PSA 9.6, scarce logo error edition, at 2500."
+        },
+        "psa-exact-96": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#grader-selections",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Owner-reported SWC-23. Full URL and ancillary criteria were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "PSA"
+              ],
+              "gradeMin": "9.6",
+              "gradeMax": "9.6"
+            }
+          },
+          "finding": "PSA exact 9.6 returned the same single expected Spawn #1 listing.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation",
+              "id": "SWC-23"
+            }
+          ]
+        },
+        "swc-24-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-01",
+          "source": "docs/research/dealers/superworld-comics.md#swc-24-fresh-private-session-replay",
+          "scope": {
+            "methodId": "custom",
+            "conditions": "Exact title-prefix replay URL in the report. Title Contains was blank, publisher, genre and age were 0, and submit=Search was present. Omission was not tested by this case.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "5.0",
+              "issue": "66-120"
+            }
+          },
+          "finding": "Fresh private-session GET replay returned nine listings. All were Batman, within issues 66–120 and grades 4.0–5.0, and raw.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation",
+              "id": "SWC-24"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. Client-side validation was observed. Title Contains is a substring criterion; verify issue lists and grader and grade bounds in browser results."
+      "notes": "Priority browser validation recorded December 1, 2026. SWC-24 fresh private GET replay passed for the exact Batman prefix, issue range and raw grade range URL. Currency and omission behavior remain unknown. See docs/research/dealers/superworld-comics.md."
     },
     {
       "id": "high-grade-comics",
