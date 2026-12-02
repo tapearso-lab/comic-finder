@@ -54,7 +54,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 | [Gray Skull Hobbies](research/dealers/gray-skull-hobbies.md) | Keyword GET and in-house catalog link found. | Matching and presale/stock navigation unverified. |
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
 | [Worldwide Comics](research/dealers/worldwide-comics.md) | GET forms confirmed on a separate candidate domain. | Domain correction awaits approval. Explicit grade sets, CGC/NOT_CGC and other filters need validation. |
-| [Superworld Comics](research/dealers/superworld-comics.md) | Custom GET and issue list/range fields confirmed in HTML. | Next priority dealer. Validate its dedicated issue controls and different grading mappings, including title-free searches. |
+| [Superworld Comics](research/dealers/superworld-comics.md) | Priority browser validation complete. Native issue probes, raw and certified cases, grade boundaries and exact SWC-24 fresh private replay recorded. | Keep prefix and substring distinct. Omission, list syntax, broader grader/grade behavior, price and foreign editions remain open. Currency is unknown. |
 | [High Grade Comics](research/dealers/high-grade-comics.md) | Native quick search and Google site search found. | Verify keyword matching, site restriction and facets. |
 | [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | December 1 priority browser validation complete. Matching basic and advanced searches, title-free and holder searches, inclusive observed grade behavior and scoped price boundaries recorded. | Issue searches use keywords. Combined holder covers CGC/CBCS. Expand series to inspect results. Fresh private replay and omitted blank keys confirmed for DRC-16. Fixed USD is owner-designated. Foreign-edition behavior remains open. |
 | [Harley Yee Rare Comics](research/dealers/harley-yee-rare-comics.md) | Product keyword GET confirmed in HTML. | Verify direct keyword navigation and result facets. |
@@ -73,9 +73,9 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of the Dale Roberts closeout.** The closeout awaits commit authorization. Superworld Comics is the next priority because its captured GET route offers dedicated issue-list and range controls and different grader and grade-bound mappings.
+**Next milestone: owner review of the Superworld closeout.** The Dale Roberts milestone is committed at `32d250c`. Prompt #023 prepared the Superworld probes and #024 recorded the December 1 owner-performed results. MyComicShop is recommended for the next priority because its documented issue syntax and grade-dependent stock behavior add distinct coverage, subject to owner selection and ordinary permitted browser access.
 
-After closeout review, continue the approved Phase 1 validation queue with Superworld Comics. Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
+Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
 ## Deferred capabilities
 

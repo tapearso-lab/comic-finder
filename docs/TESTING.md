@@ -29,6 +29,8 @@ ComicConnect grading investigation T08A–T08H was completed on November 29, 202
 
 Dale Roberts Comics priority behavioral validation is complete for the owner-reported December 1 run. DRC-14’s final revisit and DRC-15–16 establish the inclusive price boundaries in the displayed raw Batman 4.0–5.0 results. Keep the issue path classified as a keyword approximation and the combined holder scoped to CGC/CBCS. The owner designated fixed USD and confirmed that the exact DRC-16 URL replayed in a fresh private session with blank keys omitted. Before method acceptance, verify disclosure for unsupported combinations and foreign-edition requests. Scope the omission evidence to DRC-16. [Dale Roberts browser outcomes](research/dealers/dale-roberts-comics.md#december-1-browser-outcomes)
 
+Superworld priority browser validation is complete. Scope private replay to the exact SWC-24 prefix and issue-range URL, retain the captured defaults, and distinguish Title Contains from Title Starts With. Check native issue behavior without extending approved Phase 1 scope to lists or ranges. Exercise the observed inclusive CGC maximum and ensure the single grader selector leaves general certified-only and native company OR requests unenforced. Disclose unavailable price and foreign-edition filtering. [Superworld test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation)
+
 ## Grading acceptance after implementation
 
 | Case | Expected behavior |
