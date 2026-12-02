@@ -20,3 +20,4 @@
 - Recorded November 30 approval of dealer metadata schema version 1 and refinements R01–R08. Migration awaits explicit instruction.
 - Migrated all 17 dealer records to approved metadata schema version 1, preserving seed identity and scoped research evidence. All search methods remain candidates.
 - Completed the independent foundation review and corrected ComicConnect evidence scope and category classification, QualityComix toggle evidence and acceptance checks, and continuity wording.
+- Closed Dale Roberts Comics priority browser research with scoped native matching, holder, grade and price evidence. Recorded the final DRC-14 revisit, grouped series behavior, owner-designated fixed USD and exact DRC-16 fresh replay with unused blank keys omitted. Selected Superworld Comics as the next priority dealer.

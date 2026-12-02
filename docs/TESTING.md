@@ -27,6 +27,8 @@
 
 ComicConnect grading investigation T08A–T08H was completed on November 29, 2026 (US Central). Reliable exact-grade and inclusive-range support remains unverified. QualityComix has recorded browser outcomes for T02, T05, T06, T07 and T09. Reece’s Rare Comics has completed priority browser evidence documentation for direct replay, title/issue, grading, price and raw/mixed inventory. Priority behavioral validation is complete. On November 30, fresh private-session replay and inventory matching passed for the unrestricted-grader Action Comics #520 query. Grader-specific fresh replay and other deferred capabilities remain open. See the [Reece’s browser outcomes](research/BEHAVIORAL_TEST_PLAN.md#reeces-rare-comics-browser-outcomes). [Dealer behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md#comicconnect-grading-investigation-t08at08h)
 
+Dale Roberts Comics priority behavioral validation is complete for the owner-reported December 1 run. DRC-14’s final revisit and DRC-15–16 establish the inclusive price boundaries in the displayed raw Batman 4.0–5.0 results. Keep the issue path classified as a keyword approximation and the combined holder scoped to CGC/CBCS. The owner designated fixed USD and confirmed that the exact DRC-16 URL replayed in a fresh private session with blank keys omitted. Before method acceptance, verify disclosure for unsupported combinations and foreign-edition requests. Scope the omission evidence to DRC-16. [Dale Roberts browser outcomes](research/dealers/dale-roberts-comics.md#december-1-browser-outcomes)
+
 ## Grading acceptance after implementation
 
 | Case | Expected behavior |
