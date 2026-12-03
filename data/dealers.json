@@ -87,7 +87,8 @@
       "homepageUrl": "https://www.mycomicshop.com",
       "enabled": true,
       "currency": {
-        "mode": "unknown"
+        "mode": "fixed",
+        "code": "USD"
       },
       "lifecycle": {
         "discovery": {
@@ -95,8 +96,8 @@
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-02"
         },
         "implementation": {
           "status": "notStarted"
@@ -109,6 +110,322 @@
         }
       },
       "methods": [
+        {
+          "id": "advanced",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://www.mycomicshop.com/search",
+          "adapterId": "mycomicshop-advanced",
+          "bindings": [
+            {
+              "input": "gradingSelection",
+              "parameter": "tpg",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "graders"
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "mingr",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "grades"
+            },
+            {
+              "input": "gradeMax",
+              "parameter": "maxgr",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "grades"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "minprc",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "year",
+              "parameter": "minyr",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "year",
+              "parameter": "maxyr",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            }
+          ],
+          "fixedQuery": {
+            "isadvanced": {
+              "value": "1",
+              "purpose": "unknownEffect",
+              "warning": "Observed on the advanced route. Omission behavior remains unverified."
+            }
+          },
+          "valueMaps": {
+            "graders": {
+              "CGC": "CGC",
+              "CBCS": "CBCS",
+              "certified": "all"
+            },
+            "grades": {
+              "8.0": "80",
+              "8.5": "85",
+              "9.6": "96",
+              "9.9": "99",
+              "10.0": "100"
+            }
+          },
+          "capabilities": {
+            "title": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "keyword-broadening",
+                "combined-replay"
+              ],
+              "note": "Combined q can broaden. Exact positive evidence is scoped to the combined MCS-17 query."
+            },
+            "issue": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "keyword-broadening",
+                "combined-replay",
+                "combined-originals"
+              ],
+              "note": "Combined q can broaden. Exact positive evidence is scoped to the combined MCS-17 query."
+            },
+            "keywords": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "keyword-broadening",
+                "combined-replay"
+              ],
+              "note": "Combined q can broaden. Exact positive evidence is scoped to the combined MCS-17 query."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "maximum-replay",
+                "combined-replay"
+              ],
+              "note": "Exact private replay evidence applies to MCS-06 and MCS-17."
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exact-99",
+                "range-99-100",
+                "exact-100"
+              ]
+            },
+            "gradingCompany": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "keyword-broadening",
+                "combined-replay",
+                "exact-100"
+              ]
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "certified-selection"
+              ],
+              "note": "CGC and CBCS observed with tpg=all. Other companies remain unverified."
+            },
+            "gradeMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-boundaries",
+                "combined-replay",
+                "grade-minimum-80"
+              ],
+              "note": "Inclusive minimum confirmed for the exact historical Amazing Spider-Man #129 query with the 8.0 boundary."
+            },
+            "gradeMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-boundaries",
+                "combined-replay",
+                "grade-maximum-80"
+              ],
+              "note": "Inclusive maximum confirmed for the exact historical Amazing Spider-Man #129 query with the 8.0 boundary."
+            },
+            "gradeRange": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "grade-boundaries",
+                "range-99-100",
+                "combined-originals"
+              ]
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-boundaries",
+                "exact-99",
+                "exact-100"
+              ]
+            },
+            "priceMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "minimum-price",
+                "combined-replay",
+                "combined-originals"
+              ],
+              "note": "Advertised price only. Fixed USD is owner-designated."
+            },
+            "year": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "year-filter",
+                "combined-replay"
+              ],
+              "note": "Equal year bounds observed for 1974."
+            },
+            "rawOnly": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            "priceMaximum": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            "gradingCompaniesOr": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            "foreignEditionInclude": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            "foreignEditionExclude": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "form-review"
+              ]
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "limitations": [
+            {
+              "code": "search-broadening",
+              "criteria": [
+                "title",
+                "issue",
+                "keywords"
+              ],
+              "trigger": "requested",
+              "warning": "MyComicShop may broaden your search when an exact match is unavailable. Results may include other issues, reprints or variants.",
+              "evidenceIds": [
+                "keyword-broadening",
+                "combined-replay"
+              ]
+            },
+            {
+              "code": "raw-unenforced",
+              "criteria": [
+                "rawOnly"
+              ],
+              "trigger": "unenforced",
+              "warning": "MyComicShop does not have a verified raw-only filter. Results may include professionally graded comics.",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            {
+              "code": "max-price-unenforced",
+              "criteria": [
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "unenforced",
+              "warning": "MyComicShop does not expose a verified maximum-price filter.",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            {
+              "code": "advertised-price",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Results may include auctions. Advertised prices may exclude buyer’s premiums, shipping, taxes and other charges. The filter applies to advertised price only.",
+              "evidenceIds": [
+                "form-review",
+                "minimum-price"
+              ]
+            },
+            {
+              "code": "grader-coverage",
+              "criteria": [
+                "anyCertified"
+              ],
+              "trigger": "requested",
+              "warning": "Coverage of the third-party graded option has been observed for CGC and CBCS. Broader company coverage is unverified.",
+              "evidenceIds": [
+                "certified-selection"
+              ]
+            },
+            {
+              "code": "grader-or",
+              "criteria": [
+                "gradingCompaniesOr"
+              ],
+              "trigger": "unenforced",
+              "warning": "MyComicShop has no verified way to apply this multi-company selection.",
+              "evidenceIds": [
+                "form-review"
+              ]
+            },
+            {
+              "code": "foreign-editions",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "MyComicShop has no verified foreign-edition filter. Foreign editions may still appear.",
+              "evidenceIds": [
+                "form-review"
+              ]
+            }
+          ]
+        },
         {
           "id": "site-search",
           "kind": "externalKeyword",
@@ -157,9 +474,328 @@
             "conditions": "Initial public discovery and saved documentation review."
           },
           "finding": "Direct discovery encountered an Incapsula challenge. The advanced form returned an Incapsula challenge. Official issue syntax and the stock effect of grade bounds are documented; exact GET bindings remain unavailable."
+        },
+        "form-review": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Previously supplied form screenshots; review is not an inventory test.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Owner screenshot review documented issue syntax, minimum price, year and grade bounds, grader and signature options. Raw-only, maximum-price and foreign-edition controls were not identified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-15"
+            }
+          ]
+        },
+        "keyword-broadening": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Grouped CBCS probes; final URLs and individual IDs were not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "CBCS Amazing Spider-Man #129 relaxed the issue and returned other issues. The #800 query returned matching CBCS variants."
+        },
+        "maximum-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact owner-reported Amazing Spider-Man #129 GET in the dealer report. Grader unrestricted and other fields at tested defaults, including four repeated blank TVGroupID entries. Omission not tested. Private-session replay for MCS-06.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Amazing Spider-Man",
+              "issue": "129",
+              "gradingCompanies": [],
+              "gradeMin": "",
+              "gradeMax": "8.0",
+              "priceMin": "",
+              "year": ""
+            }
+          },
+          "finding": "The exact maximum-grade URL loaded immediately in the owner’s private session without CAPTCHA.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-06"
+            }
+          ]
+        },
+        "grade-boundaries": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Historical grade probes; full settings and the MCS-09 bounds were not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Minimum-only and maximum-only 8.0 cases included the boundary. Exact 8.5 and a grade-range case passed.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-08"
+            },
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-09"
+            }
+          ]
+        },
+        "exact-99": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-reported title-free CGC query. Final URL and ancillary settings were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "Four pages returned; four screenshot examples were genuine CGC 9.9.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-10"
+            }
+          ]
+        },
+        "range-99-100": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-reported title-free CGC query. Final URL and ancillary settings were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "10.0"
+            }
+          },
+          "finding": "Five pages returned and both endpoint grades were seen. Exhaustive exclusion was not established.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-11"
+            }
+          ]
+        },
+        "exact-100": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-reported title-free CGC query. Final URL and ancillary settings were not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "10.0",
+              "gradeMax": "10.0"
+            }
+          },
+          "finding": "The owner confirmed all 25 returned items were CGC 10.0.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-12"
+            }
+          ]
+        },
+        "minimum-price": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact owner-reported Amazing Spider-Man #129 GET in the dealer report. Grader unrestricted and other fields at tested defaults, including four repeated blank TVGroupID entries. Omission not tested.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Amazing Spider-Man",
+              "issue": "129",
+              "gradingCompanies": [],
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "2250",
+              "year": ""
+            }
+          },
+          "finding": "The 2250 advertised boundary listing appeared and the owner confirmed nothing below 2250 was returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-13"
+            }
+          ]
+        },
+        "year-filter": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#original-issue-price-and-replay",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-reported case. Exact final URL for this separate test was not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "year": "1974"
+            }
+          },
+          "finding": "Equal publication-year bounds of 1974 excluded reprints in the reported comparison.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-16"
+            }
+          ]
+        },
+        "combined-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#original-issue-price-and-replay",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact MCS-17 URL in the dealer report. Preserves isadvanced=1, all tested blank keys and four repeated blank TVGroupID keys. Omission was not tested.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Amazing Spider-Man",
+              "issue": "129",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "8.0",
+              "gradeMax": "9.6",
+              "priceMin": "2725",
+              "year": "1974"
+            }
+          },
+          "finding": "Fresh private direct GET replay without CAPTCHA returned all four expected original-issue CGC listings, including the advertised minimum boundary.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-17"
+            }
+          ]
+        },
+        "certified-selection": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#december-2-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-reported holder observation. Full settings, other holder coverage and test ID were not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "tpg=all returned observed third-party graded inventory including CGC and CBCS."
+        },
+        "grade-minimum-80": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact owner-reported Amazing Spider-Man #129 GET in the dealer report. Grader unrestricted and other fields at tested defaults, including four repeated blank TVGroupID entries. Omission not tested. Original minimum-grade test ID unconfirmed.",
+            "inputs": {
+              "title": "Amazing Spider-Man",
+              "issue": "129",
+              "gradingCompanies": [],
+              "gradeMin": "8.0",
+              "gradeMax": "",
+              "priceMin": "",
+              "year": ""
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Five original-issue CGC listings had grades from 8.0 through 9.6, including the 8.0 boundary. Reprints also appeared."
+        },
+        "grade-maximum-80": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact owner-reported Amazing Spider-Man #129 GET in the dealer report. Grader unrestricted and other fields at tested defaults, including four repeated blank TVGroupID entries. Omission not tested.",
+            "inputs": {
+              "title": "Amazing Spider-Man",
+              "issue": "129",
+              "gradingCompanies": [],
+              "gradeMin": "",
+              "gradeMax": "8.0",
+              "priceMin": "",
+              "year": ""
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "The original issue displayed raw 7.5, CGC 8.0 and CGC 6.5, including the 8.0 boundary. Reprints also appeared."
+        },
+        "combined-originals": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-02",
+          "source": "docs/research/dealers/mycomicshop.md#original-issue-price-and-replay",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-reported MCS-14 original issue search. Separate URL and publication year setting were not provided.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Amazing Spider-Man",
+              "issue": "129",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "8.0",
+              "gradeMax": "9.6",
+              "priceMin": "2725"
+            }
+          },
+          "finding": "All four expected original issue CGC listings returned, including the advertised 2725 floor.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+              "id": "MCS-14"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. The advanced form returned an Incapsula challenge. Official issue syntax and the stock effect of grade bounds are documented; exact GET bindings remain unavailable."
+      "notes": "Priority behavior complete December 2, 2026. Original discovery encountered an Incapsula challenge. Owner replay passed for the exact MCS-06 and MCS-17 URLs. Proposed adapter must compose q and preserve tested repeated blank parameters. Advertised search prices are fixed USD by owner designation."
     },
     {
       "id": "comiclink",

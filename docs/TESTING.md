@@ -31,6 +31,8 @@ Dale Roberts Comics priority behavioral validation is complete for the owner-rep
 
 Superworld priority browser validation is complete. Scope private replay to the exact SWC-24 prefix and issue-range URL, retain the captured defaults, and distinguish Title Contains from Title Starts With. Check native issue behavior without extending approved Phase 1 scope to lists or ranges. Exercise the observed inclusive CGC maximum and ensure the single grader selector leaves general certified-only and native company OR requests unenforced. Disclose unavailable price and foreign-edition filtering. [Superworld test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation)
 
+MyComicShop priority validation is complete for the December 2 owner run. Preserve the exact MCS-06 and MCS-17 replay defaults and verify future warnings for issue broadening, reprints, variants and advertised USD prices, including auctions, buyer’s premiums, shipping and taxes. Keep catalog rows and purchasable copies distinct when testing the documented stock effect of grade filters. [Test reconciliation](research/dealers/mycomicshop.md#december-2-owner-browser-results)
+
 ## Grading acceptance after implementation
 
 | Case | Expected behavior |

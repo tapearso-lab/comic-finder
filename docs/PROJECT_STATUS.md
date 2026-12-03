@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 1, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 2, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Project objective and current development phase
 
@@ -42,7 +42,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
 | [eBay](research/dealers/ebay.md) | Direct discovery blocked by 403. Official search documentation reviewed. | Comics-specific facets and browser search unverified. API approval is separate. |
-| [MyComicShop](research/dealers/mycomicshop.md) | Direct advanced form inspection challenged. Official search guidance reviewed. | Verify issue syntax, grading and stock effects through ordinary permitted browsing. |
+| [MyComicShop](research/dealers/mycomicshop.md) | Initial discovery challenged. December 2 owner priority run complete, including exact MCS-06 and MCS-17 replay. | Issue broadening, reprints and advertised-price limitations require disclosure. Advertised prices use owner-designated USD. Omission and catalog-versus-stock behavior remain open. |
 | [ComicLink](research/dealers/comiclink.md) | Direct discovery blocked by 403. Auction and exchange documentation reviewed. | Auction and exchange search parameters and filters unverified. |
 | [ComicConnect](research/dealers/comicconnect.md) | Priority grading validation T08A–T08H complete. Title-free and CGC searches observed. | Equal bounds returned empty. Upper bound below 10.0 appears exclusive. High-grade catalog anomalies and the 10.0 exception require a dealer warning. Category requirements, omission and foreign-edition coverage remain open. Translations remain provisional. |
 | [Heritage Auctions](research/dealers/heritage-auctions.md) | Direct discovery blocked by 403. Public routes documented. | Live, archive, fixed-price and offer navigation needs behavioral verification. |
@@ -73,7 +73,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of the Superworld closeout.** The Dale Roberts milestone is committed at `32d250c`. Prompt #023 prepared the Superworld probes and #024 recorded the December 1 owner-performed results. MyComicShop is recommended for the next priority because its documented issue syntax and grade-dependent stock behavior add distinct coverage, subject to owner selection and ordinary permitted browser access.
+**Next milestone: owner review of the MyComicShop closeout.** Superworld is committed at `f6c824d`. Prompts #026 and #026B recorded the December 2 owner run, exact one-sided grade and minimum-price URLs, and owner-designated fixed USD. High Grade Comics is recommended for its captured native keyword and Google site search forms, subject to owner selection.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 

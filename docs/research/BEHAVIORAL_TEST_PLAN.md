@@ -35,6 +35,67 @@ The links model successful GET form controls using recorded defaults, including 
 
 ## Dealer test URLs
 
+### MyComicShop
+
+**Prompt #025 preparation, December 2, 2026 (US Central).** MyComicShop is the next priority. Earlier direct requests encountered an Incapsula challenge. The archived official guidance describes issue syntax embedded in title text, grade bounds, grading company, minimum price and stock effects. The [dealer report](dealers/mycomicshop.md) owns the discovery evidence. No native results URL or wire mapping has been captured. The [documented Advanced Search form](https://www.mycomicshop.com/advancedsearch) is the only candidate URL in this plan and opens the form. Use normal browser controls to obtain any result URLs.
+
+**Access and evidence.** Stop the affected test if the ordinary public path presents a CAPTCHA, protection challenge, login requirement, rate limit or other access restriction. Record the route and barrier and leave coverage unknown. Leave issue-notes search out of this public run. For each completed submission, record the date, exact visible input and defaults, final public URL if present, reflected criteria, and representative listings. Redact session data and private information. Record a catalog issue row separately from a copy with an active purchase option. Capture issue and series, holder or raw status, individual-copy grade, stock/purchase status, displayed price and sale type where visible. A catalog entry, waitlist action, or auction listing by itself does not establish fixed-price stock. Empty results without known matching inventory are inconclusive.
+
+#### Essential milestone tests
+
+| ID | Criteria and browser procedure | Expected result and evidence of success | Depends on |
+| --- | --- | --- | --- |
+| MCS-01 | Open the [Advanced Search form](https://www.mycomicshop.com/advancedsearch) in a normal public browser session. Read visible syntax help and option labels. Note defaults for grader, grade, publisher, date/new-release, stock, signature, pedigree, price and other visible controls. Capture the public form action and method if normally visible, or after a normal submission record the resulting route and whether the browser exposes a reproducible query. | If accessible, establishes which public controls and issue syntax can actually be examined. Record presence or absence of raw, any-certified, multi-company, maximum price and foreign-edition controls. Record the syntax literally. Leave mappings unknown where they are not visible. A barrier establishes an access-limited outcome only. | None |
+| MCS-02 | Enter a series title with all other visible filters at defaults. Use a series with purchasable copies and catalog-only issues if available. Then replace only the title with a distinctive substring and resubmit. | The baseline identifies the intended series and provides known copies and stock states. The shortened title either retains the series, broadens results, or fails to find it. Capture exact inputs, actual series and editions, known adjacent issues, and at least one catalog-only and one purchasable issue where available. | MCS-01 |
+| MCS-03 | Keep the baseline settings and add one issue number observed in MCS-02 using the exact syntax from the form’s help. Submit and open the issue details. | A known requested issue remains and known neighboring issues drop out. Record the actual field text, series and issue, and whether the result offers any purchasable copies. This establishes single-issue narrowing for that syntax and query. | MCS-01, MCS-02 |
+| MCS-04 | With the MCS-02 title and defaults, apply only a minimum grade chosen from an observed purchasable copy. Leave maximum unset. Compare with the unrestricted baseline. | Test the dealer’s documented stock effect together with the minimum. Confirm a known at-boundary purchasable copy remains and a known below-bound copy is excluded from qualifying purchase results. Check what happens to the previously visible catalog-only issue and whether qualifying issue rows still contain mixed copies. Record both grades and stock states. | MCS-01, MCS-02 |
+| MCS-05 | Reset grade fields to the MCS-02 baseline. Apply only a maximum grade chosen from an observed purchasable copy. Leave minimum unset. | Separately test the documented stock effect when only maximum is set. A known boundary copy remaining and a known above-bound copy dropping out support inclusivity and enforcement. Record the fate of the same catalog-only control where available. | MCS-02, MCS-04 |
+| MCS-06 | Choose one successful, filter-rich public submission from MCS-03–05. If ordinary submission produces a safe, complete public results URL, copy it and paste it in a fresh private session before visiting the dealer. | The destination loads, retains the same effective criteria and shows known qualifying copies, subject to stock changes. Record the exact public URL, any redirects or barriers, reflected controls and representative copies. If the submission exposes no reproducible URL, leave direct replay unresolved. | Positive MCS-03, MCS-04 or MCS-05 |
+
+#### Conditional grading and price tests
+
+| ID | Criteria and browser procedure | Expected result and evidence of success | Depends on |
+| --- | --- | --- | --- |
+| MCS-07 | Hold the MCS-02 title fixed. From the unrestricted baseline, select Raw only, then Any certified if each is explicitly available. Reset between submits. | Compare purchasable raw and certified copies with known examples in the control. A holder change must be visible on the copy. If either option is absent, record the gap. A named company is evidence for that company only. | MCS-01, MCS-02 |
+| MCS-08 | With other controls fixed, select CGC, then a second exposed company with known stock. If the form supports selecting both simultaneously, repeat using exactly the visible selection control. | Individual runs distinguish holder labels. A combined run supports OR only if known copies from both individual runs can appear and a known unrelated holder is excluded. Record the controls and copy labels. Skip the combined run if the control is absent. | MCS-01 plus suitable stock from MCS-02 or MCS-07 |
+| MCS-09 | With CGC selected and no title or issue, submit first with grade unset. If the form permits it, repeat with equal 9.8 bounds, then equal 9.9 bounds, and finally with 9.9 minimum and 10.0 maximum. Keep other controls fixed. | The first search checks whether company-only navigation and matching are possible. At each equal bound, inspect actual slab labels and qualifying purchasable copies. Compare equal 9.9 with 9.9–10.0. A 9.9 match demonstrates the lower endpoint in that range; a known matching 10.0 is needed to demonstrate the upper endpoint. If title-free submission is rejected, record that behavior and use a known CGC title for the grade comparisons. If rare grades lack stock, keep their outcomes open. | MCS-01, MCS-08 |
+| MCS-10 | Clear the company and title, leave the maximum unset, and apply a known positive minimum grade from MCS-04. Submit only if the public form accepts the combination. | Meaningful results across titles with qualifying purchasable copies support grade-only search separately from company-only search. Record any required criteria, stock effects and raw/holder mix. | MCS-01, MCS-04 |
+| MCS-11 | If MCS-09 lacks a discriminating bounded range, use a title with known stock at two grades from MCS-04–05. Set the two bounds to those grades with all other settings held fixed. | Known copies at both endpoints remain and known out-of-range copies are excluded from qualifying purchase results. A retained issue row by itself does not establish that all its copies satisfy the range. | MCS-04, MCS-05 and boundary stock |
+| MCS-12 | Return to the positive title baseline. Use the documented minimum price field only if visible, setting a floor at a known purchasable copy’s price. Test a maximum separately only if the form exposes one. Keep grade and stock settings fixed. | Compare actual prices of purchasable copies. A boundary copy retained and an out-of-bound copy excluded support the tested price constraint. Record the price field and sale type. A dollar symbol alone does not establish currency designation. | MCS-01, MCS-02 and suitable in-stock prices |
+
+#### Optional coverage tests
+
+| ID | Criteria and browser procedure | Expected result and evidence of success | Depends on |
+| --- | --- | --- | --- |
+| MCS-13 | Use the dealer’s documented comma-separated issue syntax with two known nonadjacent issues. Then use its visible range syntax with known endpoints and an interior issue. Keep title and other controls fixed. | For the list, both requested issues appear and a known intervening unrequested issue drops out. For the range, known interior and endpoint issues remain and a known outside issue drops out. Record the literal input and listing/stock state independently. Treat list and range as exploratory. | MCS-01–03 and contrasting issues |
+| MCS-14 | Inspect the unrestricted results or a known matching title for a clearly identified foreign edition. If the public form exposes a specific edition control, change only that control and compare against the same query. | Record the edition identification and whether it is catalog-only or purchasable. Presence supports only that observed edition. A paired change with a known matching control can support the specific filter. If the form has no applicable control, leave exclusion unverified. | MCS-01–02 and an identifiable edition |
+
+#### MyComicShop December 2 test reconciliation
+
+The tables above preserve the proposed #025 plan. The actual owner run used different definitions for several IDs. Use the outcomes below and the [dealer report](dealers/mycomicshop.md#december-2-owner-browser-results) as the behavioral record.
+
+| ID | Actual closeout and evidence gaps |
+| --- | --- |
+| MCS-01 | Earlier discovery was challenged and the later manual form was accessible. No individually labeled outcome supplied. Form screenshot review is MCS-15. |
+| MCS-02 | Title and issue outcomes were supplied without IDs. No isolated full-title versus partial-title control was supplied. |
+| MCS-03 | The CBCS #129 relaxation and #800 matching variants are retained by criteria. No exact attribution to this proposed single-issue test was supplied. |
+| MCS-04 | The [exact minimum 8.0 query](dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence) included the boundary. The original test ID and catalog-only comparison remain unconfirmed. |
+| MCS-05 | The [exact maximum 8.0 query](dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence) included the boundary and was replayed in MCS-06. The original submission’s attribution to MCS-05 and catalog-only comparison remain unconfirmed. |
+| MCS-06 | Fresh private [replay of the exact maximum-grade URL](dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence) loaded immediately without CAPTCHA. |
+| MCS-07 | 10 items. Criteria and inspection details unavailable. Keep this count with MCS-07. |
+| MCS-08 | Exact 8.5 passed. Full settings and URL unavailable. |
+| MCS-09 | Grade range passed. Bounds and URL unavailable. |
+| MCS-10 | Title-free exact CGC 9.9, four pages and four genuine screenshot examples. |
+| MCS-11 | Title-free CGC 9.9–10.0, five pages with both endpoint grades observed. Exhaustive exclusion unverified. |
+| MCS-12 | Title-free exact CGC 10.0, all 25 items confirmed by the owner. |
+| MCS-13 | The [exact $2,250 floor query](dealers/mycomicshop.md#one-sided-80-and-minimum-price-evidence) used Amazing Spider-Man #129, unrestricted grader and grade, and tested defaults. The boundary appeared and lower prices were excluded. |
+| MCS-14 | CGC Amazing Spider-Man #129, 8.0–9.6, minimum $2,725 returned the four expected originals. Separate final URL unavailable. |
+| MCS-15 | Previously supplied screenshots established exposed controls and documented syntax. Lists, ranges and quoted phrases were not behaviorally tested. |
+| MCS-16 | Equal 1974 publication-year bounds excluded reprints. Separate final URL unavailable. |
+| MCS-17 | Exact combined GET replay in a fresh private session returned all four expected listings without CAPTCHA. [Exact URL and match details](dealers/mycomicshop.md#original-issue-price-and-replay) |
+
+The supplied holder evidence supports individual CGC and CBCS and the observed coverage of `tpg=all`. Its individual run IDs were not supplied. Raw-only, maximum price, foreign-edition filtering and arbitrary grader OR remain unverified.
+
 ### QualityComix
 
 [Research report](dealers/qualitycomix.md) · [Extracted options](dealers/qualitycomix-options.tsv)
