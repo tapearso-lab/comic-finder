@@ -44,7 +44,9 @@ Dale Roberts Comics priority validation is complete. Native matching, title-free
 
 Superworld Comics priority validation is complete. The owner recorded native issue probes, scoped grade boundaries and exact SWC-24 private replay. Omission, price and foreign-edition behavior remain open. [Superworld outcomes](dealers/superworld-comics.md#december-1-browser-outcomes)
 
-MyComicShop is recommended as the next priority, subject to owner selection. Its published issue syntax and grade-dependent stock behavior are useful next checks, provided ordinary permitted browsing reaches the search form.
+MyComicShop priority validation is complete. Owner-performed tests established scoped advanced GET replay, grade and advertised-price behavior, and reprint exclusion by publication year. Exact one-sided 8.0 queries, MCS-06 private replay and the MCS-13 minimum-price URL are recorded. USD is owner-designated for advertised prices. Automatic broadening and auctions require disclosures. [MyComicShop results](dealers/mycomicshop.md#december-2-owner-browser-results)
+
+High Grade Comics is recommended for the next priority. The captured native quick search and site-restricted Google form offer a comparison of simple keyword matching and fallback coverage.
 
 - Run narrow title-and-issue and grade-only searches, then repeat in a fresh session and, where appropriate, with JavaScript disabled. Verify whether visible controls survive submission and whether the destination applies them.
 - Check exact grades, either bound alone, equal bounds, inclusive endpoints, raw/certified and grader combinations, and special condition values. Confirm label semantics independently for each company. Check price, publisher and pedigree controls where observed.

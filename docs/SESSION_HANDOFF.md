@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 1, 2026 (US Central)
+**Last updated:** December 2, 2026 (US Central)
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #024 — Superworld Comics priority validation closeout
+**Last completed Codex prompt:** #026B — MyComicShop final reconciliation
 
-**Next action:** Review the Superworld closeout and obtain commit authorization. MyComicShop is recommended for the next priority, pending owner selection.
+**Next action:** Review the MyComicShop closeout and obtain commit authorization. High Grade Comics is recommended next, pending owner selection.
 
 ## Most recent working session
 
@@ -16,7 +16,7 @@ Prompt #019 performed an independent read-only review and found five items to co
 
 - **R01–R02.** Independent, revision-bound method acceptance and deterministic selection by eligible coverage, native preference and configured order.
 - **R03–R04.** Exact, reviewed conditional and reviewed general evidence applicability. Safe, documented native filters may run through accepted methods with explicit incomplete-validation disclosure.
-- **R05.** Fixed, selectable and unknown currency modes. The three schema examples and Dale Roberts Comics are designated USD. Withhold USD amounts for unknown or incompatible filters and disclose the limitation. Conversion is deferred to a future shared component.
+- **R05.** Fixed, selectable and unknown currency modes. The three schema examples, Dale Roberts Comics and MyComicShop are designated USD. Withhold USD amounts for unknown or incompatible filters and disclose the limitation. Conversion is deferred to a future shared component.
 - **R06.** Classify fixed parameters by purpose, disclose unavoidable restrictions and unresolved effects, and prevent silent optional restrictions or partial OR substitution. QualityComix pending behavior on omission remains an acceptance check.
 - **R07–R08.** Strict version and shape checks, validated migrations, and one consolidated Phase 1 file without build or generation infrastructure.
 
@@ -26,9 +26,13 @@ Prompt #022B recorded owner-approved fixed USD and the exact DRC-16 fresh privat
 
 Prompt #023 verified the committed Dale Roberts milestone and prepared Superworld browser probes. Prompt #024 recorded the December 1 owner outcomes and exact SWC-24 private replay. The earlier proposed IDs and missing run definitions are reconciled in the [behavioral plan](research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation).
 
+Prompt #025 confirmed the Superworld closeout commit and prepared the [MyComicShop test sequence](research/BEHAVIORAL_TEST_PLAN.md#mycomicshop) from existing research. No browser behavior or lifecycle changes were recorded.
+
+Prompt #026 recorded the December 2 owner results and scoped MCS-17 replay. Prompt #026B recorded owner-designated fixed USD, both exact one-sided grade URLs, the MCS-06 private replay and the exact MCS-13 minimum-price URL. See the [MyComicShop test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation).
+
 ## Git and uncommitted work
 
-Prompt #024 started clean on `main` at `32d250c` (Close out Dale Roberts Comics priority validation), matching the local `origin/main` reference. Ten tracked files are modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
+The Superworld closeout is committed at `f6c824d` on `main`, matching the locally recorded `origin/main`. Prompt #026 builds on the three unstaged #025 preparation documents. Ten tracked files are now modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
 
 ## Stopping point and outstanding validation
 
@@ -37,14 +41,15 @@ Prompt #024 started clean on `main` at `32d250c` (Close out Dale Roberts Comics 
 - Reece’s priority behavioral validation is complete. Fresh private replay and both inventory matches are confirmed for Action Comics #520 with company unrestricted. Grader-specific fresh replay remains unconfirmed. The grader checkbox discrepancy, inconclusive Hulk inventory result and unenforced raw-only constraint remain documented.
 - Dale Roberts priority behavioral research is complete. Fixed USD is owner-designated. DRC-16 replay and omission are confirmed for the exact query. Other combinations, foreign-edition behavior and broader holder coverage remain open. No further testing is required for this milestone.
 - Superworld priority validation is complete. SWC-24 fresh replay applies to its exact URL, including defaults. Omission, list syntax, broader evidence and currency remain open.
+- MyComicShop priority research is complete. MCS-06 and MCS-17 exact replay passed in the owner’s private sessions. Fixed USD is owner-designated for advertised prices. Omission, broader access and stock behavior remain open.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - No dealer adapter is implemented or fully verified by the current repository evidence.
 
 ## Immediate next actions
 
-1. Review the Superworld closeout and obtain explicit commit authorization.
-2. Confirm the next dealer. MyComicShop is recommended for its documented issue syntax and grade-dependent stock behavior. Continue only through ordinary permitted browser access.
-3. Preserve the open Superworld run-sheet details, omission checks and narrower observed scopes. Carry forward the existing acceptance checks for other tested dealers.
+1. Review the MyComicShop closeout and obtain explicit commit authorization.
+2. Carry forward the remaining dealer acceptance gaps, including MyComicShop omission and catalog-versus-purchasable stock.
+3. Select the next priority dealer. High Grade Comics is recommended for its captured native and external keyword search routes.
 
 ## Resume in ChatGPT
 
@@ -52,7 +57,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #024 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #025, #026 and #026B changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 
@@ -71,7 +76,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## Documentation gap audit
 
 - **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Four approved fixed USD designations are recorded. Thirteen currencies remain unknown.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Five approved fixed USD designations are recorded. Twelve currencies remain unknown.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. The Worldwide Comics candidate domain differs from the seeded domain.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, Worldwide Comics’ canonical domain and future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.
