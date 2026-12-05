@@ -1,6 +1,6 @@
 # Dealer technical research
 
-Discovery completed November 29, 2026 (US Central) for all 17 original directory records. The current directory contains 16 active dealers, with eight priority validations complete and eight remaining. Start with the [capability matrix](DEALER_CAPABILITY_MATRIX.md). Each linked report identifies source URLs, observations and gaps. The six TSV files snapshot literal public form mappings, including 413 preserved QualityComix rows. They are evidence for adapter design and carry no release verification status.
+Discovery completed November 29, 2026 (US Central) for all 17 original directory records. The current directory contains 15 active dealers, with eight priority validations complete and seven remaining. Start with the [capability matrix](DEALER_CAPABILITY_MATRIX.md). Each linked report identifies source URLs, observations and gaps. The six TSV files snapshot literal public form mappings, including 413 preserved QualityComix rows. They are evidence for adapter design and carry no release verification status.
 
 ## Method and evidence
 
@@ -24,7 +24,7 @@ The form tables use `""` for empty values. Checkbox values describe what would b
 ## Adapter priorities
 
 1. **Validate the existing GET forms first.** QualityComix, ComicConnect, Reece's, Superworld and Dale Roberts are the strongest candidates for shared, parameterized forms. Worldwide Comics also exposes GET search, pending a separate decision on the domain correction and a check of its explicit grade sets. Keep grade IDs, numeric strings, condition descriptors and selector sentinels dealer-specific.
-2. **Use a shared keyword pattern for simpler forms.** WTC Comics, High Grade Comics and Harley Yee expose basic keyword GET forms. Keep fixed parameters where the form supplies them. Title and issue terms are keywords until verified separately.
+2. **Use a shared keyword pattern for simpler forms.** WTC Comics and High Grade Comics expose basic keyword GET forms. Keep fixed parameters where the form supplies them. Title and issue terms are keywords until verified separately.
 3. **Keep safe navigation options for unresolved access.** For blocked or app-first dealers, prefer an official homepage or a user-initiated external site-restricted search only after confirming the right domain. External search is index-dependent and provides no verified inventory filtering. An inaccessible search leaves inventory unknown.
 4. **Treat programmatic access separately.** eBay documents an OAuth-based Browse API with production approval. HipComic advertises a seller API with buyer-search access unresolved. Reece's terms discuss access to user data. Shopify and WooCommerce platform documentation establishes no dealer-specific integration. Use permitted browser navigation for Phase 1.
 
@@ -50,7 +50,7 @@ High Grade Comics priority validation is complete for Bob’s Book Finder. The o
 
 WTC Comics priority validation is complete. Owner tests distinguish keyword search from title-free catalog facets, with issue false positives, grader tag errors and USD storefront conditions preserved. [WTC findings](dealers/wtc-comics.md#december-5-owner-browser-outcomes)
 
-Gray Skull Hobbies was removed from active Phase 1 scope by owner decision. The [research report](dealers/gray-skull-hobbies.md) and [archived plan](BEHAVIORAL_TEST_PLAN.md#gray-skull-hobbies) preserve #031. No owner tests are required. Harley Yee Rare Comics is recommended next, subject to owner selection.
+Gray Skull Hobbies was removed from active Phase 1 scope by owner decision. The [research report](dealers/gray-skull-hobbies.md) and [archived plan](BEHAVIORAL_TEST_PLAN.md#gray-skull-hobbies) preserve #031. No owner tests are required. Harley Yee Rare Comics is also outside active scope by owner decision. Its [research](dealers/harley-yee-rare-comics.md) and [prepared tests](BEHAVIORAL_TEST_PLAN.md#harley-yee-rare-comics) remain archived for reconsideration after the new site launches. Worldwide Comics is the provisional next candidate pending owner confirmation and a separate canonical-domain decision.
 
 - Run narrow title-and-issue and grade-only searches, then repeat in a fresh session and, where appropriate, with JavaScript disabled. Verify whether visible controls survive submission and whether the destination applies them.
 - Check exact grades, either bound alone, equal bounds, inclusive endpoints, raw/certified and grader combinations, and special condition values. Confirm label semantics independently for each company. Check price, publisher and pedigree controls where observed.

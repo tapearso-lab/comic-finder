@@ -46,7 +46,9 @@ On November 30, 2026, the product owner approved the version 1 [dealer metadata 
 
 In Prompt #032, the product owner removed Gray Skull Hobbies from active Phase 1 scope because of sparse, predominantly modern inventory, limited relevance to their collecting interests, and no previous purchasing relationship. This is a scope decision. Its behavioral plan was never run. The [research and retired directory record](research/dealers/gray-skull-hobbies.md) and [archived tests](research/BEHAVIORAL_TEST_PLAN.md#gray-skull-hobbies) remain available. Never reassign `gray-skull-hobbies` to another dealer.
 
-The original scope contained 17 dealers. The active scope now contains 16, with eight priority behavioral validations complete and eight remaining. Release investigation applies to the active scope.
+After #033 preparation, the owner deferred Harley Yee Rare Comics because they could not find a practical website search or purchase flow and the dealer says its website is being worked on. Preserve the [research and archived record](research/dealers/harley-yee-rare-comics.md) and [prepared tests](research/BEHAVIORAL_TEST_PLAN.md#harley-yee-rare-comics). Reserve `harley-yee-rare-comics` against reassignment. No behavioral outcome is assigned.
+
+The original scope contained 17 dealers. Gray Skull’s removal left 16. After Harley Yee’s removal, the active scope contains 15, with eight priority behavioral validations complete, seven remaining and two removed by owner decision. Reconsider Harley Yee after its new website launches. Release investigation applies to the active scope.
 
 ## Open decisions
 - Query conventions and any additional providers.

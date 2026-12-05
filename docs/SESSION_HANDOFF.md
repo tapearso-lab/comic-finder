@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #032 — Gray Skull Hobbies scope removal
+**Last completed Codex prompt:** #034 — Harley Yee Rare Comics scope removal
 
-**Next action:** Review the Gray Skull Hobbies scope change and select the next active dealer. Harley Yee Rare Comics is recommended.
+**Next action:** Review the Harley Yee exclusion and confirm Worldwide Comics as the provisional next dealer. Its canonical-domain decision remains open.
 
 ## Most recent working session
 
@@ -40,9 +40,13 @@ Prompt #031 confirmed the WTC closeout commit, inspected Gray Skull’s public c
 
 Prompt #032 removed Gray Skull Hobbies from active scope by owner decision, retained its #031 evidence and archived the unexecuted tests. Active counts are 16 dealers, eight priority validations complete and eight remaining.
 
+Prompt #033 verified the committed Gray Skull removal and prepared Harley Yee tests using public purchase and series navigation. [Archived owner plan](research/BEHAVIORAL_TEST_PLAN.md#harley-yee-rare-comics)
+
+#034 reconciled the previously applied Harley Yee scope change. HY-01 was attempted without positive inventory confirmation. Preserve the #033 archive and reconsider after the new site launches. Current counts are 15 active, eight priority validations complete, seven remaining and two removed.
+
 ## Git and uncommitted work
 
-Prompt #032 builds on the eight unstaged #031 files on `main` at `adf6cc2` (Close out WTC Comics priority validation), aligned with local `origin/main`. Thirteen tracked files are modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
+Prompt #033 started clean on `main` at `38db675` (Remove Gray Skull Hobbies from Phase 1 scope), matching local `origin/main`. Twelve tracked files are modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
 
 ## Stopping point and outstanding validation
 
@@ -59,9 +63,8 @@ Prompt #032 builds on the eight unstaged #031 files on `main` at `adf6cc2` (Clos
 
 ## Immediate next actions
 
-1. Review the owner-directed scope change and obtain explicit commit authorization.
-2. Select the next active dealer. Harley Yee Rare Comics is recommended for its rare-comics focus and captured product keyword GET.
-3. Keep Gray Skull’s archived research available. No further tests are required and its retired ID cannot be reassigned.
+1. Review the scope change and confirm the provisional Worldwide Comics priority. Resolve the candidate-domain question before changing its directory homepage.
+2. Preserve the Gray Skull and Harley Yee archives and keep both IDs reserved.
 
 ## Resume in ChatGPT
 
@@ -69,7 +72,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #031 and #032 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #033 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 
@@ -88,7 +91,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## Documentation gap audit
 
 - **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Six approved fixed USD designations are recorded. Ten active dealer currencies remain unknown.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Six approved fixed USD designations are recorded. Nine active dealer currencies remain unknown.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. The Worldwide Comics candidate domain differs from the seeded domain.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, Worldwide Comics’ canonical domain and future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.

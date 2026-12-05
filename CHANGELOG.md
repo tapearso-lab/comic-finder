@@ -29,3 +29,5 @@
 - Closed WTC Comics priority validation with scoped keyword, catalog facet, stock, USD storefront price and exact WTC-09C replay evidence. Preserved currency and catalog accuracy limitations.
 - Recorded Gray Skull Hobbies public collection and tag discovery and prepared owner keyword, availability, facet and private replay tests.
 - Removed Gray Skull Hobbies from active Phase 1 scope by owner decision. Preserved its research and archived its unexecuted tests. The retired dealer ID remains reserved.
+- Recorded Harley Yee Rare Comics public inventory and series navigation and prepared owner tests for product keyword matching, optional facets and private replay.
+- Deferred Harley Yee Rare Comics from active scope by owner decision while its website is being worked on. Preserved #033 research and archived the tests, including the attempted HY-01 inventory discovery. Reconsider after the new site launches.
