@@ -27,3 +27,5 @@
 - Closed High Grade Comics priority behavioral validation with Bob’s Book Finder mappings, exact HGC-09A replay, scoped grade and advertised-price evidence, and owner-designated fixed USD.
 - Recorded WTC Comics public catalog facets and prepared owner tests for keyword matching, prefix behavior, structured refinements and replay.
 - Closed WTC Comics priority validation with scoped keyword, catalog facet, stock, USD storefront price and exact WTC-09C replay evidence. Preserved currency and catalog accuracy limitations.
+- Recorded Gray Skull Hobbies public collection and tag discovery and prepared owner keyword, availability, facet and private replay tests.
+- Removed Gray Skull Hobbies from active Phase 1 scope by owner decision. Preserved its research and archived its unexecuted tests. The retired dealer ID remains reserved.
