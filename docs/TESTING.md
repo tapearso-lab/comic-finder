@@ -33,6 +33,8 @@ Superworld priority browser validation is complete. Scope private replay to the 
 
 MyComicShop priority validation is complete for the December 2 owner run. Preserve the exact MCS-06 and MCS-17 replay defaults and verify future warnings for issue broadening, reprints, variants and advertised USD prices, including auctions, buyer’s premiums, shipping and taxes. Keep catalog rows and purchasable copies distinct when testing the documented stock effect of grade filters. [Test reconciliation](research/dealers/mycomicshop.md#december-2-owner-browser-results)
 
+High Grade Comics priority browser validation is complete for Bob’s Book Finder. Retain the exact HGC-09A replay defaults, test disclosures for prefix and substring title matching and the legacy grader label, and keep any-certified coverage and arbitrary grader OR separate. The observed USD price bounds use displayed prices and leave purchase availability and final transaction price open. [Test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation)
+
 ## Grading acceptance after implementation
 
 | Case | Expected behavior |

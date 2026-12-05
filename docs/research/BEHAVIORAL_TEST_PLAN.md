@@ -35,6 +35,60 @@ The links model successful GET form controls using recorded defaults, including 
 
 ## Dealer test URLs
 
+### High Grade Comics
+
+**Prompt #027 preparation, December 3, 2026 (US Central).** The [dealer report](dealers/high-grade-comics.md) documents two forms captured in HTML. The links below are candidate GETs derived from their fields. They omit click coordinates. The owner should capture the actual result URLs from ordinary form submissions before drawing conclusions about replay or omitted keys.
+
+For every probe, record the date, input, final public URL, redirects, visible query or rewrites, and representative matches and mismatches. Distinguish an exact series and issue from title substrings, variants, and reprints. Record actual holder and grade, advertised price and active purchase option when visible. An indexed page or catalog entry leaves current availability unknown until the dealer page supplies evidence. Empty results without known matching stock are inconclusive. Stop at any access restriction.
+
+#### Priority milestone tests
+
+| ID and candidate URL | Objective and owner procedure | Pass criteria and limits |
+| --- | --- | --- |
+| HGC-01 · [Homepage](https://www.highgradecomics.com) · [Batman GET](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=Batman) | Open the homepage normally and submit Batman through the native quick-search image button. Record the resulting URL and any generated `submit_search.x` and `submit_search.y` values. Inspect actual series, issues and purchase options. Save a known issue and a contrasting issue for HGC-02. | Form submission loads matching inventory or catalog entries. Inspect a listing with an active purchase option before recording it as purchasable. A title-only pass establishes keyword behavior for the observed results. |
+| HGC-02 · [Batman 130 GET](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=Batman+130) | Add one issue number to the same native query. Try 130 only if useful as a probe, or substitute an issue seen in HGC-01. Inspect actual series and issue, and compare the neighboring issues and visible query text. | A known target survives and known neighbors drop out. Mark retained neighbors, query changes or unrelated matches as observed. One pass supports keyword narrowing for that query and leaves exact issue semantics unverified. |
+| HGC-03 · [Partial-title GET](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=Batm) | Shorten the HGC-01 term to `Batm`, with other settings held fixed. Compare the known Batman result and any new titles. | A known series remaining establishes partial-title matching for this input. Additional results characterize breadth. An empty result with a stable positive baseline supplies evidence for this specific shortened term. |
+| HGC-04 · [Title-control GET](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=Batman) | Paste the exact positive form-generated URL from HGC-01 or HGC-02 into a fresh private session before visiting the dealer. If it included image coordinates, compare with the same successful URL minus only those coordinates, preferably in another fresh session. The linked candidate is the coordinate-free Batman control. | A direct replay that retains the query and known matches establishes replay for that URL. A separate positive coordinate-free result supports omission only for that case. On failure, record redirects, differences and access barriers. |
+| HGC-05 · [Google site-restricted candidate](https://www.google.com/search?q=Batman&sitesearch=highgradecomics.com) | Submit the same title via the homepage’s Google form. Compare the actual outgoing URL with the captured `q` and `sitesearch` values. Inspect whether organic results stay on the dealer domain. Open one relevant entry normally, if available, and compare it with native results. | Visible site restriction and relevant on-domain results support the tested fallback. Log off-domain organic results or discarded restrictions. The Google index can be stale or incomplete, and this test establishes no inventory coverage. |
+| HGC-06 · [Native title-free CGC 9.9 GET](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=CGC+9.9) | Use the native quick search with only CGC 9.9. Check actual listing holders and grades, and record any mismatches or broadened search. Use a known CGC listing from HGC-01 as an alternate positive keyword control if no 9.9 is known. | Showing relevant inspected listings establishes title-free keyword discovery for that input. It does not prove enforcement of company or grade. Empty results without known matching stock leave effectiveness open. |
+
+#### Optional follow-up tests
+
+| ID and candidate URL | Objective and owner procedure | Pass criteria and limits |
+| --- | --- | --- |
+| HGC-07 · [Quoted-phrase probe](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=%22Amazing+Spider-Man%22) · [Unquoted comparison](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=Amazing+Spider-Man) | Use a positive multiword title from the catalog and compare the same query with and without quotes. The linked title is a candidate, not known stock. | A known target remains and known nonphrase matches change. Capture any literal quote treatment or query rewrite. This is exploratory keyword syntax, with no dedicated exact-match control. |
+| HGC-08 · [Batman CGC keyword probe](https://www.highgradecomics.com/search-results/?dynamic=search_results&quick_search=Batman+CGC) | Reuse HGC-01 stock. Inspect known raw and slabbed copies, then append a grading-company term. If the control has a known slabbed copy with an advertised grade, append that grade in a separate comparison. | Known target copies remain or become easier to find. Record raw and other-grade results that still appear. Holder and numeric terms remain approximations, with no raw-only, certified-only, grade or company OR filter established. |
+| HGC-09 · [Catalog](https://www.highgradecomics.com/online-catalog/) | Inspect visible controls for price or edition filters. If a relevant control exists, compare a positive baseline with a single changed control and record the actual form-generated URL. Otherwise reuse HGC-01 and record any explicitly identified foreign edition and its availability. | A controlled difference can support the newly observed control. An identifiable edition supports discovery for that listing only. Price and edition enforcement remain open without a dedicated control and a positive comparison. |
+| HGC-10 · [Candidate with hidden field omitted](https://www.highgradecomics.com/search-results/?quick_search=Batman) | Run only after HGC-04 establishes a working coordinate-free URL. Compare the same query with and without `dynamic=search_results`. | Equivalent route, query and known results support omission for that query. Preserve the hidden field in candidate configuration until its broader role is established. |
+
+#### High Grade Comics December 4 test reconciliation
+
+The #027 quick-search plan above is historical. Bob’s Book Finder changed the priority run. The owner supplied explicit identifiers from HGC-09 onward. HGC-01–08 attribution remains open. See the [dealer evidence](dealers/high-grade-comics.md#december-4-owner-browser-results) for early observations and exact URLs.
+
+| Actual test ID | Reconciled outcome |
+| --- | --- |
+| HGC-01–08 | Individual definitions and attribution were not supplied. Preserve the quick and advanced Batman baselines, issue probes, and Batman #73 holder comparisons by criteria. The run does not close the proposed quick-search replay, partial title, quoted phrase or Google tests. |
+| HGC-09 | Advanced Batman #73 CGC exact 4.5 returned the $1,350 listing. |
+| HGC-09A | Exact private replay returned the same listing. |
+| HGC-10 | Advanced CGC minimum 4.5 retained both CGC copies. This supersedes the draft ID for hidden-field omission. |
+| HGC-11 | Advanced CGC maximum 4.5 retained the boundary copy. |
+| HGC-12 | CGC 4.5–5.5 retained both endpoints. |
+| HGC-13 | Title-free CGC exact 9.9 executed with zero matches. |
+| HGC-14 | Title-free CGC exact 9.8 returned 447 owner-confirmed matches. |
+| HGC-15 | Minimum $1,350 retained both CGC copies. |
+| HGC-16 | Maximum $1,350 retained CGC 4.5 and raw Pr. |
+| HGC-17 | $1,350–$1,750 retained both CGC price boundaries. |
+| HGC-18 | Equal $1,350 bounds returned just CGC 4.5. |
+| HGC-19 | CGC 4.5–5.5 and $250–$1,350 returned just CGC 4.5. |
+| HGC-20 | CBCS returned 48, with two positive CBCS examples. |
+| HGC-21 | PGX returned 25, with two positive PGX examples. |
+| HGC-22 | PSA ID 5 executed with zero matches. |
+| HGC-23 | Title-free any-certified included multiple companies. Count and exhaustive coverage unrecorded. |
+| HGC-24 | All 32 raw Batman results qualified within 4.0–5.0. |
+| HGC-25 | Title Contains Spider-Man with issue 129 passed. Count unrecorded. |
+
+The draft HGC-09 catalog probe and HGC-10 omission probe have no reported completion. The actual grade and price probes above do not establish immediate purchase availability.
+
 ### MyComicShop
 
 **Prompt #025 preparation, December 2, 2026 (US Central).** MyComicShop is the next priority. Earlier direct requests encountered an Incapsula challenge. The archived official guidance describes issue syntax embedded in title text, grade bounds, grading company, minimum price and stock effects. The [dealer report](dealers/mycomicshop.md) owns the discovery evidence. No native results URL or wire mapping has been captured. The [documented Advanced Search form](https://www.mycomicshop.com/advancedsearch) is the only candidate URL in this plan and opens the form. Use normal browser controls to obtain any result URLs.
