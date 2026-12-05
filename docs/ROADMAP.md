@@ -6,7 +6,7 @@ Launch native dealer searches and combined external keyword searches for individ
 
 ### Dealer metadata milestones
 
-Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. MyComicShop priority validation is complete and its closeout awaits owner review. The next dealer requires owner selection. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
+Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. The MyComicShop, High Grade Comics and WTC Comics closeouts are committed. Prompt #032 removed Gray Skull Hobbies by owner decision. The active scope is 16 dealers, with eight priority validations complete and eight remaining. The next dealer requires owner selection. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
 
 ## Phase 2 — Consolidated search results
 

@@ -51,4 +51,4 @@ Validate the JSON schema, URLs and search templates before previewing the propos
 
 Treat application source, static assets and shared configuration as public. Keep credentials, personal want lists, collection data and private exports out of the repository. Store Phase 1 preferences and saved searches locally and keep user exports under user control. Review files and staged diffs before committing, even when ignore rules are in place.
 
-Respect dealer terms of service and access restrictions. Investigate search mechanisms individually for all 17 seeded dealers before release. Document verified, unavailable and unsupported methods, including limits. Never bypass security or anti-bot protections.
+Respect dealer terms of service and access restrictions. Investigate search mechanisms individually for all dealers in the [active Phase 1 scope](DECISIONS.md#active-dealer-scope) before release. Document verified, unavailable and unsupported methods, including limits. Never bypass security or anti-bot protections.

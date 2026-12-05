@@ -12,7 +12,7 @@
 ## Approved foundation refinements
 
 - Use Google by default through a lightweight, configurable external search provider interface. Launch searches through browser navigation. Phase 1 requires no paid APIs, external backend services or authentication.
-- Investigate search methods individually for all 17 seeded dealers before release. Record unsupported or unavailable mechanisms as valid outcomes.
+- The initial scope called for individual investigation of all 17 seeded dealers before release. Use the [current active scope](#active-dealer-scope) for the release checklist. Record unsupported or unavailable mechanisms as valid outcomes.
 - Allow title-free searches when at least one meaningful criterion is supplied. Phase 1 launches searches, with comprehensive market research reserved for Phase 4.
 - Distinguish native dealer searches from external search engine searches. Use the evidence-based classifications in the November 30 decisions below. A failed or unavailable search leaves inventory unknown.
 - Require validation, preview and explicit confirmation before replacing settings. Invalid or canceled imports preserve existing settings. Use versioned JSON and the standard filename `comic-finder-settings.json`.
@@ -41,6 +41,12 @@
 ## Approved schema refinements
 
 On November 30, 2026, the product owner approved the version 1 [dealer metadata schema](research/DEALER_METADATA_SCHEMA.md) with refinements R01–R08 in Prompt #017B. The refinements cover independent revision-bound method acceptance, criteria-aware selection, reviewed evidence applicability, safe incompletely validated native filters, configured currency, inventory safeguards, strict versioning and a single Phase 1 metadata file. USD is designated for ComicConnect, QualityComix and Reece’s Rare Comics. The product owner authorized migration separately in Prompt #018 on December 1, 2026.
+
+## Active dealer scope
+
+In Prompt #032, the product owner removed Gray Skull Hobbies from active Phase 1 scope because of sparse, predominantly modern inventory, limited relevance to their collecting interests, and no previous purchasing relationship. This is a scope decision. Its behavioral plan was never run. The [research and retired directory record](research/dealers/gray-skull-hobbies.md) and [archived tests](research/BEHAVIORAL_TEST_PLAN.md#gray-skull-hobbies) remain available. Never reassign `gray-skull-hobbies` to another dealer.
+
+The original scope contained 17 dealers. The active scope now contains 16, with eight priority behavioral validations complete and eight remaining. Release investigation applies to the active scope.
 
 ## Open decisions
 - Query conventions and any additional providers.
