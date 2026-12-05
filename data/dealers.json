@@ -3660,7 +3660,8 @@
       "homepageUrl": "https://www.highgradecomics.com",
       "enabled": true,
       "currency": {
-        "mode": "unknown"
+        "mode": "fixed",
+        "code": "USD"
       },
       "lifecycle": {
         "discovery": {
@@ -3668,8 +3669,8 @@
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-04"
         },
         "implementation": {
           "status": "notStarted"
@@ -3682,6 +3683,336 @@
         }
       },
       "methods": [
+        {
+          "id": "advanced",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://www.highgradecomics.com/search-results/",
+          "bindings": [
+            {
+              "input": "title",
+              "parameter": "title_starts_with",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "issue",
+              "parameter": "issue_numbers",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "gradingSelection",
+              "parameter": "tp_grader_id",
+              "whenUnset": "literal",
+              "unsetValue": "0",
+              "valueMap": "graders"
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "min_grade_index",
+              "whenUnset": "literal",
+              "unsetValue": "0",
+              "valueMap": "grades"
+            },
+            {
+              "input": "gradeMax",
+              "parameter": "max_grade_index",
+              "whenUnset": "literal",
+              "unsetValue": "0",
+              "valueMap": "grades"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "min_price",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "priceMax",
+              "parameter": "max_price",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            }
+          ],
+          "fixedQuery": {
+            "dynamic": {
+              "value": "search_results",
+              "purpose": "unknownEffect",
+              "warning": "Present in exact advanced URLs. The effect of omission remains unverified."
+            },
+            "title_contains": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "publisher_id": {
+              "value": "0",
+              "purpose": "unrestrictedDefault"
+            },
+            "genre_id": {
+              "value": "0",
+              "purpose": "unrestrictedDefault"
+            },
+            "age_id": {
+              "value": "0",
+              "purpose": "unrestrictedDefault"
+            },
+            "pedigree_id": {
+              "value": "0",
+              "purpose": "unrestrictedDefault"
+            },
+            "location_id": {
+              "value": "0",
+              "purpose": "unrestrictedDefault"
+            },
+            "submit": {
+              "value": "Search",
+              "purpose": "unknownEffect",
+              "warning": "Present in exact advanced URLs. The effect of omission remains unverified."
+            }
+          },
+          "valueMaps": {
+            "graders": {
+              "certified": "-1",
+              "raw": "1",
+              "CGC": "2",
+              "PGX": "3",
+              "CBCS": "4",
+              "PSA": "5"
+            },
+            "grades": {
+              "4.0": "4",
+              "4.5": "4.5",
+              "5.0": "5",
+              "5.5": "5.5",
+              "9.8": "9.8",
+              "9.9": "9.9"
+            }
+          },
+          "capabilities": {
+            "title": {
+              "support": "approximate",
+              "validation": "observed",
+              "evidenceIds": [
+                "title-issues",
+                "title-contains",
+                "replay-45"
+              ],
+              "note": "Candidate uses prefix. HGC-25 independently tested substring. Both can match related series."
+            },
+            "issue": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "replay-45",
+                "title-issues",
+                "title-contains"
+              ],
+              "note": "Exact replay supports issue 73. List and range inputs remain unrecorded."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "replay-45"
+              ]
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exact-98",
+                "exact-99",
+                "grader-cbcs",
+                "grader-pgx"
+              ]
+            },
+            "gradingCompany": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "replay-45",
+                "grader-cbcs",
+                "grader-pgx",
+                "grader-psa"
+              ],
+              "note": "Positive evidence is scoped by company and test. PSA executed with zero results."
+            },
+            "rawOnly": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "holder-control",
+                "raw-range"
+              ]
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "holder-control",
+                "any-certified"
+              ]
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "replay-45",
+                "exact-98",
+                "exact-99"
+              ]
+            },
+            "gradeMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-minimum"
+              ]
+            },
+            "gradeMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-maximum"
+              ]
+            },
+            "gradeRange": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-range",
+                "raw-range"
+              ]
+            },
+            "priceMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "price-15",
+                "price-17",
+                "price-18",
+                "price-19"
+              ]
+            },
+            "priceMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "price-16",
+                "price-17",
+                "price-18",
+                "price-19"
+              ]
+            },
+            "priceRange": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "price-17",
+                "price-18",
+                "price-19"
+              ]
+            },
+            "gradingCompaniesOr": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "advanced-form"
+              ]
+            },
+            "foreignEditionInclude": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "advanced-form"
+              ]
+            },
+            "foreignEditionExclude": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "advanced-form"
+              ]
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "limitations": [
+            {
+              "code": "title-approximation",
+              "criteria": [
+                "title"
+              ],
+              "trigger": "requested",
+              "warning": "Title prefixes and substrings may include related titles, other volumes and variants.",
+              "evidenceIds": [
+                "title-issues",
+                "title-contains"
+              ]
+            },
+            {
+              "code": "single-grader",
+              "criteria": [
+                "gradingCompaniesOr"
+              ],
+              "trigger": "unenforced",
+              "warning": "This search has one grader selector and cannot apply multiple selected companies together.",
+              "evidenceIds": [
+                "advanced-form"
+              ]
+            },
+            {
+              "code": "certified-coverage",
+              "criteria": [
+                "anyCertified"
+              ],
+              "trigger": "requested",
+              "warning": "Any Third-Party Grader showed multiple companies. Complete coverage and raw exclusion are unverified.",
+              "evidenceIds": [
+                "any-certified"
+              ]
+            },
+            {
+              "code": "legacy-grader-label",
+              "criteria": [
+                "gradingCompany",
+                "anyCertified"
+              ],
+              "trigger": "requested",
+              "warning": "The results heading may say CGC/PGX Graded Books Only even for CBCS. Check the listing’s holder.",
+              "evidenceIds": [
+                "grader-cbcs"
+              ]
+            },
+            {
+              "code": "displayed-prices",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Filters use displayed prices. Make An Offer or Spin the Wheel may apply. Final price and immediate purchase availability are unconfirmed.",
+              "evidenceIds": [
+                "price-19"
+              ]
+            },
+            {
+              "code": "edition-coverage",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "Foreign-edition coverage is unverified. Inventory location does not identify edition origin.",
+              "evidenceIds": [
+                "advanced-form"
+              ]
+            }
+          ]
+        },
         {
           "id": "basic",
           "kind": "nativeGet",
@@ -3784,9 +4115,482 @@
             "conditions": "External form markup; replay and site restriction behavior untested."
           },
           "finding": "The separate Google form submits q and sitesearch=highgradecomics.com. This discovery is distinct from the provider-independent fallback candidate."
+        },
+        "title-issues": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#title-and-issue-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Grouped prefix and issue probes; exact list and range literals and early IDs unavailable.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Advanced Batman prefix returned 1130. Issue 73 returned three. The list returned 20 across Batman titles and the range returned issues 55, 56, 61 and 62."
+        },
+        "holder-control": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#title-and-issue-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman prefix, issue 73. Full URLs not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73"
+            }
+          },
+          "finding": "CGC and any-certified each returned both CGC copies. Raw returned the incomplete raw Pr copy."
+        },
+        "replay-45": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact HGC-09A Batman prefix URL includes tested defaults. Fresh private session.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "73",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "4.5",
+              "gradeMax": "4.5"
+            }
+          },
+          "finding": "One CGC 4.5 at 1350 returned again.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-09"
+            },
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-09A"
+            }
+          ]
+        },
+        "grade-minimum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 CGC control. Full URL not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "4.5",
+              "gradeMax": ""
+            }
+          },
+          "finding": "Both CGC copies included the 4.5 boundary.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-10"
+            }
+          ]
+        },
+        "grade-maximum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 CGC control. Full URL not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "",
+              "gradeMax": "4.5"
+            }
+          },
+          "finding": "Only the CGC 4.5 copy returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-11"
+            }
+          ]
+        },
+        "grade-range": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 CGC control. Full URL not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "4.5",
+              "gradeMax": "5.5"
+            }
+          },
+          "finding": "Both endpoint CGC copies returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-12"
+            }
+          ]
+        },
+        "exact-99": {
+          "kind": "browser",
+          "coverage": "inconclusive",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Title-free equal CGC bounds. Full URL not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "0 results. Positive matching remains inconclusive.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-13"
+            }
+          ]
+        },
+        "exact-98": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Title-free equal CGC bounds. Full URL not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.8",
+              "gradeMax": "9.8"
+            }
+          },
+          "finding": "447 results. All were owner-confirmed CGC 9.8.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-14"
+            }
+          ]
+        },
+        "price-15": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#advertised-price-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 three-copy control. Exact URL supplied only for HGC-19.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "priceMin": "1350"
+            }
+          },
+          "finding": "Both CGC copies returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-15"
+            }
+          ]
+        },
+        "price-16": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#advertised-price-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 three-copy control. Exact URL supplied only for HGC-19.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "priceMax": "1350"
+            }
+          },
+          "finding": "CGC 4.5 and raw Pr returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-16"
+            }
+          ]
+        },
+        "price-17": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#advertised-price-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 three-copy control. Exact URL supplied only for HGC-19.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "priceMin": "1350",
+              "priceMax": "1750"
+            }
+          },
+          "finding": "Both CGC copies returned, including both price endpoints.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-17"
+            }
+          ]
+        },
+        "price-18": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#advertised-price-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 three-copy control. Exact URL supplied only for HGC-19.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "priceMin": "1350",
+              "priceMax": "1350"
+            }
+          },
+          "finding": "Only CGC 4.5 returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-18"
+            }
+          ]
+        },
+        "price-19": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#advertised-price-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Batman #73 three-copy control. Exact URL supplied only for HGC-19.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "73",
+              "priceMin": "250",
+              "priceMax": "1350",
+              "gradeMin": "4.5",
+              "gradeMax": "5.5",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "Only CGC 4.5 returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-19"
+            }
+          ]
+        },
+        "grader-cbcs": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact title-free URL and tested defaults in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "48 results, with two inspected CBCS 9.4 examples.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-20"
+            }
+          ]
+        },
+        "grader-pgx": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact title-free URL and tested defaults in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "PGX"
+              ]
+            }
+          },
+          "finding": "25 results, with PGX 9.4 and 9.8 examples.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-21"
+            }
+          ]
+        },
+        "grader-psa": {
+          "kind": "browser",
+          "coverage": "inconclusive",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact title-free URL and tested defaults in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradingCompanies": [
+                "PSA"
+              ]
+            }
+          },
+          "finding": "Grader 5 executed; zero results leave matching unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-22"
+            }
+          ]
+        },
+        "any-certified": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact title-free grader -1 URL and tested defaults.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "condition": "certified"
+            }
+          },
+          "finding": "Multiple companies observed. Exhaustive raw exclusion and full coverage unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-23"
+            }
+          ]
+        },
+        "raw-range": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#grader-and-grade-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact Batman prefix, raw-only 4.0–5.0 URL in the report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "5.0"
+            }
+          },
+          "finding": "Owner confirmed all 32 were raw and in range.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-24"
+            }
+          ]
+        },
+        "title-contains": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#title-and-issue-observations",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact Title Contains Spider-Man and issue 129 URL in the report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Spider-Man",
+              "issue": "129"
+            }
+          },
+          "finding": "Owner confirmed the search passed. Count unrecorded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+              "id": "HGC-25"
+            }
+          ]
+        },
+        "advanced-form": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-04",
+          "source": "docs/research/dealers/high-grade-comics.md#december-4-owner-browser-results",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-discovered advanced form and observed defaults.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Form exposes a single grader, numeric bounds, price and stock location. No native company OR or edition-origin control was identified."
         }
       },
-      "notes": "Candidate homepage pending verification. The report preserves the Google sitesearch parameter and native image-button behavior; neither is behaviorally validated."
+      "notes": "December 4 owner priority validation complete for Bob’s Book Finder. USD is owner-designated. Exact fresh replay confirmed for HGC-09A. Quick search and Google fallback remain separate candidates."
     },
     {
       "id": "dale-roberts-comics",

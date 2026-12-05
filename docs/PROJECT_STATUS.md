@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 2, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 5, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Project objective and current development phase
 
@@ -55,7 +55,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
 | [Worldwide Comics](research/dealers/worldwide-comics.md) | GET forms confirmed on a separate candidate domain. | Domain correction awaits approval. Explicit grade sets, CGC/NOT_CGC and other filters need validation. |
 | [Superworld Comics](research/dealers/superworld-comics.md) | Priority browser validation complete. Native issue probes, raw and certified cases, grade boundaries and exact SWC-24 fresh private replay recorded. | Keep prefix and substring distinct. Omission, list syntax, broader grader/grade behavior, price and foreign editions remain open. Currency is unknown. |
-| [High Grade Comics](research/dealers/high-grade-comics.md) | Native quick search and Google site search found. | Verify keyword matching, site restriction and facets. |
+| [High Grade Comics](research/dealers/high-grade-comics.md) | December 4 advanced priority run complete. Native issue, holder, grade, advertised price and exact HGC-09A replay recorded. | USD is owner-designated. Quick search, Google, positive PSA and CGC 9.9, and omission remain open. |
 | [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | December 1 priority browser validation complete. Matching basic and advanced searches, title-free and holder searches, inclusive observed grade behavior and scoped price boundaries recorded. | Issue searches use keywords. Combined holder covers CGC/CBCS. Expand series to inspect results. Fresh private replay and omitted blank keys confirmed for DRC-16. Fixed USD is owner-designated. Foreign-edition behavior remains open. |
 | [Harley Yee Rare Comics](research/dealers/harley-yee-rare-comics.md) | Product keyword GET confirmed in HTML. | Verify direct keyword navigation and result facets. |
 
@@ -73,7 +73,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of the MyComicShop closeout.** Superworld is committed at `f6c824d`. Prompts #026 and #026B recorded the December 2 owner run, exact one-sided grade and minimum-price URLs, and owner-designated fixed USD. High Grade Comics is recommended for its captured native keyword and Google site search forms, subject to owner selection.
+**Next milestone: owner review of the High Grade Comics closeout.** Prompt #028 recorded Bob’s Book Finder and the owner’s December 4 outcomes. WTC Comics is recommended next for its captured keyword GET and prefix option, subject to owner selection.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
