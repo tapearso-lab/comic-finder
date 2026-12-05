@@ -25,3 +25,5 @@
 - Closed MyComicShop priority browser validation with scoped grading, advertised minimum price, publication year and exact MCS-17 replay evidence. Recorded issue broadening and remaining access and stock questions. Reconciled the exact one-sided grade and minimum-price URLs, MCS-06 replay and owner-designated fixed USD.
 - Prepared High Grade Comics owner browser tests for native keyword search, fresh replay, purchasable inventory and Google site-restricted fallback.
 - Closed High Grade Comics priority behavioral validation with Bob’s Book Finder mappings, exact HGC-09A replay, scoped grade and advertised-price evidence, and owner-designated fixed USD.
+- Recorded WTC Comics public catalog facets and prepared owner tests for keyword matching, prefix behavior, structured refinements and replay.
+- Closed WTC Comics priority validation with scoped keyword, catalog facet, stock, USD storefront price and exact WTC-09C replay evidence. Preserved currency and catalog accuracy limitations.

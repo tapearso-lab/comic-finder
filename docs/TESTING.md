@@ -35,6 +35,8 @@ MyComicShop priority validation is complete for the December 2 owner run. Preser
 
 High Grade Comics priority browser validation is complete for Bob’s Book Finder. Retain the exact HGC-09A replay defaults, test disclosures for prefix and substring title matching and the legacy grader label, and keep any-certified coverage and arbitrary grader OR separate. The observed USD price bounds use displayed prices and leave purchase availability and final transaction price open. [Test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation)
 
+WTC priority browser validation is complete. Keep WTC-09C as an exact replay fixture with a known issue false positive. Review separate title-free catalog routing, repeated aliases and complete company selections, and guard USD price output when storefront initialization is unknown. The tested availability field is optional and has no approved application-wide default. [WTC reconciliation](research/BEHAVIORAL_TEST_PLAN.md#wtc-comics-december-5-test-reconciliation)
+
 ## Grading acceptance after implementation
 
 | Case | Expected behavior |

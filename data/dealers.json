@@ -2088,8 +2088,8 @@
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-05"
         },
         "implementation": {
           "status": "notStarted"
@@ -2111,7 +2111,72 @@
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "basic-form"
+                "basic-form",
+                "prefix-guidance",
+                "keyword-comparisons",
+                "combined-replay"
+              ]
+            },
+            "title": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "keyword-comparisons",
+                "combined-replay"
+              ]
+            },
+            "issue": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "keyword-comparisons",
+                "combined-replay"
+              ]
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "combined-replay"
+              ],
+              "note": "Exact combined URL executed. Independent constraint behavior on this route remains unverified."
+            },
+            "gradingCompany": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "combined-replay"
+              ],
+              "note": "Exact combined URL executed. Independent constraint behavior on this route remains unverified."
+            },
+            "priceMaximum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "combined-replay"
+              ],
+              "note": "Exact combined URL executed. Independent constraint behavior on this route remains unverified."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "combined-replay",
+                "search-grade-facet"
+              ]
+            },
+            "titleFree": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "blank-search-grade"
+              ]
+            },
+            "rawOnly": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "raw-keyword"
               ]
             }
           },
@@ -2125,6 +2190,22 @@
               "parameter": "q",
               "whenUnset": "literal",
               "unsetValue": ""
+            },
+            {
+              "input": "gradingCompanies",
+              "parameter": "filter.p.m.dpl.professional_grader",
+              "valueMap": "graders",
+              "encoding": "repeat"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "filter.v.price.gte",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "priceMax",
+              "parameter": "filter.v.price.lte"
             }
           ],
           "fixedQuery": {
@@ -2132,8 +2213,306 @@
               "value": "last",
               "purpose": "unknownEffect",
               "warning": "Prefix matching and omission behavior have not been validated for this dealer."
+            },
+            "filter.v.availability": {
+              "value": "1",
+              "purpose": "optionalRestriction"
+            },
+            "sort_by": {
+              "value": "relevance",
+              "purpose": "unknownEffect",
+              "warning": "Observed on WTC-09C. Omission and other queries remain unverified."
             }
-          }
+          },
+          "adapterId": "wtc-search",
+          "valueMaps": {
+            "graders": {
+              "CGC": "Certified Guaranty Company (CGC)",
+              "CBCS": "Comic Book Certification Service (CBCS)",
+              "PSA": "Professional Sports Authenticator (PSA)"
+            },
+            "grade-labels": {
+              "4.0 Very Good": "4.0 Very Good",
+              "5.5 Fine-": "5.5 Fine-",
+              "6.0 Fine": "6.0 Fine",
+              "6.5 Fine+": "6.5 Fine+",
+              "7.0 Fine/Very Fine": "7.0 Fine/Very Fine",
+              "7.5 Very Fine-": "7.5 Very Fine-",
+              "8.0": "8.0",
+              "8.0 Very Fine": "8.0 Very Fine",
+              "8.5 Very Fine+": "8.5 Very Fine+",
+              "9.0 Very Fine/Near Mint": "9.0 Very Fine/Near Mint",
+              "9.2 Near Mint-": "9.2 Near Mint-",
+              "9.4 Near Mint": "9.4 Near Mint",
+              "9.6 Near Mint+": "9.6 Near Mint+",
+              "9.8 Near Mint/Mint": "9.8 Near Mint/Mint",
+              "9.9 Mint": "9.9 Mint",
+              "10 Gem Mint": "10 Gem Mint"
+            }
+          },
+          "limitations": [
+            {
+              "code": "keyword-false-positives",
+              "criteria": [
+                "title",
+                "issue"
+              ],
+              "trigger": "approximate",
+              "warning": "Title and issue keywords may return unrelated series or issues, even with quotes.",
+              "evidenceIds": [
+                "keyword-comparisons",
+                "combined-replay"
+              ]
+            },
+            {
+              "code": "raw-unenforced",
+              "criteria": [
+                "rawOnly"
+              ],
+              "trigger": "unenforced",
+              "warning": "Raw keywords can return certified comics. Verify holder status on each listing.",
+              "evidenceIds": [
+                "raw-keyword"
+              ]
+            },
+            {
+              "code": "price-market",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "WTC Comics supports price filtering in its USD storefront. Verify that United States / USD is selected and that your price filters are active.",
+              "evidenceIds": [
+                "combined-replay"
+              ]
+            },
+            {
+              "code": "grade-label-coverage",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "requested",
+              "warning": "Grade filters use observed catalog labels. Some grades may be missing and not all requested grades can necessarily be applied.",
+              "evidenceIds": [
+                "search-grade-facet"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "catalog",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://wtccomics.com/collections/all",
+          "adapterId": "wtc-catalog",
+          "bindings": [
+            {
+              "input": "gradingCompanies",
+              "parameter": "filter.p.m.dpl.professional_grader",
+              "valueMap": "graders",
+              "encoding": "repeat"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "filter.v.price.gte"
+            },
+            {
+              "input": "priceMax",
+              "parameter": "filter.v.price.lte"
+            }
+          ],
+          "fixedQuery": {
+            "filter.v.availability": {
+              "value": "1",
+              "purpose": "optionalRestriction"
+            }
+          },
+          "valueMaps": {
+            "graders": {
+              "CGC": "Certified Guaranty Company (CGC)",
+              "CBCS": "Comic Book Certification Service (CBCS)",
+              "PSA": "Professional Sports Authenticator (PSA)"
+            },
+            "grade-labels": {
+              "4.0 Very Good": "4.0 Very Good",
+              "5.5 Fine-": "5.5 Fine-",
+              "6.0 Fine": "6.0 Fine",
+              "6.5 Fine+": "6.5 Fine+",
+              "7.0 Fine/Very Fine": "7.0 Fine/Very Fine",
+              "7.5 Very Fine-": "7.5 Very Fine-",
+              "8.0": "8.0",
+              "8.0 Very Fine": "8.0 Very Fine",
+              "8.5 Very Fine+": "8.5 Very Fine+",
+              "9.0 Very Fine/Near Mint": "9.0 Very Fine/Near Mint",
+              "9.2 Near Mint-": "9.2 Near Mint-",
+              "9.4 Near Mint": "9.4 Near Mint",
+              "9.6 Near Mint+": "9.6 Near Mint+",
+              "9.8 Near Mint/Mint": "9.8 Near Mint/Mint",
+              "9.9 Mint": "9.9 Mint",
+              "10 Gem Mint": "10 Gem Mint"
+            }
+          },
+          "capabilities": {
+            "titleFree": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "catalog-99"
+              ]
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "catalog-99",
+                "catalog-grade-or"
+              ]
+            },
+            "gradingCompany": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "catalog-graders"
+              ],
+              "note": "Filtering uses catalog tags and can return a mislabeled holder."
+            },
+            "gradingCompaniesOr": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "catalog-graders"
+              ],
+              "note": "Observed OR within supported company values. Never emit a subset."
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "catalog-graders"
+              ],
+              "note": "All three observed values can omit unrecognized or missing grader metadata."
+            },
+            "rawOnly": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "high-grade-label"
+              ]
+            },
+            "gradeMinimum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "catalog-grade-or"
+              ],
+              "note": "A proposed adapter can expand known numeric labels into discrete OR selections. Complete range coverage is unverified."
+            },
+            "gradeMaximum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "catalog-grade-or"
+              ],
+              "note": "A proposed adapter can expand known numeric labels into discrete OR selections. Complete range coverage is unverified."
+            },
+            "gradeRange": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "catalog-grade-or"
+              ],
+              "note": "A proposed adapter can expand known numeric labels into discrete OR selections. Complete range coverage is unverified."
+            },
+            "priceMinimum": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "stock-and-prices",
+                "market-switch"
+              ],
+              "note": "Scoped to observed USD storefront behavior. Currency initialization remains unresolved."
+            },
+            "priceMaximum": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "stock-and-prices",
+                "market-switch"
+              ],
+              "note": "Scoped to observed USD storefront behavior. Currency initialization remains unresolved."
+            },
+            "priceRange": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "stock-and-prices",
+                "market-switch"
+              ],
+              "note": "Scoped to observed USD storefront behavior. Currency initialization remains unresolved."
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "limitations": [
+            {
+              "code": "grade-label-coverage",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "requested",
+              "warning": "Grade filters use observed catalog labels. Some grades may be missing and not all requested grades can necessarily be applied.",
+              "evidenceIds": [
+                "catalog-grade-or"
+              ]
+            },
+            {
+              "code": "grader-tag-accuracy",
+              "criteria": [
+                "gradingCompany",
+                "gradingCompaniesOr",
+                "anyCertified"
+              ],
+              "trigger": "requested",
+              "warning": "Catalog grader tags can be inaccurate. Check the actual listing’s grader.",
+              "evidenceIds": [
+                "catalog-graders"
+              ]
+            },
+            {
+              "code": "certified-coverage",
+              "criteria": [
+                "anyCertified"
+              ],
+              "trigger": "requested",
+              "warning": "The observed grader options may omit certified listings with missing or unrecognized grader tags.",
+              "evidenceIds": [
+                "catalog-graders"
+              ]
+            },
+            {
+              "code": "price-market",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "WTC Comics supports price filtering in its USD storefront. Verify that United States / USD is selected and that your price filters are active.",
+              "evidenceIds": [
+                "stock-and-prices",
+                "market-switch"
+              ]
+            }
+          ]
         },
         {
           "id": "site-search",
@@ -2193,9 +2572,202 @@
             "conditions": "Public HTML discovery. The mappings reflect submitted form values."
           },
           "finding": "GET action and controls recorded in the form. Search execution remains unverified."
+        },
+        "public-catalog": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/wtc-comics.md#december-5-public-discovery",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Public homepage and catalog rendered through the research tool. Facet submissions were not tested."
+          },
+          "finding": "Homepage links a public Catalog with availability, price, grading company, grade, genre and era controls. Wire mappings and behavioral support remain unknown. Visible market choices include USD, CAD and GBP."
+        },
+        "prefix-guidance": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/wtc-comics.md#december-5-public-discovery",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Platform documentation compared with previously captured header form. Dealer results were unavailable through the research tool."
+          },
+          "finding": "Shopify documents last-term prefix behavior for pages and articles and automatic product partial matching. WTC-specific behavior is unverified."
+        },
+        "keyword-comparisons": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/wtc-comics.md#keyword-results",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Owner grouped keyword comparisons; exact partial input unavailable.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Quoted terms narrowed results but returned other issues. Company and grade terms do not reliably enforce filtering."
+        },
+        "search-grade-facet": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/wtc-comics.md#structured-routes-and-discrete-grade-labels",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Captain America with owner-reported grade settings; final URL not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "9.8 returned six and replayed privately. Combining 9.6 and 9.8 returned 12 with both grades represented."
+        },
+        "blank-search-grade": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "inconclusive",
+          "source": "docs/research/dealers/wtc-comics.md#structured-routes-and-discrete-grade-labels",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Blank keyword search with grade 9.9.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "keywords": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "Zero results. Title-free catalog tests are separate."
+        },
+        "combined-replay": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "scopedConfirmation",
+          "source": "docs/research/dealers/wtc-comics.md#wtc-09c-exact-combined-replay",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact WTC-09C private replay with tested blank minimum and relevance sort.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Absolute Batman",
+              "issue": "2",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.8",
+              "gradeMax": "9.8",
+              "priceMin": "",
+              "priceMax": "200"
+            }
+          },
+          "finding": "Returned the two expected listings, Absolute Batman #2 and #1. Issue #1 is a known false positive.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#wtc-comics-december-5-test-reconciliation",
+              "id": "WTC-09C"
+            }
+          ]
+        },
+        "catalog-99": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "scopedConfirmation",
+          "source": "docs/research/dealers/wtc-comics.md#structured-routes-and-discrete-grade-labels",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Title-free catalog, discrete 9.9 Mint; final URL not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "All 21 results were owner-confirmed 9.9. Adding CGC returned 20."
+        },
+        "catalog-grade-or": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/wtc-comics.md#structured-routes-and-discrete-grade-labels",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Repeated grade facets. Exact URLs not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Both 8.0 aliases returned two 8.0 copies. CGC with 9.9 and 10 returned 26 with both grades present. An unobserved 4.5 label had no active chip."
+        },
+        "catalog-graders": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "scopedConfirmation",
+          "source": "docs/research/dealers/wtc-comics.md#company-facets-and-catalog-accuracy",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Catalog company comparisons. Exact URLs not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CBCS",
+                "PSA"
+              ]
+            }
+          },
+          "finding": "CBCS and PSA OR returned three, including a mislabeled CGC listing. All three observed companies returned 450. PSA single result was visually verified."
+        },
+        "stock-and-prices": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "scopedConfirmation",
+          "source": "docs/research/dealers/wtc-comics.md#availability-usd-price-and-market-switching",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Title-free CGC grades 9.9 and 10, availability=1 for price tests, USD storefront. Historical URLs not supplied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "10.0"
+            }
+          },
+          "finding": "Availability narrowed 26 to 20 with no sold-out listings. Inclusive 698 boundaries and equal bounds matched the discounted 698 listing rather than its 750 list price."
+        },
+        "market-switch": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/wtc-comics.md#availability-usd-price-and-market-switching",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "USD/CAD switch and private replays; historical exact URL not supplied.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "CAD dropped or ignored price constraints. Switching markets affected grade chips. Fresh private replay restored the expected equal-bound result."
+        },
+        "raw-keyword": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/wtc-comics.md#keyword-results",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Raw entered as a keyword.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "144 results included clearly certified items."
+        },
+        "high-grade-label": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/wtc-comics.md#structured-routes-and-discrete-grade-labels",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "High Grade label, title-free catalog.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "One raw sold-out comic. Result does not establish a raw-only facet."
         }
       },
-      "notes": "Candidate homepage pending verification. Keyword matching and facets remain unverified."
+      "notes": "Candidate homepage pending verification. Keyword matching and facets remain unverified. December 5 public discovery located catalog facets and selectable display markets. Form submission and replay mappings remain pending; currency behavior remains unknown. December 5 owner priority validation complete. Keyword title and issue remain approximate. Catalog facets are scoped to tested labels and USD price behavior; currency initialization remains unresolved."
     },
     {
       "id": "gray-skull-hobbies",
