@@ -35,6 +35,50 @@ The links model successful GET form controls using recorded defaults, including 
 
 ## Dealer test URLs
 
+### WTC Comics
+
+**Prompt #029 preparation, December 5, 2026.** Use the [public catalog](https://wtccomics.com/collections/all) to find an in-stock positive control or confirm the example below. Record the product URL, title, series/volume, issue, holder, grade, displayed price and purchase state. Keep comparisons in the same market. For each probe record the submitted and final URL, reflected settings, result types and a few positive and contrasting results. Stop at an access challenge.
+
+In the table, **pass** requires the indicated positive comparison. **Partial** means the route or control responds but only some intended behavior is established. **Fail** means a known comparison under equivalent conditions contradicts the hypothesis. **Inconclusive** includes absent control stock, blocked pages, unclear listings or no suitable comparison. Native results URLs below are candidates from captured fields.
+
+#### Priority owner tests
+
+| ID and URL | Procedure and criteria | Expected observation and decision evidence |
+| --- | --- | --- |
+| WTC-01 · [Catalog](https://wtccomics.com/collections/all) · [Absolute Batman GET](https://wtccomics.com/search?q=Absolute+Batman&options%5Bprefix%5D=last) | Check Catalog for a current buyable Absolute Batman listing. If absent, choose a known in-stock title and submit it through the header. Inspect product versus page/article hits. | Pass if the known product appears; partial if only the route or a nonproduct match works; fail if stable positive inventory is repeatedly absent; inconclusive if stock or access is unclear. Save adjacent issues and similarly named series if present. |
+| WTC-02 · [Last-term partial candidate](https://wtccomics.com/search?q=Absolute+Batm&options%5Bprefix%5D=last) · [Explicit none](https://wtccomics.com/search?q=Absolute+Batm&options%5Bprefix%5D=none) | Use a shortened final word from WTC-01. Compare the full title, truncated title and the same truncated query with only the prefix option changed. | Pass if differences are attributable to the changed input, or product results stay alike while an observed page/article difference fits the platform guidance. Partial if partial-word matching works but the flag has no demonstrated effect. Fail a title-prefix claim if a match is elsewhere in the record. Inconclusive without positive and contrasting results. |
+| WTC-03 · [Issue with hash](https://wtccomics.com/search?q=Absolute+Batman+%231&options%5Bprefix%5D=last) · [Issue without hash](https://wtccomics.com/search?q=Absolute+Batman+1&options%5Bprefix%5D=last) | Substitute a known issue if needed. Compare each with WTC-01, checking series, volume, issue and variants. | Pass for narrowing if a known issue remains and neighboring issues drop out. Partial if it finds the issue among others. Fail exact issue enforcement if other issues persist. Inconclusive without matching and contrasting stock. |
+| WTC-04 · [Certified keyword candidate](https://wtccomics.com/search?q=Absolute+Batman+CGC+9.8&options%5Bprefix%5D=last) | Use a known certified listing. Compare with WTC-01, then substitute a contradictory grade or company for one term. Inspect holder and grade on listings and where tokens appear. | Pass for useful keyword narrowing if the known match survives and contrasting stock changes. Partial if mixed holders or grades remain. Fail enforcement if known contradictory listings pass. Inconclusive without known comparable stock. |
+| WTC-05 · [Title-free CGC 9.8](https://wtccomics.com/search?q=CGC+9.8&options%5Bprefix%5D=last) | Remove the title from WTC-04. Compare actual holder and numeric grade across series. | Pass for title-free keyword discovery if relevant products appear across titles. Partial for mixed matches. Fail title-free execution if an explicit title requirement blocks an otherwise accessible route. Inconclusive for empty inventory. |
+| WTC-06 · [Catalog](https://wtccomics.com/collections/all) | Apply one visible Availability, Grading Company or discrete Grade option at a time against a positive control. Compare one price boundary with a known displayed price if practical. Check the keyword results page for the same refinements. Capture actual form-generated URLs, field values and market. | Pass per facet if positive and contrasting products behave as expected; partial if only a single facet or catalog context works; fail if known incompatible listings persist; inconclusive without boundary stock or reproducible controls. Preserve the distinction between catalog and search routes. |
+| WTC-07 · [Native replay candidate](https://wtccomics.com/search?q=Absolute+Batman&options%5Bprefix%5D=last) | Paste the actual positive WTC-01 or WTC-03 URL into a fresh private session before visiting the dealer. If a facet URL worked in WTC-06, capture it as a separate future replay candidate. | Pass if the same query and known results appear. Partial if the route loads but query or matches cannot be confirmed. Fail direct replay if the same form submission works while fresh replay consistently drops the query. Inconclusive if access or stock changed. |
+
+#### Optional follow-up
+
+| ID and URL | Procedure and evidence |
+| --- | --- |
+| WTC-08 · Raw letter-grade keywords | After observing a raw product, submit its title and actual letter-grade term through the header. Keep the generated URL. Pass for keyword discovery if known raw stock becomes easier to find; partial for a mixed set; fail a raw-only claim if slabbed stock remains; inconclusive without a raw control. No fixed URL is supplied without known raw stock. |
+| WTC-09 · [Quoted phrase](https://wtccomics.com/search?q=%22Absolute+Batman%22&options%5Bprefix%5D=last) | Compare against WTC-01, then test a hyphenated title and literal punctuation from observed inventory. Compare a two-term query with its individual terms and, if useful, an explicit OR query before drawing Boolean conclusions. Pass for a specific syntax only when controlled differences support it; partial for reflection alone; fail a semantic claim on contradictory matches; inconclusive without contrasting stock. |
+| WTC-10 · [Google fallback candidate](https://www.google.com/search?q=site%3Awtccomics.com+Absolute+Batman) | Compare domain restriction and relevance with native results. Pass for a relevant on-domain result, partial for a recognized query without useful results, fail scoped restriction if off-domain organic matches persist, or inconclusive if unavailable. Do not infer stock from indexing. |
+
+#### WTC Comics December 5 test reconciliation
+
+The #029 plan above retains its proposed definitions. The owner supplied criteria-based outcomes and explicitly identified WTC-09C. Use the [dealer report](dealers/wtc-comics.md#december-5-owner-browser-outcomes) for listing observations and the exact replay URL.
+
+| Proposed case | Reconciled evidence |
+| --- | --- |
+| WTC-01 keyword baseline | Absolute Batman returned 52 and Captain America 159, each including unrelated titles. |
+| WTC-02 prefix | The partial-word `last` and `none` runs each returned 27. Exact partial input and listing equivalence remain unknown. |
+| WTC-03 issue punctuation | Absolute Batman 2 returned 18, #2 returned 10, and quoted title plus quoted #2 returned four with three different issue numbers besides #2. |
+| WTC-04 grading keywords | Owner evidence showed grade and grader words did not reliably enforce either criterion. No full per-query fixture was supplied. |
+| WTC-05 title-free | Blank keyword search with the 9.9 facet returned zero. The catalog provided the positive title-free 9.9 route. This is distinct from the proposed title-free keyword-only probe. |
+| WTC-06 structured facets | Catalog discrete grades, grader OR, tested in-stock filtering and USD price boundaries are recorded. CAD switching and replay showed price and chip limitations. |
+| WTC-07 replay | Captain America with 9.8 was reproduced privately, without a supplied URL. The exact combined WTC-09C replay is separately documented. |
+| WTC-08 raw keyword | Raw returned 144 including certified comics. This refutes its use as a raw-only workaround. A raw letter-grade keyword fixture was not supplied. |
+| WTC-09 quoted terms | Quoted Captain America returned 19 with phrase matches in titles or descriptions. Quoted Absolute Batman #2 narrowed results and retained false positives. General Boolean behavior remains open. |
+| WTC-09C actual combined test | Fresh private keyword GET with availability, CGC, grade 9.8 and maximum 200 returned #2 and #1. Execution passed, with issue #1 retained as a known false positive. |
+| WTC-10 fallback | No execution evidence supplied. |
+
 ### High Grade Comics
 
 **Prompt #027 preparation, December 3, 2026 (US Central).** The [dealer report](dealers/high-grade-comics.md) documents two forms captured in HTML. The links below are candidate GETs derived from their fields. They omit click coordinates. The owner should capture the actual result URLs from ordinary form submissions before drawing conclusions about replay or omitted keys.

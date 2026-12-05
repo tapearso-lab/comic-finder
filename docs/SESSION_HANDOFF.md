@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #028 — High Grade Comics behavioral validation closeout
+**Last completed Codex prompt:** #030 — WTC Comics priority validation closeout
 
-**Next action:** Review the High Grade Comics closeout and obtain commit authorization. WTC Comics is recommended next, pending owner selection.
+**Next action:** Review the WTC Comics closeout and obtain commit authorization. Gray Skull Hobbies is recommended next, pending owner selection.
 
 ## Most recent working session
 
@@ -32,9 +32,13 @@ Prompt #026 recorded the December 2 owner results and scoped MCS-17 replay. Prom
 
 Prompt #028 recorded owner-discovered Bob’s Book Finder, the December 4 scoped outcomes and fixed USD by owner designation. [Test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation)
 
+Prompt #029 confirmed the High Grade Comics closeout commit and recorded public WTC catalog discovery. Keyword results were unavailable to the research tool. No behavioral promotion was recorded.
+
+Prompt #030 recorded the owner’s December 5 run, including title-free catalog routing, discrete grade and company OR, and exact WTC-09C replay. [Reconciliation](research/BEHAVIORAL_TEST_PLAN.md#wtc-comics-december-5-test-reconciliation)
+
 ## Git and uncommitted work
 
-Prompt #027 started clean on `main` at `96c97da` (Close out MyComicShop priority validation), matching the local `origin/main` reference. Prompt #028 builds on the five unstaged #027 preparation documents. Nine tracked files are modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
+Prompt #029 started clean on `main` at `be90129` (Close out High Grade Comics priority validation), matching local `origin/main`. Prompt #030 builds on the eight unstaged #029 files. Nine tracked files are modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
 
 ## Stopping point and outstanding validation
 
@@ -45,14 +49,15 @@ Prompt #027 started clean on `main` at `96c97da` (Close out MyComicShop priority
 - Superworld priority validation is complete. SWC-24 fresh replay applies to its exact URL, including defaults. Omission, list syntax, broader evidence and currency remain open.
 - MyComicShop priority research is complete. MCS-06 and MCS-17 exact replay passed in the owner’s private sessions. Fixed USD is owner-designated for advertised prices. Omission, broader access and stock behavior remain open.
 - High Grade Comics priority validation is complete. Exact HGC-09A replay is scoped to its URL. Early test attribution, list/range inputs and further capability checks remain open.
+- WTC priority validation is complete. Keep issue approximation, grader tag errors and the USD market caveat. Currency remains unknown and availability has no default.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - No dealer adapter is implemented or fully verified by the current repository evidence.
 
 ## Immediate next actions
 
-1. Review the High Grade Comics closeout and obtain explicit commit authorization.
-2. Select the next dealer. WTC Comics is recommended for its captured keyword GET and prefix option.
-3. Keep High Grade Comics early attribution, quick search, Google and acceptance gaps open.
+1. Review the WTC closeout and obtain explicit commit authorization.
+2. Select the next priority dealer. Gray Skull Hobbies is recommended for its keyword GET and in-house catalog.
+3. Carry forward WTC currency initialization, complete grade mapping and remaining acceptance checks.
 
 ## Resume in ChatGPT
 
@@ -60,7 +65,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #027 and #028 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #029 and #030 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 

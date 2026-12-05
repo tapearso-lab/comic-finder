@@ -50,7 +50,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 | [HipComic](research/dealers/hipcomic.md) | Direct discovery blocked by 403. Indexed search controls documented. | Browser facets and buyer search API scope unverified. |
 | [Raremarq](research/dealers/raremarq.md) | Direct discovery blocked by 403. Marketplace flows documented. | Public search route, filters and permitted access remain unresolved. |
 | [QualityComix](research/dealers/qualitycomix.md) | Priority browser validation complete and documented. Fresh advanced GET replay passed. Title-free exact CGC 9.9 observed. Raw grade and price behavior supported by samples. | Reuse preserved grade IDs. Equal CGC 9.8 bounds have sample evidence. Any-certified, CBCS, restoration, pending omission and maximum-only checks remain open. Historical replay and matches are scoped to the documented probes. |
-| [WTC Comics](research/dealers/wtc-comics.md) | Keyword GET form confirmed in HTML. | Keyword matching and result facets unverified. |
+| [WTC Comics](research/dealers/wtc-comics.md) | December 5 owner priority run complete. Native keyword and title-free catalog behavior recorded. | Issue and title approximate, grader tags imperfect, and price conditional on USD storefront. Currency initialization remains unresolved. |
 | [Gray Skull Hobbies](research/dealers/gray-skull-hobbies.md) | Keyword GET and in-house catalog link found. | Matching and presale/stock navigation unverified. |
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
 | [Worldwide Comics](research/dealers/worldwide-comics.md) | GET forms confirmed on a separate candidate domain. | Domain correction awaits approval. Explicit grade sets, CGC/NOT_CGC and other filters need validation. |
@@ -73,7 +73,7 @@ Initial discovery is recorded for all 17 dealers. The table distinguishes docume
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of the High Grade Comics closeout.** Prompt #028 recorded Bob’s Book Finder and the owner’s December 4 outcomes. WTC Comics is recommended next for its captured keyword GET and prefix option, subject to owner selection.
+**Next milestone: owner review of the WTC Comics closeout.** Prompt #030 recorded the December 5 owner run and exact WTC-09C replay. Gray Skull Hobbies is recommended next, subject to owner selection.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 

@@ -48,7 +48,9 @@ MyComicShop priority validation is complete. Owner-performed tests established s
 
 High Grade Comics priority validation is complete for Bob’s Book Finder. The owner recorded native issue and grading behavior, inclusive advertised USD price bounds and exact HGC-09A replay. Quick search and Google remain separate candidates. [Owner browser results](dealers/high-grade-comics.md#december-4-owner-browser-results)
 
-WTC Comics is recommended next. Its captured plain keyword GET and prefix option offer a useful shared-adapter comparison with a simpler storefront.
+WTC Comics priority validation is complete. Owner tests distinguish keyword search from title-free catalog facets, with issue false positives, grader tag errors and USD storefront conditions preserved. [WTC findings](dealers/wtc-comics.md#december-5-owner-browser-outcomes)
+
+Gray Skull Hobbies is recommended next, pending owner selection. Its captured Shopify-style keyword route and in-house catalog provide a comparison for shared search behavior and catalog restrictions.
 
 - Run narrow title-and-issue and grade-only searches, then repeat in a fresh session and, where appropriate, with JavaScript disabled. Verify whether visible controls survive submission and whether the destination applies them.
 - Check exact grades, either bound alone, equal bounds, inclusive endpoints, raw/certified and grader combinations, and special condition values. Confirm label semantics independently for each company. Check price, publisher and pedigree controls where observed.
