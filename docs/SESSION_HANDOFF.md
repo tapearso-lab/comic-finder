@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #038 — ComicLink behavioral validation closeout
+**Last completed Codex prompt:** #040 — Heritage Auctions behavioral validation closeout
 
-**Next action:** Review the ComicLink closeout and continue next with Heritage Auctions.
+**Next action:** Review the Heritage closeout. HipComic is next after owner review.
 
 ## Most recent working session
 
@@ -48,9 +48,13 @@ Prompt #037 confirmed the committed Worldwide closeout and recorded ComicLink pu
 
 Prompt #038 reconciled owner tests, separate exchange/auction GETs and exact private replay. [Owner results](research/dealers/comiclink.md#december-5-owner-browser-outcomes)
 
+Prompt #039 verified the ComicLink closeout commit and recorded Heritage’s public marketplace, observed navigation URLs and price distinctions. [Owner plan](research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions)
+
+Prompt #040 recorded the owner-approved Current Auctions scope, exact private replay, scoped current-bid USD evidence and remaining grade limitations. [Owner results](research/dealers/heritage-auctions.md#december-5-priority-validation-closeout)
+
 ## Git and uncommitted work
 
-Prompt #038 started on `main` at `27a3817` (Complete Worldwide Comics priority behavioral validation), matching local `origin/main`, with eight unstaged #037 files. Twelve tracked files are now modified and nothing is staged. Obtain explicit authorization before repository release actions.
+Prompt #040 started on `main` at `b61d202` (ComicLink closeout), matching local `origin/main`, with eight unstaged #039 files. Twelve tracked files are now modified and nothing is staged. Obtain explicit authorization before repository release actions.
 
 ## Stopping point and outstanding validation
 
@@ -64,14 +68,15 @@ Prompt #038 started on `main` at `27a3817` (Complete Worldwide Comics priority b
 - WTC priority validation is complete. Keep issue approximation, grader tag errors and the USD market caveat. Currency remains unknown and availability has no default.
 - Worldwide Comics priority validation is complete. Canonical homepage and USD are owner-approved. Exact WWC-08 replay, optional availability and bounded numeric behavior are scoped.
 - ComicLink priority validation is complete. Preserve separate asking-price and current-bid findings, NG/PG leakage, and the exact private replay URLs.
+- Heritage Auctions priority validation is complete for Current Auctions. Fixed-price is deferred. Preserve scoped HA-07 replay, group-average grades and price caveats.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - No dealer adapter is implemented or fully verified by the current repository evidence.
 
 ## Immediate next actions
 
-1. Review the ComicLink closeout and obtain explicit commit authorization.
-2. Continue next with Heritage Auctions. Keep current inventory, auction previews and historical results distinct.
-3. Preserve the 15 active dealer baseline, ten completed priority validations (66.7%), and five remaining.
+1. Review the Heritage closeout and obtain explicit commit authorization.
+2. Continue with HipComic only in the next authorized task.
+3. Preserve 15 active dealers, eleven completed priority validations (73.3%), four remaining and two archived removals.
 
 ## Resume in ChatGPT
 
@@ -98,7 +103,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## Documentation gap audit
 
 - **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Eight active dealers record fixed USD, including dealer-documented ComicLink currency. Seven remain unknown.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Six remain unknown.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.

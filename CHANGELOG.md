@@ -35,3 +35,5 @@
 - Closed Worldwide Comics priority validation with owner-approved homepage and USD, numeric grade and price evidence, optional For Sale and exact WWC-08 private replay. Preserved manual verification and raw-grade limitations.
 - Recorded ComicLink public search controls, exchange redirect, auction channel distinctions and dealer-documented USD. Prepared owner form capture and replay tests.
 - Closed ComicLink priority validation with separate exchange asking-price and active-auction current-bid evidence, exact private replays, and scoped grade and status limitations. Heritage Auctions is next.
+- Documented Heritage Auctions public comic marketplace, auction and archive navigation, scoped premium terms and owner search, status and replay probes.
+- Closed Heritage Auctions priority validation for Current Auctions, with scoped USD current-bid filtering, grade and group-lot evidence, and exact HA-07 replay. Deferred fixed-price validation and designated HipComic next.

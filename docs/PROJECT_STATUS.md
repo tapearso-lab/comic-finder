@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, ten have completed priority behavioral validation (66.7%) and five remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, eleven have completed priority behavioral validation (73.3%) and four remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 | [MyComicShop](research/dealers/mycomicshop.md) | Initial discovery challenged. December 2 owner priority run complete, including exact MCS-06 and MCS-17 replay. | Issue broadening, reprints and advertised-price limitations require disclosure. Advertised prices use owner-designated USD. Omission and catalog-versus-stock behavior remain open. |
 | [ComicLink](research/dealers/comiclink.md) | December 5 owner priority validation complete. Exchange and auction GETs replayed privately. | Exchange ask and active-auction current bid are separate. NG/PG leakage, combined grader limits and auction status caveats apply. |
 | [ComicConnect](research/dealers/comicconnect.md) | Priority grading validation T08A–T08H complete. Title-free and CGC searches observed. | Equal bounds returned empty. Upper bound below 10.0 appears exclusive. High-grade catalog anomalies and the 10.0 exception require a dealer warning. Category requirements, omission and foreign-edition coverage remain open. Translations remain provisional. |
-| [Heritage Auctions](research/dealers/heritage-auctions.md) | Direct discovery blocked by 403. Public routes documented. | Live, archive, fixed-price and offer navigation needs behavioral verification. |
+| [Heritage Auctions](research/dealers/heritage-auctions.md) | December 5 owner priority validation complete for Current Auctions. Exact HA-07 replay passed. | Current bid is scoped USD. Group-average grades, keyword approximation and featured-content caveats apply. Fixed-price deferred. |
 | [Shortboxed](research/dealers/shortboxed.md) | Direct discovery blocked by 403. App capabilities documented. | Public web search route unresolved. |
 | [HipComic](research/dealers/hipcomic.md) | Direct discovery blocked by 403. Indexed search controls documented. | Browser facets and buyer search API scope unverified. |
 | [Raremarq](research/dealers/raremarq.md) | Direct discovery blocked by 403. Marketplace flows documented. | Public search route, filters and permitted access remain unresolved. |
@@ -71,7 +71,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of the ComicLink closeout.** Heritage Auctions is next. The remaining priority queue is Heritage Auctions, HipComic, Shortboxed, Raremarq and eBay.
+**Next milestone: owner review of the Heritage Auctions closeout.** HipComic is next. The remaining priority queue is HipComic, Shortboxed, Raremarq and eBay.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
