@@ -48,11 +48,15 @@ In Prompt #032, the product owner removed Gray Skull Hobbies from active Phase 1
 
 After #033 preparation, the owner deferred Harley Yee Rare Comics because they could not find a practical website search or purchase flow and the dealer says its website is being worked on. Preserve the [research and archived record](research/dealers/harley-yee-rare-comics.md) and [prepared tests](research/BEHAVIORAL_TEST_PLAN.md#harley-yee-rare-comics). Reserve `harley-yee-rare-comics` against reassignment. No behavioral outcome is assigned.
 
-The original scope contained 17 dealers. Gray Skull’s removal left 16. After Harley Yee’s removal, the active scope contains 15, with eight priority behavioral validations complete, seven remaining and two removed by owner decision. Reconsider Harley Yee after its new website launches. Release investigation applies to the active scope.
+The original scope contained 17 dealers. Gray Skull’s removal left 16. After Harley Yee’s removal, the active scope contains 15, with nine priority behavioral validations complete, six remaining and two removed by owner decision. Reconsider Harley Yee after its new website launches. Release investigation applies to the active scope.
+
+## Worldwide Comics identity and currency
+
+In #036 the owner approved `https://www.wwcomics.com/` as the canonical homepage and designated fixed USD based on purchasing experience. The original domain remains [historical evidence](research/dealers/worldwide-comics.md#capabilities-and-limitations). A redirect relationship is unestablished. Phase 1 is limited to user-initiated browser navigation. Automated retrieval needs separately authorized access.
 
 ## Open decisions
 - Query conventions and any additional providers.
-- Each dealer's canonical homepage, classification, specialization, supported search methods, and native filters, including Worldwide Comics’ canonical domain. The next research priority remains open.
+- Each dealer's canonical homepage, classification, specialization, supported search methods, and native filters, with Worldwide Comics’ canonical domain approved above. ComicLink is the recommended next priority, pending owner selection.
 - Exact settings schema and version compatibility policy.
 - Cache versioning and update strategy.
 - Future backend, database, monitoring and ComicBase infrastructure. Python, FastAPI, PostgreSQL and Supabase remain provisional.

@@ -35,6 +35,50 @@ The links model successful GET form controls using recorded defaults, including 
 
 ## Dealer test URLs
 
+### Worldwide Comics
+
+The [owner viability findings](dealers/worldwide-comics.md#december-5-owner-viability-closeout) cover WWC-V01–03. Continue only via ordinary user-initiated browser navigation. Record exact public URLs, whether verification interrupted the search, active criteria, actual series/issue, holder and grade, displayed prices and Sold status. Each link below is a captured-form candidate unless identified as the exact viability URL. Use known positive inventory and comparable controls. Empty results without known stock are inconclusive.
+
+| ID and candidate URL | Procedure and expected behavior | Evidence required |
+| --- | --- | --- |
+| WWC-01 · [Exact Batman viability URL](https://www.wwcomics.com/comic_search_results.asp?txtsearchParamType=ANY&prodnameplural=batman&issue=Issue+%23) · [New Arrivals](https://www.wwcomics.com/newproduct.asp) | Reconfirm a known title and a current For Sale listing to use as controls. Compare with the historical Batman baseline, which included sold stock. | Record a known series and issue with holder, grade, price and sale state. Treat the historical 55 pages at 25 per page as a display observation rather than a current inventory total. |
+| WWC-02 · [Advanced Batman #0 candidate](https://www.wwcomics.com/comic_search_results.asp?era=&txtsearchParamMan=&genre=&prodnameplural=Batman&issue=0&pedigree=&grade=&txtPriceStart=&txtPriceEnd=&txtsearchParamTxt=&txtsearchParamType=ALL&btnSearch=) | Submit a confirmed WWC-01 title with one issue using Advanced Search. Compare against the same advanced title without the issue and inspect neighboring issues and volumes. Use #0 only if it remains a useful control. | Known issue stays and known adjacent issues drop out. Capture actual parameters, blank fields and form-generated URL. A retained related series can reveal approximation. |
+| WWC-03 · [Golden Age CGC](https://www.wwcomics.com/comic_search_results.asp?era=Golden+Age&cgc=CGC) · [Not CGC](https://www.wwcomics.com/comic_search_results.asp?era=Golden+Age&cgc=NOT_CGC) | Compare matching era navigation and the advanced checkbox on known raw and certified stock. Look specifically for CBCS before interpreting CGC or Not CGC literally. | Inspect actual holders. CGC and Not CGC counts alone do not establish raw-only, CGC-only or any-certified behavior. Use contrasting records when available. |
+| WWC-04 · [Advanced 8.0+ candidate](https://www.wwcomics.com/comic_search_results.asp?era=&txtsearchParamMan=&genre=&prodnameplural=Batman&issue=&pedigree=&grade=8.0%2C8.5%2C9.0%2C9.2%2C9.4%2C9.6%2C9.8%2C9.9&txtPriceStart=&txtPriceEnd=&txtsearchParamTxt=&txtsearchParamType=ALL&btnSearch=) | On the same positive title control, change only the Condition selection. Use an observed threshold with boundary and below-bound stock. If possible compare a certified numeric copy and a dealer raw slash grade near the boundary. | Record serializations, actual grades and inclusion at the boundary. A raw slash grade must retain its printed ambiguity. A threshold pass leaves exact/maximum/custom range behavior open. |
+| WWC-05 · [Title-free third-party 9.8+ candidate](https://www.wwcomics.com/comic_search_results.asp?era=&txtsearchParamMan=&genre=&prodnameplural=&issue=&pedigree=&grade=9.8%2C9.9&txtPriceStart=&txtPriceEnd=&txtsearchParamTxt=&txtsearchParamType=ALL&btnSearch=&cgc=CGC) | Leave title and issue blank. Apply the captured grade threshold and third-party checkbox. Tighten to captured 9.9+ only with a useful positive control. | Inspect relevant high-grade copies across titles and actual graders. Counts support comparison only with stable stock and contrasting listings. 10.0 and exact grades are unresolved. |
+| WWC-06 · [Advanced form](https://www.wwcomics.com/advancedSearch.asp) | Select an advertised price from positive stock. On a controlled title or issue search, apply the minimum alone, then maximum alone, then a bounded comparison if positive examples exist. Preserve other fields and record currency context and final URLs. | A known boundary copy remains and known copies outside the bound drop out. Inspect actual displayed prices and sale state. No denomination or checkout-cost inference from a dollar symbol. |
+| WWC-07 · [Advanced form](https://www.wwcomics.com/advancedSearch.asp) | Use a positive query with both sold and for-sale copies. Change only For Sale Only. Compare against the unchecked case and record `prodStatus=For Sale` if submitted. | Known sellable copy remains and known Sold copy drops out. Record any remaining purchase limitations. No availability default follows from a pass. |
+| WWC-08 · Replay the exact positive combined GET | Use the actual successful URL from WWC-02–07 with title/issue and available grade, company or price criteria. In a fresh private session, open the URL and let the owner handle any normal visitor verification. | Record whether the original URL, settings and positive results survive. Scope the result to that URL and session. Do not infer persistence or omission equivalence. |
+
+**Optional.** **WWC-09** compares shortened title or Item Description Match modes using a known positive and contrasting listing, or explores issue lists/ranges only if the site documents syntax. **WWC-10** checks the [site-restricted keyword fallback](https://www.google.com/search?q=site%3Awww.wwcomics.com+Batman) or explicitly identified foreign editions where a known example exists. Index hits do not establish stock.
+
+#### Worldwide Comics December 5 test reconciliation
+
+The prepared #035B probes above remain historical. The executed owner tests use the actual criteria and [exact URLs in the dealer report](dealers/worldwide-comics.md#exact-owner-tested-urls).
+
+| Executed ID | Actual observation |
+| --- | --- |
+| WWC-01 | Reused WWC-V01–03. Basic Batman showed 55 pages of 25 and mixed Available, Sold and Hold. Manual verification retained the query and could recur. |
+| WWC-02 | Basic exact Batman #0 URL returned one expected listing. This differs from the prepared advanced probe. |
+| WWC-03A | Third-party mode yielded seven pages. CGC observed; CBCS matching unverified. |
+| WWC-03B | Not CGC yielded 48 pages of owner-confirmed raw inventory. Page counts are not listing totals. |
+| WWC-04A | Certified exact 6.0 matched expected stock. |
+| WWC-04B | Certified 6.0–7.0 enumeration returned one page, with 6.0, 6.5 and 7.0 observed. |
+| WWC-04C | Raw numeric 9.0 returned zero despite known VF/NM inventory. |
+| WWC-04D | Raw traditional VF/NM returned 48 pages containing mixed grades. |
+| WWC-04E | Native Condition dropdown uses numeric thresholds. Retain published split grades and the apparent VG/VG+ inconsistency. |
+| WWC-04F | Traditional raw enumeration returned 48 pages without reliable enforcement. |
+| WWC-04G | Raw numeric enumeration returned two cracked-out 8.0 copies and omitted traditional raw stock. |
+| WWC-04H | Native advanced 8.0+ form returned five pages of slabbed or cracked-out numerically graded copies. |
+| WWC-05A | Title-free exact CGC 9.9 returned two purchasable listings. |
+| WWC-05B | Title-free 9.9–10.0 retained both 9.9 copies. Positive 10.0 matching remains open. The prepared 9.8+ probe has no supplied outcome. |
+| WWC-06A | Inclusive maximum 900 retained the boundary copy and excluded 6500. |
+| WWC-06B | Minimum 900 retained both copies. Below-bound exclusion remains open. |
+| WWC-06C | Equal 900 bounds returned the expected boundary copy. Unequal ranges remain open. |
+| WWC-07A | For Sale reduced seven pages to five and showed Add to Cart on every returned result. |
+| WWC-08 | Fresh private combined replay returned the expected available Batman #38, CGC 4.5, $900. Verification on this particular replay was not reported. |
+| WWC-09–10 | Optional preparation only. No supplied results. |
+
 ### WTC Comics
 
 **Prompt #029 preparation, December 5, 2026.** Use the [public catalog](https://wtccomics.com/collections/all) to find an in-stock positive control or confirm the example below. Record the product URL, title, series/volume, issue, holder, grade, displayed price and purchase state. Keep comparisons in the same market. For each probe record the submitted and final URL, reflected settings, result types and a few positive and contrasting results. Stop at an access challenge.

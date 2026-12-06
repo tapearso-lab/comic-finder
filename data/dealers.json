@@ -3315,10 +3315,11 @@
     {
       "id": "worldwide-comics",
       "displayName": "Worldwide Comics",
-      "homepageUrl": "https://www.worldwidecomics.com",
+      "homepageUrl": "https://www.wwcomics.com/",
       "enabled": true,
       "currency": {
-        "mode": "unknown"
+        "mode": "fixed",
+        "code": "USD"
       },
       "lifecycle": {
         "discovery": {
@@ -3326,8 +3327,8 @@
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-05"
         },
         "implementation": {
           "status": "notStarted"
@@ -3340,6 +3341,247 @@
         }
       },
       "methods": [
+        {
+          "id": "basic",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "capabilities": {
+            "title": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "basic-form",
+                "owner-batman-baseline",
+                "issue-zero"
+              ]
+            },
+            "issue": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "issue-zero",
+                "combined-private-replay"
+              ]
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-repeat-verification",
+                "combined-private-replay"
+              ],
+              "note": "Fresh replay confirmed only for WWC-08. Verification may recur."
+            },
+            "rawOnly": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "raw-only",
+                "raw-numeric-subset"
+              ]
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "third-party-graded",
+                "title-free-99"
+              ],
+              "note": "CGC observed. Broader company coverage unverified."
+            },
+            "gradingCompany": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "third-party-graded"
+              ],
+              "note": "The third-party selector is not a verified individual company control."
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "title-free-99",
+                "title-free-100-gap"
+              ]
+            },
+            "gradeExact": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "certified-exact",
+                "title-free-99",
+                "raw-numeric-miss",
+                "raw-traditional-mixed"
+              ],
+              "note": "Positive scope is numeric certified grades. Raw grade enforcement is unreliable."
+            },
+            "gradeRange": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "certified-range",
+                "raw-numeric-subset",
+                "title-free-100-gap"
+              ],
+              "note": "Enumerated numeric values only. Positive 10.0 matching remains open."
+            },
+            "priceMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "price-minimum",
+                "combined-private-replay"
+              ],
+              "note": "Boundary inclusion confirmed; below-bound exclusion remains open."
+            },
+            "priceMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "price-maximum",
+                "combined-private-replay"
+              ],
+              "note": "Tested inclusive maximum."
+            },
+            "priceRange": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "price-equal",
+                "combined-private-replay"
+              ],
+              "note": "Equal bounds only; unequal ranges remain open."
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "endpoint": "https://www.wwcomics.com/comic_search_results.asp",
+          "bindings": [
+            {
+              "input": "title",
+              "parameter": "prodnameplural",
+              "whenUnset": "omit"
+            },
+            {
+              "input": "issue",
+              "parameter": "issue",
+              "whenUnset": "literal",
+              "unsetValue": "Issue #"
+            },
+            {
+              "input": "gradingSelection",
+              "parameter": "cgc",
+              "valueMap": "holders"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "txtPriceStart"
+            },
+            {
+              "input": "priceMax",
+              "parameter": "txtPriceEnd"
+            }
+          ],
+          "fixedQuery": {
+            "txtsearchParamType": {
+              "value": "ANY",
+              "purpose": "unknownEffect",
+              "warning": "The basic keyword matching mode and omission behavior remain unverified."
+            },
+            "prodStatus": {
+              "value": "For Sale",
+              "purpose": "optionalRestriction"
+            }
+          },
+          "limitations": [
+            {
+              "code": "visitor-verification",
+              "criteria": [
+                "title",
+                "issue",
+                "titleFree",
+                "directReplay",
+                "rawOnly",
+                "anyCertified",
+                "gradingCompany",
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange",
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Worldwide Comics may require manual visitor verification, including on repeated searches.",
+              "evidenceIds": [
+                "owner-repeat-verification"
+              ]
+            },
+            {
+              "code": "raw-grade-unenforced",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "unenforced",
+              "warning": "Worldwide Comics does not reliably support traditional raw grade filtering. Results may include comics outside your requested grade range.",
+              "evidenceIds": [
+                "raw-numeric-miss",
+                "raw-traditional-mixed",
+                "raw-traditional-set"
+              ]
+            },
+            {
+              "code": "numeric-grade-coverage",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "requested",
+              "warning": "Numeric grade searches may omit traditionally graded raw comics.",
+              "evidenceIds": [
+                "raw-numeric-subset"
+              ]
+            },
+            {
+              "code": "grouped-grader",
+              "criteria": [
+                "gradingCompany",
+                "gradingCompaniesOr"
+              ],
+              "trigger": "unenforced",
+              "warning": "Worldwide Comics groups third-party graded inventory together. Your requested grading company may not be enforced.",
+              "evidenceIds": [
+                "third-party-graded"
+              ]
+            }
+          ],
+          "adapterId": "worldwide-basic",
+          "valueMaps": {
+            "holders": {
+              "certified": "CGC",
+              "raw": "NOT_CGC"
+            },
+            "tested-grade-literals": {
+              "4.5": "4.5",
+              "6.0": "6.0",
+              "6.5": "6.5",
+              "7.0": "7.0",
+              "8.0": "8.0",
+              "8.5": "8.5",
+              "9.0": "9.0",
+              "9.2": "9.2",
+              "9.9": "9.9"
+            }
+          }
+        },
         {
           "id": "advanced",
           "kind": "nativeGet",
@@ -3374,18 +3616,29 @@
               ]
             },
             "gradingCompany": {
-              "support": "native",
-              "validation": "observed",
+              "support": "unknown",
+              "validation": "unverified",
               "evidenceIds": [
                 "advanced-form"
-              ]
+              ],
+              "note": "Captured CGC literal is currently labeled Third Party (CGC/CBCS) Graded Only. Holder behavior remains unverified."
             },
             "gradeMinimum": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "advanced-form",
+                "advanced-numeric-minimum"
+              ],
+              "note": "Observed numeric threshold scope only. Traditionally graded raw inventory was omitted."
+            },
+            "anyCertified": {
               "support": "partial",
               "validation": "observed",
               "evidenceIds": [
                 "advanced-form"
-              ]
+              ],
+              "note": "Form labels its shared third-party selector CGC/CBCS. Coverage across companies is unverified on this form."
             }
           },
           "acceptance": {
@@ -3470,53 +3723,62 @@
               "0.5": "0.5,1.0,1.5,1.8,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.2,9.4,9.6,9.8,9.9"
             },
             "graders": {
-              "CGC": "CGC"
-            }
-          }
-        },
-        {
-          "id": "basic",
-          "kind": "nativeGet",
-          "status": "candidate",
-          "capabilities": {
-            "title": {
-              "support": "native",
-              "validation": "observed",
-              "evidenceIds": [
-                "basic-form"
-              ]
-            },
-            "issue": {
-              "support": "native",
-              "validation": "observed",
-              "evidenceIds": [
-                "basic-form"
-              ]
+              "certified": "CGC"
             }
           },
-          "acceptance": {
-            "status": "notRun"
-          },
-          "endpoint": "https://www.wwcomics.com/comic_search_results.asp",
-          "bindings": [
+          "limitations": [
             {
-              "input": "title",
-              "parameter": "prodnameplural",
-              "whenUnset": "omit"
+              "code": "visitor-verification",
+              "criteria": [
+                "title",
+                "issue",
+                "titleFree",
+                "directReplay",
+                "rawOnly",
+                "anyCertified",
+                "gradingCompany",
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange",
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Worldwide Comics may require manual visitor verification, including on repeated searches.",
+              "evidenceIds": [
+                "search-access-follow-up"
+              ]
             },
             {
-              "input": "issue",
-              "parameter": "issue",
-              "whenUnset": "omit"
+              "code": "numeric-grade-coverage",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "requested",
+              "warning": "Numeric grade searches may omit traditionally graded raw comics.",
+              "evidenceIds": [
+                "advanced-numeric-minimum"
+              ]
+            },
+            {
+              "code": "grouped-grader",
+              "criteria": [
+                "gradingCompany",
+                "gradingCompaniesOr"
+              ],
+              "trigger": "unenforced",
+              "warning": "Worldwide Comics groups third-party graded inventory together. Your requested grading company may not be enforced.",
+              "evidenceIds": [
+                "advanced-form"
+              ]
             }
           ],
-          "fixedQuery": {
-            "txtsearchParamType": {
-              "value": "ANY",
-              "purpose": "unknownEffect",
-              "warning": "The basic keyword matching mode and omission behavior remain unverified."
-            }
-          }
+          "adapterId": "worldwide-advanced"
         },
         {
           "id": "site-search",
@@ -3586,9 +3848,447 @@
             "conditions": "Public HTML discovery. The mappings reflect submitted form values."
           },
           "finding": "The seed homepage returned a lander. The branded wwcomics.com endpoint and site restriction are candidates pending canonical-domain approval. Explicit threshold grade sets and CGC/NOT_CGC literals are preserved in the report; semantics remain unverified."
+        },
+        "search-access-follow-up": {
+          "kind": "discovery",
+          "date": null,
+          "source": "docs/research/dealers/worldwide-comics.md#preliminary-viability-and-domain-review",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Rendered public advanced form and a linked category results URL on its shared endpoint. No verification was attempted."
+          },
+          "finding": "The public form rendered, and the linked Golden Age CGC results displayed Visitor Verification. Ordinary search execution and filter behavior remain unverified."
+        },
+        "owner-batman-baseline": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-owner-viability-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact WWC-V02 URL with ANY, Batman and the literal Issue # placeholder. Owner manually completed verification.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman"
+            }
+          },
+          "finding": "Results retained criteria and displayed raw Batman #0 and explicitly Sold Batman #1. 55 pages at 25 items per page were shown."
+        },
+        "owner-repeat-verification": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "coverage": "observation",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-owner-viability-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "WWC-V01 and V03 used the same basic Batman query. V03 reopened the exact URL in the same session.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman"
+            }
+          },
+          "finding": "Search required Visitor Verification and a same-session repeat required it again. Verification persistence and omission equivalence remain unverified."
+        },
+        "issue-zero": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "0"
+            }
+          },
+          "finding": "One expected Batman #0 returned without verification.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-02"
+            }
+          ]
+        },
+        "third-party-graded": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "certified"
+            }
+          },
+          "finding": "Seven pages with CGC copies observed. The dealer labels the selector CGC/CBCS; positive CBCS matching remains unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-03A"
+            }
+          ]
+        },
+        "raw-only": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw"
+            }
+          },
+          "finding": "48 pages with raw inventory confirmed by the owner.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-03B"
+            }
+          ]
+        },
+        "certified-exact": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "certified",
+              "gradeMin": "6.0",
+              "gradeMax": "6.0"
+            }
+          },
+          "finding": "Expected certified 6.0 inventory returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04A"
+            }
+          ]
+        },
+        "certified-range": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "certified",
+              "gradeMin": "6.0",
+              "gradeMax": "7.0"
+            }
+          },
+          "finding": "All three requested grades were observed on one page. Exhaustive result inspection was not established.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04B"
+            }
+          ]
+        },
+        "raw-numeric-miss": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw",
+              "gradeMin": "9.0",
+              "gradeMax": "9.0"
+            }
+          },
+          "finding": "Zero results despite a known VF/NM raw comic.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04C"
+            }
+          ]
+        },
+        "raw-traditional-mixed": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw"
+            }
+          },
+          "finding": "VF/NM returned 48 pages with mixed raw grades.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04D"
+            }
+          ]
+        },
+        "raw-traditional-set": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw"
+            }
+          },
+          "finding": "Traditional string enumeration returned 48 pages without reliable grade enforcement.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04F"
+            }
+          ]
+        },
+        "raw-numeric-subset": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw",
+              "gradeMin": "8.0",
+              "gradeMax": "9.2"
+            }
+          },
+          "finding": "Two 8.0 cracked-out raw copies returned and traditional raw inventory was omitted.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04G"
+            }
+          ]
+        },
+        "title-free-99": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "condition": "certified",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "Two purchasable CGC 9.9 listings returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-05A"
+            }
+          ]
+        },
+        "title-free-100-gap": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "condition": "certified",
+              "gradeMin": "9.9",
+              "gradeMax": "10.0"
+            }
+          },
+          "finding": "The heading retained both grades and the same two 9.9 listings returned. Positive 10.0 inventory remains unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-05B"
+            }
+          ]
+        },
+        "price-maximum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "38",
+              "condition": "certified",
+              "priceMax": "900"
+            }
+          },
+          "finding": "The 900 boundary copy returned and the 6500 copy was excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-06A"
+            }
+          ]
+        },
+        "price-minimum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "38",
+              "condition": "certified",
+              "priceMin": "900"
+            }
+          },
+          "finding": "Both the 900 and 6500 copies returned. Below-bound exclusion was not demonstrated.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-06B"
+            }
+          ]
+        },
+        "price-equal": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact owner-tested URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "38",
+              "condition": "certified",
+              "priceMin": "900",
+              "priceMax": "900"
+            }
+          },
+          "finding": "Exactly one expected 900 copy returned. Unequal bounds remain untested.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-06C"
+            }
+          ]
+        },
+        "for-sale": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact query uses prodStatus=For Sale compared with unchecked third-party control.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "certified"
+            }
+          },
+          "finding": "With prodStatus=For Sale, five pages all had Add to Cart. The seven-page control included Sold and Hold.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-07A"
+            }
+          ]
+        },
+        "combined-private-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Exact URL uses prodStatus=For Sale and captured bounds. Verification occurrence unreported.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "38",
+              "condition": "certified",
+              "gradeMin": "4.5",
+              "gradeMax": "4.5",
+              "priceMin": "900",
+              "priceMax": "900"
+            }
+          },
+          "finding": "Fresh private replay returned the expected available CGC 4.5 at 900. Verification during this run was not separately reported.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-08"
+            }
+          ]
+        },
+        "advanced-numeric-minimum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/worldwide-comics.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact browser-generated advanced URL, including customSearch, sorting and pagination defaults.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradeMin": "8.0"
+            }
+          },
+          "finding": "Five pages of slabbed or cracked-out numerically graded copies. Traditionally graded raw inventory was omitted.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+              "id": "WWC-04H"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. The seed homepage returned a lander. The branded wwcomics.com endpoint and site restriction are candidates pending canonical-domain approval. Explicit threshold grade sets and CGC/NOT_CGC literals are preserved in the report; semantics remain unverified."
+      "notes": "December 5 owner priority validation complete. www.wwcomics.com canonical homepage and fixed USD are owner-approved. Preserve user-initiated navigation, manual verification, scoped numeric grade and price evidence, and optional For Sale filtering."
     },
     {
       "id": "superworld-comics",

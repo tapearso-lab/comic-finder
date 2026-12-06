@@ -31,3 +31,5 @@
 - Removed Gray Skull Hobbies from active Phase 1 scope by owner decision. Preserved its research and archived its unexecuted tests. The retired dealer ID remains reserved.
 - Recorded Harley Yee Rare Comics public inventory and series navigation and prepared owner tests for product keyword matching, optional facets and private replay.
 - Deferred Harley Yee Rare Comics from active scope by owner decision while its website is being worked on. Preserved #033 research and archived the tests, including the attempted HY-01 inventory discovery. Reconsider after the new site launches.
+- Recorded Worldwide Comics owner viability, repeated visitor verification, the exact basic GET and dealer-specific grade ambiguities. Prepared advanced owner tests and retained the candidate homepage pending approval.
+- Closed Worldwide Comics priority validation with owner-approved homepage and USD, numeric grade and price evidence, optional For Sale and exact WWC-08 private replay. Preserved manual verification and raw-grade limitations.
