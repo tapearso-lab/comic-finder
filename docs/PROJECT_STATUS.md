@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 5, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 6, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 is in foundation and dealer validation.** The repository contains planning documents, research and a 14-record active version 1 dealer directory. Application implementation and application acceptance testing have yet to begin.
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. Application implementation and application acceptance testing have yet to begin.
 
 ## Approved architecture, stack and development environment
 
@@ -27,7 +27,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Search portal and local settings | Foundation and discovery complete. Browser validation and evidence reconciliation in progress. Application and release checks pending. |
+| 1 | Search portal and local settings | Foundation and discovery complete. Active dealer priority research complete. Consolidation, application and release checks pending. |
 | 2 | Authorized consolidated listings, availability, sorting and filtering | Deferred |
 | 3 | Personal want lists, alerts and synchronization | Deferred |
 | 4 | Market research, deduplication, price history, listing formats and exports | Deferred |
@@ -37,11 +37,10 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. Of the 14 active dealers, thirteen have completed priority behavioral validation (92.9%) and eBay remains. Three of the original 17 candidates are archived or deferred. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
-| [eBay](research/dealers/ebay.md) | Direct discovery blocked by 403. Official search documentation reviewed. | Comics-specific facets and browser search unverified. API approval is separate. |
 | [MyComicShop](research/dealers/mycomicshop.md) | Initial discovery challenged. December 2 owner priority run complete, including exact MCS-06 and MCS-17 replay. | Issue broadening, reprints and advertised-price limitations require disclosure. Advertised prices use owner-designated USD. Omission and catalog-versus-stock behavior remain open. |
 | [ComicLink](research/dealers/comiclink.md) | December 5 owner priority validation complete. Exchange and auction GETs replayed privately. | Exchange ask and active-auction current bid are separate. NG/PG leakage, combined grader limits and auction status caveats apply. |
 | [ComicConnect](research/dealers/comicconnect.md) | Priority grading validation T08A–T08H complete. Title-free and CGC searches observed. | Equal bounds returned empty. Upper bound below 10.0 appears exclusive. High-grade catalog anomalies and the 10.0 exception require a dealer warning. Category requirements, omission and foreign-edition coverage remain open. Translations remain provisional. |
@@ -70,7 +69,9 @@ Initial discovery is recorded for all 17 original dealers. Of the 14 active deal
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: #047 — eBay Discovery and Authorized API Research.** The owner deferred [Raremarq](research/dealers/raremarq.md#december-5-owner-closeout) after desktop search tests showed insufficient practical published-comic precision. Raremarq joins Gray Skull Hobbies and Harley Yee Rare Comics outside active Phase 1 scope.
+**Next milestone: #048 — Research Consolidation and Phase 1 Implementation Readiness Assessment.** The owner deferred [eBay](research/dealers/ebay.md#owner-decision-and-future-disposition) to future market research. Gray Skull Hobbies, Harley Yee Rare Comics and Raremarq are also outside active Phase 1 scope. Shortboxed remains active for limited manual navigation.
+
+Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
