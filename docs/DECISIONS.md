@@ -71,3 +71,53 @@ In #040 the owner selected Current Auctions as Heritage’s Phase 1 native integ
 - Cache versioning and update strategy.
 - Future backend, database, monitoring and ComicBase infrastructure. Python, FastAPI, PostgreSQL and Supabase remain provisional.
 - Reference for the complete canonical grade table and alias spellings, including ambiguous aliases, and the initial company-specific label mappings. Dealer grading capabilities remain pending verification.
+
+## Approved dealer implementation sequence
+
+In #049 the owner approved prioritizing reliable native searches with substantial scoped behavioral evidence. The batches preserve all 13 active dealers and change development order only.
+
+1. **Foundational:** Reece’s Rare Comics, Dale Roberts Comics, High Grade Comics.
+2. **Core expansion:** QualityComix, Superworld Comics, MyComicShop.
+3. **Specialized:** ComicConnect, ComicLink, Worldwide Comics, Heritage Auctions, HipComic.
+4. **Limited:** WTC Comics, Shortboxed.
+
+Start with Reece’s and broaden the shared architecture through Dale Roberts and High Grade. Review any proposed reordering with the owner. IR-001–004 remain pending, and implementation still requires authorization. [Implementation plan](IMPLEMENTATION_PLAN.md)
+
+## Approved Phase 1 foundational contracts
+
+The owner approved IR-001–004 in #050. Prioritize useful native discovery and simple controls, preserve search intent, disclose dealer limits, and handle demonstrated shortcomings as defects or enhancements. Keep the #049 batches and existing implementation authorization boundary.
+
+- **IR-001 · shared numeric scale.** 0.5, 1.0, 1.5, 1.8, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.2, 9.4, 9.6, 9.8, 9.9, 10.0. Use the same vocabulary for raw and certified intent while preserving provenance. Normalize equivalent spellings, reject nonmembers without rounding, and keep descriptors and source-only values outside the shared numeric selector.
+- **IR-002 · traditional and interval intent.** The standard aliases below are points. Explicit or documented dealer ranges retain both endpoints. Inclusive overlap supersedes containment and is the sole Phase 1 raw interval policy. Bounded overlap requires listing minimum ≤ request maximum and listing maximum ≥ request minimum. A minimum-only request compares the listing maximum, a maximum-only request compares the listing minimum, and exact uses a point request. Unknown and nonnumeric labels do not acquire numeric matches unless mapped. Preserve original labels and disclose limits of native translation.
+- **IR-003 · hybrid OR.** Initial configurable companies are CGC, CBCS, PSA, PGX, Other and Any company. Keep status and company-specific labels separate. Prefer complete combined links, exact grouped links, then complete labeled individual links. Preserve applicable criteria on every link. Use a disclosed broader search with independently supported certified-only filtering when complete coverage is unavailable. Disclose possible raw results. Approximation cannot enforce OR.
+- **IR-004 · reviewed price and operating default.** Apply inclusive USD bounds only where supported on a reviewed amount, such as advertised ask or current bid. Separate shipping, tax, premiums and fees. Owner-approved normal US operating default is USD for Reece’s, Dale Roberts, High Grade, QualityComix, Superworld, MyComicShop, ComicConnect, ComicLink, Worldwide, Heritage, HipComic, WTC and Shortboxed. This policy does not establish fixed currency or any new filter. Keep known non-USD cases unenforced and disclose market limitations. No geographic detection, currency selection or conversion is added. Availability and format defaults remain IR-005.
+
+| Traditional grade | Abbreviation | Numeric equivalent |
+|---|---|---:|
+| Gem Mint | GM | 10.0 |
+| Mint | MT | 9.9 |
+| Near Mint/Mint | NM/MT | 9.8 |
+| Near Mint Plus | NM+ | 9.6 |
+| Near Mint | NM | 9.4 |
+| Near Mint Minus | NM- | 9.2 |
+| Very Fine/Near Mint | VF/NM | 9.0 |
+| Very Fine Plus | VF+ | 8.5 |
+| Very Fine | VF | 8.0 |
+| Very Fine Minus | VF- | 7.5 |
+| Fine/Very Fine | FN/VF | 7.0 |
+| Fine Plus | FN+ | 6.5 |
+| Fine | FN | 6.0 |
+| Fine Minus | FN- | 5.5 |
+| Very Good/Fine | VG/FN | 5.0 |
+| Very Good Plus | VG+ | 4.5 |
+| Very Good | VG | 4.0 |
+| Very Good Minus | VG- | 3.5 |
+| Good/Very Good | GD/VG | 3.0 |
+| Good Plus | GD+ | 2.5 |
+| Good | GD | 2.0 |
+| Good Minus | GD- | 1.8 |
+| Fair/Good | FR/GD | 1.5 |
+| Fair | FR | 1.0 |
+| Poor | PR | 0.5 |
+
+The v1 currency object cannot encode a distinct operating assumption. Apply the approved bundled roster policy separately from v1 currency evidence. Preserve existing fixed-mode designations and leave the four previously unknown modes unchanged. [Schema disposition](IMPLEMENTATION_DECISIONS.md#currency-representation) · [Requirements](REQUIREMENTS.md)

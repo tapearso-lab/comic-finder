@@ -86,3 +86,7 @@ This section captures the earlier proposal. The [approved schema](research/DEALE
 | `integrationStatus` and acceptance date | Track adapter implementation and acceptance independently of research. Keep integration unverified until implementation and acceptance evidence supports promotion. If retaining `lastVerifiedDate`, define it as the integration acceptance date or explicitly migrate it to a separately named field. |
 
 For Reece’s, the proposed discovery date would be 2026-11-29 and the latest behavior date 2026-11-30. The replay evidence applies to the native GET method and the unrestricted-grader Action Comics #520 query. Grader-specific fresh replay remains unconfirmed, and the integration acceptance date would be null. Keep public evidence references free of session tokens and private data.
+
+## #050 foundation reconciliation
+
+[Approved contracts](DECISIONS.md#approved-phase-1-foundational-contracts) supersede #049 proposal text on overlap, grader OR and currency. The [v1 currency representation gap](IMPLEMENTATION_DECISIONS.md#currency-representation) has a roster-policy solution for Phase 1. Existing evidence and method acceptance remain unchanged.
