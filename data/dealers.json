@@ -800,19 +800,20 @@
     {
       "id": "comiclink",
       "displayName": "ComicLink",
-      "homepageUrl": "https://www.comiclink.com",
+      "homepageUrl": "https://www.comiclink.com/",
       "enabled": true,
       "currency": {
-        "mode": "unknown"
+        "mode": "fixed",
+        "code": "USD"
       },
       "lifecycle": {
         "discovery": {
-          "status": "accessBlocked",
+          "status": "completed",
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-05"
         },
         "implementation": {
           "status": "notStarted"
@@ -825,6 +826,663 @@
         }
       },
       "methods": [
+        {
+          "id": "exchange",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://clinkexchange.com/search_adv.asp",
+          "adapterId": "comiclink-exchange",
+          "bindings": [
+            {
+              "input": "title",
+              "parameter": "TITLE",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "issue",
+              "parameter": "ISSUE",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "Condition",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "grades"
+            },
+            {
+              "input": "gradeMax",
+              "parameter": "ConditionTo",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "grades"
+            },
+            {
+              "input": "gradingSelection",
+              "parameter": "CGC_CBCS",
+              "whenUnset": "omit",
+              "valueMap": "holders"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "PRICEF",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "priceMax",
+              "parameter": "PRICET",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            }
+          ],
+          "fixedQuery": {
+            "all": {
+              "value": "y",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "TITLEOPT": {
+              "value": "ALL",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "CensusRank": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "SearchPageQuality": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "Pedigree": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "publisher": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "DESCRIPTION": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "DESCRIPTIONOPT": {
+              "value": "ALL",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "SearchRemarks": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "SearchCGC": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "EXCLUDE": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "CATEGORIES": {
+              "value": "-1",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "WCATEGORIES": {
+              "value": "-1",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "SORT": {
+              "value": "CATEG",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "_where_forsale": {
+              "value": "y",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "ExcludeSP": {
+              "value": "y",
+              "purpose": "optionalRestriction"
+            },
+            "x": {
+              "value": "43",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "y": {
+              "value": "14",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "where_forsale": {
+              "value": "y",
+              "purpose": "requiredTechnical"
+            }
+          },
+          "valueMaps": {
+            "grades": {
+              "3.0": "03.0",
+              "5.0": "05.0",
+              "7.5": "07.5",
+              "9.9": "09.9",
+              "10.0": "10.0"
+            },
+            "holders": {
+              "CGC+CBCS": "YES"
+            }
+          },
+          "capabilities": {
+            "issue": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-replay",
+                "exchange-combined"
+              ]
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-replay",
+                "exchange-combined"
+              ]
+            },
+            "title": {
+              "support": "approximate",
+              "validation": "observed",
+              "evidenceIds": [
+                "exchange-basic",
+                "exchange-replay"
+              ],
+              "note": "Related-title evidence is from basic search. Exact series behavior remains open on the advanced form."
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "exchange-high-99",
+                "exchange-high-range",
+                "exchange-high-100"
+              ]
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "exchange-holder"
+              ],
+              "note": "Only the observed CGC/CBCS pair. No broader coverage or arbitrary OR established."
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-grade-exact",
+                "exchange-replay",
+                "exchange-high-99",
+                "exchange-high-100"
+              ]
+            },
+            "gradeMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-grade-minimum"
+              ]
+            },
+            "gradeMaximum": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-grade-maximum"
+              ],
+              "note": "NG leakage in the maximum-only test."
+            },
+            "gradeRange": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-grade-range",
+                "exchange-high-range"
+              ],
+              "note": "PG leakage in high-grade range."
+            },
+            "priceMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-price-06c",
+                "exchange-price-06d"
+              ],
+              "note": "Advertised ask only. Combined bounds were equal in the tested query."
+            },
+            "priceMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-price-06a",
+                "exchange-price-06b"
+              ],
+              "note": "Advertised ask only. Combined bounds were equal in the tested query."
+            },
+            "priceRange": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "exchange-price-06e"
+              ],
+              "note": "Advertised ask only. Combined bounds were equal in the tested query."
+            },
+            "rawOnly": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "exchange-holder"
+              ]
+            },
+            "gradingCompany": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "exchange-holder"
+              ]
+            },
+            "gradingCompaniesOr": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "exchange-holder"
+              ]
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "limitations": [
+            {
+              "code": "related-titles",
+              "criteria": [
+                "title",
+                "issue"
+              ],
+              "trigger": "requested",
+              "warning": "Related titles, editions or variants may appear. Verify the actual series and issue.",
+              "evidenceIds": [
+                "exchange-basic"
+              ]
+            },
+            {
+              "code": "raw-unenforced",
+              "criteria": [
+                "rawOnly"
+              ],
+              "trigger": "unenforced",
+              "warning": "ComicLink has no verified strict raw-only exchange filter.",
+              "evidenceIds": [
+                "exchange-holder"
+              ]
+            },
+            {
+              "code": "combined-holder",
+              "criteria": [
+                "anyCertified",
+                "gradingCompany",
+                "gradingCompaniesOr"
+              ],
+              "trigger": "requested",
+              "warning": "The observed advanced control covers CGC and CBCS together. Other companies and individual or arbitrary company combinations are unverified.",
+              "evidenceIds": [
+                "exchange-holder"
+              ]
+            },
+            {
+              "code": "ng-leakage",
+              "criteria": [
+                "gradeMaximum"
+              ],
+              "trigger": "requested",
+              "warning": "Maximum-only grades can include nonnumeric NG listings.",
+              "evidenceIds": [
+                "exchange-grade-maximum"
+              ]
+            },
+            {
+              "code": "pg-leakage",
+              "criteria": [
+                "gradeRange"
+              ],
+              "trigger": "requested",
+              "warning": "A tested high-grade range included nonnumeric PG listings.",
+              "evidenceIds": [
+                "exchange-high-range"
+              ]
+            },
+            {
+              "code": "exchange-ask",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Exchange filters use asking price. Buyer premiums and other costs may apply.",
+              "evidenceIds": [
+                "exchange-price-06e"
+              ]
+            },
+            {
+              "code": "edition-unverified",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "Foreign-edition filtering is unverified. Foreign editions may still appear.",
+              "evidenceIds": []
+            },
+            {
+              "code": "replay-defaults",
+              "criteria": [
+                "directReplay"
+              ],
+              "trigger": "requested",
+              "warning": "Replay is confirmed for the exact recorded URL. Omitting defaults is unverified.",
+              "evidenceIds": [
+                "exchange-replay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "auction",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://www.comiclink.com/search_adv.asp",
+          "adapterId": "comiclink-auction",
+          "bindings": [
+            {
+              "input": "title",
+              "parameter": "TITLE",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "issue",
+              "parameter": "ISSUE",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "Condition",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "grades"
+            },
+            {
+              "input": "gradeMax",
+              "parameter": "ConditionTo",
+              "whenUnset": "literal",
+              "unsetValue": "",
+              "valueMap": "grades"
+            },
+            {
+              "input": "gradingSelection",
+              "parameter": "CGC_CBCS",
+              "whenUnset": "omit",
+              "valueMap": "holders"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "PRICEF",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "priceMax",
+              "parameter": "PRICET",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            }
+          ],
+          "fixedQuery": {
+            "all": {
+              "value": "y",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "TITLEOPT": {
+              "value": "ALL",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "CensusRank": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "SearchPageQuality": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "Pedigree": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "publisher": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "DESCRIPTION": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "DESCRIPTIONOPT": {
+              "value": "ALL",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "SearchRemarks": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "SearchCGC": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "EXCLUDE": {
+              "value": "",
+              "purpose": "unrestrictedDefault"
+            },
+            "CATEGORIES": {
+              "value": "-1",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "WCATEGORIES": {
+              "value": "-1",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "SORT": {
+              "value": "CATEG",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "_where_forsale": {
+              "value": "y",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "ExcludeSP": {
+              "value": "y",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "x": {
+              "value": "43",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "y": {
+              "value": "14",
+              "purpose": "unknownEffect",
+              "warning": "Preserved from the tested query. Omission and broader effects are unverified."
+            },
+            "where_auctions": {
+              "value": "y",
+              "purpose": "requiredTechnical"
+            }
+          },
+          "valueMaps": {
+            "grades": {
+              "9.6": "09.6"
+            },
+            "holders": {
+              "CGC+CBCS": "YES"
+            }
+          },
+          "capabilities": {
+            "issue": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "auction-replay"
+              ],
+              "note": "Positive matching for the exact combined Batman #423 replay. Independent title/issue and grade boundary tests on this route remain open."
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "auction-replay"
+              ],
+              "note": "Positive matching for the exact combined Batman #423 replay. Independent title/issue and grade boundary tests on this route remain open."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "auction-replay"
+              ]
+            },
+            "title": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "auction-link",
+                "auction-replay"
+              ],
+              "note": "Broader title behavior on auction results remains unverified."
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "auction-link",
+                "auction-replay"
+              ],
+              "note": "Combined flag retained. Broader or independent company coverage remains unverified on this route."
+            },
+            "priceMinimum": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "auction-price-08e"
+              ],
+              "note": "Current bid for tested active lots. Final price, pending lots and equal bounds remain unverified."
+            },
+            "priceMaximum": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "auction-price-08b",
+                "auction-price-08c",
+                "auction-price-08d"
+              ],
+              "note": "Current bid for tested active lots. Final price, pending lots and equal bounds remain unverified."
+            },
+            "priceRange": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "auction-price-08f"
+              ],
+              "note": "Current bid for tested active lots. Final price, pending lots and equal bounds remain unverified."
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "limitations": [
+            {
+              "code": "combined-holder",
+              "criteria": [
+                "anyCertified",
+                "gradingCompany",
+                "gradingCompaniesOr"
+              ],
+              "trigger": "requested",
+              "warning": "This auction route uses the combined CGC/CBCS control. Individual company enforcement and arbitrary combinations are unverified.",
+              "evidenceIds": [
+                "auction-link"
+              ]
+            },
+            {
+              "code": "auction-current-bid",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Price filters use current bids for tested active lots. Bids can change. Pending-lot behavior, final price and buyer fees remain separate.",
+              "evidenceIds": [
+                "auction-price-08f"
+              ]
+            },
+            {
+              "code": "pending-auctions",
+              "criteria": [
+                "title",
+                "issue",
+                "directReplay"
+              ],
+              "trigger": "requested",
+              "warning": "Results may include active and pending auctions. The retained sale-pending flag does not establish pending-auction exclusion.",
+              "evidenceIds": [
+                "auction-link"
+              ]
+            },
+            {
+              "code": "replay-defaults",
+              "criteria": [
+                "directReplay"
+              ],
+              "trigger": "requested",
+              "warning": "Replay is confirmed for the exact recorded URL. Omitting defaults is unverified.",
+              "evidenceIds": [
+                "auction-replay"
+              ]
+            },
+            {
+              "code": "edition-unverified",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "Foreign-edition filtering is unverified. Foreign editions may still appear.",
+              "evidenceIds": []
+            }
+          ]
+        },
         {
           "id": "site-search",
           "kind": "externalKeyword",
@@ -873,9 +1531,727 @@
             "conditions": "Initial public discovery and saved documentation review."
           },
           "finding": "Direct discovery returned HTTP 403. Auction browse and exchange routes are documented; search parameter mappings are unknown and automated collection is restricted."
+        },
+        "public-forms": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#public-channel-and-form-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Limited rendered public page review. No forms submitted."
+          },
+          "finding": "Advanced comic search and separate exchange and auction controls were visible. Search submission mappings and replay remain unknown."
+        },
+        "exchange-redirect": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#public-channel-and-form-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Published public exchange navigation. No transaction attempted."
+          },
+          "finding": "ComicLink For Sale redirects to clinkexchange.com. The branded exchange listing view displays dated listings, asking prices and offer inputs."
+        },
+        "auction-channels": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#public-channel-and-form-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Public auction search and schedule pages. Some linked result and session URLs were unavailable through the tool."
+          },
+          "finding": "Active session schedules, upcoming previews and prior results are distinct surfaces. Search execution and auction price semantics remain unverified."
+        },
+        "sale-currency": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#public-channel-and-form-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Dealer buying terms, items 8 and 15."
+          },
+          "finding": "Dealer documents sales in USD and a 3% buyer premium with possible rebate. Search-price filtering semantics remain unverified."
+        },
+        "exchange-basic": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Separate basic exchange route. Evidence applies to keyword broadening only.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman"
+            }
+          },
+          "finding": "Basic Batman showed related titles including 3-D Batman. 510 For Sale and 249 Auction.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-01"
+            }
+          ]
+        },
+        "exchange-combined": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Expected Batman #6 CGC 5.0 returned. Price fields in the actual URL were blank.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-02B"
+            }
+          ]
+        },
+        "exchange-holder": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Grouped holder probes. The title was Batman and only CL-03B set issue 77 with grading-comment text.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman"
+            }
+          },
+          "finding": "Unrestricted returned mixed holder types. Combined CGC and CBCS returned both types. A ComicLink Graded comment probe for known raw #77 returned zero.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-02C"
+            },
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-03A"
+            },
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-03B"
+            }
+          ]
+        },
+        "exchange-grade-exact": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradeMin": "7.5",
+              "gradeMax": "7.5"
+            }
+          },
+          "finding": "Expected raw and certified 7.5 listings returned, including raw #77.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-04A"
+            }
+          ]
+        },
+        "exchange-grade-range": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradeMin": "3.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Known 3.0 and 5.0 boundaries included; NG, 2.0 and 7.0 controls excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-04B"
+            }
+          ]
+        },
+        "exchange-grade-minimum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradeMin": "3.0",
+              "gradeMax": "",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Known NG and 2.0 excluded, and 3.0 and above included.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-04C"
+            }
+          ]
+        },
+        "exchange-grade-maximum": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradeMin": "",
+              "gradeMax": "3.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Multiple NG results appeared. Other results behaved as expected.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-04D"
+            }
+          ]
+        },
+        "exchange-high-99": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Multiple titles observed. Exchange 226 and auction 21; exact accuracy not audited.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-05A"
+            }
+          ]
+        },
+        "exchange-high-range": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "9.9",
+              "gradeMax": "10.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Both boundary grades and two displayed nonnumeric PG rows appeared. Distinct certifications unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-05B"
+            }
+          ]
+        },
+        "exchange-high-100": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "10.0",
+              "gradeMax": "10.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Expected behavior reported. Exchange 19 and auction eight; PG exclusion not audited.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-05C"
+            }
+          ]
+        },
+        "exchange-price-06a": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "",
+              "priceMax": "3000"
+            }
+          },
+          "finding": "Zero despite 2800 existing bid; asking price was 3800.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-06A"
+            }
+          ]
+        },
+        "exchange-price-06b": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "",
+              "priceMax": "3800"
+            }
+          },
+          "finding": "The 3800 asking-price boundary was retained.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-06B"
+            }
+          ]
+        },
+        "exchange-price-06c": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "3800",
+              "priceMax": ""
+            }
+          },
+          "finding": "The 3800 asking-price boundary was retained.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-06C"
+            }
+          ]
+        },
+        "exchange-price-06d": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "3801",
+              "priceMax": ""
+            }
+          },
+          "finding": "The known 3800 asking-price copy was excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-06D"
+            }
+          ]
+        },
+        "exchange-price-06e": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "3800",
+              "priceMax": "3800"
+            }
+          },
+          "finding": "Equal 3800 bounds retained the known exchange copy.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-06E"
+            }
+          ]
+        },
+        "auction-price-08b": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "423",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "",
+              "priceMax": "500"
+            }
+          },
+          "finding": "Zero despite 1 starting bids.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-08B"
+            }
+          ]
+        },
+        "auction-price-08c": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "423",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "",
+              "priceMax": "1000"
+            }
+          },
+          "finding": "Both active 423 lots returned.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-08C"
+            }
+          ]
+        },
+        "auction-price-08d": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "423",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "",
+              "priceMax": "662"
+            }
+          },
+          "finding": "Current-bid boundary 662 retained; 850 excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-08D"
+            }
+          ]
+        },
+        "auction-price-08e": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "423",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "850",
+              "priceMax": ""
+            }
+          },
+          "finding": "Current-bid boundary 850 retained; 662 excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-08E"
+            }
+          ]
+        },
+        "auction-price-08f": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "423",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "662",
+              "priceMax": "800"
+            }
+          },
+          "finding": "The 662 current-bid boundary remained; the 850 copy was excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-08F"
+            }
+          ]
+        },
+        "exchange-pending": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Exchange-only pending comparison against CL-03A. No availability default was approved.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "ExcludeSP=y removed 67 For Sale listings, 521 to 454. Known available and pending controls behaved as expected. Auction count stayed 239.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-07A"
+            }
+          ]
+        },
+        "auction-link": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "Owner followed auction results link and observed active and pending lots. ExcludeSP and _where_forsale were present.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-08A"
+            }
+          ]
+        },
+        "exchange-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "exchange",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "6",
+              "gradeMin": "5.0",
+              "gradeMax": "5.0",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "3800",
+              "priceMax": "3800"
+            }
+          },
+          "finding": "Fresh private GET without prior navigation or login returned the expected Batman #6 CGC 5.0 at 3800 ask.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-09A"
+            }
+          ]
+        },
+        "auction-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/comiclink.md#december-5-owner-browser-outcomes",
+          "scope": {
+            "methodId": "auction",
+            "conditions": "Owner-reported executed test; see exact observed or reconstructed URL in the dealer report.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "423",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "priceMin": "662",
+              "priceMax": "800"
+            }
+          },
+          "finding": "Separate fresh private GET without prior navigation or login returned Batman #423 Universal CGC 9.6 at 662 current bid.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+              "id": "CL-09B"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. Auction browse and exchange routes are documented; search parameter mappings are unknown and automated collection is restricted."
+      "notes": "December 5 owner priority validation complete. Native exchange and auction GET candidates have separate replay and price semantics. Fixed USD is documented in dealer terms. Search methods remain candidates."
     },
     {
       "id": "comicconnect",

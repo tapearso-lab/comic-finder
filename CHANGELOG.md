@@ -33,3 +33,5 @@
 - Deferred Harley Yee Rare Comics from active scope by owner decision while its website is being worked on. Preserved #033 research and archived the tests, including the attempted HY-01 inventory discovery. Reconsider after the new site launches.
 - Recorded Worldwide Comics owner viability, repeated visitor verification, the exact basic GET and dealer-specific grade ambiguities. Prepared advanced owner tests and retained the candidate homepage pending approval.
 - Closed Worldwide Comics priority validation with owner-approved homepage and USD, numeric grade and price evidence, optional For Sale and exact WWC-08 private replay. Preserved manual verification and raw-grade limitations.
+- Recorded ComicLink public search controls, exchange redirect, auction channel distinctions and dealer-documented USD. Prepared owner form capture and replay tests.
+- Closed ComicLink priority validation with separate exchange asking-price and active-auction current-bid evidence, exact private replays, and scoped grade and status limitations. Heritage Auctions is next.
