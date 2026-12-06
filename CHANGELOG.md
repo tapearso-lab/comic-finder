@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Closed HipComic priority behavioral research with scoped keyword, certification, comma-delimited grade, format and inclusive fixed-price findings and exact private replay. Retained unknown currency and unrun method acceptance.
+
+- Recorded HipComic public marketplace search and facet links, added a native GET candidate, and prepared owner tests for keyword matching, discrete grades, certification, prices, formats and guest replay. Priority behavioral research remains in progress.
+
 - Initialized project requirements, architecture, decision log, development roadmap and acceptance test plan.
 - Added contributor instructions and Git ignore rules for local files, credentials and private data.
 - Seeded a configurable directory of 17 dealer and marketplace candidates pending verification.

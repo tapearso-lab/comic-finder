@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, eleven have completed priority behavioral validation (73.3%) and four remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, twelve have completed priority behavioral validation (80%) and three remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 | [ComicConnect](research/dealers/comicconnect.md) | Priority grading validation T08A–T08H complete. Title-free and CGC searches observed. | Equal bounds returned empty. Upper bound below 10.0 appears exclusive. High-grade catalog anomalies and the 10.0 exception require a dealer warning. Category requirements, omission and foreign-edition coverage remain open. Translations remain provisional. |
 | [Heritage Auctions](research/dealers/heritage-auctions.md) | December 5 owner priority validation complete for Current Auctions. Exact HA-07 replay passed. | Current bid is scoped USD. Group-average grades, keyword approximation and featured-content caveats apply. Fixed-price deferred. |
 | [Shortboxed](research/dealers/shortboxed.md) | Direct discovery blocked by 403. App capabilities documented. | Public web search route unresolved. |
-| [HipComic](research/dealers/hipcomic.md) | Direct discovery blocked by 403. Indexed search controls documented. | Browser facets and buyer search API scope unverified. |
+| [HipComic](research/dealers/hipcomic.md) | December 5 owner priority validation complete. Exact HC-08 private replay passed. | Keyword issue approximation, scoped comma-separated grades, CGC/CBCS count evidence and inclusive fixed-price bounds. Currency remains unknown. |
 | [Raremarq](research/dealers/raremarq.md) | Direct discovery blocked by 403. Marketplace flows documented. | Public search route, filters and permitted access remain unresolved. |
 | [QualityComix](research/dealers/qualitycomix.md) | Priority browser validation complete and documented. Fresh advanced GET replay passed. Title-free exact CGC 9.9 observed. Raw grade and price behavior supported by samples. | Reuse preserved grade IDs. Equal CGC 9.8 bounds have sample evidence. Any-certified, CBCS, restoration, pending omission and maximum-only checks remain open. Historical replay and matches are scoped to the documented probes. |
 | [WTC Comics](research/dealers/wtc-comics.md) | December 5 owner priority run complete. Native keyword and title-free catalog behavior recorded. | Issue and title approximate, grader tags imperfect, and price conditional on USD storefront. Currency initialization remains unresolved. |
@@ -71,7 +71,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of the Heritage Auctions closeout.** HipComic is next. The remaining priority queue is HipComic, Shortboxed, Raremarq and eBay.
+**Next milestone: Shortboxed public discovery and behavioral test preparation.** Review HipComic’s [owner closeout](research/dealers/hipcomic.md#december-5-owner-behavioral-outcomes) first. The remaining queue is Shortboxed, Raremarq and eBay.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
