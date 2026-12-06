@@ -6,7 +6,7 @@ Launch native dealer searches and combined external keyword searches for individ
 
 ### Dealer metadata milestones
 
-Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. The MyComicShop, High Grade Comics and WTC Comics closeouts are committed. Prompt #032 removed Gray Skull Hobbies by owner decision. Harley Yee Rare Comics was subsequently deferred by owner decision. The active scope is 15 dealers, with twelve priority validations complete and three remaining. ComicLink is committed and Heritage priority validation is complete for current auctions. HipComic priority validation is complete. Shortboxed is next, followed by Raremarq and eBay. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
+Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. The MyComicShop, High Grade Comics and WTC Comics closeouts are committed. Prompt #032 removed Gray Skull Hobbies by owner decision. Harley Yee Rare Comics was subsequently deferred by owner decision. The active scope is 15 dealers, with thirteen priority validations complete and two remaining. ComicLink is committed and Heritage priority validation is complete for current auctions. HipComic priority validation is complete. Shortboxed priority research is complete for manual marketplace navigation. Raremarq is next, followed by eBay. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
 
 ## Phase 2 — Consolidated search results
 
@@ -25,3 +25,8 @@ Support fixed-price, Buy It Now and Best Offer listings. Make auction-only exclu
 ## Phase 5 — ComicBase integration
 
 Investigate supported ComicBase import and export formats. Evaluate collection and want list integration and the potential to identify collection gaps. Determine whether ComicBase offers a supported API before considering an API integration.
+
+
+### Proposed authorized dealer API research
+
+A future research task could catalog supported public and partner APIs, REST/SOAP/GraphQL interfaces, marketplace feeds and affiliate programs across the active dealers. Record source and authorization, authentication and secret handling, costs, rate limits, terms for linking, retention and monitoring, live versus historical inventory coverage, and title, issue, grading and price capabilities. Assess Phase 2 aggregation suitability after reviewing provider permission and technical requirements. This proposal does not change approved architecture or authorize outreach, probes or implementation. [Shortboxed feasibility example](research/dealers/shortboxed.md#programmatic-access-feasibility)

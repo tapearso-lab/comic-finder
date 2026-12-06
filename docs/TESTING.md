@@ -2,7 +2,7 @@
 
 ## Foundation checks available now
 
-- Parse the version 1 dealer envelope and confirm 15 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies` and `harley-yee-rare-comics` are absent and reserved against reassignment. Check the current count of twelve priority validations complete and three remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
+- Parse the version 1 dealer envelope and confirm 15 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies` and `harley-yee-rare-comics` are absent and reserved against reassignment. Check the current count of thirteen priority validations complete and two remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
 - Resolve local documentation links and check representative ignored and visible paths with Git.
 - Review files intended for staging for credentials, personal collection information and private exports.
 

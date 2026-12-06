@@ -539,6 +539,31 @@ The #041 plan above retains its original IDs. The #042 owner run below uses the 
 
 The owner run supplied no separate executed HC-09 or HC-10. Original HC-09's objective was met by executed HC-08. Original HC-10 remains deferred.
 
+### Shortboxed
+
+December 5 preparation. Native browser search viability remains open. Run SB-01 first and stop the native sequence if ordinary guest access is blocked, app-only, or limited to historical results. Report browser/device, destination URL, visible controls and the specific blocker. Treat failed access or a stale listing as unknown inventory coverage.
+
+| ID | Objective and starting URL | Manual steps and evidence |
+| --- | --- | --- |
+| SB-01 · viability | Check signed-out desktop and mobile browser access from the [directory homepage](https://www.shortboxed.com/). The [bare-domain entry](https://shortboxed.com/) was separately observed in public extracts. | Open the homepage in a clean private desktop browser and on iPhone Safari. Follow any visible Buy, Marketplace, Browse or Search navigation. If there is a public search, choose a title with visible active inventory and submit only the title. Open one freshly found result. Record the final homepage, marketplace, title-query and detail URLs, listing title/issue, price, live status, and any app, login or challenge boundary. A public search returning a live, readable listing establishes a positive baseline. A marketing page, history, or an app handoff leaves native viability unconfirmed. |
+| SB-02 · contingent | Replay the exact title-query URL captured in SB-01. No search URL was established during discovery. | Paste the captured URL in a separate private session with no prior dealer visit. Record final URL, retained title and controls, and an active match. If the URL lacks the search or needs prior session state, stop extensive filter testing and report the limitation. A different available listing can still support replay if the criteria are retained. |
+| SB-03 · optional fallback | Check an indexed detail route and external keyword usefulness. Observed examples are a [raw product reference](https://shortboxed.com/product/UHJvZHVjdDo4ZTdhZTMwYi1mM2VmLTQ1YmItODI2MC1mYTdmODI1MGM0MzU%3D) and an [auction lot reference](https://shortboxed.com/auction-lot/QXVjdGlvbkxvdDo4NjlmOGJhOS0zNWNjLTQwNzYtYjEzZC1iZDg0OTNjYTdmMjY%3D). | If native search is unavailable, try an ordinary provider query using `site:shortboxed.com` plus a comic title and issue. Compare against the configured `site:www.shortboxed.com` scope if useful. Open a relevant result. Save the query, destination and whether the browser showed a usable listing, ended lot, app handoff, sign-in or error. Indexed examples may be stale. |
+
+If SB-01 and SB-02 pass, use the captured title and issue as a positive control and inventory outside each chosen filter as a negative control. Capture actual control labels and complete UI-generated URLs before designing further tests. The follow-up order is title/issue, certification, exact and complementary grade bounds, title-free high grades, price boundaries with explicit currency and format, then one combined private replay. Defer multi-company OR, foreign editions, auction price basis and omission comparisons until the matching controls are established.
+
+### Shortboxed December 5 reconciliation
+
+SB-01A established manual browser access and positive Batman inventory. SB-01B captured filter labels. SB-01C observed scoped combined manual filtering. Both search operations retained the base [marketplace URL](https://www.shortboxed.com/shop). See the [owner outcomes](dealers/shortboxed.md#december-5-owner-browser-outcomes). The original #043 plan remains above for provenance.
+
+| Executed ID | Closeout outcome |
+| --- | --- |
+| SB-01 | Groups SB-01A–C. Manual marketplace keyword and combined filtering worked in the owner session. Individual bounds remain open. |
+| SB-02 | Exact base `/shop` opened in a clean private session and showed the full marketplace. Batman criteria did not carry over. |
+| SB-03 | The owner opened the exact Ms. Marvel #18 listing URL. Listing-specific guest visibility and commercial details remain unconfirmed. |
+| SB-04 | Owner found the tested Google product-path keyword query of limited practical use. Other queries remain untested. |
+
+[Exact closeout URLs and evidence limits](dealers/shortboxed.md#december-5-priority-research-closeout). iPhone behavior and criteria-preserving replay remain deferred. The earlier planned SB-03 combined fallback check is split across executed SB-03 and SB-04.
+
 ## Targeted controls and follow-ups
 
 ### Route and one-sided grade controls
