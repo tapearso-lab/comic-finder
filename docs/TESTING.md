@@ -2,7 +2,7 @@
 
 ## Foundation checks available now
 
-- Parse the version 1 dealer envelope and confirm 15 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies` and `harley-yee-rare-comics` are absent and reserved against reassignment. Check the current count of ten priority validations complete and five remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
+- Parse the version 1 dealer envelope and confirm 15 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies` and `harley-yee-rare-comics` are absent and reserved against reassignment. Check the current count of eleven priority validations complete and four remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
 - Resolve local documentation links and check representative ignored and visible paths with Git.
 - Review files intended for staging for credentials, personal collection information and private exports.
 
@@ -40,6 +40,8 @@ WTC priority browser validation is complete. Keep WTC-09C as an exact replay fix
 Worldwide Comics priority validation is complete. Use exact WWC-08 as a replay fixture and preserve intermittent manual verification disclosures. Exercise numeric grade enumeration and raw-grade and grader limitations. Scope price checks to the verified bounds and keep For Sale optional. [Worldwide outcomes](research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation)
 
 ComicLink’s private replay evidence covers two separate candidates. Use the exact exchange and auction fixtures, distinguish asking price from active-auction current bid, and exercise nonnumeric grade leakage and the exchange-only pending comparison. Preserve the auction link’s observed flags without assigning them an untested effect. [ComicLink reconciliation](research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation)
+
+Heritage’s owner evidence covers current auctions only. Use exact HA-06D for the HA-07 replay fixture. Keep one-sided bid counts, two-sided boundary results, minimum-grade syntax and group-average grades distinct. Fixed-price validation remains deferred. [Heritage reconciliation](research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation)
 
 ## Grading acceptance after implementation
 

@@ -2650,16 +2650,17 @@
       "homepageUrl": "https://www.ha.com",
       "enabled": true,
       "currency": {
-        "mode": "unknown"
+        "mode": "fixed",
+        "code": "USD"
       },
       "lifecycle": {
         "discovery": {
-          "status": "accessBlocked",
+          "status": "completed",
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-05"
         },
         "implementation": {
           "status": "notStarted"
@@ -2672,6 +2673,278 @@
         }
       },
       "methods": [
+        {
+          "id": "current-auctions",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://comics.ha.com/c/search/results.zx",
+          "adapterId": "heritage-current-auctions",
+          "bindings": [
+            {
+              "input": "keywords",
+              "parameter": "term"
+            },
+            {
+              "input": "gradingSelection",
+              "parameter": "service",
+              "valueMap": "grading-services"
+            }
+          ],
+          "valueMaps": {
+            "grading-services": {
+              "CGC": "1840",
+              "raw": "4156"
+            }
+          },
+          "fixedQuery": {
+            "si": {
+              "value": "1",
+              "purpose": "unknownEffect",
+              "warning": "Titles only was used for targeted searches. Its omission remains unverified."
+            },
+            "live_state": {
+              "value": "5318",
+              "purpose": "unavoidableRestriction",
+              "warning": "This route targets current auctions only. Featured content may fall outside the filters."
+            },
+            "dept": {
+              "value": "1938",
+              "purpose": "requiredTechnical"
+            },
+            "dept_child": {
+              "value": "4385",
+              "purpose": "unavoidableRestriction",
+              "warning": "The query selects Comics. Featured content may fall outside the selection."
+            },
+            "mode": {
+              "value": "live",
+              "purpose": "requiredTechnical"
+            },
+            "page": {
+              "value": "48~1",
+              "purpose": "unknownEffect",
+              "warning": "Present in tested URLs. Omission and alternative pagination are unverified."
+            }
+          },
+          "capabilities": {
+            "title": {
+              "support": "approximate",
+              "validation": "observed",
+              "evidenceIds": [
+                "title-comparison"
+              ]
+            },
+            "issue": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "issue-keywords"
+              ]
+            },
+            "gradingCompany": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "cgc-facet"
+              ],
+              "note": "CGC only within tested scope."
+            },
+            "rawOnly": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "uncertified-facet",
+                "group-average"
+              ],
+              "note": "Uncertified includes group lots."
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "title-free-99",
+                "title-free-range"
+              ]
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-exact",
+                "title-free-99",
+                "title-free-100"
+              ],
+              "note": "Positive exact 10.0 matching remains unverified."
+            },
+            "gradeMinimum": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "grade-min"
+              ],
+              "note": "Serializer behavior observed. Result-level minimum enforcement remains open."
+            },
+            "gradeMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-max"
+              ]
+            },
+            "gradeRange": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "grade-range",
+                "group-average",
+                "title-free-range"
+              ],
+              "note": "Numeric evidence is scoped. Uncertified group lots use averages."
+            },
+            "priceMinimum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "bid-min",
+                "bid-range"
+              ],
+              "note": "One-sided count evidence. Bounded current-bid inclusivity is separate."
+            },
+            "priceMaximum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "bid-max",
+                "bid-range"
+              ],
+              "note": "One-sided count evidence. Bounded current-bid inclusivity is separate."
+            },
+            "priceRange": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "bid-range",
+                "bid-equal"
+              ],
+              "note": "Displayed current bid, not acquisition cost. USD terms corroborate tested boundary values."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "private-replay"
+              ]
+            }
+          },
+          "acceptance": {
+            "status": "notRun"
+          },
+          "limitations": [
+            {
+              "code": "keyword-title-issue",
+              "criteria": [
+                "title",
+                "issue"
+              ],
+              "trigger": "approximate",
+              "warning": "Title and issue terms can return related titles, variants or other issues. Verify the actual series and issue.",
+              "evidenceIds": [
+                "title-comparison",
+                "issue-keywords"
+              ]
+            },
+            {
+              "code": "current-auctions-only",
+              "criteria": [
+                "title",
+                "issue",
+                "directReplay",
+                "titleFree"
+              ],
+              "trigger": "requested",
+              "warning": "This search targets current auctions. Featured or promotional content may fall outside the filters. Fixed-price search is deferred.",
+              "evidenceIds": [
+                "scope-controls"
+              ]
+            },
+            {
+              "code": "current-bid",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "requested",
+              "warning": "Price filters refer to current bids, which can change. Buyer premiums, taxes, shipping and later bids can increase acquisition cost.",
+              "evidenceIds": [
+                "bid-range",
+                "bid-equal"
+              ]
+            },
+            {
+              "code": "group-averages",
+              "criteria": [
+                "rawOnly",
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "requested",
+              "warning": "Uncertified group lots may be filtered by average grade. Individual comics can fall outside the requested range.",
+              "evidenceIds": [
+                "group-average"
+              ]
+            },
+            {
+              "code": "grading-company-coverage",
+              "criteria": [
+                "gradingCompany",
+                "gradingCompaniesOr",
+                "anyCertified"
+              ],
+              "trigger": "unenforced",
+              "warning": "Only the tested CGC selection is confirmed. Additional companies and arbitrary company combinations remain unverified.",
+              "evidenceIds": [
+                "cgc-facet"
+              ]
+            },
+            {
+              "code": "minimum-grade-unverified",
+              "criteria": [
+                "gradeMinimum"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "The minimum-grade URL was observed, but its individual result behavior has not been confirmed.",
+              "evidenceIds": [
+                "grade-min"
+              ]
+            },
+            {
+              "code": "positive-ten-unverified",
+              "criteria": [
+                "gradeExact",
+                "gradeRange"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "Positive 10.0 matching remains unverified.",
+              "evidenceIds": [
+                "title-free-range",
+                "title-free-100"
+              ]
+            },
+            {
+              "code": "foreign-editions",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "Foreign-edition filtering is unverified. Foreign editions may still appear.",
+              "evidenceIds": []
+            }
+          ]
+        },
         {
           "id": "site-search",
           "kind": "externalKeyword",
@@ -2720,9 +2993,495 @@
             "conditions": "Initial public discovery and saved documentation review."
           },
           "finding": "Direct discovery returned HTTP 403. Live and archive routes are observed links. Their query keys are examples only; mappings for criteria remain unverified."
+        },
+        "public-comic-market": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#public-marketplace-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Rendered Heritage homepage, comics marketplace and navigation pages. No forms submitted."
+          },
+          "finding": "Canonical host remains www.ha.com. Comics marketplace is comics.ha.com. Live and fixed-price browse surfaces and archive navigation rendered."
+        },
+        "public-search-facets": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#public-marketplace-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Observed rendered live, market and archive views. No criteria submission or fresh replay."
+          },
+          "finding": "Live URL examples use dept, mode, auction_name and redirect tracking. Comic grade, grading service, category, price and status labels are visible. Submission mappings remain open."
+        },
+        "inventory-price-terms": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#public-marketplace-follow-up",
+          "scope": {
+            "methodId": "homepage",
+            "conditions": "Rendered market, schedule, lot and published auction terms."
+          },
+          "finding": "Fixed Buy Now, owner offers, active bidding and historical amounts differ. Auction terms document USD and sale-specific premiums. Cross-route filter semantics and currency remain unverified."
+        },
+        "scope-controls": {
+          "kind": "browser",
+          "coverage": "counts",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Broad Bid or Buy compared with Current Auctions. Promotional modules were not exhaustively separated.",
+            "applicability": "exactTestCase",
+            "inputs": {}
+          },
+          "finding": "Current Auctions showed 1488. Mixed sold, upcoming and art appeared in broad page content.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-01B"
+            },
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-01C"
+            }
+          ]
+        },
+        "title-comparison": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Titles and Descriptions compared with Titles only. Exact URL unavailable for the broader mode.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman"
+            }
+          },
+          "finding": "Titles only returned 49 current results versus 89 with descriptions; broader search had unrelated titles.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-02A"
+            },
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-02B"
+            }
+          ]
+        },
+        "issue-keywords": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner tested reconstructed title and issue text in term with Titles only.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "issue": "181"
+            }
+          },
+          "finding": "Multiple Batman 181 matches returned. No structured issue field or count established.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-02C"
+            }
+          ]
+        },
+        "cgc-facet": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Batman Current Auctions with service=1840.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "All 31 results were CGC.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-03B"
+            }
+          ]
+        },
+        "uncertified-facet": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Batman Current Auctions with service=4156. Uncertified can include groups.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw"
+            }
+          },
+          "finding": "Owner confirmed 18 uncertified results.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-03C"
+            }
+          ]
+        },
+        "grade-exact": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner-reported exact Batman CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "5.5",
+              "gradeMax": "5.5"
+            }
+          },
+          "finding": "Four results, all CGC 5.5.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-04A"
+            }
+          ]
+        },
+        "grade-range": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner-reported exact Batman CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "5.5",
+              "gradeMax": "6.5"
+            }
+          },
+          "finding": "All eight results were in range.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-04B"
+            }
+          ]
+        },
+        "grade-min": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner-reported exact Batman CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "5.5",
+              "gradeMax": ""
+            }
+          },
+          "finding": "Heritage populated upper 100. Results and count unreported.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-04C"
+            }
+          ]
+        },
+        "grade-max": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner-reported exact Batman CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "",
+              "gradeMax": "5.5"
+            }
+          },
+          "finding": "All returned grades were 5.5 or below.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-04D"
+            }
+          ]
+        },
+        "group-average": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Uncertified range; lot average is the grade identifier.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "condition": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "6.0"
+            }
+          },
+          "finding": "Three qualifying group lots. Individual raw-comic filtering remains unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-04E"
+            }
+          ]
+        },
+        "title-free-99": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Title-free Current Auctions CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "One CGC 9.9 match.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-05A"
+            }
+          ]
+        },
+        "title-free-range": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Title-free Current Auctions CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "10.0"
+            }
+          },
+          "finding": "One result and requested range reflected. Positive 10.0 unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-05B"
+            }
+          ]
+        },
+        "title-free-100": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Title-free Current Auctions CGC URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "10.0",
+              "gradeMax": "10.0"
+            }
+          },
+          "finding": "Zero returned, excluding the known 9.9.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-05C"
+            }
+          ]
+        },
+        "bid-max": {
+          "kind": "browser",
+          "coverage": "counts",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "USD displayed current bids. Auction terms document USD. Known 31-result CGC baseline.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "priceMin": "",
+              "priceMax": "1000"
+            }
+          },
+          "finding": "25 results; highest bid not supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-06A"
+            }
+          ]
+        },
+        "bid-min": {
+          "kind": "browser",
+          "coverage": "counts",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "USD displayed current bids. Auction terms document USD. Known 31-result CGC baseline.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "priceMin": "1000",
+              "priceMax": ""
+            }
+          },
+          "finding": "Six results; lowest bid not supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-06B"
+            }
+          ]
+        },
+        "bid-range": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "USD displayed current bids. Auction terms document USD. Known 31-result CGC baseline.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "priceMin": "1650",
+              "priceMax": "1850"
+            }
+          },
+          "finding": "1650 and 1850 boundary copies and 1750 intermediate copy observed. 2100 excluded.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-06C"
+            }
+          ]
+        },
+        "bid-equal": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "USD displayed current bids. Auction terms document USD. Known 31-result CGC baseline.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "priceMin": "1850",
+              "priceMax": "1850",
+              "gradeMin": "6.5",
+              "gradeMax": "6.5"
+            }
+          },
+          "finding": "Expected Batman 25 CGC 6.5 at a current bid of 1850.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-06D"
+            }
+          ]
+        },
+        "private-replay": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/heritage-auctions.md#december-5-priority-validation-closeout",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Exact HA-06D URL in a fresh private session.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "6.5",
+              "gradeMax": "6.5",
+              "priceMin": "1850",
+              "priceMax": "1850"
+            }
+          },
+          "finding": "Expected combined result reproduced. No broader omission or replay claim.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+              "id": "HA-07"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. Live and archive routes are observed links. Their query keys are examples only; mappings for criteria remain unverified."
+      "notes": "December 5 owner priority validation complete for current auctions. Fixed USD uses dealer auction terms and tested bid boundaries. Fixed-price validation is deferred. Exact HA-06D replay passed in HA-07."
     },
     {
       "id": "shortboxed",

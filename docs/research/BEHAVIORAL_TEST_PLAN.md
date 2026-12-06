@@ -35,6 +35,53 @@ The links model successful GET form controls using recorded defaults, including 
 
 ## Dealer test URLs
 
+### Heritage Auctions
+
+**Start with HA-01 signed out.** Use ordinary public navigation. For each test capture the exact current public URL, effective chips, relevant route and date, known comic and a contrasting result. Record final host, redirect and visible access barrier, if any. Stop at restricted access. No bidding, buying or offer submission is required. Below are observed entries. Other URLs must come from owner browser submissions.
+
+| ID and route | Procedure and preconditions | Evidence and interpretation |
+| --- | --- | --- |
+| HA-01 · [Fixed-price market](https://comics.ha.com/comic-book-online-market.s) · [Comics calendar](https://comics.ha.com/heritage-auctions-schedule.s?category=comics) | Find one currently available comic with a Buy Now amount and one active comic lot with a displayed current bid. Note a preview or historical-only comparison, and distinguish any owner offer. | Record each listing’s comic identity, status and price label. A snapshot, historical amount or offer alone cannot confirm immediate availability. Save the controls for later probes. |
+| HA-02 · Marketplace keyword and category | Start from HA-01 channel. Search Batman, then the exact issue of a known positive comic. If Batman lacks a positive listing, use the confirmed title. Apply only the comic-book category and compare a known comic with an identically named issue from another volume, art or memorabilia if present. | Capture the actual keyword/category URL and chips. Known inclusion and contrasting exclusion support only that setup. Record variant, reprint and unrelated hits. Use the same channel for comparisons. |
+| HA-03 · Holder facets | On positive HA-02 stock, compare unrestricted results to visible raw, certified or company options one at a time. Run a two-company comparison only if the UI exposes it and both individual selections have known stock. | Inspect actual holder labels. A known result from each individual group can support OR in the combined case if an unrelated holder drops out. Missing choices and sparse inventory leave broader claims open. |
+| HA-04 · Numeric grades | Use a known slabbed boundary copy and adjacent grades. If offered, test exact, one-sided min/max and one unequal range through the visible Comic Grade controls, changing one setting at a time. | Record labels, serialized values and whether each endpoint remains and outside controls disappear. Record any nonnumeric, restored or qualified examples separately. If only discrete grades appear, leave general range support unknown. |
+| HA-05 · Title-free high grade (conditional) | After HA-04, clear keyword and use exposed CGC and 9.9 options, then 9.9–10.0 and exact 10.0 if meaningful controls and positive listings exist. Keep the comic category and channel. | Record actual labels, stock, URL and any other grades. A 9.9 match alone leaves 10.0 open. Empty inventory is inconclusive. |
+| HA-06 · Fixed-price boundaries | Compare an HA-01 Buy Now copy with a known differently priced copy. If price controls are available, test min and max on the observed boundary and a contrasting copy on either side. Try a combined equal or unequal case only if it adds evidence. | Record whether the field tracks the Buy Now amount, owner offer floor or a displayed historical price. A boundary pass requires a retained known copy and suitable excluded contrast. Record displayed currency and lot terms. |
+| HA-07 · Active-auction price | Use open lots from HA-01, preferably with distinct current, starting and next bids. Compare each exposed price facet against known values with timestamps. Use one-sided and meaningful combined bounds only when stock and bids remain comparable. | Identify the field each facet follows, record whether displayed prices or thresholds include premiums, and compare current lot terms. Changed bids, session closures or absent contrasting controls leave the case inconclusive. |
+| HA-08 · Inventory status | Compare Bid or Buy Available Items, an exposed Ways to Buy choice and the [archive](https://comics.ha.com/c/search/results.zx?mode=archive) against known active, preview, fixed-price or historical controls. | Capture effective states and exact URLs. A historical Sold For amount on a currently offer-enabled item does not itself establish either present availability or historical-only leakage. |
+| HA-09 · Private replay | For each successful distinct native route, copy the actual combined URL from HA-02–08 and paste it into a fresh private session before visiting the dealer. Keep observed defaults intact. | Same route, effective filters and known matches support that URL. Record login, challenge, omitted criteria or session dependence if observed. Do not infer automatic replay. |
+| HA-10 · Optional | Explore a known foreign edition, literal phrase or one omitted default only when a controlled comparison is useful. [External site-restricted candidate](https://www.google.com/search?q=site%3Acomics.ha.com+Batman) is an optional discovery comparison. | Record actual inclusion or exclusion, or domain-scoped index results. Search indexing is not current stock and missing examples leave coverage unknown. |
+
+#### Heritage Auctions December 5 test reconciliation
+
+The #039 plan above preserves proposed intent. The owner made the inventory scope decision before validation. The [actual results](dealers/heritage-auctions.md#december-5-priority-validation-closeout) distinguish captured URLs from the reconstructed HA-02C URL tested by the owner.
+
+| Executed ID | Reconciled outcome |
+| --- | --- |
+| HA-01A | Fixed-price inspected and deferred by owner. |
+| HA-01B | Broad Bid or Buy baseline included multiple Ways to Buy and mixed visible content. |
+| HA-01C | Current Auctions selected, 1,488. |
+| HA-02A | Titles & Descriptions was broader, with 89 current. Exact URL unavailable. |
+| HA-02B | Titles only yielded 49 current and improved relevance. |
+| HA-02C | Owner-tested reconstructed title and issue URL matched Batman #181. Count unreported. |
+| HA-03A | Batman baseline showed 31 CGC and 18 Uncertified. |
+| HA-03B | All 31 returned results confirmed CGC. |
+| HA-03C | 18 Uncertified results. Group lots can appear. |
+| HA-04A | Four exact CGC 5.5. |
+| HA-04B | Eight CGC 5.5–6.5. |
+| HA-04C | Minimum 5.5 used automatic upper 100. Result-level validation open. |
+| HA-04D | Maximum 5.5 results were at or below the bound. Count unreported. |
+| HA-04E | Uncertified 4.0–6.0 returned three group lots graded by average. |
+| HA-05A | Title-free CGC 9.9 returned one positive match. |
+| HA-05B | Requested 9.9–10.0 displayed and one result returned. Positive 10.0 remains open. |
+| HA-05C | Exact 10.0 returned zero, excluding the known 9.9. |
+| HA-06A | Maximum bid 1000 returned 25. Highest bid unreported. |
+| HA-06B | Minimum bid 1000 returned six. Lowest bid unreported. |
+| HA-06C | Displayed bid endpoints 1650 and 1850 included, 2100 excluded. |
+| HA-06D | Equal 1850 and CGC 6.5 returned Batman #25. |
+| HA-07 | Exact HA-06D fresh private replay passed. This is the actual replay ID. |
+| Planned HA-08–10 | No separately labeled outcomes. Scope observations are in HA-01B/C, replay in HA-07, and remaining optional tests are deferred. |
+
 ### ComicLink
 
 **Prompt #037 preparation.** Begin signed out with ordinary public navigation. Record date, initial and final URL, visible control state, route/channel, and brief observations about known positive and contrasting examples. Record whether a sign-in or visitor challenge interrupts the route, then stop the affected test. Keep screenshots optional unless noted, and avoid account or sensitive data. No bid, purchase, cart modification or offer is required. Entry links below are observed public URLs. Construct further search URLs only from actual normal browser submissions.
