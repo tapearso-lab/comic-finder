@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, eight have completed priority behavioral validation and seven remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, nine have completed priority behavioral validation (60%) and six remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 | [QualityComix](research/dealers/qualitycomix.md) | Priority browser validation complete and documented. Fresh advanced GET replay passed. Title-free exact CGC 9.9 observed. Raw grade and price behavior supported by samples. | Reuse preserved grade IDs. Equal CGC 9.8 bounds have sample evidence. Any-certified, CBCS, restoration, pending omission and maximum-only checks remain open. Historical replay and matches are scoped to the documented probes. |
 | [WTC Comics](research/dealers/wtc-comics.md) | December 5 owner priority run complete. Native keyword and title-free catalog behavior recorded. | Issue and title approximate, grader tags imperfect, and price conditional on USD storefront. Currency initialization remains unresolved. |
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
-| [Worldwide Comics](research/dealers/worldwide-comics.md) | GET forms confirmed on a separate candidate domain. | Domain correction awaits approval. Explicit grade sets, CGC/NOT_CGC and other filters need validation. |
+| [Worldwide Comics](research/dealers/worldwide-comics.md) | December 5 owner priority validation complete. Exact WWC-08 fresh replay, numeric grades, price boundaries and For Sale behavior recorded. | Canonical homepage and fixed USD owner-approved. Preserve verification, raw grade and company limitations. |
 | [Superworld Comics](research/dealers/superworld-comics.md) | Priority browser validation complete. Native issue probes, raw and certified cases, grade boundaries and exact SWC-24 fresh private replay recorded. | Keep prefix and substring distinct. Omission, list syntax, broader grader/grade behavior, price and foreign editions remain open. Currency is unknown. |
 | [High Grade Comics](research/dealers/high-grade-comics.md) | December 4 advanced priority run complete. Native issue, holder, grade, advertised price and exact HGC-09A replay recorded. | USD is owner-designated. Quick search, Google, positive PSA and CGC 9.9, and omission remain open. |
 | [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | December 1 priority browser validation complete. Matching basic and advanced searches, title-free and holder searches, inclusive observed grade behavior and scoped price boundaries recorded. | Issue searches use keywords. Combined holder covers CGC/CBCS. Expand series to inspect results. Fresh private replay and omitted blank keys confirmed for DRC-16. Fixed USD is owner-designated. Foreign-edition behavior remains open. |
@@ -71,7 +71,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review of #034 and confirmation of the next active dealer.** [Gray Skull Hobbies](research/dealers/gray-skull-hobbies.md) and [Harley Yee Rare Comics](research/dealers/harley-yee-rare-comics.md) are outside active scope by owner decision. Their prepared tests remain archived. Two dealers are now outside active scope. Worldwide Comics is the provisional next candidate because its branded candidate domain has captured basic and advanced GET forms. Canonical-domain approval remains open.
+**Next milestone: owner review of the Worldwide Comics closeout.** ComicLink is recommended next. Remaining active priority research covers ComicLink, Heritage Auctions, HipComic, Shortboxed, Raremarq and eBay. Gray Skull Hobbies and Harley Yee Rare Comics remain archived.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 
@@ -81,7 +81,7 @@ Consolidated retrieval and listing-level filtering, live availability, synchroni
 
 ## Unresolved architectural and functional decisions
 
-Provider query conventions and additional providers, dealer canonical domains and supported methods, exact settings schema and compatibility policy, cache versioning, canonical grade and alias reference, initial company-label mappings and later-phase infrastructure remain open. Worldwide Comics also needs a domain decision. [Decision log](DECISIONS.md) · [Worldwide Comics evidence](research/dealers/worldwide-comics.md)
+Provider query conventions and additional providers, dealer canonical domains and supported methods, exact settings schema and compatibility policy, cache versioning, canonical grade and alias reference, initial company-label mappings and later-phase infrastructure remain open. [Decision log](DECISIONS.md) · [Worldwide Comics evidence](research/dealers/worldwide-comics.md)
 
 ## Known risks, limitations and current implementation readiness
 

@@ -2,7 +2,7 @@
 
 ## Foundation checks available now
 
-- Parse the version 1 dealer envelope and confirm 15 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies` and `harley-yee-rare-comics` are absent and reserved against reassignment. Check the current count of eight priority validations complete and seven remaining. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
+- Parse the version 1 dealer envelope and confirm 15 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies` and `harley-yee-rare-comics` are absent and reserved against reassignment. Check the current count of nine priority validations complete and six remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
 - Resolve local documentation links and check representative ignored and visible paths with Git.
 - Review files intended for staging for credentials, personal collection information and private exports.
 
@@ -36,6 +36,8 @@ MyComicShop priority validation is complete for the December 2 owner run. Preser
 High Grade Comics priority browser validation is complete for Bob’s Book Finder. Retain the exact HGC-09A replay defaults, test disclosures for prefix and substring title matching and the legacy grader label, and keep any-certified coverage and arbitrary grader OR separate. The observed USD price bounds use displayed prices and leave purchase availability and final transaction price open. [Test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation)
 
 WTC priority browser validation is complete. Keep WTC-09C as an exact replay fixture with a known issue false positive. Review separate title-free catalog routing, repeated aliases and complete company selections, and guard USD price output when storefront initialization is unknown. The tested availability field is optional and has no approved application-wide default. [WTC reconciliation](research/BEHAVIORAL_TEST_PLAN.md#wtc-comics-december-5-test-reconciliation)
+
+Worldwide Comics priority validation is complete. Use exact WWC-08 as a replay fixture and preserve intermittent manual verification disclosures. Exercise numeric grade enumeration and raw-grade and grader limitations. Scope price checks to the verified bounds and keep For Sale optional. [Worldwide outcomes](research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation)
 
 ## Grading acceptance after implementation
 

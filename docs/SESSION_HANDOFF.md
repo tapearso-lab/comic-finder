@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #034 — Harley Yee Rare Comics scope removal
+**Last completed Codex prompt:** #036 — Worldwide Comics behavioral validation closeout
 
-**Next action:** Review the Harley Yee exclusion and confirm Worldwide Comics as the provisional next dealer. Its canonical-domain decision remains open.
+**Next action:** Review the Worldwide Comics closeout and confirm ComicLink as the next dealer.
 
 ## Most recent working session
 
@@ -46,7 +46,7 @@ Prompt #033 verified the committed Gray Skull removal and prepared Harley Yee te
 
 ## Git and uncommitted work
 
-Prompt #033 started clean on `main` at `38db675` (Remove Gray Skull Hobbies from Phase 1 scope), matching local `origin/main`. Twelve tracked files are modified and nothing is staged. Obtain explicit authorization before committing, pushing, publishing or deploying.
+Prompt #036 builds on the unstaged #035 and #035B files on `main` at `0894592`, matching local `origin/main`. Twelve tracked files are modified and nothing is staged. Obtain explicit authorization before repository release actions.
 
 ## Stopping point and outstanding validation
 
@@ -58,13 +58,15 @@ Prompt #033 started clean on `main` at `38db675` (Remove Gray Skull Hobbies from
 - MyComicShop priority research is complete. MCS-06 and MCS-17 exact replay passed in the owner’s private sessions. Fixed USD is owner-designated for advertised prices. Omission, broader access and stock behavior remain open.
 - High Grade Comics priority validation is complete. Exact HGC-09A replay is scoped to its URL. Early test attribution, list/range inputs and further capability checks remain open.
 - WTC priority validation is complete. Keep issue approximation, grader tag errors and the USD market caveat. Currency remains unknown and availability has no default.
+- Worldwide Comics priority validation is complete. Canonical homepage and USD are owner-approved. Exact WWC-08 replay, optional availability and bounded numeric behavior are scoped.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - No dealer adapter is implemented or fully verified by the current repository evidence.
 
 ## Immediate next actions
 
-1. Review the scope change and confirm the provisional Worldwide Comics priority. Resolve the candidate-domain question before changing its directory homepage.
-2. Preserve the Gray Skull and Harley Yee archives and keep both IDs reserved.
+1. Review the [Worldwide Comics closeout](research/dealers/worldwide-comics.md#december-5-priority-validation-closeout) and obtain explicit commit authorization.
+2. Confirm ComicLink as next. Carry forward the verification, grade, holder and price acceptance gaps without expanding access.
+3. Current scope is 15 active, nine complete (60%), six remaining. Gray Skull Hobbies and Harley Yee Rare Comics remain archived.
 
 ## Resume in ChatGPT
 
@@ -91,7 +93,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## Documentation gap audit
 
 - **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Six approved fixed USD designations are recorded. Nine active dealer currencies remain unknown.
-- **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. The Worldwide Comics candidate domain differs from the seeded domain.
-- **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, Worldwide Comics’ canonical domain and future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Seven approved fixed USD designations are recorded. Eight active dealer currencies remain unknown.
+- **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
+- **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.
