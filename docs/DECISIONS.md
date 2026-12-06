@@ -48,11 +48,13 @@ In Prompt #032, the product owner removed Gray Skull Hobbies from active Phase 1
 
 After #033 preparation, the owner deferred Harley Yee Rare Comics because they could not find a practical website search or purchase flow and the dealer says its website is being worked on. Preserve the [research and archived record](research/dealers/harley-yee-rare-comics.md) and [prepared tests](research/BEHAVIORAL_TEST_PLAN.md#harley-yee-rare-comics). Reserve `harley-yee-rare-comics` against reassignment. No behavioral outcome is assigned.
 
-The original scope contained 17 dealers. Gray Skull’s removal left 16. Harley Yee’s removal left 15. Raremarq’s #046 deferral leaves 14 active, with thirteen priority behavioral validations complete (92.9%), one remaining and three archived or deferred. Reconsider Harley Yee after its new website launches. Release investigation applies to the active scope.
+The original scope contained 17 dealers. Gray Skull’s removal left 16. Harley Yee’s removal left 15. Raremarq’s #046 deferral left 14 active. The #047 eBay deferral leaves 13 active, all priority research complete, with four archived or deferred. Reconsider Harley Yee after its new website launches. Release investigation applies to the active scope.
 
 The owner deferred Raremarq on December 5 in #046 because the working marketplace did not isolate published comics with practical precision in the tested searches. Reserve `raremarq` for potential reactivation. Artwork expansion is a possibility pending explicit approval. [Raremarq archive](research/dealers/raremarq.md#archived-directory-record)
 
 The owner retained Shortboxed in active scope in #044 based on its functional manual browser marketplace. [Shortboxed closeout](research/dealers/shortboxed.md#december-5-priority-research-closeout)
+
+The owner deferred direct eBay integration on December 6, 2026. Owner-reported MyComicShop issue-level eBay links provide sufficient indirect discovery for current needs. Prioritize eBay for future historical pricing and comparable sales, subject to authorized access. Reserve `ebay` for reactivation. [eBay disposition](research/dealers/ebay.md#owner-decision-and-future-disposition)
 
 ## Worldwide Comics identity and currency
 
@@ -64,7 +66,7 @@ In #040 the owner selected Current Auctions as Heritage’s Phase 1 native integ
 
 ## Open decisions
 - Query conventions and any additional providers.
-- Each dealer's canonical homepage, classification, specialization, supported search methods, and native filters, with Worldwide Comics’ canonical domain approved above. eBay is next after the Raremarq deferral.
+- Each dealer's canonical homepage, classification, specialization, supported search methods, and native filters, with Worldwide Comics’ canonical domain approved above. Research consolidation and implementation readiness review follow the dealer closeouts.
 - Exact settings schema and version compatibility policy.
 - Cache versioning and update strategy.
 - Future backend, database, monitoring and ComicBase infrastructure. Python, FastAPI, PostgreSQL and Supabase remain provisional.

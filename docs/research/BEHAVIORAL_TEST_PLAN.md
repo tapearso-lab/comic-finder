@@ -661,3 +661,7 @@ Owner deferral closed the investigation on December 5, 2026. [Exact URLs and evi
 | RM-02D | Experimental issue query without hash returned fewer, mostly artwork results. Owner deferred Raremarq. |
 
 Original RM-01 and RM-02 were partially exercised. RM-03–06 remain unexecuted, including certification, numeric grade, price, active inventory, private replay, external search and other follow-ups.
+
+### eBay
+
+Deferred by owner decision in #047. The previously planned discovery and #048 closeout are canceled. The [historical verification plan](dealers/ebay.md#historical-verification-plan) proposed manual Comics category review, category-specific facets and listing-format comparison, plus separate API approval research. The original plan had no dealer-specific test IDs recorded. These browser checks were never executed. The [archived directory record](dealers/ebay.md#archived-directory-record) preserves the original candidates and evidence.

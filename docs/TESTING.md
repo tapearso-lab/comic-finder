@@ -2,7 +2,7 @@
 
 ## Foundation checks available now
 
-- Parse the version 1 dealer envelope and confirm 14 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies`, `harley-yee-rare-comics` and `raremarq` are absent and reserved against reassignment. Check the current count of thirteen priority validations complete and one remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
+- Parse the version 1 dealer envelope and confirm 13 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies`, `harley-yee-rare-comics`, `raremarq` and `ebay` are absent and reserved against reassignment. Check the current count of thirteen priority validations complete and zero remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
 - Resolve local documentation links and check representative ignored and visible paths with Git.
 - Review files intended for staging for credentials, personal collection information and private exports.
 
@@ -21,7 +21,7 @@
 - Check Google as the default and exercise a configured alternative. Confirm that outbound actions are clearly labeled and combined external queries target the selected dealers.
 - Test a missing native method with an available external fallback, homepage-only navigation and a dealer with no usable method. Surface unsupported criteria and distinguish homepage links from searches.
 - Simulate an observable launch failure, such as a blocked new window. Report the failure and leave inventory unknown. Explain that external search coverage depends on the provider's index, including when the destination shows no matches.
-- Before release, investigate the search mechanisms of all 14 active dealers individually. Gray Skull Hobbies, Harley Yee Rare Comics and Raremarq have archived tests outside current release scope. Record the date, behavior, supported criteria, verification notes and known limitations. Unsupported or unavailable mechanisms are valid documented outcomes.
+- Before release, investigate the search mechanisms of all 13 active dealers individually. Gray Skull Hobbies, Harley Yee Rare Comics, Raremarq and eBay have archived plans outside current release scope. Scoped priority research is complete. Method-specific acceptance remains separate. Record the date, behavior, supported criteria, verification notes and known limitations. Unsupported or unavailable mechanisms are valid documented outcomes.
 
 ## Manual dealer validation
 

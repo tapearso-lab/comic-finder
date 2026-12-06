@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Deferred direct eBay integration to future market research and archived its record and browser plan. Closed individual priority research for all 13 active dealers, with dispositions recorded for all 17 original candidates.
+
 - Archived Raremarq by owner decision after desktop tests showed insufficient published-comic search precision. Preserved the dealer ID, exact URLs, metadata, test plan and API feasibility research. Active research is 13 of 14 complete (92.9%).
 
 - Recorded Raremarq graded and live-auction browse candidates, public integration findings and a viability-first owner browser plan.

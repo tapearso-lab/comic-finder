@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 5, 2026 (US Central)
+**Last updated:** December 6, 2026 (US Central)
 
-**Current phase:** Phase 1 foundation and dealer behavioral validation
+**Current phase:** Phase 1 research consolidation and implementation readiness review
 
-**Last completed Codex prompt:** #046 — Raremarq deferral and research closeout
+**Last completed Codex prompt:** #047 — eBay strategic deferral and dealer research closeout
 
-**Next action:** Review Raremarq’s archive. #047 — eBay Discovery and Authorized API Research is next.
+**Next action:** Begin #048 — Research Consolidation and Phase 1 Implementation Readiness Assessment.
 
 ## Most recent working session
 
@@ -66,9 +66,11 @@ Prompt #045 confirmed the committed Shortboxed closeout and recorded Raremarq’
 
 Prompt #046 recorded Raremarq desktop viability, mixed keyword results, category leakage and encoded hash rejection. The owner deferred the dealer strategically and reserved its ID. [Raremarq archive](research/dealers/raremarq.md#archived-directory-record)
 
+Prompt #047 recorded the owner’s eBay deferral to market research and preserved the former directory record and test plan. The originally planned eBay #047 discovery and #048 closeout were superseded. [eBay archive](research/dealers/ebay.md#archived-directory-record)
+
 ## Git and uncommitted work
 
-Prompt #046 started on `main` at `531fd50` (Shortboxed closeout), matching local `origin/main`, with nine unstaged #045 files. Twelve tracked files now contain Raremarq discovery, deferral and closeout documentation. Obtain explicit authorization before repository release actions.
+Prompt #047 started clean on `main` at `302ce11` (Raremarq deferral), matching local `origin/main`. Twelve tracked files now contain the eBay scope closeout and research reconciliation. Obtain explicit authorization before repository release actions.
 
 ## Stopping point and outstanding validation
 
@@ -89,9 +91,9 @@ Prompt #046 started on `main` at `531fd50` (Shortboxed closeout), matching local
 
 ## Immediate next actions
 
-1. Review the Raremarq archive and preserve its reserved ID and unsent inquiry.
-2. Begin eBay discovery and authorized API research in #047.
-3. Track 14 active dealers, thirteen completed priority validations (92.9%), one remaining and three archives among 17 original candidates.
+1. Review the eBay archive and reserved ID. Individual active dealer research is complete at 13 of 13. Four archives account for the rest of the original 17.
+2. Begin #048 to consolidate cross-dealer evidence, surface owner decisions and assess implementation readiness. Use the [outstanding work list](PROJECT_STATUS.md#outstanding-tasks-and-next-milestone).
+3. Preserve eBay for future authorized market research and keep implementation, acceptance and production status separate from research completion.
 
 ## Resume in ChatGPT
 
@@ -99,7 +101,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #046 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #047 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 
@@ -118,7 +120,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## Documentation gap audit
 
 - **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Five remain unknown.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Four remain unknown.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.
