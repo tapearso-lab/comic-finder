@@ -20,3 +20,9 @@ This repository currently contains project documentation and a version 1 [dealer
 ## Repository privacy and licensing
 
 Review every file and staged diff before committing. Ignore rules help prevent accidental staging, but they do not protect previously tracked files or guarantee that sensitive data is excluded. Keep credentials, personal collection information, want lists and local settings exports outside the repository. Settings exports use `comic-finder-settings.json` and are personal data. If private files must be held in the checkout, keep them under the ignored root directory `private-data/`. Example environment files may contain placeholders only. The project has no explicit open-source license.
+
+[Phase 1 implementation readiness assessment](docs/IMPLEMENTATION_READINESS.md) · [Proposed owner decision register](docs/IMPLEMENTATION_DECISIONS.md)
+
+The [owner-approved implementation order](docs/DECISIONS.md#approved-dealer-implementation-sequence) starts with Reece’s Rare Comics.
+
+The [four foundational contracts](docs/DECISIONS.md#approved-phase-1-foundational-contracts) are approved. The next separately authorized task is the Reece’s-first application slice.

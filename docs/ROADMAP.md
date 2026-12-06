@@ -36,3 +36,11 @@ Investigate supported ComicBase import and export formats. Evaluate collection a
 ### Proposed authorized dealer API research
 
 A future research task could catalog supported public and partner APIs, REST/SOAP/GraphQL interfaces, marketplace feeds and affiliate programs across active dealers and strategically deferred eBay. Record source and authorization, authentication and secret handling, costs, rate limits, terms for linking, retention and monitoring, live versus historical inventory coverage, and title, issue, grading and price capabilities. Assess Phase 2 aggregation suitability after reviewing provider permission and technical requirements. This proposal does not change approved architecture or authorize outreach, probes or implementation. [Shortboxed feasibility example](research/dealers/shortboxed.md#programmatic-access-feasibility) · [Raremarq feasibility example](research/dealers/raremarq.md#authorized-api-and-integration-feasibility)
+
+### Phase 1 readiness handoff
+
+Owner review begins with the shared grade, certification and price contracts. [Readiness assessment](IMPLEMENTATION_READINESS.md) · [Proposed decisions](IMPLEMENTATION_DECISIONS.md) · [Proposed implementation plan](IMPLEMENTATION_PLAN.md)
+
+The [owner-approved #049 sequence](DECISIONS.md#approved-dealer-implementation-sequence) begins with Reece’s, Dale Roberts and High Grade Comics. The initial usable slice is independent of the specialized and limited routes. IR-001–004 await individual owner decisions.
+
+The #050 foundational contracts are approved. Next is the separately authorized #051 Reece’s slice. Potential enhancements include company-specific grades, alternate interval policy only if usage justifies it, deeper raw normalization, international/session currency support, conversion, total-cost filtering, authorized inventory retrieval, consolidated listings, historical transactions, market analysis and fuller Shortboxed integration. Existing phase boundaries remain in effect.

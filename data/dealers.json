@@ -3890,7 +3890,7 @@
                 "priceRange"
               ],
               "trigger": "unenforced",
-              "warning": "Withhold USD bounds until marketplace search currency is established. Inclusive bounds are scoped to tested Buy It Now prices. Auction price basis and final costs remain unverified.",
+              "warning": "Owner-designated USD is the normal US operating default. Inclusive bounds remain scoped to tested Buy It Now prices. Withhold bounds in a known incompatible market. Auction price basis and final costs remain unverified.",
               "evidenceIds": [
                 "marketplace-price",
                 "owner-price-range",

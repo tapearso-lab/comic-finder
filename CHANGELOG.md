@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Recorded the approved 25-grade vocabulary, inclusive raw overlap, hybrid grader OR and owner-designated USD operating defaults. Preserved the dealer sequence and existing evidence.
+
+- Recorded the owner-approved Reece’s-first implementation sequence and prepared individual reviews of the four pending foundational contracts.
+
+- Consolidated active dealer evidence into a Phase 1 readiness assessment, proposed decision register and implementation plan.
+
 - Deferred direct eBay integration to future market research and archived its record and browser plan. Closed individual priority research for all 13 active dealers, with dispositions recorded for all 17 original candidates.
 
 - Archived Raremarq by owner decision after desktop tests showed insufficient published-comic search precision. Preserved the dealer ID, exact URLs, metadata, test plan and API feasibility research. Active research is 13 of 14 complete (92.9%).

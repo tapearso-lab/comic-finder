@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 research consolidation and implementation readiness review
 
-**Last completed Codex prompt:** #047 — eBay strategic deferral and dealer research closeout
+**Last completed Codex prompt:** #050 — Record Owner Decisions on Phase 1 Foundations
 
-**Next action:** Begin #048 — Research Consolidation and Phase 1 Implementation Readiness Assessment.
+**Next action:** Obtain explicit #051 implementation authorization for the Reece’s-first foundation slice.
 
 ## Most recent working session
 
@@ -68,9 +68,15 @@ Prompt #046 recorded Raremarq desktop viability, mixed keyword results, category
 
 Prompt #047 recorded the owner’s eBay deferral to market research and preserved the former directory record and test plan. The originally planned eBay #047 discovery and #048 closeout were superseded. [eBay archive](research/dealers/ebay.md#archived-directory-record)
 
+Prompt #048 consolidated dealer evidence and proposed implementation contracts, milestones and acceptance gates. [Readiness assessment](IMPLEMENTATION_READINESS.md) · [Proposed decisions](IMPLEMENTATION_DECISIONS.md) · [Proposed implementation plan](IMPLEMENTATION_PLAN.md)
+
+Prompt #049 records the [approved Reece’s-first sequence](DECISIONS.md#approved-dealer-implementation-sequence) and prepares four pending P0 reviews.
+
+Prompt #050 recorded all four [approved foundational contracts](DECISIONS.md#approved-phase-1-foundational-contracts). Inclusive overlap and hybrid OR supersede the prior proposals. The normal US USD default applies to the owner-approved roster separately from the v1 currency field.
+
 ## Git and uncommitted work
 
-Prompt #047 started clean on `main` at `302ce11` (Raremarq deferral), matching local `origin/main`. Twelve tracked files now contain the eBay scope closeout and research reconciliation. Obtain explicit authorization before repository release actions.
+Prompt #050 started on main at 94bce69, matching local origin/main, with eight modified tracked files and three untracked #048/#049 planning documents. Those changes are preserved. No staging or commit occurred.
 
 ## Stopping point and outstanding validation
 
@@ -81,19 +87,19 @@ Prompt #047 started clean on `main` at `302ce11` (Raremarq deferral), matching l
 - Superworld priority validation is complete. SWC-24 fresh replay applies to its exact URL, including defaults. Omission, list syntax, broader evidence and currency remain open.
 - MyComicShop priority research is complete. MCS-06 and MCS-17 exact replay passed in the owner’s private sessions. Fixed USD is owner-designated for advertised prices. Omission, broader access and stock behavior remain open.
 - High Grade Comics priority validation is complete. Exact HGC-09A replay is scoped to its URL. Early test attribution, list/range inputs and further capability checks remain open.
-- WTC priority validation is complete. Keep issue approximation, grader tag errors and the USD market caveat. Currency remains unknown and availability has no default.
+- WTC priority validation is complete. Keep issue approximation, grader tag errors and the USD market caveat. The v1 currency mode remains unknown, with an owner-approved USD operating default. Availability has no default.
 - Worldwide Comics priority validation is complete. Canonical homepage and USD are owner-approved. Exact WWC-08 replay, optional availability and bounded numeric behavior are scoped.
 - ComicLink priority validation is complete. Preserve separate asking-price and current-bid findings, NG/PG leakage, and the exact private replay URLs.
 - Heritage Auctions priority validation is complete for Current Auctions. Fixed-price is deferred. Preserve scoped HA-07 replay, group-average grades and price caveats.
-- HipComic priority validation is complete. Preserve exact HC-08 replay, scoped grade and grader evidence, and unknown currency. Full grade vocabulary, auction price basis and foreign-edition enforcement remain open.
+- HipComic priority validation is complete. Preserve exact HC-08 replay, scoped grade and grader evidence, and the distinction between unknown v1 currency mode and owner-designated USD default. Full grade vocabulary, auction price basis and foreign-edition enforcement remain open.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - No dealer adapter is implemented or fully verified by the current repository evidence.
 
 ## Immediate next actions
 
-1. Review the eBay archive and reserved ID. Individual active dealer research is complete at 13 of 13. Four archives account for the rest of the original 17.
-2. Begin #048 to consolidate cross-dealer evidence, surface owner decisions and assess implementation readiness. Use the [outstanding work list](PROJECT_STATUS.md#outstanding-tasks-and-next-milestone).
-3. Preserve eBay for future authorized market research and keep implementation, acceptance and production status separate from research completion.
+1. Obtain explicit authorization for #051 and implement the shared foundation and scoped Reece’s first slice.
+2. Keep grade translation edge cases, settings persistence and individual method acceptance scoped to their relevant milestone.
+3. Preserve the approved #049 dealer order and the ten outstanding P1–P3 decisions.
 
 ## Resume in ChatGPT
 
@@ -101,7 +107,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #047 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #050 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 
@@ -120,7 +126,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## Documentation gap audit
 
 - **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Four remain unknown.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Four retain unknown v1 mode. All 13 have owner-designated USD operating defaults.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.

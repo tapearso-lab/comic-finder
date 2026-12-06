@@ -1,0 +1,57 @@
+# Proposed Phase 1 implementation plan
+
+Sequence approved in #049. The foundational contracts were approved in #050. Implementation remains separately authorized. Begin foundation work after explicit development authorization. Follow the [approved contracts](DECISIONS.md#approved-phase-1-foundational-contracts). Keep the static PWA, $0 objective and no planned runtime dependencies.
+
+| Milestone | Work and exit criteria |
+| --- | --- |
+| A · decisions | IR-001–004 resolved in #050. Scope outstanding dealer behaviors individually. |
+| B · foundation | Accessible shell and form, normalized input, safe URL generation, directory loading and local settings foundation. Assert that invalid requests produce no URL. Shell and test scaffolding are independent of route-specific decisions. |
+| C · Batch 1, foundational | Reece’s Rare Comics, Dale Roberts Comics, then High Grade Comics. Deliver a Reece’s-first vertical slice and extend the shared search and warning contracts across all three. |
+| D · Batch 2, core expansion | QualityComix, Superworld Comics, then MyComicShop. Add internal grade IDs, raw/single-grader routes and combined keyword composition. Keep issue lists/ranges exploratory. |
+| D · Batch 3, specialized | ComicConnect, ComicLink, Worldwide Comics, Heritage Auctions, then HipComic. Review exclusive bounds and top-grade anomalies, method-specific auction prices, raw metadata defects and visitor verification, group-average grades, and discrete facets and currency gating. Retain Heritage’s current-auction scope. |
+| D · Batch 4, limited | WTC Comics, then Shortboxed. Review WTC’s aliases, holder misclassification, filter retention, market currency and catalog routing. Shortboxed is a manual marketplace navigation candidate with limited external search utility. |
+| E · application experience | Finish dealer cards, Copy URL, saved searches, dealer management, import/export, responsive design and accessibility. |
+| F · PWA | Manifest, icons, scoped service worker, offline behavior and installation after stable shell/assets exist. |
+| G · acceptance and deployment | Check each released revision, run mobile and desktop acceptance, review public artifacts and Pages base path, and obtain explicit owner authorization before publishing. |
+
+[Dealer matrix and acceptance blockers](IMPLEMENTATION_READINESS.md#dealer-implementation-matrix)
+
+## First vertical slice
+
+Start with Reece’s advanced GET. Deliver a mobile title/issue form with meaningful title-free queries, certification and company selection, numeric grade modes, USD bounds and the foreign-edition preference. Connect validation, URL generation, result cards, Open and always-visible Copy URL. Verify exact unrestricted-grader replay, repeated grader keys and disclosed constraints in deterministic fixtures. Reece’s has a tested inclusive cap and a bounded price observation. Independent minimum-only price remains open. Warn about raw-only, checkbox reflection and unsupported company groups. Do not apply an unverified exclusion for foreign editions.
+
+Next, use Dale Roberts to verify shared mapping with its keyword issue, tested holder combinations, scoped advertised price boundaries and DRC-16 omission. High Grade adds structured advanced search, scoped raw/certified selection, equal price boundaries and a single-company route where unsupported OR must be disclosed. Preserve related-series, variant and final transaction-price caveats. The shared application retains approved inputs when a dealer cannot enforce them.
+
+Use the approved 25-grade reference, traditional aliases and inclusive raw interval intent. Group one or more generated links under each dealer with link-specific actions and warnings. Reece’s can start with the scoped combined selection. Dale Roberts and High Grade exercise exact groups and complete individual links. Apply USD defaults separately from price support. Build the shared serializer and disclosure model while integrating Reece’s. Scope additional dealer prerequisites within their batches. No technical dependency was identified that requires advancing WTC, Shortboxed or ComicConnect. The #048 proposal to use those routes in the early slice is superseded by the owner-approved #049 order.
+
+## Textual interface proposal
+
+Use a single-column mobile form. Place optional Title and Issue first, then condition, conditional company and optional applicable label controls, and grade mode with the required value or bounds. Provide two labeled USD price inputs, the default-selected Include foreign editions checkbox and dealer selection. Keep meaningful title-free entry. Clarify initial format and availability controls with the owner before introducing toggles. Provide Generate links, Clear criteria, Reset to defaults and Settings as separate actions.
+
+Dealer cards show dealer, method kind, search availability and distinct Open and always-visible Copy URL actions for each generated link. Display major restrictions, incompatible currency, current-bid basis, approximate issue and manual-filter guidance upfront. Expand supporting criterion detail. Announce copy success or failure, with selectable exact URL fallback if privacy mode denies clipboard access. Avoid layout overflow from long names or URLs. Use large touch targets, labeled fieldsets, visible focus, accessible error summaries, keyboard navigation, zoom, and understandable warnings independent of color. Preserve reading order on desktop and test light/dark contrast.
+
+## Settings and persistence
+
+Propose a separate versioned local settings envelope for enabled dealers and order, validated custom dealer definitions, preferred provider, approved defaults, appearance and explicitly saved searches. Keep unsaved form criteria transient. No automatic history, analytics or synchronization. If storage is unavailable, preserve current navigation and report that saving failed.
+
+Export as comic-finder-settings.json without secrets or account information. Validate shape, version, stable IDs, safe URLs and templates before preview. Migrate only known older versions with a deterministic transformation. Require confirmation before applying a validated import. Invalid data or cancellation leaves prior settings intact. Reset is distinct from Clear criteria and identifies what it replaces.
+
+## PWA and offline
+
+Propose manifest name and short name Comic Finder, standalone display, suitable icons, and repository-relative URLs under the GitHub Pages /comic-finder/ base path. Test physical iPhone home-screen installation and desktop installation where supported. Register a scope-bound service worker with versioned preloaded shell, static assets and dealer metadata. Keep the prior cache if an update cannot finish. Prompt for a coherent reload when a complete update is ready, then remove obsolete app-owned caches. Offline generation and copying remain available from cached resources, with a clear message that dealer navigation requires connectivity. No dealer pages or inventory belong in the cache.
+
+## Testing and acceptance
+
+| Layer | Checks |
+| --- | --- |
+| Unit | Criteria validity, numeric and traditional normalization, descriptor grades, interval and exclusive translation, complete company OR, price validation, safe URL encoding, repeated/fixed/unset parameters, eligibility and method ranking, warnings and settings validation. |
+| Adapter regression | Preserve owner fixtures such as DRC-16, SWC-24, HGC-09A, MCS-06/17, WTC-09C, WWC-08, ComicLink exchange/auction replay, HA-07 and HC-08. Assert origin, semantic values, repeated keys, relevant blank/omitted flags, punctuation and zero padding. Exact captured URLs remain evidence. Equivalent parameter order or encoding is permitted only when it does not change semantics. Clipboard output must exactly match the generated URL. |
+| Method acceptance | For each revision verify eligible criteria, disclosure scope, fixed restrictions, currency and price basis. Owner opens representative positive results and verifies fresh replay where applicable. Use known mismatches as negative controls. Document failures and re-evaluate eligibility when routes or evidence change. |
+| Integration | Form to single/multiple dealer results, title-free requests, invalid inputs, missing constraints, disabled methods, preferences, saved searches, imports, exports, clipboard and offline state. |
+| Mobile/PWA | iPhone Safari home-screen and standalone, touch, clipboard, offline and updates, keyboard and screen reader, Safari/Firefox desktop and GitHub Pages scope. |
+
+Prefer a dependency-free platform test harness. Keep deterministic tests separate from manual live checks. Changing inventory counts are observational evidence and should not be automated assertions. Accept useful subsets with explicit unsupported-criterion warnings. Candidate methods require independent revision-bound acceptance before release.
+
+## Deferred work
+
+Keep the authorized cross-dealer API survey in Phase 2 planning. Preserve the unsent Shortboxed and Raremarq inquiries, eBay historical pricing opportunities and the archived dealers’ reconsideration conditions. Consolidated retrieval, want lists, alerts, sync, historical pricing, valuation, certification deduplication and ComicBase work remain in the [approved roadmap](ROADMAP.md).

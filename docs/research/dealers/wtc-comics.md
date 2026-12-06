@@ -152,3 +152,7 @@ The [exact tested search URL](https://wtccomics.com/search?q=%22Absolute+Batman%
 The schema has no declarative representation for expanding grade bounds into multiple labels targeting one parameter. Proposed adapter work must serialize grade labels, preserve observed aliases and warn about incomplete coverage. The machine-readable grade lookup uses literal selector labels, with canonical numeric association explained above. Any future adapter must also preserve tested blanks and sorting on applicable URLs, gate price by approved currency handling, and emit availability only when requested or approved. No implementation is included.
 
 Priority research is complete. Defer comprehensive grade mapping, foreign editions, currency initialization, external fallback, broader omission checks and automated access.
+
+## #050 USD operating assumption
+
+The [owner-designated USD default](../../DECISIONS.md#approved-phase-1-foundational-contracts) supersedes a policy-level hold based solely on unknown default currency. The v1 mode and historical findings are unchanged. Native price support remains limited to the tested route and price basis. Withhold USD bounds in known incompatible markets and retain applicable session and market warnings.

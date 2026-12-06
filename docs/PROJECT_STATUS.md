@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: #048 — Research Consolidation and Phase 1 Implementation Readiness Assessment.** The owner deferred [eBay](research/dealers/ebay.md#owner-decision-and-future-disposition) to future market research. Gray Skull Hobbies, Harley Yee Rare Comics and Raremarq are also outside active Phase 1 scope. Shortboxed remains active for limited manual navigation.
+**Next milestone: #051 — Implement Phase 1 Application Foundation and Initial Reece’s Search Slice.** IR-001–004 are approved. The foundation is ready after explicit implementation authorization. [Approved contracts](DECISIONS.md#approved-phase-1-foundational-contracts) · [Readiness assessment](IMPLEMENTATION_READINESS.md)
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 
@@ -88,3 +88,5 @@ Provider query conventions and additional providers, dealer canonical domains an
 Dealer forms and result counts can change. Form controls, parameter reflection and sampled matches establish different levels of evidence. A failed search leaves inventory unknown, and a zero-result replay alone cannot prove matching. Search engine indexing limits coverage. Observe dealer access terms, stop at challenges and confirm authorization separately for any programmatic access.
 
 The approved foundation and preserved search mappings support future Phase 1 implementation planning. Production search templates, adapters, browser acceptance and deployment evidence are absent. Continuity documents summarize readiness at the capability level. Detailed gaps belong in the linked dealer or project records. [Session gap audit](SESSION_HANDOFF.md#documentation-gap-audit)
+
+The #049 sequence starts with Reece’s, Dale Roberts and High Grade Comics. Shared foundation work awaits implementation authorization.

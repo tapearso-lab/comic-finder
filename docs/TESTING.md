@@ -103,7 +103,7 @@ Heritage’s owner evidence covers current auctions only. Use exact HA-06D for t
 - Check that an unaccepted or stale method is ineligible even when the dealer is ready. Verify passing evidence refers to the correct method and current implementation and metadata revisions.
 - Compare eligible routes for enforced and approximate coverage, native preference and stable order ties. Verify a homepage action is disclosed as navigation and that an unenforced OR request never becomes a subset.
 - Exercise exact, reviewed conditional and reviewed general evidence scopes. Confirm an isolated test cannot expand its own applicability. Use an accepted method with a safe, incompletely validated native filter and verify the filter’s separate disclosure.
-- Test fixed USD, documented selectable USD, incompatible and unknown currency independently of price support. Verify that unsafe price amounts are withheld while other meaningful criteria can proceed.
+- Test fixed USD, documented selectable USD, incompatible and unknown currency independently of price support. Verify owner-designated USD assumptions separately from fixed-mode evidence. Withhold known incompatible or unsupported amounts while preserving meaningful criteria.
 - Test fixed-parameter purposes and warnings. QualityComix test exclusions must not become approved application defaults. Confirm pending behavior on omission and disclose unresolved effects. Test omission independently of QualityComix’s historical T02, T05 and T09 outcomes. For ComicConnect, compare All, Comics, Foreign Books and category omission. Check route behavior and compatibility with Include foreign editions selected by default. Preserve an undecided category default until evidence supports a reviewed launch method.
 - Validate all records in the single versioned file. Reject unknown fixed-shape fields and unsupported versions. Test migration before replacement and preserve stable dealer IDs and inclusion flags. [Schema specification](research/DEALER_METADATA_SCHEMA.md)
 
@@ -112,3 +112,38 @@ Heritage’s owner evidence covers current auctions only. Use exact HA-06D for t
 - Test search and settings flows in Safari and Firefox. Check mobile and desktop layouts, keyboard navigation, visible focus and light and dark modes.
 - Install from Safari on a physical iPhone and launch from the home screen.
 - Serve under `/comic-finder/` and verify that assets and dealer configuration load from that prefix. Check that the manifest start URL launches the project and stays within its scope, and that the service worker controls project pages only. Repeat search launch and settings checks at the subdirectory path.
+
+## Proposed implementation testing sequence
+
+Use deterministic adapter fixtures before scoped owner browser checks. Keep discovery and revision-bound method acceptance independent. [Proposed testing and acceptance plan](IMPLEMENTATION_PLAN.md#testing-and-acceptance)
+
+Start vertical-slice acceptance with Reece’s exact unrestricted-grader replay, separate selected-company replay and scoped price claims. Extend deterministic fixtures through Dale Roberts DRC-16 and High Grade HGC-09A in that order. A first-dealer pass does not confer acceptance on either subsequent dealer. [Approved implementation order](DECISIONS.md#approved-dealer-implementation-sequence)
+
+## Approved foundational contract test specifications
+
+- Exercise the [complete 25-grade vocabulary and alias table](DECISIONS.md#approved-phase-1-foundational-contracts). Test 9, 9.00 and 10; reject malformed, nonfinite, negative, 0.0, 9.5 and source-only values. Cover exact, one-sided, bounded, equal, reversed and unrestricted grade modes. Preserve nonnumeric descriptors, unmapped labels and raw/certified provenance. Include explicit and documented dealer intervals, plus/minus spelling and standard combined point labels.
+- Test these overlap intent cases with deterministic values. They do not describe Phase 1 inventory retrieval or post-filtering.
+
+| Requested grade | Listed grade | Expected match |
+|---|---|---|
+| 4.0–6.0 | 4.5–5.5 | Yes |
+| 4.0–6.0 | 3.5–4.5 | Yes |
+| 4.0–6.0 | 5.5–6.5 | Yes |
+| 4.0–6.0 | 3.0–4.0 | Yes |
+| 4.0–6.0 | 6.0–7.0 | Yes |
+| 4.0–6.0 | 2.0–3.5 | No |
+| 4.0–6.0 | 6.5–7.5 | No |
+| Minimum 8.0 | 7.5–8.5 | Yes |
+| Minimum 8.0 | 7.0–7.5 | No |
+| Maximum 8.0 | 7.5–8.5 | Yes |
+| Maximum 8.0 | 8.5–9.0 | No |
+| Exact 9.0 | 8.5–9.2 | Yes |
+| Exact 9.0 | 9.0–9.4 | Yes |
+| Exact 9.0 | 9.2–9.6 | No |
+| Exact 9.0 | Certified 9.0 | Yes |
+| Exact 9.0 | Certified 9.2 | No |
+
+- Cover Any, Raw only, Certified only, Any company, a single company, native repeated OR, exact groups, complete individual links and broader fallback. Assert no silent partial selection, preserve supported certified-only filtering and warn when raw may appear. Test company-specific labels and keyword approximation separately.
+- Assert one dealer identity with ordered one-or-many links, complete company set, preserved applicable criteria, per-link labels, actions and warnings, and exact link-specific clipboard output. Verify no claim of aggregated results.
+- Test blank, zero, one-sided, bounded, equal, malformed, nonfinite, negative and reversed price values. Check advertised, reviewed discounted and current-bid bases, unsupported bounds, owner-designated defaults, known non-USD and WTC switching, and final-cost disclosures.
+- Keep deterministic tests, captured dealer behavior, owner browser acceptance and production readiness separate. The four approvals add no passed live tests.

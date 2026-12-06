@@ -56,3 +56,5 @@ Gray Skull Hobbies was removed from active Phase 1 scope by owner decision. The 
 - Check exact grades, either bound alone, equal bounds, inclusive endpoints, raw/certified and grader combinations, and special condition values. Confirm label semantics independently for each company. Check price, publisher and pedigree controls where observed.
 - Distinguish auction, fixed price, offers and sold history. Confirm pending and preorder behavior where the interface exposes it, and record unsupported or unavailable controls as explicit outcomes.
 - Confirm terms and authorized access before integrating programmatic methods.
+
+The [implementation readiness matrix](../IMPLEMENTATION_READINESS.md#dealer-implementation-matrix) consolidates the 13 active dealers. Dealer reports and exact owner URLs remain authoritative.

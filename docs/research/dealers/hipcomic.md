@@ -296,3 +296,7 @@ The candidate retains one marketplace route. A future adapter can use keyword en
 - Structured exact title or issue, foreign-edition enforcement and Publisher Country behavior.
 - Currency compatibility across sessions and markets, auction price basis, listing details and availability, shipping, taxes, final costs and broader sponsored-row compliance.
 - Omission and defaults beyond the exact tested URLs, and automated verification. The owner run closes priority research while method acceptance remains pending.
+
+## #050 USD operating assumption
+
+The [owner-designated USD default](../../DECISIONS.md#approved-phase-1-foundational-contracts) supersedes a policy-level hold based solely on unknown default currency. The v1 mode and historical findings are unchanged. Native price support remains limited to the tested route and price basis. Withhold USD bounds in known incompatible markets and retain applicable session and market warnings.
