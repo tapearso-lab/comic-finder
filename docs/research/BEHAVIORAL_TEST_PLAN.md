@@ -35,6 +35,53 @@ The links model successful GET form controls using recorded defaults, including 
 
 ## Dealer test URLs
 
+### ComicLink
+
+**Prompt #037 preparation.** Begin signed out with ordinary public navigation. Record date, initial and final URL, visible control state, route/channel, and brief observations about known positive and contrasting examples. Record whether a sign-in or visitor challenge interrupts the route, then stop the affected test. Keep screenshots optional unless noted, and avoid account or sensitive data. No bid, purchase, cart modification or offer is required. Entry links below are observed public URLs. Construct further search URLs only from actual normal browser submissions.
+
+| ID and channel | Procedure and expected behavior | Evidence needed and scope |
+| --- | --- | --- |
+| CL-01 · Exchange viability | Open [Comic Book Exchange](https://www.comiclink.com/forsale.asp), note any host redirect, and inspect a current comic with an ask and usable purchase or offer action. Also note an adjacent issue or pending listing where available. Open [Advanced Search](https://www.comiclink.com/adv_search.asp) in the same signed-out session. | Confirm ordinary view access and save the route and known control state for later probes. State whether a listing is available, pending, sold, or only a historical example. Screenshot only if access or status is ambiguous. |
+| CL-02 · Exchange title and issue | In Advanced Search choose For Sale only. Submit a known CL-01 title with other filters at captured defaults. Add the known issue in a second run. | Capture the actual method or result URL where visible, criteria and redirects. A known issue retained and a known neighboring issue dropped supports narrowing. Note volume and variants. If no URL exposes the query, record the limitation. |
+| CL-03 · Exchange holder controls | Hold CL-02 title and issue settings fixed. Compare the grouped checkbox with unrestricted results where there are known raw and slabbed copies. Use reachable CGC-only and CBCS-only browse links as separate comparisons. | Inspect actual holders. Record exact selected values and capture dropdown/checkbox screenshot if literals are unclear. A pass applies to that holder and route. Missing raw or additional companies leave full certification and OR coverage open. |
+| CL-04 · Exchange numeric boundaries | Use known positive and contrasting grades. Submit equal Condition bounds, then one-sided minimum and maximum, and a bounded run only when boundary stock makes it useful. | Record actual bounds and grade options. A retained endpoint and excluded contrasting listing support scoped enforcement. Screenshot the dropdown if numeric versus internal codes cannot be captured. |
+| CL-06 · Exchange advertised price | Hold known title, status and holder fixed. Compare a known asking price at the minimum or maximum with a contrasting copy on the excluded side. Add equal or bounded comparisons only if they answer a remaining question. | Record which price label the boundary follows, the exact inputs and URL, and qualifying and contrasting observations. No final-cost claim follows from filtering an ask. |
+| CL-07 · Exchange status and offers | Change only Exclude Sale Pending on a known available/pending control if present. Inspect visible purchase and offer options without clicking them. | Known available stock remains and known pending disappears to support the toggle. Record if offer and fixed-price options coexist. This does not establish sold exclusion or an app default. |
+| CL-08 · Active auction | Open [Auction Search](https://www.comiclink.com/auctions/) and cross-check an active lot in the [schedule](https://www.comiclink.com/auctions/auctionschedule.asp). Submit a known title via the normal auction search, then an issue or grade only if controls and positive examples exist. Compare price separately only where a known bid or price field can distinguish it. | Record actual lot status, route and date, and price label if applicable. Confirm biddable status without bidding. A freshly searchable active lot supports this channel only. Upcoming and completed results remain separate. |
+| CL-09 · Fresh private replay | For each useful result route from CL-02 or CL-08, use the exact successful public URL in a fresh private session. Preserve observed defaults. | Same effective criteria and known positive results establish replay for that URL. A URL that loads a form or requires previous state leaves static launch unverified. Screenshot only if the behavior needs clarification. |
+
+**Conditional or optional.** **CL-05** compares title-free exact 9.9 and, if observed controls allow, 9.9–10.0 on one identified channel. Use a known high-grade listing and inspect its actual slab grade. Empty stock is inconclusive. **CL-10** explores foreign editions, restored/qualified labels, or one omitted default only where ordinary controls and positive stock make useful comparisons possible. Save the exact control and compare a known qualifying and contrasting example; no pass is inferred from the form alone.
+
+#### ComicLink December 5 test reconciliation
+
+The #037 preparation plan above is historical. The [dealer report](dealers/comiclink.md#december-5-owner-browser-outcomes) distinguishes observed URLs from reconstructions of reported settings. The owner executed these tests.
+
+| Actual test | Reconciled result |
+| --- | --- |
+| CL-01 | Basic exchange redirect. 510 For Sale, 249 Auction and related titles. |
+| CL-02A | Advanced form inspected. No strict raw-only control. |
+| CL-02B | Advanced combined Batman #6 matched. Actual price fields were blank. |
+| CL-02C | Mixed holder advanced baseline. 526 For Sale and 240 Auction. Difference from basic baseline unexplained. |
+| CL-03A | Combined CGC/CBCS returned both companies. 521 For Sale and 239 Auction. |
+| CL-03B | Grading-comment raw workaround returned zero with a known raw control. |
+| CL-04A | Equal 7.5 returned known raw and certified matches. |
+| CL-04B | 3.0–5.0 included both boundaries and excluded known outside controls. |
+| CL-04C | Minimum-only 3.0 behaved as expected including the boundary. |
+| CL-04D | Maximum-only 3.0 admitted NG. |
+| CL-05A | Title-free 9.9 returned across titles. Exact accuracy was not exhaustively checked. |
+| CL-05B | Both 9.9 and 10.0 appeared. Two displayed PG rows leaked into the range. |
+| CL-05C | Equal 10.0 reported as expected. PG exclusion unconfirmed. |
+| CL-06A / CL-06B | Exchange maximum 3000 excluded and 3800 included Batman #6. |
+| CL-06C / CL-06D | Exchange minimum 3800 included and 3801 excluded Batman #6. |
+| CL-06E | Equal 3800 included the asking-price control. |
+| CL-07A | Exclude Sale Pending reduced For Sale by 67 with auction count unchanged. |
+| CL-08A | Auction results link showed active and pending lots. Preserved the exact channel and fixed parameters. |
+| CL-08B / CL-08C | Maximum 500 returned zero and 1000 returned both active controls, despite each $1 starting bid. |
+| CL-08D / CL-08E | Maximum 662 and minimum 850 retained their current-bid boundary controls and excluded the comparison copy. |
+| CL-08F | 662–800 returned Universal only. |
+| CL-09A / CL-09B | Separate fresh private replay passed, with exchange asking price and auction current bid confirmed for the respective controls. |
+| CL-10 | No supplied results for optional probes. |
+
 ### Worldwide Comics
 
 The [owner viability findings](dealers/worldwide-comics.md#december-5-owner-viability-closeout) cover WWC-V01–03. Continue only via ordinary user-initiated browser navigation. Record exact public URLs, whether verification interrupted the search, active criteria, actual series/issue, holder and grade, displayed prices and Sold status. Each link below is a captured-form candidate unless identified as the exact viability URL. Use known positive inventory and comparable controls. Empty results without known stock are inconclusive.
