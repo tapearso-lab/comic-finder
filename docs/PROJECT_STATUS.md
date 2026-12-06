@@ -4,7 +4,7 @@
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 is in foundation and dealer validation.** The repository contains planning documents, research and a 15-record active version 1 dealer directory. Application implementation and application acceptance testing have yet to begin.
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 is in foundation and dealer validation.** The repository contains planning documents, research and a 14-record active version 1 dealer directory. Application implementation and application acceptance testing have yet to begin.
 
 ## Approved architecture, stack and development environment
 
@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. Of the 15 active dealers, thirteen have completed priority behavioral validation (86.7%) and two remain. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. Of the 14 active dealers, thirteen have completed priority behavioral validation (92.9%) and eBay remains. Three of the original 17 candidates are archived or deferred. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -48,7 +48,6 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 | [Heritage Auctions](research/dealers/heritage-auctions.md) | December 5 owner priority validation complete for Current Auctions. Exact HA-07 replay passed. | Current bid is scoped USD. Group-average grades, keyword approximation and featured-content caveats apply. Fixed-price deferred. |
 | [Shortboxed](research/dealers/shortboxed.md) | Owner verified manual marketplace search and scoped combined filtering at `/shop`. | Private shop navigation confirmed. Search criteria do not carry over. The tested Google fallback had limited practical use. |
 | [HipComic](research/dealers/hipcomic.md) | December 5 owner priority validation complete. Exact HC-08 private replay passed. | Keyword issue approximation, scoped comma-separated grades, CGC/CBCS count evidence and inclusive fixed-price bounds. Currency remains unknown. |
-| [Raremarq](research/dealers/raremarq.md) | Direct discovery blocked by 403. Marketplace flows documented. | Public search route, filters and permitted access remain unresolved. |
 | [QualityComix](research/dealers/qualitycomix.md) | Priority browser validation complete and documented. Fresh advanced GET replay passed. Title-free exact CGC 9.9 observed. Raw grade and price behavior supported by samples. | Reuse preserved grade IDs. Equal CGC 9.8 bounds have sample evidence. Any-certified, CBCS, restoration, pending omission and maximum-only checks remain open. Historical replay and matches are scoped to the documented probes. |
 | [WTC Comics](research/dealers/wtc-comics.md) | December 5 owner priority run complete. Native keyword and title-free catalog behavior recorded. | Issue and title approximate, grader tags imperfect, and price conditional on USD storefront. Currency initialization remains unresolved. |
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
@@ -71,7 +70,7 @@ Initial discovery is recorded for all 17 original dealers. Of the 15 active deal
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: Raremarq discovery and owner test preparation.** Shortboxed priority research is complete for manual marketplace navigation. The remaining queue is Raremarq and eBay.
+**Next milestone: #047 — eBay Discovery and Authorized API Research.** The owner deferred [Raremarq](research/dealers/raremarq.md#december-5-owner-closeout) after desktop search tests showed insufficient practical published-comic precision. Raremarq joins Gray Skull Hobbies and Harley Yee Rare Comics outside active Phase 1 scope.
 
 Record verified, unavailable and unsupported methods and their limitations before release. Implement and test the portal and adapters only under approved scope. [Session handoff](SESSION_HANDOFF.md) · [Release acceptance plan](TESTING.md)
 

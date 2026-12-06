@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Archived Raremarq by owner decision after desktop tests showed insufficient published-comic search precision. Preserved the dealer ID, exact URLs, metadata, test plan and API feasibility research. Active research is 13 of 14 complete (92.9%).
+
+- Recorded Raremarq graded and live-auction browse candidates, public integration findings and a viability-first owner browser plan.
+
 - Closed Shortboxed priority research with private marketplace navigation, an exact product link and scoped external keyword utility evidence. Retained the active dealer and documented manual navigation guidance.
 
 - Recorded Shortboxed owner-confirmed manual marketplace search and filters, evaluated historical release API and marketplace integration leads, and drafted an unsent vendor inquiry.
