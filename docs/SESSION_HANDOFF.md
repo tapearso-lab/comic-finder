@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #042 — HipComic behavioral validation closeout
+**Last completed Codex prompt:** #044 — Shortboxed research closeout
 
-**Next action:** Review the HipComic closeout. Shortboxed public discovery and behavioral test preparation is next.
+**Next action:** Review the Shortboxed closeout. Raremarq discovery and owner test preparation is next.
 
 ## Most recent working session
 
@@ -56,9 +56,15 @@ Prompt #041 confirmed the committed Heritage closeout and recorded HipComic’s 
 
 Prompt #042 recorded the December 5 owner run, scoped inclusive fixed-price bounds, discrete grade serialization and exact HC-08 replay. Owner-observed USD is session evidence. Currency remains unknown. [Executed test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation)
 
+Prompt #043 verified the committed HipComic closeout and documented the Shortboxed public web shell and indexed detail routes. Guest browser search and replay remain unresolved. [Owner viability plan](research/BEHAVIORAL_TEST_PLAN.md#shortboxed)
+
+Prompt #043B recorded owner-confirmed manual search and filtering at `/shop` with an unchanged URL. Historical REST release data and a secondary GraphQL lead establish no authorized inventory integration. [Shortboxed findings](research/dealers/shortboxed.md#programmatic-access-feasibility)
+
+Prompt #044 closed Shortboxed priority research. Private `/shop` navigation loaded the full marketplace, an exact product URL opened, and the tested Google query had limited practical value. The owner retained Shortboxed. [Closeout evidence](research/dealers/shortboxed.md#december-5-priority-research-closeout)
+
 ## Git and uncommitted work
 
-Prompt #042 started on `main` at `55b6e75` (Heritage closeout), matching local `origin/main`, with eight unstaged #041 files. Eleven tracked files now contain unstaged HipComic research and closeout documentation. Obtain explicit authorization before repository release actions.
+Prompt #044 started on `main` at `20111fe` (HipComic closeout), matching local `origin/main`, with nine unstaged #043 and #043B files. Eleven tracked files now contain Shortboxed research and closeout documentation. Obtain explicit authorization before repository release actions.
 
 ## Stopping point and outstanding validation
 
@@ -79,9 +85,9 @@ Prompt #042 started on `main` at `55b6e75` (Heritage closeout), matching local `
 
 ## Immediate next actions
 
-1. Review the HipComic closeout and obtain explicit authorization before committing.
-2. Prepare Shortboxed discovery and owner tests under the next authorized prompt. Raremarq and eBay follow.
-3. Preserve 15 active dealers, twelve completed priority validations (80%), three remaining and two archived removals.
+1. Review Shortboxed manual navigation and retain the unsent inquiry. iPhone behavior and supported search links remain deferred.
+2. Prepare Raremarq discovery under the next authorized task. eBay follows.
+3. Preserve 15 active dealers, thirteen completed priority validations (86.7%), two remaining and two archived removals.
 
 ## Resume in ChatGPT
 
@@ -89,7 +95,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #042 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #044 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 

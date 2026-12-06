@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Closed Shortboxed priority research with private marketplace navigation, an exact product link and scoped external keyword utility evidence. Retained the active dealer and documented manual navigation guidance.
+
+- Recorded Shortboxed owner-confirmed manual marketplace search and filters, evaluated historical release API and marketplace integration leads, and drafted an unsent vendor inquiry.
+
+- Recorded Shortboxed public web shell and indexed detail routes. Prepared owner viability checks for guest inventory search and exact URL replay. Retained the existing candidate fallbacks and provisional scope.
+
 - Closed HipComic priority behavioral research with scoped keyword, certification, comma-delimited grade, format and inclusive fixed-price findings and exact private replay. Retained unknown currency and unrun method acceptance.
 
 - Recorded HipComic public marketplace search and facet links, added a native GET candidate, and prepared owner tests for keyword matching, discrete grades, certification, prices, formats and guest replay. Priority behavioral research remains in progress.
