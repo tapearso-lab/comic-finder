@@ -4,7 +4,7 @@
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. Application implementation and application acceptance testing have yet to begin.
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The initial local application and Reece’s adapter are implemented. Reece’s advanced method passed scoped owner acceptance.
 
 ## Approved architecture, stack and development environment
 
@@ -27,7 +27,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Search portal and local settings | Foundation and discovery complete. Active dealer priority research complete. Consolidation, application and release checks pending. |
+| 1 | Search portal and local settings | Foundation and discovery complete. Active dealer priority research complete. Reece’s foundation slice implemented. Reece’s owner acceptance passed. Application-wide release checks remain pending. |
 | 2 | Authorized consolidated listings, availability, sorting and filtering | Deferred |
 | 3 | Personal want lists, alerts and synchronization | Deferred |
 | 4 | Market research, deduplication, price history, listing formats and exports | Deferred |
@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All methods remain candidates, all method acceptance checks are recorded as not run, and no adapter is implemented. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. Reece’s is the only implemented adapter and its advanced method is available with scoped passing acceptance. Other methods remain candidates and production readiness remains pending. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: #051 — Implement Phase 1 Application Foundation and Initial Reece’s Search Slice.** IR-001–004 are approved. The foundation is ready after explicit implementation authorization. [Approved contracts](DECISIONS.md#approved-phase-1-foundational-contracts) · [Readiness assessment](IMPLEMENTATION_READINESS.md)
+**Next milestone: owner review and milestone commit, then Dale Roberts following separate authorization.** All 12 Reece’s retests passed and CF-001/CF-002 are closed. [Acceptance record](TESTING.md#reece-scoped-owner-acceptance-closeout) · [Register](ACCEPTANCE_REGISTER.md)
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 
@@ -81,7 +81,7 @@ Consolidated retrieval and listing-level filtering, live availability, synchroni
 
 ## Unresolved architectural and functional decisions
 
-Provider query conventions and additional providers, dealer canonical domains and supported methods, exact settings schema and compatibility policy, cache versioning, canonical grade and alias reference, initial company-label mappings and later-phase infrastructure remain open. [Decision log](DECISIONS.md) · [Worldwide Comics evidence](research/dealers/worldwide-comics.md)
+Provider query conventions and additional providers, dealer canonical domains and supported methods, exact settings schema and compatibility policy, cache versioning, dealer-specific grade aliases and company-label mappings and later-phase infrastructure remain open. [Decision log](DECISIONS.md) · [Worldwide Comics evidence](research/dealers/worldwide-comics.md)
 
 ## Known risks, limitations and current implementation readiness
 

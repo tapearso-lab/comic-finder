@@ -136,11 +136,45 @@ The five additional listings reconcile the counts (84 + 5 = 89). The mixed inven
 
 - Send native numeric `condition_min` and `condition_max` values. Use equal bounds for exact grades, inclusive bounds for ranges, and the tested blank bound for one-sided searches.
 - Repeat `grading_company[]` for multiple selected companies. CGC and CBCS have OR evidence. Preserve the tested blank-field conventions unless independent validation supports omission. The reopened form may show the grader checkbox unchecked even when its parameter is present.
-- Use native `price_max` for a maximum price, and `price_min` with `price_max` for a range. Minimum-only price behavior remains unverified.
+- Use native `price_max` for a maximum price, and `price_min` with `price_max` for a range. Minimum-only was unverified at this stage. The December 6 owner case below supplies scoped independent evidence.
 - Leave unrestricted company selection unclassified as a certification filter. For raw-only intent, native grade and price filters can still apply, with the raw-only constraint identified as unenforced.
 
 > Reece's does not have a verified raw-only filter. Results may include professionally graded comics.
 
 ## Outstanding verification
 
-Priority behavioral validation is complete. Fresh private-session replay is confirmed for the unrestricted-grader Action Comics #520 query. Fresh private-session replay with a selected grader remains unconfirmed, and T02 inventory matching remains inconclusive. Minimum-only price, PSA, Other, all-certified, foreign-edition and Signature Series filtering, special grades, date semantics and remaining form criteria are unverified. The reported Signature Series listing labels leave filter behavior open. Check the exact title-free 9.9 probe separately if needed for T05. Adapter implementation and testing remain pending.
+Priority behavioral validation is complete. Fresh private-session replay is confirmed for the unrestricted-grader Action Comics #520 query. Fresh private-session replay with a selected grader remains unconfirmed, and T02 inventory matching remains inconclusive. Broader minimum-only price combinations, PSA, Other, all-certified, foreign-edition and Signature Series filtering, special grades, date semantics and remaining form criteria are unverified. The reported Signature Series listing labels leave filter behavior open. Check the exact title-free 9.9 probe separately if needed for T05. Adapter implementation and testing remain pending.
+
+## #051 local adapter
+
+The advanced GET implementation uses the reviewed configuration and preserves the exact Action Comics #520 fixture. Numeric bounds and compatible USD asking-price filters are sent with scope-aware disclosures. The documented minimum-only field is scope-labeled. After #052, partial company searches retain supported companies and explicitly list omitted ones. Raw-only, raw interval overlap and foreign-edition exclusion remain unenforced. Independent selected-grader private replay and owner application acceptance are pending. [Owner checklist](../../TESTING.md#reece-owner-acceptance-for-the-local-slice)
+
+
+## December 6 owner acceptance
+
+The exact owner cases below are recorded without fresh private-replay claims. [Acceptance and retest record](../../TESTING.md#december-6-owner-evidence-and-targeted-retest)
+
+| Case | Owner URL | Observed or supplied evidence |
+| --- | --- | --- |
+| CF052-A | [Exact URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=) | Six listings. CGC 9.4 $450, CGC 9.2 $350, raw 6.5 $75, raw 6.5 $85, raw 5.0 $50 and raw 4.0 $40. Unrestricted company selection returned raw and certified. The app’s strict raw-only disclosure was correct. |
+| CF052-B | [Exact URL](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.9&condition_max=9.9&price_min=&price_max=&since=&pedigree=) | Two listings, C. Vess Artbook Studio Commissions #NN (CGC 9.9, $750) and X-Men #19 (CGC 9.9, $500). No company key was sent and company enforcement cannot be inferred. |
+| CF052-C | [Exact URL](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.9&condition_max=9.9&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC) | Generated CGC URL supplied by owner. Live result and private replay unconfirmed. |
+| CF052-D | [Exact URL](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.8&condition_max=9.8&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC&grading_company%5B%5D=CBCS) | Owner reported expected results. Screenshot showed CGC and CBCS 9.8 copies. This supports scoped repeated-key OR. No full count or exhaustive result inspection reported. |
+| CF052-E | [Exact URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.5&price_min=&price_max=&since=&pedigree=) | Four observed grades and asks, 6.5 $75, 6.5 $85, 5.0 $50, 4.0 $40. Both grade endpoints included. All four being raw does not establish a raw-only filter. |
+| CF052-F | [Exact URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.5&price_min=&price_max=75&since=&pedigree=) | Three listings, 6.5 $75, 5.0 $50, 4.0 $40. $75 included and $85 excluded. |
+| CF052-G | [Exact URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.5&price_min=50&price_max=75&since=&pedigree=) | Two listings, 6.5 $75 and 5.0 $50. Both endpoints included and $40 and $85 excluded. |
+| CF052-H | [Exact URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.5&price_min=75&price_max=&since=&pedigree=) | Two listings, both 6.5, $75 and $85. $75 included and $40/$50 excluded. Independent minimum-only evidence is scoped to this exact title, issue, grade range and price minimum. |
+
+Test 09 passed. Raw-only intent, numeric bounds, $50–$75 and exclusion of foreign editions produced the same URL as CF052-G. The screenshot showed applied grade and prices, the overlap, strict raw-only and foreign-exclusion limitations, USD asking-price and additional-cost warnings, and successful clipboard feedback.
+
+Test 10 exposed CF-001. The former policy dropped CGC when PSA was unavailable, producing CF052-A and its six mixed listings. The [corrected deterministic URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC) retains CGC and discloses PSA. The two previously observed CGC listings are an owner retest expectation subject to inventory changes. No new live result or fresh replay is claimed.
+
+## December 6 acceptance closeout
+
+The owner passed all 12 retests and approved the advanced method in scope. The [acceptance record](../../TESTING.md#reece-scoped-owner-acceptance-closeout) preserves the four exact owner URLs, individual outcomes and tested revisions.
+
+- R1 produced the CGC-only Thor #148 URL from CGC or PSA, with PSA disclosed. The owner observed CGC 9.4 at $450 and CGC 9.2 at $350. R2 confirmed the repeated CGC/CBCS URL and omitted PSA. R2 adds no independent inventory outcome.
+- R11 replayed title-free CGC exact 9.9 in a fresh Firefox private session. C. Vess Artbook Studio Commissions #NN ($750) and X-Men #19 ($500) matched. The reopened CGC checkbox remained unchecked. Grade field reflection and exclusion of other companies remain unconfirmed. No other selected-grader replay follows from this case.
+- R12 confirmed Open Search and Copy URL equality and the raw-only, raw interval and foreign-exclusion warnings. R10 confirmed scoped $75 and incompletely validated $74 disclosures, with no new live $74 inventory evidence.
+
+The advanced method is available with passing acceptance. Discovery and priority research remain complete and production remains notReady. Strict raw-only, raw overlap, foreign exclusion, unsupported grader selections and price generalization remain limited. Dynamic inventory can change.

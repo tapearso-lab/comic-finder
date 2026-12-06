@@ -1,8 +1,22 @@
 # Comic Finder
 
-Comic Finder is a planned personal, mobile-first comic book search and market research app. It targets iPhone first, with secondary support for Mac and Windows. Phase 1 will launch searches across selected dealers and marketplaces from one interface. Consolidated inventory is scheduled for Phase 2.
+Comic Finder is a mobile-first comic book search portal in development. It targets iPhone first, with secondary support for Mac and Windows. Phase 1 will launch searches across selected dealers and marketplaces from one interface. Consolidated inventory is scheduled for Phase 2.
 
-This repository currently contains project documentation and a version 1 [dealer directory](data/dealers.json) for 13 active dealers. All 13 have completed priority behavioral research (100%). Four original candidates are archived or deferred, so all 17 have a recorded research or scope disposition. Search methods remain candidates pending implementation and acceptance.
+This repository currently contains project documentation and a version 1 [dealer directory](data/dealers.json) for 13 active dealers. All 13 have completed priority behavioral research (100%). Four original candidates are archived or deferred, so all 17 have a recorded research or scope disposition. Reece’s advanced search passed [scoped owner acceptance](docs/TESTING.md#reece-scoped-owner-acceptance-closeout). The two acceptance defects are closed. Production readiness and deployment remain separate.
+
+## Run locally
+
+From the repository root on the owner’s Mac:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [Comic Finder locally](http://127.0.0.1:8000/). Stop the server with **Ctrl+C** in the terminal. Python 3 and a standard browser are enough. The app loads the version 1 directory and launches only user-initiated Reece’s links. There are no live inventory results in Comic Finder.
+
+Run the [deterministic browser tests](http://127.0.0.1:8000/tests/) with the same server. They do not contact Reece’s. Optional command-line checks with Node already installed use `node tests/suite.mjs`. On this Mac, VS Code’s bundled engine also runs them with `ELECTRON_RUN_AS_NODE=1 '/Applications/Visual Studio Code.app/Contents/MacOS/Code' tests/suite.mjs`; DOM tests require the browser page.
+
+The root `index.html` and `styles.css` contain the interface. `js/app.mjs` connects the form to the criteria model, `js/search.mjs` loads metadata and coordinates adapters, `js/reeces.mjs` translates Reece’s criteria, and `js/view.mjs` renders links and handles exact copying. All paths are relative for eventual subdirectory hosting.
 
 ## Project documentation
 

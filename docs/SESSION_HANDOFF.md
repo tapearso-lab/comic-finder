@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 research consolidation and implementation readiness review
 
-**Last completed Codex prompt:** #050 — Record Owner Decisions on Phase 1 Foundations
+**Last completed Codex prompt:** #053 — Reece’s Acceptance Closeout
 
-**Next action:** Obtain explicit #051 implementation authorization for the Reece’s-first foundation slice.
+**Next action:** Review and commit the Reece’s milestone through GitHub Desktop. Dale Roberts requires separate authorization. [Passed retests](TESTING.md#reece-scoped-owner-acceptance-closeout)
 
 ## Most recent working session
 
@@ -74,9 +74,15 @@ Prompt #049 records the [approved Reece’s-first sequence](DECISIONS.md#approve
 
 Prompt #050 recorded all four [approved foundational contracts](DECISIONS.md#approved-phase-1-foundational-contracts). Inclusive overlap and hybrid OR supersede the prior proposals. The normal US USD default applies to the owner-approved roster separately from the v1 currency field.
 
+Prompt #051 implemented the local static application, shared criteria, Reece’s advanced GET adapter and deterministic tests. [Startup](../README.md#run-locally) · [Owner acceptance](TESTING.md#reece-owner-acceptance-for-the-local-slice)
+
+Prompt #052 corrected partial grader coverage and validation visibility, documented the December 6 owner tests and added scoped minimum-only price evidence. Chrome passed 97 checks at root and the nested base path. [Retest checklist](TESTING.md#december-6-owner-evidence-and-targeted-retest)
+
+Prompt #053 recorded all 12 owner passes, closed CF-001 and CF-002, and accepted the Reece’s advanced method in scope. Production status remains notReady. [Acceptance record](TESTING.md#reece-scoped-owner-acceptance-closeout)
+
 ## Git and uncommitted work
 
-Prompt #050 started on main at 94bce69, matching local origin/main, with eight modified tracked files and three untracked #048/#049 planning documents. Those changes are preserved. No staging or commit occurred.
+Prompt #051 started clean on main at `1489e6d`, matching local origin/main, with planning work committed. The application, tests and documentation are uncommitted. Chrome passed all 78 deterministic checks, including a 390 px local form smoke test under the nested base path. Reece’s implementation status is separate from unchanged candidate, acceptance and production statuses. Prompt #052 began at the same commit with #051 still uncommitted, and preserved that work. No staging or release actions occurred.
 
 ## Stopping point and outstanding validation
 
@@ -93,13 +99,13 @@ Prompt #050 started on main at 94bce69, matching local origin/main, with eight m
 - Heritage Auctions priority validation is complete for Current Auctions. Fixed-price is deferred. Preserve scoped HA-07 replay, group-average grades and price caveats.
 - HipComic priority validation is complete. Preserve exact HC-08 replay, scoped grade and grader evidence, and the distinction between unknown v1 currency mode and owner-designated USD default. Full grade vocabulary, auction price basis and foreign-edition enforcement remain open.
 - The **Include foreign editions** checkbox is approved and selected by default.
-- No dealer adapter is implemented or fully verified by the current repository evidence.
+- Reece’s is implemented for local review. Reece’s advanced method has scoped owner acceptance. Production readiness remains pending.
 
 ## Immediate next actions
 
-1. Obtain explicit authorization for #051 and implement the shared foundation and scoped Reece’s first slice.
-2. Keep grade translation edge cases, settings persistence and individual method acceptance scoped to their relevant milestone.
-3. Preserve the approved #049 dealer order and the ten outstanding P1–P3 decisions.
+1. Owner reviews and commits the combined #051–053 milestone. The checkout remains on `1489e6d` with all three prompts’ work unstaged.
+2. Preserve Reece’s scoped price, grader, raw and foreign-edition limitations. Fresh selected-grader replay applies to the exact title-free CGC 9.9 fixture only.
+3. Start Dale Roberts only on separate owner authorization. Physical iPhone and broader application release checks remain outstanding.
 
 ## Resume in ChatGPT
 
@@ -107,7 +113,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #050 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #051–053 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 
@@ -125,8 +131,8 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 
 ## Documentation gap audit
 
-- **Reece’s evidence:** Fresh private-session replay passed for the unrestricted-grader Action Comics #520 query. Grader-specific replay and deferred filters remain unverified.
-- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Implementation remains not started, acceptance not run and readiness not ready. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Four retain unknown v1 mode. All 13 have owner-designated USD operating defaults.
+- **Reece’s evidence:** Fresh private-session replay passed for unrestricted Action Comics #520 and the exact title-free CGC 9.9 URL. Other selected-grader replays and deferred filters remain unverified.
+- **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Reece’s advanced method is available with scoped passing acceptance. Production readiness is notReady. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Four retain unknown v1 mode. All 13 have owner-designated USD operating defaults.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
-- **Requirements and design:** Dealer-specific foreign-edition mappings, complete canonical grade and alias reference, initial company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
+- **Requirements and design:** Dealer-specific foreign-edition mappings, dealer-specific grade aliases and company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.

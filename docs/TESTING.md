@@ -147,3 +147,63 @@ Start vertical-slice acceptance with Reece’s exact unrestricted-grader replay,
 - Assert one dealer identity with ordered one-or-many links, complete company set, preserved applicable criteria, per-link labels, actions and warnings, and exact link-specific clipboard output. Verify no claim of aggregated results.
 - Test blank, zero, one-sided, bounded, equal, malformed, nonfinite, negative and reversed price values. Check advertised, reviewed discounted and current-bid bases, unsupported bounds, owner-designated defaults, known non-USD and WTC switching, and final-cost disclosures.
 - Keep deterministic tests, captured dealer behavior, owner browser acceptance and production readiness separate. The four approvals add no passed live tests.
+
+## Reece owner acceptance for the local slice
+
+Pending owner execution. Use the [local startup instructions](../README.md#run-locally). These checks distinguish app behavior from the evolving dealer inventory.
+
+1. Open the app at a desktop and iPhone-sized viewport. Verify keyboard focus, touch-sized actions and no horizontal overflow. Confirm Any certification, Any grade and Include foreign editions selected.
+2. Search Batman, then Action Comics #520. Verify the latter generates the captured URL, including blank and fixed fields. Open it on Reece’s, copy the exact URL and paste it into a fresh private session. Check criteria and actual current matches without relying on past counts.
+3. Clear title and issue, select Certified only, CGC and exact 9.9. Confirm a native link with equal grade bounds. Try CGC or CBCS at exact 9.8, confirm two repeated grader keys and the selected-grader replay warning. Owner may inspect actual selected-grader behavior in private mode. Check both URL and listings, since the reopened form can show unchecked boxes.
+4. Try Batman with raw-only, 4.0–5.0 and maximum $100. Confirm grade and cap are sent, while raw-only and raw interval overlap limitations remain visible. Uncheck Include foreign editions and confirm exclusion is disclosed as unenforced.
+5. Try Action Comics with CGC exact 9.8 and maximum $100, then $90–$100. Verify the displayed asking-price basis and transmitted bounds. Try minimum $90 alone and confirm the warning that it is outside the verified Thor #148 scope.
+6. Try CGC or PSA with a title. Confirm CGC is retained, PSA is named as unsupported and the method does not warn about raw fallback when applying CGC. With only unrepresentable criteria, confirm no Open or Copy actions appear.
+7. Try reversed grade and price ranges and a negative price. Confirm no link and clear errors. Edit an input after generation and confirm stale links disappear. Reset and verify defaults return.
+8. Exercise successful clipboard copy and the selectable exact URL fallback when permission is denied. If a live dealer search is blocked or empty, record the result as scoped and inventory as unknown where appropriate.
+
+The browser suite is at `/tests/`. It includes synthetic hybrid choices and grouped-result fixtures plus a local 390 px app smoke case. It opens no dealer URL.
+
+## December 6 owner evidence and targeted retest
+
+[CF052-A, CF052-B, CF052-C, CF052-D, CF052-E, CF052-F, CF052-G and CF052-H](research/dealers/reeces-rare-comics.md#december-6-owner-acceptance) are owner-supplied behavioral and generated-URL records. Test 09 passed with screenshot-supported disclosures and clipboard feedback. Test 10 exposed CF-001. Reversed grade and price bounds and negative price rules passed. Error visibility failed (CF-002), reset passed, and stale-link removal on invalid submission was not independently confirmed. Firefox Responsive Design Mode passed form and result layout checks, including fit and wrapping. Physical iPhone, iOS Safari, mobile clipboard and installed PWA acceptance were not tested.
+
+Run [locally](../README.md#run-locally). The following definitions were used for the corrected revision. See the [completed retests](#reece-scoped-owner-acceptance-closeout).
+
+1. Search Thor #148, Certified only, CGC or PSA. Confirm CGC only in the URL, PSA disclosed, Open and Copy available and no raw-fallback warning. Two previously observed CGC copies are a comparison, with current availability unknown until checked.
+2. Add CBCS. Confirm repeated CGC/CBCS keys, PSA omitted and named, and all other criteria unchanged. Try PSA and PGX alone with title and confirm both are named and raw results are disclosed.
+3. Reverse grade boundaries. Confirm inline Maximum grade feedback, highlight and focus.
+4. Reverse price boundaries. Confirm inline Maximum price feedback and the no-search summary near Generate search.
+5. Enter a negative minimum or maximum price. Confirm specific inline feedback, with entered values preserved.
+6. Repeat invalid submission in a mobile-width browser from the Generate search button. Confirm field and error scroll into view together.
+7. Generate a valid link, then invalidate the form and submit. Confirm prior Open and Copy actions disappear.
+8. Correct the dependent bound. Confirm related messages and summary clear without generating a link. Submit and confirm a valid link appears.
+9. Reset after invalid submission. Confirm all errors, styling and results clear, and defaults return.
+10. Search Thor #148, 4.0–6.5, minimum $75, blank maximum and unrestricted certification. Confirm the exact scoped applied minimum. Change the minimum to $74 and confirm incomplete validation is disclosed.
+11. Copy the title-free CGC exact 9.9 URL and replay in a fresh private session. Record form, result and checkbox behavior separately.
+12. Recheck Test 09 disclosures and exact clipboard equality. Record any access barrier or changed inventory without assuming past counts. The owner recorded the scoped outcomes below.
+
+
+## Reece scoped owner acceptance closeout
+
+The owner passed all 12 retests on December 6, 2026 and approved scoped acceptance of the Reece’s advanced method. This record binds acceptance to the inspected #052 working-tree revision based on `1489e6d`. The implementation identifier hashes the sorted SHA-256 manifest of `index.html`, `styles.css` and `js/*.mjs` (one line per file with hex hash, two spaces, relative path and LF). The metadata identifier hashes the retested Reece’s dealer object as UTF-8 JSON with sorted keys, compact separators and unescaped Unicode.
+
+- Owner-retested implementation revision: `sha256:4fb1a0c04b2a6e094d12810a0ab60082491d5444934b95ee2d87bbc5d7f8636a`.
+- Owner-retested metadata revision: `sha256:768a21e78ed58dcaa32dbf2d89430451464694e1637a43f0a5471b96610410ee`.
+- #053 changes acceptance bookkeeping, scoped evidence and replay disclosure. URL serialization and translated criteria are unchanged. The revised disclosure and existing functionality are covered by deterministic regression. A change affecting the tested behavior or configuration requires reviewing acceptance for staleness.
+
+| Retest | Outcome | Evidence |
+| --- | --- | --- |
+| R1 | Pass | Thor #148 CGC or PSA retained CGC, identified PSA, and avoided the raw fallback warning. Owner observed CGC 9.4 $450 and CGC 9.2 $350. [Exact copied URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC) |
+| R2 | Pass | Adding CBCS retained both supported company keys and named omitted PSA. URL confirmed; independent dealer inventory review unreported. [Exact copied URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC&grading_company%5B%5D=CBCS) |
+| R3 | Pass | Reversed grade bounds produced the inline Maximum grade error and invalid styling. |
+| R4 | Pass | Reversed price bounds produced inline Maximum price feedback and the visible submission summary. |
+| R5 | Pass | Negative price was rejected with field-specific feedback and entered values were retained. |
+| R6 | Pass | Focus and scrolling brought the invalid field and error into view at simulated mobile width. |
+| R7 | Pass | Stale search links cleared after invalid submission. |
+| R8 | Pass | Correcting the invalid criteria cleared feedback and a subsequent submission succeeded. |
+| R9 | Pass | Reset after validation failure cleared feedback and restored defaults. |
+| R10 | Pass | Thor #148, Raw only, grades 4.0–6.5, minimum $75 was shown as applied in scope. $74 was shown as incompletely validated. This is an application disclosure check, with no new $74 inventory observation. |
+| R11 | Pass with limitation | Owner replayed exact title-free CGC 9.9 URL in fresh Firefox private session. C. Vess Artbook Studio Commissions #NN CGC 9.9 $750 and X-Men #19 CGC 9.9 $500 returned. Reopened CGC checkbox remained unchecked. Grade fields were not independently documented and exclusion of other companies remains unestablished. [Exact copied URL](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.9&condition_max=9.9&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC) |
+| R12 | Pass | Thor #148, Raw only, grades 4.0–6.5, maximum $75 and foreign editions excluded. All three required warnings appeared, covering raw intervals, strict raw-only and foreign exclusion. Owner confirmed Open Search and Copy URL match. [Exact copied URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.5&price_min=&price_max=75&since=&pedigree=) |
+
+CF-001 and CF-002 are closed. Scoped method acceptance does not authorize deployment. Physical iPhone, iOS Safari, mobile clipboard, broader accessibility, settings, offline PWA and deployment acceptance remain scheduled separately. [Register](ACCEPTANCE_REGISTER.md) · [Dealer scope](research/dealers/reeces-rare-comics.md#december-6-acceptance-closeout)

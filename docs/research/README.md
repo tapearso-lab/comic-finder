@@ -58,3 +58,5 @@ Gray Skull Hobbies was removed from active Phase 1 scope by owner decision. The 
 - Confirm terms and authorized access before integrating programmatic methods.
 
 The [implementation readiness matrix](../IMPLEMENTATION_READINESS.md#dealer-implementation-matrix) consolidates the 13 active dealers. Dealer reports and exact owner URLs remain authoritative.
+
+[Reece’s December 6 owner evidence](dealers/reeces-rare-comics.md#december-6-owner-acceptance) adds scoped capped, bounded and independent minimum asking-price checks. Selected-grader private replay remains open.

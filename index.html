@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic Finder</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Comic Finder</h1>
+      <p>Build a search for Reece’s Rare Comics.</p>
+    </header>
+    <p id="error" class="error" role="alert" tabindex="-1" hidden></p>
+    <p id="status" role="status">Loading dealer configuration…</p>
+    <form id="search" novalidate>
+      <fieldset id="controls" disabled>
+        <legend class="sr-only">Search criteria</legend>
+        <div class="pair">
+          <div class="field"><label>Comic title <input name="title" placeholder="Action Comics"></label></div>
+          <div class="field"><label>Issue number <input name="issue" placeholder="520"></label></div>
+        </div>
+        <label>Certification status
+          <select name="certification" id="certification">
+            <option value="any">Any</option>
+            <option value="raw">Raw only</option>
+            <option value="certified">Certified only</option>
+          </select>
+        </label>
+        <fieldset id="companies" hidden disabled>
+          <legend>Grading companies</legend>
+          <p>Select any company or choose specific companies to match as alternatives.</p>
+        </fieldset>
+        <label>Grade mode
+          <select name="gradeMode" id="grade-mode">
+            <option value="any">Any grade</option>
+            <option value="exact">Exact grade</option>
+            <option value="min">Minimum grade</option>
+            <option value="max">Maximum grade</option>
+            <option value="range">Grade range</option>
+          </select>
+        </label>
+        <div class="pair">
+          <div class="field"><label id="grade-min-row" hidden><span id="grade-min-label">Minimum grade</span>
+            <select name="gradeMin" id="grade-min" disabled></select>
+          </label></div>
+          <div class="field"><label id="grade-max-row" hidden>Maximum grade
+            <select name="gradeMax" id="grade-max" disabled></select>
+          </label></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label>Minimum price (USD) <input name="priceMin" inputmode="decimal"></label></div>
+          <div class="field"><label>Maximum price (USD) <input name="priceMax" inputmode="decimal"></label></div>
+        </div>
+        <label class="check"><input type="checkbox" name="foreign" checked> Include foreign editions</label>
+        <p id="validation-summary" class="error" role="status"></p>
+        <div class="actions">
+          <button type="submit">Generate search</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </fieldset>
+    </form>
+    <section id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">Search links</h2>
+      <div id="result-content"></div>
+    </section>
+  </main>
+</body>
+</html>

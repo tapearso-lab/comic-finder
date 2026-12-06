@@ -5645,13 +5645,15 @@
         },
         "behavior": {
           "status": "priorityComplete",
-          "lastDate": "2026-11-30"
+          "lastDate": "2026-12-06"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-06",
+          "reference": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout"
         },
         "production": {
           "status": "notReady"
@@ -5661,7 +5663,7 @@
         {
           "id": "advanced",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://reececomics.com/search",
           "bindings": [
             {
@@ -5713,14 +5715,16 @@
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "fresh-replay"
+                "fresh-replay",
+                "acceptance-thor-baseline"
               ]
             },
             "issue": {
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "fresh-replay"
+                "fresh-replay",
+                "acceptance-thor-baseline"
               ]
             },
             "directReplay": {
@@ -5728,7 +5732,8 @@
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "fresh-replay",
-                "hulk-replay"
+                "hulk-replay",
+                "closeout-cgc-99-private"
               ]
             },
             "titleFree": {
@@ -5751,7 +5756,8 @@
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "company-or"
+                "company-or",
+                "acceptance-or-98"
               ]
             },
             "gradeExact": {
@@ -5763,10 +5769,11 @@
             },
             "gradeRange": {
               "support": "native",
-              "validation": "observed",
+              "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "grade-range",
-                "mixed"
+                "mixed",
+                "acceptance-thor-grade-range"
               ]
             },
             "gradeMinimum": {
@@ -5788,22 +5795,26 @@
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "price-cap",
-                "mixed"
+                "mixed",
+                "acceptance-thor-price-max"
               ]
             },
             "priceRange": {
               "support": "native",
-              "validation": "observed",
+              "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "price-range"
+                "price-range",
+                "acceptance-thor-price-range"
               ]
             },
             "priceMinimum": {
               "support": "native",
-              "validation": "unverified",
+              "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "form"
-              ]
+                "form",
+                "acceptance-thor-price-min"
+              ],
+              "note": "Scoped independent minimum-only confirmation for Thor #148, grades 4.0–6.5, $75 minimum. Other minimum-only combinations remain incompletely validated."
             },
             "rawOnly": {
               "support": "unknown",
@@ -5881,7 +5892,13 @@
             }
           ],
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-06",
+            "implementationRevision": "sha256:4fb1a0c04b2a6e094d12810a0ab60082491d5444934b95ee2d87bbc5d7f8636a",
+            "metadataRevision": "sha256:768a21e78ed58dcaa32dbf2d89430451464694e1637a43f0a5471b96610410ee",
+            "references": [
+              "docs/TESTING.md#reece-scoped-owner-acceptance-closeout"
+            ]
           }
         },
         {
@@ -6168,6 +6185,327 @@
             "conditions": "Public HTML discovery. The mappings reflect submitted form values."
           },
           "finding": "GET action and controls recorded in the form. Search execution remains unverified."
+        },
+        "acceptance-thor-baseline": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case A. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [],
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Six listings, two CGC and four raw, with grade, price and company unrestricted.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-A"
+            }
+          ]
+        },
+        "acceptance-exact-99": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case B. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9",
+              "gradingCompanies": []
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Two CGC 9.9 listings observed with no company parameter. This does not establish company enforcement.",
+          "coverage": "observation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-B"
+            }
+          ]
+        },
+        "acceptance-cgc-99-url": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case C. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Owner supplied a generated URL with the CGC parameter. Live results and private replay unconfirmed.",
+          "coverage": "observation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-C"
+            }
+          ]
+        },
+        "acceptance-or-98": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case D. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "9.8",
+              "gradeMax": "9.8",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Owner reported expected results. Screenshot shows both CGC and CBCS 9.8 examples with repeated keys. Exhaustive results and fresh replay unconfirmed.",
+          "coverage": "sample",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-D"
+            }
+          ]
+        },
+        "acceptance-thor-grade-range": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case E. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [],
+              "gradeMin": "4.0",
+              "gradeMax": "6.5",
+              "priceMin": "",
+              "priceMax": ""
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Four results included both grade boundaries. All observed listings were raw with no raw-only filter.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-E"
+            }
+          ]
+        },
+        "acceptance-thor-price-max": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case F. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [],
+              "gradeMin": "4.0",
+              "gradeMax": "6.5",
+              "priceMin": "",
+              "priceMax": "75"
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Three listings included $75 and excluded the $85 listing.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-F"
+            }
+          ]
+        },
+        "acceptance-thor-price-range": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case G. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [],
+              "gradeMin": "4.0",
+              "gradeMax": "6.5",
+              "priceMin": "50",
+              "priceMax": "75"
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "The $50 and $75 listings were returned and the $40 and $85 controls were excluded.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-G"
+            }
+          ]
+        },
+        "acceptance-thor-price-min": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-owner-acceptance",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Scoped December 6 owner acceptance case H. Fresh private replay not asserted.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [],
+              "gradeMin": "4.0",
+              "gradeMax": "6.5",
+              "priceMin": "75",
+              "priceMax": ""
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "The $75 and $85 listings were returned, and $40 and $50 were excluded. Independent minimum established for the exact Thor query.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#december-6-owner-evidence-and-targeted-retest",
+              "id": "CF052-H"
+            }
+          ]
+        },
+        "closeout-thor-cgc": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-acceptance-closeout",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner retest R1. Exact test scope in the linked acceptance record.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "The requested CGC or PSA generated CGC only with PSA disclosed. Two matching CGC copies observed, 9.4 $450 and 9.2 $350. Fresh replay was not established.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+              "id": "R1"
+            }
+          ]
+        },
+        "closeout-thor-or-url": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-acceptance-closeout",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner retest R2. Exact test scope in the linked acceptance record.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "The copied URL retained CGC and CBCS with PSA explicitly omitted. Independent live inventory behavior not established.",
+          "coverage": "observation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+              "id": "R2"
+            }
+          ]
+        },
+        "closeout-cgc-99-private": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-acceptance-closeout",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner retest R11. Exact test scope in the linked acceptance record.",
+            "inputs": {
+              "title": "",
+              "issue": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9",
+              "priceMin": "",
+              "priceMax": "",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Exact URL worked in fresh Firefox private session and returned two matching CGC 9.9 copies. CGC checkbox displayed unchecked. Grade fields and exclusion of other companies were not independently verified.",
+          "coverage": "scopedConfirmation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+              "id": "R11"
+            }
+          ]
+        },
+        "closeout-identical-url": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/reeces-rare-comics.md#december-6-acceptance-closeout",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner retest R12. Exact test scope in the linked acceptance record.",
+            "inputs": {
+              "title": "thor",
+              "issue": "148",
+              "gradeMin": "4.0",
+              "gradeMax": "6.5",
+              "priceMax": "75",
+              "gradingCompanies": []
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Owner confirmed exact Open Search and Copy URL equality and visible raw-only, interval-overlap and foreign-edition limitations.",
+          "coverage": "observation",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+              "id": "R12"
+            }
+          ]
         }
       },
       "currency": {

@@ -18,7 +18,7 @@ Sequence approved in #049. The foundational contracts were approved in #050. Imp
 
 ## First vertical slice
 
-Start with Reece’s advanced GET. Deliver a mobile title/issue form with meaningful title-free queries, certification and company selection, numeric grade modes, USD bounds and the foreign-edition preference. Connect validation, URL generation, result cards, Open and always-visible Copy URL. Verify exact unrestricted-grader replay, repeated grader keys and disclosed constraints in deterministic fixtures. Reece’s has a tested inclusive cap and a bounded price observation. Independent minimum-only price remains open. Warn about raw-only, checkbox reflection and unsupported company groups. Do not apply an unverified exclusion for foreign editions.
+Start with Reece’s advanced GET. Deliver a mobile title/issue form with meaningful title-free queries, certification and company selection, numeric grade modes, USD bounds and the foreign-edition preference. Connect validation, URL generation, result cards, Open and always-visible Copy URL. Verify exact unrestricted-grader replay, repeated grader keys and disclosed constraints in deterministic fixtures. Reece’s has a tested inclusive cap and a bounded price observation. Independent minimum-only price has scoped evidence for Thor #148. Warn about raw-only, checkbox reflection and unsupported company groups. Do not apply an unverified exclusion for foreign editions.
 
 Next, use Dale Roberts to verify shared mapping with its keyword issue, tested holder combinations, scoped advertised price boundaries and DRC-16 omission. High Grade adds structured advanced search, scoped raw/certified selection, equal price boundaries and a single-company route where unsupported OR must be disclosed. Preserve related-series, variant and final transaction-price caveats. The shared application retains approved inputs when a dealer cannot enforce them.
 
@@ -55,3 +55,7 @@ Prefer a dependency-free platform test harness. Keep deterministic tests separat
 ## Deferred work
 
 Keep the authorized cross-dealer API survey in Phase 2 planning. Preserve the unsent Shortboxed and Raremarq inquiries, eBay historical pricing opportunities and the archived dealers’ reconsideration conditions. Consolidated retrieval, want lists, alerts, sync, historical pricing, valuation, certification deduplication and ComicBase work remain in the [approved roadmap](ROADMAP.md).
+
+## #051 implementation checkpoint
+
+The local foundation and Reece’s portion of milestone C are implemented. The adapter reads reviewed v1 parameters, retains tested defaults and uses fixed USD for Reece’s. Under #052, unsupported companies are omitted individually with disclosure. The scoped Thor #148 minimum-only case is applied with evidence, while other minimum-only cases remain incompletely validated. The first slice treats an issue by itself as a meaningful native field with incomplete validation. Include foreign editions remains a default preference and adds no speculative parameter. Reece’s scoped owner acceptance passed in #053. Owner commit and separate authorization precede Dale Roberts. [Local startup](../README.md#run-locally) · [Owner checklist](TESTING.md#reece-owner-acceptance-for-the-local-slice)

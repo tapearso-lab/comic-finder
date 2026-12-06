@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Closed CF-001 and CF-002 after all 12 owner retests passed. Recorded scoped Reece’s advanced method acceptance and exact title-free CGC 9.9 private replay with the checkbox display limitation.
+
+- Corrected partial grader coverage and form validation visibility (CF-001, CF-002). Recorded owner Thor #148 boundary evidence, including independent minimum-only asking price. Both defects await owner retest.
+
+- Implemented the dependency-free local search application and first Reece’s adapter, with scoped native links, exact URL copying, warnings and deterministic tests. Owner acceptance remains pending.
+
 - Recorded the approved 25-grade vocabulary, inclusive raw overlap, hybrid grader OR and owner-designated USD operating defaults. Preserved the dealer sequence and existing evidence.
 
 - Recorded the owner-approved Reece’s-first implementation sequence and prepared individual reviews of the four pending foundational contracts.
