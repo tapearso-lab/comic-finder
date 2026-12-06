@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 foundation and dealer behavioral validation
 
-**Last completed Codex prompt:** #040 — Heritage Auctions behavioral validation closeout
+**Last completed Codex prompt:** #042 — HipComic behavioral validation closeout
 
-**Next action:** Review the Heritage closeout. HipComic is next after owner review.
+**Next action:** Review the HipComic closeout. Shortboxed public discovery and behavioral test preparation is next.
 
 ## Most recent working session
 
@@ -52,9 +52,13 @@ Prompt #039 verified the ComicLink closeout commit and recorded Heritage’s pub
 
 Prompt #040 recorded the owner-approved Current Auctions scope, exact private replay, scoped current-bid USD evidence and remaining grade limitations. [Owner results](research/dealers/heritage-auctions.md#december-5-priority-validation-closeout)
 
+Prompt #041 confirmed the committed Heritage closeout and recorded HipComic’s public keyword and facet links, candidate marketplace GET and HC-01–10 test plan. Some filtered destinations were unavailable to the research tool. No owner behavior was tested. Currency, format scope and compound facet serialization remain open. [HipComic evidence](research/dealers/hipcomic.md#december-5-public-discovery)
+
+Prompt #042 recorded the December 5 owner run, scoped inclusive fixed-price bounds, discrete grade serialization and exact HC-08 replay. Owner-observed USD is session evidence. Currency remains unknown. [Executed test reconciliation](research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation)
+
 ## Git and uncommitted work
 
-Prompt #040 started on `main` at `b61d202` (ComicLink closeout), matching local `origin/main`, with eight unstaged #039 files. Twelve tracked files are now modified and nothing is staged. Obtain explicit authorization before repository release actions.
+Prompt #042 started on `main` at `55b6e75` (Heritage closeout), matching local `origin/main`, with eight unstaged #041 files. Eleven tracked files now contain unstaged HipComic research and closeout documentation. Obtain explicit authorization before repository release actions.
 
 ## Stopping point and outstanding validation
 
@@ -69,14 +73,15 @@ Prompt #040 started on `main` at `b61d202` (ComicLink closeout), matching local 
 - Worldwide Comics priority validation is complete. Canonical homepage and USD are owner-approved. Exact WWC-08 replay, optional availability and bounded numeric behavior are scoped.
 - ComicLink priority validation is complete. Preserve separate asking-price and current-bid findings, NG/PG leakage, and the exact private replay URLs.
 - Heritage Auctions priority validation is complete for Current Auctions. Fixed-price is deferred. Preserve scoped HA-07 replay, group-average grades and price caveats.
+- HipComic priority validation is complete. Preserve exact HC-08 replay, scoped grade and grader evidence, and unknown currency. Full grade vocabulary, auction price basis and foreign-edition enforcement remain open.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - No dealer adapter is implemented or fully verified by the current repository evidence.
 
 ## Immediate next actions
 
-1. Review the Heritage closeout and obtain explicit commit authorization.
-2. Continue with HipComic only in the next authorized task.
-3. Preserve 15 active dealers, eleven completed priority validations (73.3%), four remaining and two archived removals.
+1. Review the HipComic closeout and obtain explicit authorization before committing.
+2. Prepare Shortboxed discovery and owner tests under the next authorized prompt. Raremarq and eBay follow.
+3. Preserve 15 active dealers, twelve completed priority validations (80%), three remaining and two archived removals.
 
 ## Resume in ChatGPT
 
@@ -84,7 +89,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #033 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #042 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 

@@ -3573,12 +3573,12 @@
       },
       "lifecycle": {
         "discovery": {
-          "status": "accessBlocked",
+          "status": "completed",
           "firstDate": "2026-11-29"
         },
         "behavior": {
-          "status": "pending",
-          "lastDate": null
+          "status": "priorityComplete",
+          "lastDate": "2026-12-05"
         },
         "implementation": {
           "status": "notStarted"
@@ -3591,6 +3591,280 @@
         }
       },
       "methods": [
+        {
+          "id": "marketplace-search",
+          "kind": "nativeGet",
+          "status": "candidate",
+          "endpoint": "https://www.hipcomic.com/search",
+          "bindings": [
+            {
+              "input": "keywords",
+              "parameter": "keywords"
+            },
+            {
+              "input": "priceMin",
+              "parameter": "price_min"
+            },
+            {
+              "input": "priceMax",
+              "parameter": "price_max"
+            }
+          ],
+          "capabilities": {
+            "keywords": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-keywords"
+              ]
+            },
+            "titleFree": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-title-free"
+              ]
+            },
+            "title": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-keywords"
+              ],
+              "note": "Scoped keyword matching. A quoted Batman #181 query improved precision and still returned reprints."
+            },
+            "issue": {
+              "support": "approximate",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-keywords"
+              ],
+              "note": "Scoped keyword matching. A quoted Batman #181 query improved precision and still returned reprints."
+            },
+            "gradingCompany": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-cgc",
+                "owner-cbcs"
+              ]
+            },
+            "gradeExact": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-exact-grade",
+                "owner-title-free"
+              ]
+            },
+            "gradeDescriptor": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "marketplace-facets"
+              ]
+            },
+            "publisher": {
+              "support": "native",
+              "validation": "observed",
+              "evidenceIds": [
+                "marketplace-facets"
+              ]
+            },
+            "rawOnly": {
+              "support": "partial",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-uncertified"
+              ],
+              "note": "Scoped Uncertified facet. Strict and complete raw coverage remains unknown."
+            },
+            "gradingCompaniesOr": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "owner-company-or"
+              ],
+              "note": "Scoped CGC/CBCS counts. Combined item and chip verification remain open."
+            },
+            "anyCertified": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "marketplace-facets"
+              ]
+            },
+            "gradeMinimum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "owner-grade-selections",
+                "owner-lower-grade-selection"
+              ],
+              "note": "Discrete selections worked. Complete inclusive bound translation remains unverified."
+            },
+            "gradeMaximum": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "owner-grade-selections",
+                "owner-lower-grade-selection"
+              ],
+              "note": "Discrete selections worked. Complete inclusive bound translation remains unverified."
+            },
+            "gradeRange": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "owner-grade-selections",
+                "owner-lower-grade-selection"
+              ],
+              "note": "Discrete selections worked. Complete inclusive bound translation remains unverified."
+            },
+            "foreignEditionInclude": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "marketplace-facets"
+              ]
+            },
+            "foreignEditionExclude": {
+              "support": "unknown",
+              "validation": "unverified",
+              "evidenceIds": [
+                "marketplace-facets"
+              ]
+            },
+            "priceMinimum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-price-min",
+                "owner-price-equal"
+              ]
+            },
+            "priceMaximum": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-price-max",
+                "owner-price-equal"
+              ],
+              "note": "Tested fixed-price cap used an explicit zero lower field."
+            },
+            "priceRange": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-price-equal",
+                "owner-price-range",
+                "owner-private-replay"
+              ]
+            },
+            "format": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-formats"
+              ]
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "owner-private-replay"
+              ]
+            }
+          },
+          "limitations": [
+            {
+              "code": "keyword-matching",
+              "criteria": [
+                "title",
+                "issue"
+              ],
+              "trigger": "approximate",
+              "warning": "Marketplace keyword results may include related series, variants, reprints and lots. Dedicated issue enforcement has not been established.",
+              "evidenceIds": [
+                "marketplace-routes"
+              ]
+            },
+            {
+              "code": "guest-replay",
+              "criteria": [
+                "directReplay"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "Exact HC-08 fresh private replay passed. Other routes, combinations and omission equivalence remain unverified.",
+              "evidenceIds": [
+                "owner-private-replay"
+              ]
+            },
+            {
+              "code": "grader-and-grade",
+              "criteria": [
+                "rawOnly",
+                "anyCertified",
+                "gradingCompany",
+                "gradingCompaniesOr",
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange",
+                "gradeDescriptor"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "Certification OR has scoped CGC/CBCS count evidence. Grade OR uses comma-separated dealer values. Complete vocabulary, strict raw and any-certified coverage remain unverified.",
+              "evidenceIds": [
+                "marketplace-facets",
+                "owner-company-or",
+                "owner-grade-selections"
+              ]
+            },
+            {
+              "code": "price-basis",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "unenforced",
+              "warning": "Withhold USD bounds until marketplace search currency is established. Inclusive bounds are scoped to tested Buy It Now prices. Auction price basis and final costs remain unverified.",
+              "evidenceIds": [
+                "marketplace-price",
+                "owner-price-range",
+                "owner-currency-observation"
+              ]
+            },
+            {
+              "code": "foreign-edition-coverage",
+              "criteria": [
+                "foreignEditionInclude",
+                "foreignEditionExclude"
+              ],
+              "trigger": "unenforced",
+              "warning": "International category and Publisher Country are visible. Broad foreign-edition inclusion and exclusion cannot yet be enforced.",
+              "evidenceIds": [
+                "marketplace-facets"
+              ]
+            },
+            {
+              "code": "marketplace-format",
+              "criteria": [
+                "format"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "Scoped Buy It Now and Auction filters passed. Format overlap, sales status and broader sponsored-listing behavior remain unverified.",
+              "evidenceIds": [
+                "marketplace-state",
+                "owner-formats"
+              ]
+            }
+          ],
+          "acceptance": {
+            "status": "notRun"
+          }
+        },
         {
           "id": "site-search",
           "kind": "externalKeyword",
@@ -3639,9 +3913,483 @@
             "conditions": "Initial public discovery and saved documentation review."
           },
           "finding": "Direct discovery returned HTTP 403. An indexed /search interface was observed. Search fields and buyer API scope are unknown; terms restrict crawling and scraping."
+        },
+        "marketplace-routes": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Public homepage, search, browse and keyword page extracts and links."
+          },
+          "finding": "GET /search and keywords links were observed. The Superman extract included related series. Guest form behavior, issue specificity and private replay are unverified."
+        },
+        "marketplace-facets": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Public marketplace search facet links and rendered controls."
+          },
+          "finding": "Discrete details_grade and details_certification, plus details_publisher, details_publisher_country, listing_type and show_only were observed. Grader and grade OR, range translation and foreign-edition coverage are unverified."
+        },
+        "marketplace-price": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Public marketplace price controls and bucket link, terms and seller documentation."
+          },
+          "finding": "price_min and price_max appeared together in a bucket link. Currency, custom bounds and auction price basis remain unverified. Seller documentation allows multiple item currencies."
+        },
+        "marketplace-state": {
+          "kind": "discovery",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Public search results, format and offer links and auction event navigation."
+          },
+          "finding": "Active-looking fixed-price and auction listings, offers and sponsored rows were visible. Sold, completed and upcoming inventory coverage, sponsored-filter behavior and format overlap are unknown."
+        },
+        "owner-baseline": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-01--baseline-discovery",
+          "coverage": "observation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Signed-out original marketplace and Batman keyword baselines.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "The marketplace displayed 1,323,955 and Batman displayed 53,952 relevant results. Format counts exceed the overall displayed count by 41. Listing details were deferred.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-01"
+            }
+          ]
+        },
+        "owner-keywords": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-02--title-and-issue-matching",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "The owner compared Batman #181 with and without quote delimiters.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "issue": "181"
+            }
+          },
+          "finding": "Unquoted 52 included multiple related series. Quoted 15 were Batman #181 or reprints. Structured matching remains unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-02"
+            }
+          ]
+        },
+        "owner-cgc": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-03--certification",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman and CGC.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "854 results. The sponsored and ordinary samples inspected matched CGC.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-03"
+            }
+          ]
+        },
+        "owner-cbcs": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-03--certification",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman and CBCS.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "26 results. The owner confirmed expected behavior.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-03"
+            }
+          ]
+        },
+        "owner-uncertified": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-03--certification",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman and the Uncertified facet.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman"
+            }
+          },
+          "finding": "3,371 results. The owner confirmed expected behavior. Completeness of raw coverage remains open.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-03"
+            }
+          ]
+        },
+        "owner-company-or": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-03--certification",
+          "coverage": "counts",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman and two repeated details_certification keys, cgc and cbcs.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ]
+            }
+          },
+          "finding": "880 equals 854 + 26. Strong scoped OR count evidence. Combined chips and individual listings were not separately checked.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-03"
+            }
+          ]
+        },
+        "owner-exact-grade": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-04--numeric-grades",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC with details_grade=9-8-nm-mt.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.8",
+              "gradeMax": "9.8"
+            }
+          },
+          "finding": "386 results with expected exact grade behavior.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-04"
+            }
+          ]
+        },
+        "owner-repeated-grade-probe": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-04--numeric-grades",
+          "coverage": "inconclusive",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Repeated details_grade with incorrect provisional 9.6 slug and correct 9.8 slug.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "386 results, apparently no 9.6. Invalid slug means this does not establish repeated-key semantics.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-04"
+            }
+          ]
+        },
+        "owner-grade-selections": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-04--numeric-grades",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC native comma-delimited selections of 9.6 and 9.8, then including 9.9.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "549 included both grades, implying 163 at 9.6. Extended selection had 555 including six 9.9. The discrete selections establish neither a complete range vocabulary nor inclusive minimum coverage.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-04"
+            }
+          ]
+        },
+        "owner-lower-grade-selection": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-04--numeric-grades",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC native comma list of 4.0, 3.5, 3.0, 2.5 and 0.5.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "The owner confirmed the selected grades behaved as expected. Count absent. Comprehensive maximum coverage remains unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-04"
+            }
+          ]
+        },
+        "owner-title-free": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-05--title-free-search",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "No keyword, CGC and exact 9.9.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "9.9"
+            }
+          },
+          "finding": "64 results with expected behavior. Positive 10.0 and the full 9.9–10.0 interval remain open.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-05"
+            }
+          ]
+        },
+        "owner-formats": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-06--listing-formats",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Separate Batman CGC product and auction selectors.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ]
+            }
+          },
+          "finding": "853 Buy It Now and one auction matched expectations and sum to the 854 unrestricted-format baseline.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-06"
+            }
+          ]
+        },
+        "owner-price-max": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-07--fixed-price-boundaries",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC Buy It Now, price_min=0 and price_max=100.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "format": "Buy It Now",
+              "priceMin": "0",
+              "priceMax": "100"
+            }
+          },
+          "finding": "219 results with expected behavior. The lower field was explicitly zero.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-07"
+            }
+          ]
+        },
+        "owner-price-min": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-07--fixed-price-boundaries",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC Buy It Now, price_min=100 with maximum omitted.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "format": "Buy It Now",
+              "priceMin": "100"
+            }
+          },
+          "finding": "653 results with expected behavior. With maximum and equal-bound counts, 219 + 653 - 19 = 853.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-07"
+            }
+          ]
+        },
+        "owner-price-equal": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-07--fixed-price-boundaries",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC Buy It Now with equal bounds.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "format": "Buy It Now",
+              "priceMin": "100",
+              "priceMax": "100"
+            }
+          },
+          "finding": "All 19 results were exactly $100.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-07"
+            }
+          ]
+        },
+        "owner-price-range": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-07--fixed-price-boundaries",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Batman CGC Buy It Now with 9.8 and 9.6 selected as discrete facets.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "format": "Buy It Now",
+              "priceMin": "75",
+              "priceMax": "100"
+            }
+          },
+          "finding": "98 results in the inclusive $75–$100 interval. The full combination was verified in HC-08.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-07"
+            }
+          ]
+        },
+        "owner-private-replay": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#hc-08--fresh-private-session-replay",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Exact HC-07 unequal-bound GET in a fresh private session. Discrete 9.6 and 9.8 selection.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "format": "Buy It Now",
+              "priceMin": "75",
+              "priceMax": "100"
+            }
+          },
+          "finding": "Owner confirmed Batman-related titles, CGC, 9.6 or 9.8, Buy It Now and inclusive $75–$100. No separate replay count supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-08"
+            }
+          ]
+        },
+        "owner-currency-observation": {
+          "kind": "browser",
+          "date": "2026-12-05",
+          "source": "docs/research/dealers/hipcomic.md#currency-and-candidate-adapter-scope",
+          "coverage": "observation",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Owner report across tested searches, without purchase history.",
+            "applicability": "exactTestCase"
+          },
+          "finding": "Owner observed USD only in the tested searches. Fixed or selectable USD compatibility remains unverified.",
+          "testRefs": [
+            {
+              "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#hipcomic-december-5-test-reconciliation",
+              "id": "HC-07"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. An indexed /search interface was observed. Search fields and buyer API scope are unknown; terms restrict crawling and scraping."
+      "notes": "Priority owner research complete. Scoped keyword, discrete facet, listing format and fixed-price evidence plus exact fresh GET replay are documented. Currency remains unknown. No format, category or availability restriction is fixed."
     },
     {
       "id": "raremarq",
