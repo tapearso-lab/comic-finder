@@ -1,3 +1,4 @@
+import { logger } from './logger.mjs';
 import { companies, grades, normalizeCriteria } from './criteria.mjs';
 import { generateSearch, loadDirectory } from './search.mjs';
 import { renderResults } from './view.mjs';
@@ -118,9 +119,12 @@ form.addEventListener('submit', event => {
 syncControls();
 try {
   directory = await loadDirectory();
+  logger.emit('metadata.ready');
   controls.disabled = false;
+  logger.emit('app.ready');
   status.textContent = '';
 } catch {
+  logger.emit('metadata.failed');
   status.textContent = '';
   error.textContent = 'The dealer directory could not be loaded or is invalid. Start Comic Finder from the local server and reload.';
   error.hidden = false;

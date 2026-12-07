@@ -4,7 +4,7 @@
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The local application and the Reece’s and Dale Roberts adapters are implemented. Both advanced methods passed scoped owner acceptance. Reece’s is committed. Dale Roberts and the shared disclosure correction await an owner-authorized commit. [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance).
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The local application and the Reece’s and Dale Roberts adapters are implemented. Both advanced methods passed scoped owner acceptance. Both dealer slices and the shared disclosure correction are committed at 957f3dd. The #057 engineering changes await owner review. [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance).
 
 ## Approved architecture, stack and development environment
 
@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. Both implemented advanced methods are available with scoped passing acceptance. Other methods remain candidates. Progress is 2 implemented, 2 accepted, 1 committed, 0 production-ready and 11 implementations remaining. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. Both implemented advanced methods are available with scoped passing acceptance. Other methods remain candidates. Progress is 2 implemented, 2 accepted, 2 committed, 0 production-ready and 11 implementations remaining. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review and authorization to commit the Dale Roberts closeout.** High Grade Comics remains next after separate implementation authorization.
+**Next milestone: owner review and authorization to commit the #057 engineering changes.** High Grade Comics remains next under #058 after separate authorization. [Regression and owner acceptance plan](REGRESSION_TRACEABILITY.md#high-grade-comics-next-slice)
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 

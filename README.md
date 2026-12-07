@@ -39,4 +39,4 @@ Review every file and staged diff before committing. Ignore rules help prevent a
 
 The [owner-approved implementation order](docs/DECISIONS.md#approved-dealer-implementation-sequence) starts with Reece’s Rare Comics.
 
-The [four foundational contracts](docs/DECISIONS.md#approved-phase-1-foundational-contracts) are approved. Dale Roberts is implemented and passed [scoped owner acceptance](docs/TESTING.md#dale-roberts-december-7-owner-acceptance). Reece’s acceptance is committed. Dale Roberts acceptance and shared disclosure corrections are pending an owner-authorized commit.
+The [four foundational contracts](docs/DECISIONS.md#approved-phase-1-foundational-contracts) are approved. Dale Roberts is implemented and passed [scoped owner acceptance](docs/TESTING.md#dale-roberts-december-7-owner-acceptance). Both scoped acceptances are committed. See the [local regression workflow](docs/TESTING.md#local-regression-workflow) and [traceability inventory](docs/REGRESSION_TRACEABILITY.md).

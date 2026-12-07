@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "implemented": {
+    "reeces-rare-comics": {
+      "fresh-replay": [
+        "Exact documented Action Comics #520 replay URL"
+      ],
+      "company-or": [
+        "Title-free grade and scoped multiple grader query"
+      ],
+      "grade-range": [
+        "Grade mode range sends 4.0/6.0",
+        "Title-free grade and scoped multiple grader query"
+      ],
+      "one-sided": [
+        "Grade mode range sends 4.0/6.0",
+        "Title-free grade and scoped multiple grader query"
+      ],
+      "price-cap": [
+        "Scoped price cap and asking-price label",
+        "Cross-dealer combined intent, separate URL semantics and disclosures"
+      ],
+      "price-range": [
+        "Scoped price cap and asking-price label",
+        "Cross-dealer combined intent, separate URL semantics and disclosures"
+      ],
+      "mixed": [
+        "Any company and wholly unsupported companies use disclosed broader search"
+      ],
+      "acceptance-thor-baseline": [
+        "Owner URL fixture A"
+      ],
+      "acceptance-exact-99": [
+        "Owner URL fixture B"
+      ],
+      "acceptance-cgc-99-url": [
+        "Owner URL fixture C"
+      ],
+      "acceptance-or-98": [
+        "Owner URL fixture D"
+      ],
+      "acceptance-thor-grade-range": [
+        "Owner URL fixture E"
+      ],
+      "acceptance-thor-price-max": [
+        "Owner URL fixture F"
+      ],
+      "acceptance-thor-price-range": [
+        "Owner URL fixture G"
+      ],
+      "acceptance-thor-price-min": [
+        "Owner URL fixture H"
+      ],
+      "closeout-thor-cgc": [
+        "Owner URL fixture CF-001",
+        "Thor partial OR keeps requested intent and copies the exact displayed link"
+      ],
+      "closeout-thor-or-url": [
+        "Partial native company coverage for CGC/CBCS/PSA",
+        "owner-t9"
+      ],
+      "closeout-cgc-99-private": [
+        "Owner URL fixture C",
+        "Reece title-free CGC 9.8 and 9.9 keep evidence scope without replay notes"
+      ],
+      "closeout-identical-url": [
+        "Cross-dealer combined intent, separate URL semantics and disclosures",
+        "Both mobile cards copy their own exact URLs and reset cleanly"
+      ]
+    },
+    "dale-roberts-comics": {
+      "advanced-matches": [
+        "Dale Roberts title, keyword issue and safe punctuation"
+      ],
+      "owner-dec06-title-batman": [
+        "Dale Roberts title, keyword issue and safe punctuation",
+        "drc-fixture-dec06-title-batman"
+      ],
+      "issue-keyword": [
+        "Dale Roberts title, keyword issue and safe punctuation",
+        "Owner T6 equal decimal bounds retain keyword and foreign limitations"
+      ],
+      "owner-dec06-issue-130": [
+        "Dale Roberts title, keyword issue and safe punctuation",
+        "Owner T6 equal decimal bounds retain keyword and foreign limitations",
+        "drc-fixture-dec06-issue-130"
+      ],
+      "holders-and-certified-grades": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "Dale Roberts certification CBCS/CGC"
+      ],
+      "owner-dec06-raw-only": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "Dale Roberts certification CBCS/CGC",
+        "drc-fixture-dec06-raw-only"
+      ],
+      "owner-dec06-cgc-only": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "Dale Roberts certification CBCS/CGC",
+        "drc-fixture-dec06-cgc-only"
+      ],
+      "owner-dec06-cbcs-only": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "Dale Roberts certification CBCS/CGC",
+        "drc-fixture-dec06-cbcs-only"
+      ],
+      "owner-dec06-pair-only": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "Dale Roberts certification CBCS/CGC",
+        "drc-fixture-dec06-pair-only"
+      ],
+      "raw-grade-endpoints": [
+        "Dale Roberts exact DRC-16 replay and scoped omission"
+      ],
+      "owner-dec06-raw-bounded": [
+        "Dale Roberts exact DRC-16 replay and scoped omission",
+        "drc-fixture-dec06-raw-bounded"
+      ],
+      "price-cap": [
+        "Dale Roberts exact DRC-16 replay and scoped omission",
+        "Owner T5 exact standalone cap is sampled within its full scope"
+      ],
+      "owner-dec06-raw-cap": [
+        "Dale Roberts exact DRC-16 replay and scoped omission",
+        "Owner T5 exact standalone cap is sampled within its full scope",
+        "drc-fixture-dec06-raw-cap"
+      ],
+      "price-floor": [
+        "Dale observed exact decimal price does not generalize across requests"
+      ],
+      "owner-dec06-raw-floor": [
+        "Dale observed exact decimal price does not generalize across requests",
+        "drc-fixture-dec06-raw-floor"
+      ],
+      "price-range": [
+        "Dale Roberts exact DRC-16 replay and scoped omission"
+      ],
+      "drc-16-private-replay": [
+        "Dale Roberts exact DRC-16 replay and scoped omission"
+      ],
+      "owner-dec06-partial-96": [
+        "Approved partial policy keeps a meaningful title-free CGC filter",
+        "Dale Roberts certification CGC/PSA",
+        "drc-fixture-dec06-partial-96"
+      ],
+      "owner-dec06-partial-batman": [
+        "Approved partial policy keeps a meaningful title-free CGC filter",
+        "Dale Roberts certification CGC/PSA",
+        "drc-fixture-dec06-partial-batman"
+      ],
+      "owner-dec06-cgc-98": [
+        "Exact Dale scope cgc 9.8 and observed confidence",
+        "drc-fixture-dec06-cgc-98"
+      ],
+      "owner-dec06-pair-batman": [
+        "Dale Roberts certification CBCS/CGC",
+        "drc-fixture-dec06-pair-batman"
+      ],
+      "owner-dec06-pair-98": [
+        "Dale Roberts certification CBCS/CGC",
+        "drc-fixture-dec06-pair-98"
+      ],
+      "owner-dec06-raw-equal": [
+        "Dale observed exact decimal price does not generalize across requests",
+        "drc-fixture-dec06-raw-equal"
+      ],
+      "owner-dec06-price-equal": [
+        "Dale observed exact decimal price does not generalize across requests",
+        "drc-fixture-dec06-price-equal"
+      ],
+      "owner-dec06-raw-exact": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "drc-fixture-dec06-raw-exact"
+      ],
+      "owner-dec06-raw-minimum": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "drc-fixture-dec06-raw-minimum"
+      ],
+      "owner-dec06-raw-maximum": [
+        "Dale Roberts title-free certified grade and raw-only versus Reece\u2019s",
+        "drc-fixture-dec06-raw-maximum"
+      ],
+      "owner-dec06-any-99": [
+        "No link avoids raw-result speculation; effective broad grade searches disclose overlap",
+        "drc-fixture-dec06-any-99"
+      ],
+      "owner-dec06-cgc-99": [
+        "Exact Dale scope cgc 9.9 and incomplete confidence",
+        "drc-fixture-dec06-cgc-99"
+      ],
+      "owner-dec06-cbcs-96": [
+        "Exact Dale scope cbcs 9.6 and applied confidence",
+        "drc-fixture-dec06-cbcs-96"
+      ],
+      "owner-dec06-pair-96": [
+        "Exact Dale scope cgc_cbcs 9.6 and observed confidence",
+        "drc-fixture-dec06-pair-96"
+      ],
+      "owner-dec06-price-min": [
+        "Dale Roberts exact DRC-16 replay and scoped omission",
+        "Dale observed exact decimal price does not generalize across requests",
+        "drc-fixture-dec06-price-min"
+      ],
+      "owner-dec06-price-max": [
+        "Dale Roberts exact DRC-16 replay and scoped omission",
+        "Dale observed exact decimal price does not generalize across requests",
+        "drc-fixture-dec06-price-max"
+      ],
+      "owner-dec06-price-range": [
+        "Dale Roberts exact DRC-16 replay and scoped omission",
+        "Dale observed exact decimal price does not generalize across requests",
+        "drc-fixture-dec06-price-range"
+      ],
+      "owner-dec07-standalone-cap-9999": [
+        "Owner T5 exact standalone cap is sampled within its full scope"
+      ],
+      "owner-dec07-keyword-equal-9999": [
+        "Owner T6 equal decimal bounds retain keyword and foreign limitations"
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "T1",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "grading",
+      "tests": [
+        "Reece title-free CGC 9.8 and 9.9 keep evidence scope without replay notes",
+        "Exact Dale scope cgc 9.9 and incomplete confidence",
+        "Display contract ignores mixed-purpose warnings, evidence and unknown codes"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T2",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "grading",
+      "tests": [
+        "Reece title-free CGC 9.8 and 9.9 keep evidence scope without replay notes",
+        "Exact Dale scope cgc 9.8 and observed confidence",
+        "Display contract ignores mixed-purpose warnings, evidence and unknown codes"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T3",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "navigation",
+      "tests": [
+        "Cross-dealer combined intent, separate URL semantics and disclosures",
+        "DRC-16 evidence remains internal and operational limitations stay relevant",
+        "owner-t3",
+        "Owner T3 Open and Copy use the exact fixture on both cards"
+      ],
+      "before": "partial",
+      "coverage": "full",
+      "manual": "Live destination and inventory are external. Historical replay already recorded."
+    },
+    {
+      "id": "T4A",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "disclosures",
+      "tests": [
+        "Owner T4A intended blank prices omit price and foreign disclosures"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": "Owner passed with prices retained. The intended blank-price case is local automation."
+    },
+    {
+      "id": "T4B",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "disclosures",
+      "tests": [
+        "No link avoids raw-result speculation; effective broad grade searches disclose overlap"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T7",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "grading",
+      "tests": [
+        "Approved partial policy keeps a meaningful title-free CGC filter",
+        "owner-t7"
+      ],
+      "before": "partial",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T8A",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "layout",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px",
+        "Both mobile cards copy their own exact URLs and reset cleanly"
+      ],
+      "before": "partial",
+      "coverage": "partial",
+      "manual": "Physical iPhone layout and browser behavior require release verification."
+    },
+    {
+      "id": "T8B",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "clipboard",
+      "tests": [
+        "Both mobile cards copy their own exact URLs and reset cleanly"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T8C",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T8D",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T8E",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "reset",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px",
+        "Both mobile cards copy their own exact URLs and reset cleanly"
+      ],
+      "before": "full",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "T9",
+      "component": "shared",
+      "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+      "category": "grading",
+      "tests": [
+        "Exact Dale scope cgc_cbcs 9.6 and observed confidence",
+        "Title-free grade and scoped multiple grader query",
+        "owner-t9"
+      ],
+      "before": "partial",
+      "coverage": "full",
+      "manual": null
+    },
+    {
+      "id": "R3",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R4",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R5",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R6",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "layout",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R7",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R8",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "validation",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R9",
+      "component": "shared",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "reset",
+      "tests": [
+        "Local validation and recovery at 1024px",
+        "Local validation and recovery at 390px"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "R10",
+      "component": "reeces-rare-comics",
+      "source": "docs/TESTING.md#reece-scoped-owner-acceptance-closeout",
+      "category": "pricing",
+      "tests": [
+        "Minimum-only price confirms only the exact owner scope"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "clipboard-manual-fallback",
+      "component": "shared",
+      "source": "docs/TESTING.md#foundation-checks-available-now",
+      "category": "clipboard",
+      "tests": [
+        "Clipboard copies exact URL and reports failures",
+        "Copy fallback exposes the exact active URL without diagnostic text"
+      ],
+      "before": "partial",
+      "coverage": "full"
+    },
+    {
+      "id": "physical-iphone",
+      "component": "shared",
+      "source": "docs/TESTING.md",
+      "category": "layout",
+      "tests": [],
+      "before": "manual",
+      "coverage": "manual",
+      "manual": "Installation and authentic Safari/iPhone clipboard, scrolling and layout require a physical device."
+    },
+    {
+      "id": "CF-003",
+      "component": "shared",
+      "source": "docs/ACCEPTANCE_REGISTER.md#055-findings",
+      "category": "disclosures",
+      "tests": [
+        "Display contract ignores mixed-purpose warnings, evidence and unknown codes"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "CF-004",
+      "component": "shared",
+      "source": "docs/ACCEPTANCE_REGISTER.md#055-findings",
+      "category": "grading",
+      "tests": [
+        "Exact Dale scope cgc 9.8 and observed confidence"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "CF-005",
+      "component": "shared",
+      "source": "docs/ACCEPTANCE_REGISTER.md#055-findings",
+      "category": "disclosures",
+      "tests": [
+        "No link avoids raw-result speculation; effective broad grade searches disclose overlap"
+      ],
+      "before": "full",
+      "coverage": "full"
+    },
+    {
+      "id": "HGC-01\u201308",
+      "component": "high-grade-comics",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#high-grade-comics-december-4-test-reconciliation",
+      "category": "attribution",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "Individual early run definitions and URLs are missing. Use the separate criteria-level evidence records."
+    },
+    {
+      "id": "MCS-07",
+      "component": "mycomicshop",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#mycomicshop-december-2-test-reconciliation",
+      "category": "grading",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "Only a count was supplied. Recover settings and matching evidence before defining a regression."
+    },
+    {
+      "id": "SWC-11",
+      "component": "superworld-comics",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation",
+      "category": "grading",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "The unattributed range and grouped observations do not recover the original test IDs or the exact inputs. Use criteria-level evidence and SWC-24 separately."
+    },
+    {
+      "id": "SWC-15\u201322",
+      "component": "superworld-comics",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation",
+      "category": "grading",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "The unattributed range and grouped observations do not recover the original test IDs or the exact inputs. Use criteria-level evidence and SWC-24 separately."
+    },
+    {
+      "id": "SWC-03",
+      "component": "superworld-comics",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation",
+      "category": "issue",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "List and range behavior was observed. The original submitted list and range literals are unavailable. Use the separately recorded SWC-24 range."
+    },
+    {
+      "id": "SWC-04",
+      "component": "superworld-comics",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#superworld-december-1-test-reconciliation",
+      "category": "issue",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "List and range behavior was observed. The original submitted list and range literals are unavailable. Use the separately recorded SWC-24 range."
+    },
+    {
+      "id": "CL-02A",
+      "component": "comiclink",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comiclink-december-5-test-reconciliation",
+      "category": "discovery",
+      "tests": [],
+      "before": "planned",
+      "coverage": "planned",
+      "manual": "Preserve the absence of a strict exchange raw-only control and disclose the constraint if asked."
+    },
+    {
+      "id": "HA-01A",
+      "component": "heritage-auctions",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+      "category": "inventory",
+      "tests": [],
+      "before": "manual",
+      "coverage": "manual",
+      "manual": "Fixed-price route was inspected and deferred. Preserve current-auction-only scope."
+    },
+    {
+      "id": "HA-03A",
+      "component": "heritage-auctions",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
+      "category": "grading",
+      "tests": [],
+      "before": "planned",
+      "coverage": "planned",
+      "manual": "Use as a live comparison baseline for the certified and uncertified choices, with no expected counts in local tests."
+    },
+    {
+      "id": "DRC-01\u201313",
+      "component": "dale-roberts-comics",
+      "source": "docs/research/dealers/dale-roberts-comics.md#december-1-browser-outcomes",
+      "category": "attribution",
+      "tests": [],
+      "before": "insufficient",
+      "coverage": "insufficient",
+      "manual": "Individual exact settings and attribution remain incomplete. The report preserves the criteria-level observations."
+    },
+    {
+      "id": "SB-01",
+      "component": "shortboxed",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+      "category": "marketplace",
+      "tests": [],
+      "before": "manual",
+      "coverage": "manual",
+      "manual": "Manual combined controls changed browser state without a URL change. Preserve SB-01A\u2013C evidence and do not require a search URL.",
+      "aliases": [
+        "owner-shop-a",
+        "owner-shop-b",
+        "owner-shop-c"
+      ]
+    },
+    {
+      "id": "WWC-01",
+      "component": "worldwide-comics",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#worldwide-comics-december-5-test-reconciliation",
+      "category": "access",
+      "tests": [],
+      "before": "manual",
+      "coverage": "manual",
+      "manual": "WWC-V01\u201303 are the same owner viability runs. Verification can recur and is manual.",
+      "aliases": [
+        "owner-batman-baseline",
+        "owner-repeat-verification"
+      ]
+    }
+  ]
+}

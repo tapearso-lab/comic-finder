@@ -34,11 +34,12 @@ function buildUrl(method, values, exactReplay) {
   return url.href;
 }
 
-export function daleRoberts(criteria, dealer, planCompanyLinks) {
+export function daleRoberts(criteria, dealer, planCompanyLinks, onInvalidConfiguration = () => {}) {
   const identity = { dealerId: dealer.id, dealerName: dealer.displayName, links: [] };
   const method = dealer.methods.find(item => item.id === 'advanced' && item.kind === 'nativeGet' &&
     ['candidate', 'available'].includes(item.status));
   if (!method || !reviewedMethod(method)) {
+    if (method) onInvalidConfiguration();
     return { ...identity, status: 'unavailable', reason: 'Dale Roberts’ advanced search configuration is unavailable or could not be used safely.' };
   }
 

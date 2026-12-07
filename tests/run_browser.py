@@ -1,0 +1,66 @@
+"""Run the local regression suite at both deployment paths with installed Chromium."""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+from threading import Thread
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def run(chrome, server, path):
+    url = f'http://127.0.0.1:{server.server_port}{path}'
+    with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
+        completed = subprocess.run([
+            chrome, '--headless', '--disable-gpu', '--no-first-run',
+            '--no-default-browser-check', '--disable-background-networking',
+            '--disable-component-update', '--disable-sync', '--no-proxy-server',
+            '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+            f'--user-data-dir={profile}', '--virtual-time-budget=10000',
+            '--timeout=16000', '--dump-dom', url,
+        ], capture_output=True, text=True, timeout=30)
+    summary = re.search(r'<p id="summary"[^>]*>([^<]+)', completed.stdout)
+    print(f'{path} {summary[1] if summary else "No test summary"}', flush=True)
+    if completed.returncode or 'data-test-status="passed"' not in completed.stdout or not summary:
+        print(completed.stdout, completed.stderr)
+        return False
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
+    options = parser.parse_args()
+    mac = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    chrome = options.chrome or next(filter(None, map(shutil.which, (
+        'chromium', 'chromium-browser', 'google-chrome',
+    ))), None) or (str(mac) if mac.is_file() else None)
+    if not chrome:
+        parser.error('Installed Chromium is required. Set --chrome or CHROME_BINARY.')
+    root = Path(__file__).resolve().parents[1]
+    success = True
+    with tempfile.TemporaryDirectory(prefix='comic-finder-path-') as nested:
+        Path(nested, 'comic-finder').symlink_to(root, target_is_directory=True)
+        for directory, path in ((root, '/tests/'), (nested, '/comic-finder/tests/')):
+            handler = partial(Handler, directory=directory)
+            with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+                thread = Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    success = run(chrome, server, path) and success
+                finally:
+                    server.shutdown()
+                    thread.join()
+    return 0 if success else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

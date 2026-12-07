@@ -65,3 +65,7 @@ The local foundation and Reece’s portion of milestone C are implemented. The a
 Dale Roberts is implemented after Reece’s. One normalized request is evaluated independently in registered order. The existing planner, form, validation, rendering and clipboard contract are reused. Dale Roberts’ scalar holder, keyword issue and replay behavior are localized to its adapter. Reece’s method source and acceptance are unchanged. Dale Roberts owner acceptance precedes High Grade Comics. [Acceptance checklist](TESTING.md#dale-roberts-owner-acceptance)
 
 The #055 disclosure boundary applies before subsequent dealer integrations. Dale Roberts passed [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance). Test 7 confirmed the existing IR-003 policy. High Grade Comics remains the next implementation after separate authorization. [Disclosure architecture](ARCHITECTURE.md#operational-disclosures-and-research-evidence)
+
+## Engineering gate for #058 and later
+
+Use the [regression workflow](TESTING.md#local-regression-workflow), [dealer definition of done](../AGENTS.md#dealer-implementation-definition-of-done) and [High Grade backlog](REGRESSION_TRACEABILITY.md#high-grade-comics-next-slice). Preserve scoped existing evidence and justify each new owner check against the verified local fixture.

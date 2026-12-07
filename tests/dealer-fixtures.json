@@ -1,0 +1,969 @@
+[
+  {
+    "id": "owner-t3",
+    "source": "T3",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0",
+      "priceMin": "129.99",
+      "priceMax": "149.99",
+      "includeForeign": false
+    },
+    "expected": [
+      {
+        "dealer": "reeces-rare-comics",
+        "url": "https://reececomics.com/search?title=batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=5.0&price_min=129.99&price_max=149.99&since=&pedigree=",
+        "codes": [
+          "asking-price"
+        ],
+        "unenforced": [
+          "raw-only",
+          "Foreign editions"
+        ]
+      },
+      {
+        "dealer": "dale-roberts-comics",
+        "url": "https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99",
+        "codes": [
+          "related-series",
+          "asking-price",
+          "grouped-series"
+        ],
+        "applied": [
+          "Unslabbed only"
+        ],
+        "unenforced": [
+          "Foreign editions"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "owner-t7",
+    "source": "T7",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "PSA"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "8.0",
+      "gradeMax": "9.8",
+      "priceMin": "100",
+      "priceMax": "500"
+    },
+    "expected": [
+      {
+        "dealer": "reeces-rare-comics",
+        "url": "https://reececomics.com/search?title=batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=8.0&condition_max=9.8&price_min=100&price_max=500&since=&pedigree=&grading_company%5B%5D=CGC",
+        "codes": [
+          "partial-companies",
+          "asking-price",
+          "reece-grader-display"
+        ],
+        "omitted": [
+          "PSA"
+        ],
+        "noRaw": true
+      },
+      {
+        "dealer": "dale-roberts-comics",
+        "url": "https://www.dalerobertscomics.com/advanced-search?q=&title=batman&publisher=&age=&label=cgc&condition=8.0&condition_max=9.8&pedigree=&price=100&price_max=500&genre=",
+        "codes": [
+          "partial-companies",
+          "asking-price",
+          "related-series",
+          "grouped-series"
+        ],
+        "omitted": [
+          "PSA"
+        ],
+        "noRaw": true
+      }
+    ]
+  },
+  {
+    "id": "owner-t9",
+    "source": "T9",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.6"
+    },
+    "expected": [
+      {
+        "dealer": "reeces-rare-comics",
+        "url": "https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.6&condition_max=9.6&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC&grading_company%5B%5D=CBCS",
+        "codes": [
+          "reece-grader-display"
+        ],
+        "omitted": [],
+        "noRaw": true,
+        "incomplete": [
+          "Grading company: CGC or CBCS"
+        ]
+      },
+      {
+        "dealer": "dale-roberts-comics",
+        "url": "https://www.dalerobertscomics.com/advanced-search?q=&title=&publisher=&age=&label=cgc_cbcs&condition=9.6&condition_max=9.6&pedigree=&price=&price_max=&genre=",
+        "codes": [
+          "grouped-series"
+        ],
+        "omitted": [],
+        "noRaw": true,
+        "observed": [
+          "Grade: 9.6",
+          "Grading company: CGC or CBCS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-partial-96",
+    "evidenceId": "owner-dec06-partial-96",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "PSA"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.6"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc",
+          "condition": "9.6",
+          "condition_max": "9.6",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series",
+          "partial-companies"
+        ],
+        "omitted": [
+          "PSA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-partial-batman",
+    "evidenceId": "owner-dec06-partial-batman",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "PSA"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "cgc",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series",
+          "partial-companies"
+        ],
+        "omitted": [
+          "PSA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-issue-130",
+    "evidenceId": "owner-dec06-issue-130",
+    "criteria": {
+      "title": "batman",
+      "issue": "130"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "batman #130",
+          "title": "",
+          "label": "",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-title-batman",
+    "evidenceId": "owner-dec06-title-batman",
+    "criteria": {
+      "title": "batman"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-cgc-98",
+    "evidenceId": "owner-dec06-cgc-98",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc",
+          "condition": "9.8",
+          "condition_max": "9.8",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-pair-batman",
+    "evidenceId": "owner-dec06-pair-batman",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "cgc_cbcs",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-cap",
+    "evidenceId": "owner-dec06-raw-cap",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0",
+      "priceMax": "149.99"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "4.0",
+          "condition_max": "5.0",
+          "price": "",
+          "price_max": "149.99",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-floor",
+    "evidenceId": "owner-dec06-raw-floor",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0",
+      "priceMin": "129.99"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "4.0",
+          "condition_max": "5.0",
+          "price": "129.99",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-equal",
+    "evidenceId": "owner-dec06-raw-equal",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0",
+      "priceMin": "149.99",
+      "priceMax": "149.99"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "4.0",
+          "condition_max": "5.0",
+          "price": "149.99",
+          "price_max": "149.99",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-exact",
+    "evidenceId": "owner-dec06-raw-exact",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "exact",
+      "gradeMin": "4.5"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "4.5",
+          "condition_max": "4.5",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-minimum",
+    "evidenceId": "owner-dec06-raw-minimum",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "min",
+      "gradeMin": "8.0"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "8.0",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-maximum",
+    "evidenceId": "owner-dec06-raw-maximum",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "max",
+      "gradeMax": "4.0"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "",
+          "condition_max": "4.0",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-any-99",
+    "evidenceId": "owner-dec06-any-99",
+    "criteria": {
+      "title": "",
+      "gradeMode": "exact",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "",
+          "condition": "9.9",
+          "condition_max": "9.9",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-cgc-99",
+    "evidenceId": "owner-dec06-cgc-99",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc",
+          "condition": "9.9",
+          "condition_max": "9.9",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-only",
+    "evidenceId": "owner-dec06-raw-only",
+    "criteria": {
+      "title": "",
+      "certification": "raw"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "raw",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-cgc-only",
+    "evidenceId": "owner-dec06-cgc-only",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-cbcs-only",
+    "evidenceId": "owner-dec06-cbcs-only",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cbcs",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-pair-only",
+    "evidenceId": "owner-dec06-pair-only",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc_cbcs",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-pair-98",
+    "evidenceId": "owner-dec06-pair-98",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc_cbcs",
+          "condition": "9.8",
+          "condition_max": "9.8",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-cbcs-96",
+    "evidenceId": "owner-dec06-cbcs-96",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.6"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cbcs",
+          "condition": "9.6",
+          "condition_max": "9.6",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-pair-96",
+    "evidenceId": "owner-dec06-pair-96",
+    "criteria": {
+      "title": "",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.6"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "",
+          "label": "cgc_cbcs",
+          "condition": "9.6",
+          "condition_max": "9.6",
+          "price": "",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-price-min",
+    "evidenceId": "owner-dec06-price-min",
+    "criteria": {
+      "title": "batman",
+      "priceMin": "100"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "",
+          "condition": "",
+          "condition_max": "",
+          "price": "100",
+          "price_max": "",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-price-max",
+    "evidenceId": "owner-dec06-price-max",
+    "criteria": {
+      "title": "batman",
+      "priceMax": "100"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "",
+          "condition": "",
+          "condition_max": "",
+          "price": "",
+          "price_max": "100",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-price-range",
+    "evidenceId": "owner-dec06-price-range",
+    "criteria": {
+      "title": "batman",
+      "priceMin": "75",
+      "priceMax": "150"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "",
+          "condition": "",
+          "condition_max": "",
+          "price": "75",
+          "price_max": "150",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-raw-bounded",
+    "evidenceId": "owner-dec06-raw-bounded",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "6.0",
+      "priceMin": "75",
+      "priceMax": "150"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "raw",
+          "condition": "4.0",
+          "condition_max": "6.0",
+          "price": "75",
+          "price_max": "150",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drc-fixture-dec06-price-equal",
+    "evidenceId": "owner-dec06-price-equal",
+    "criteria": {
+      "title": "batman",
+      "priceMin": "99.99",
+      "priceMax": "99.99"
+    },
+    "expected": [
+      {
+        "dealer": "dale-roberts-comics",
+        "parameters": {
+          "q": "",
+          "title": "batman",
+          "label": "",
+          "condition": "",
+          "condition_max": "",
+          "price": "99.99",
+          "price_max": "99.99",
+          "publisher": "",
+          "age": "",
+          "pedigree": "",
+          "genre": ""
+        },
+        "codes": [
+          "grouped-series"
+        ]
+      }
+    ]
+  }
+]

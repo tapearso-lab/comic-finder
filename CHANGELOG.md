@@ -1,5 +1,10 @@
 # Changelog
 
+## December 7, 2026 · Engineering foundation (#057)
+
+- Added repeatable local testing at both deployment paths, traceability to historical evidence and deterministic dealer fixtures.
+- Centralized local diagnostics with bounded sanitized history and isolated invalid or failed dealer results. Both accepted dealer slices were already committed at the start.
+
 ## December 7, 2026 · Dale Roberts acceptance closeout (#056)
 
 - Recorded nine passing owner acceptance groups, including the accepted retained-price qualification. Closed CF-003–005 and confirmed the approved grading-company subset policy.

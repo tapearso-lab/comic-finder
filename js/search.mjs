@@ -1,9 +1,10 @@
 import { daleRoberts } from './dale-roberts.mjs';
+import { logger } from './logger.mjs';
 import { reeces } from './reeces.mjs';
 
 const adapters = new Map([
-  ['reeces-rare-comics', reeces],
-  ['dale-roberts-comics', daleRoberts],
+  ['reeces-rare-comics', { run: reeces, host: 'reececomics.com' }],
+  ['dale-roberts-comics', { run: daleRoberts, host: 'www.dalerobertscomics.com' }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;
@@ -67,12 +68,60 @@ export function planCompanyLinks(requested, { combined = [], groups = [], single
   return plan;
 }
 
-export function generateSearch(criteria, directory) {
-  const results = [];
-  for (const [id, adapter] of adapters) {
-    const dealer = directory.dealers.find(record => record.id === id);
-    if (dealer?.enabled) results.push(adapter(criteria, dealer, planCompanyLinks));
+function safeDestination(value, host) {
+  if (typeof value !== 'string') return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.host === host && !url.username && !url.password && !url.hash;
+  } catch {
+    return false;
   }
-  return { requested: criteria, dealers: results };
 }
 
+function validResult(result, id) {
+  if (!record(result) || result.dealerId !== id || !nonempty(result.dealerName) || !Array.isArray(result.links)) {
+    return false;
+  }
+  const strings = value => Array.isArray(value) && value.every(item => typeof item === 'string');
+  if (result.status === 'unavailable') {
+    return !result.links.length && nonempty(result.reason) &&
+      (result.unenforced === undefined || strings(result.unenforced));
+  }
+  return result.status === 'generated' && result.links.length > 0 && result.links.every(link =>
+    record(link) && nonempty(link.label) && ['applied', 'incomplete', 'approximate', 'unenforced']
+      .every(field => strings(link[field])) && (link.observed === undefined || strings(link.observed)));
+}
+
+export function generateSearch(criteria, directory, { diagnostics = logger, registry = adapters } = {}) {
+  const searchId = diagnostics.nextSearchId();
+  diagnostics.emit('search.started', { searchId, context: {
+    hasTitle: Boolean(criteria.title), hasIssue: Boolean(criteria.issue), gradeMode: criteria.gradeMode,
+    hasMinimumPrice: criteria.priceMin !== null, hasMaximumPrice: criteria.priceMax !== null,
+    companyCount: criteria.companies.length,
+  } });
+  const results = [];
+  for (const [id, { run, host }] of registry) {
+    const dealer = directory.dealers.find(record => record.id === id);
+    if (!dealer?.enabled) continue;
+    const scope = { dealerId: id, searchId };
+    try {
+      const result = run(criteria, dealer, planCompanyLinks, () => diagnostics.emit('adapter.configuration', scope));
+      if (!validResult(result, id)) {
+        throw new Error('Invalid dealer result.');
+      }
+      if (result.links.every(link => safeDestination(link?.url, host))) {
+        results.push(result);
+        continue;
+      }
+      diagnostics.emit('adapter.invalid-url', scope);
+    } catch {
+      diagnostics.emit('adapter.failed', scope);
+    }
+    results.push({
+      dealerId: id, dealerName: dealer.displayName, status: 'unavailable', links: [],
+      reason: 'This dealer search could not be generated safely. Other dealer searches can still be used.',
+    });
+  }
+  diagnostics.emit('search.completed', { searchId, context: { dealerCount: results.length } });
+  return { requested: criteria, dealers: results };
+}

@@ -1,3 +1,4 @@
+import { logger } from './logger.mjs';
 import { operationalNotes } from './disclosures.mjs';
 
 function element(tag, text) {
@@ -67,6 +68,7 @@ function showLink(link) {
   manual.append(urlField);
   copy.addEventListener('click', async () => {
     const copied = await copyExact(link.url);
+    if (!copied) logger.emit('clipboard.unavailable');
     manual.hidden = copied;
     status.textContent = copied ? 'URL copied.' : 'Clipboard unavailable. Select and copy this URL.';
     if (!copied) {

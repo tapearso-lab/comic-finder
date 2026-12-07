@@ -1,3 +1,4 @@
+import { createLogger, logger } from '../js/logger.mjs';
 import { operationalNotes } from '../js/disclosures.mjs';
 import { grades, normalizeCriteria, normalizeGrade, overlapsGrade } from '../js/criteria.mjs';
 import { generateSearch, loadDirectory, planCompanyLinks, validateDirectory } from '../js/search.mjs';
@@ -7,6 +8,11 @@ const browser = typeof document !== 'undefined';
 const directory = browser ? await loadDirectory() : validateDirectory(JSON.parse(
   await (await import('node:fs/promises')).readFile(new URL('../data/dealers.json', import.meta.url), 'utf8'),
 ));
+const fixtureUrl = new URL('./dealer-fixtures.json', import.meta.url);
+const fixtures = browser ? await (await fetch(fixtureUrl)).json() :
+  JSON.parse(await (await import('node:fs/promises')).readFile(fixtureUrl, 'utf8'));
+logger.setLevel('OFF');
+const testIds = new Set();
 let passed = 0;
 let skipped = 0;
 const failures = [];
@@ -14,6 +20,8 @@ const assert = (condition, message = 'Assertion failed') => { if (!condition) th
 const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.stringify(expected),
   `Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
 const test = async (name, run, browserOnly = false) => {
+  if (testIds.has(name)) throw new Error(`Duplicate test ID: ${name}`);
+  testIds.add(name);
   if (browserOnly && !browser) {
     skipped++;
     return;
@@ -724,6 +732,200 @@ await test('Owner T6 equal decimal bounds retain keyword and foreign limitations
   assert(!daleLink({ ...input, issue: '131' }).evidenceIds.includes('owner-dec07-keyword-equal-9999'));
 });
 
+for (const fixture of fixtures) {
+  await test(fixture.id, () => {
+    const model = result(fixture.criteria);
+    const second = result(fixture.criteria);
+    for (const expected of fixture.expected) {
+      const card = model.dealers.find(item => item.dealerId === expected.dealer);
+      equal(card.status, expected.status ?? 'generated');
+      equal(card.links.length, expected.url || expected.parameters ? 1 : 0);
+      if (!card.links.length) continue;
+      const [item] = card.links;
+      equal(item.methodId, expected.method ?? 'advanced');
+      if (expected.url) equal(item.url, expected.url);
+      if (expected.parameters) {
+        const params = new URL(item.url).searchParams;
+        equal(params.size, Object.keys(expected.parameters).length);
+        for (const [key, expectedValue] of Object.entries(expected.parameters)) {
+          equal(params.getAll(key), Array.isArray(expectedValue) ? expectedValue : [expectedValue]);
+        }
+      }
+      equal(item.url, second.dealers.find(card => card.dealerId === expected.dealer).links[0].url);
+      for (const [key, values] of Object.entries({
+        disclosureCodes: expected.codes, applied: expected.applied, incomplete: expected.incomplete,
+        observed: expected.observed, unenforced: expected.unenforced,
+      })) {
+        for (const value of values ?? []) {
+          assert(item[key].some(entry => entry.includes(value)), `${expected.dealer} missing ${key}: ${value}`);
+        }
+      }
+      if (expected.omitted) equal(card.companyCoverage.omitted, expected.omitted);
+      if (expected.noRaw) assert(!item.unenforced.some(note => /raw comics|raw grade/i.test(note)));
+    }
+  });
+}
+
+await test('Owner T3 Open and Copy use the exact fixture on both cards', async () => {
+  const fixture = fixtures.find(item => item.id === 'owner-t3');
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    for (const [name, value] of Object.entries(fixture.criteria)) {
+      if (name === 'includeForeign') form.elements.foreign.checked = value;
+      else update(name, value);
+    }
+    form.requestSubmit();
+    const writes = [];
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+    const cards = [...doc.querySelectorAll('#results article')];
+    equal(cards.map(card => card.querySelector('a').href), fixture.expected.map(item => item.url));
+    for (const card of cards) card.querySelector('button').click();
+    await Promise.resolve();
+    equal(writes, fixture.expected.map(item => item.url));
+  });
+}, true);
+
+await test('Copy fallback exposes the exact active URL without diagnostic text', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    update('title', 'Action Comics');
+    form.requestSubmit();
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async () => { throw new Error('private'); } } });
+    const card = doc.querySelector('#results article');
+    card.querySelector('button').click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const field = card.querySelector('textarea');
+    equal(field.value, card.querySelector('a').href);
+    assert(!field.parentElement.hidden && doc.activeElement === field);
+    assert(!card.textContent.includes('clipboard.unavailable') && !card.textContent.includes('private'));
+  });
+}, true);
+
+const fixedClock = () => new Date('2026-12-07T15:00:00Z');
+await test('Logger emits stable structured events and filters severity', () => {
+  const captured = [];
+  const log = createLogger({ sink: item => captured.push(item), clock: fixedClock });
+  log.emit('search.started');
+  log.emit('app.ready');
+  log.emit('adapter.failed', { dealerId: 'reeces-rare-comics', searchId: 4 });
+  equal(captured, [{
+    timestamp: '2026-12-07T15:00:00.000Z', severity: 'ERROR', component: 'adapter',
+    code: 'adapter.failed', message: 'Dealer adapter did not produce a valid result.',
+    dealerId: 'reeces-rare-comics', searchId: 4, context: {},
+  }]);
+  log.setLevel('DEBUG');
+  log.emit('search.started');
+  log.emit('app.ready');
+  log.emit('adapter.configuration');
+  log.setLevel('OFF');
+  log.emit('metadata.failed');
+  equal(captured.map(item => item.severity), ['ERROR', 'DEBUG', 'INFO', 'WARN']);
+});
+
+await test('Logger allowlists facts and excludes uncontrolled text and exception data', () => {
+  const log = createLogger({ level: 'DEBUG', sink: () => {}, clock: fixedClock });
+  const secret = 'invented private title-and-token';
+  log.emit(secret);
+  log.emit('search.started', { dealerId: secret, searchId: secret, message: secret, context: {
+    title: secret, url: 'https://example.test/?token=' + secret, cookie: secret,
+    storage: secret, error: new Error(secret), gradeMode: secret, companyCount: {},
+    hasTitle: true, hasIssue: 'false', hasMinimumPrice: false,
+  } });
+  equal(log.entries().length, 1);
+  equal(log.entries()[0].context, { hasTitle: true, hasMinimumPrice: false });
+  assert(!JSON.stringify(log.entries()).includes(secret));
+});
+
+await test('Logger bounds memory, evicts oldest entries, and clears snapshots', () => {
+  const log = createLogger({ sink: () => {} });
+  for (let i = 1; i <= 105; i++) log.emit('adapter.failed', { searchId: i });
+  const snapshot = log.entries();
+  equal([snapshot.length, snapshot[0].searchId, snapshot.at(-1).searchId], [100, 6, 105]);
+  assert(Object.isFrozen(snapshot[0]) && Object.isFrozen(snapshot[0].context));
+  snapshot.pop();
+  equal(log.entries().length, 100);
+  log.clear();
+  equal(log.entries(), []);
+});
+
+await test('Logger console sink routes severity without changing global methods', () => {
+  const original = globalThis.console;
+  const output = [];
+  try {
+    globalThis.console = Object.fromEntries(['debug', 'info', 'warn', 'error'].map(
+      method => [method, (message, event) => output.push([method, message, event.code])],
+    ));
+    const log = createLogger({ level: 'DEBUG' });
+    for (const code of ['search.started', 'app.ready', 'adapter.configuration', 'adapter.failed']) log.emit(code);
+  } finally {
+    globalThis.console = original;
+  }
+  equal(output.map(([method]) => method), ['debug', 'info', 'warn', 'error']);
+  assert(output.every(([, message, code]) => message.includes(code)));
+});
+
+await test('Logger has no network or storage side effects and tolerates a broken sink', () => {
+  const log = createLogger({ level: 'DEBUG', sink: () => { throw Error('synthetic sink failure'); } });
+  const originalFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  const storage = browser ? globalThis.localStorage : null;
+  const storageKeys = storage ? Object.keys(storage) : [];
+  try {
+    globalThis.fetch = () => { fetchCalls++; throw Error('unexpected request'); };
+    equal(generateSearch(criteria({ title: 'Batman' }), directory, { diagnostics: log }),
+      result({ title: 'Batman' }));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  equal(fetchCalls, 0);
+  if (storage) equal(Object.keys(storage), storageKeys);
+  equal(log.entries().map(item => item.searchId), [1, 1]);
+});
+
+await test('Throwing or unsafe adapters are isolated and logged with search correlation', () => {
+  const valid = dealer({ title: 'Batman' });
+  const unsafe = url => () => ({ ...valid, links: [{ ...valid.links[0], url }] });
+  const failures = [
+    [() => { throw Error('private details'); }, 'adapter.failed'],
+    [() => null, 'adapter.failed'],
+    [() => ({ ...valid, links: [{ ...valid.links[0], applied: null }] }), 'adapter.failed'],
+    [unsafe('javascript:alert(1)'), 'adapter.invalid-url'],
+    [unsafe('https://example.test/path'), 'adapter.invalid-url'],
+  ];
+  for (const [run, code] of failures) {
+    const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+    const input = criteria({ title: 'Batman' });
+    const expected = dale(input);
+    const registry = new Map([
+      ['reeces-rare-comics', { run, host: 'reececomics.com' }],
+      ['dale-roberts-comics', { run: () => expected, host: 'www.dalerobertscomics.com' }],
+    ]);
+    const model = generateSearch(input, directory, { diagnostics, registry });
+    equal(model.dealers.map(card => card.status), ['unavailable', 'generated']);
+    equal(model.dealers[0].links, []);
+    equal(model.dealers[1].links[0].url, expected.links[0].url);
+    const events = diagnostics.entries();
+    equal(events.map(item => [item.code, item.searchId]), [['search.started', 1], [code, 1], ['search.completed', 1]]);
+    equal(events[1].dealerId, 'reeces-rare-comics');
+    assert(!JSON.stringify(model).includes(code) && !JSON.stringify(events).includes('private details'));
+  }
+});
+
+await test('Bad dealer configuration warns once and expected unsupported criteria stay quiet', () => {
+  const data = structuredClone(directory);
+  data.dealers.find(dealer => dealer.id === 'reeces-rare-comics').methods
+    .find(method => method.id === 'advanced').endpoint = 'https://unreviewed.example/search';
+  const diagnostics = createLogger({ sink: () => {} });
+  const input = criteria({ title: 'Batman', certification: 'certified', companies: ['PSA'] });
+  const output = generateSearch(input, data, { diagnostics });
+  equal(output.dealers.map(card => card.status), ['unavailable', 'generated']);
+  equal(diagnostics.entries().map(item => [item.code, item.dealerId]), [
+    ['adapter.configuration', 'reeces-rare-comics'],
+  ]);
+  diagnostics.clear();
+  generateSearch(input, directory, { diagnostics });
+  equal(diagnostics.entries(), []);
+});
+
+if (!browser && process.argv.includes('--list-tests')) console.log(JSON.stringify([...testIds]));
 const summary = `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
 if (browser) {
   document.querySelector('#summary').textContent = summary;

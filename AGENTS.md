@@ -33,3 +33,11 @@ Link to authoritative sources and avoid maintaining duplicate authoritative reco
 ## Search disclosure boundary
 
 Keep research narratives, test IDs, replay history, dates and evidence references in the internal evidence channel. Adapters classify requested criteria and supply operational disclosure codes. Render Dealer notes only through the reviewed shared disclosure catalog. Keep criterion and unavailable-search messages explicitly user-facing. Never render raw metadata notes, evidence findings or mixed-purpose adapter strings. Add an isolation regression using synthetic internal evidence when extending this contract. [Architecture](docs/ARCHITECTURE.md#operational-disclosures-and-research-evidence)
+
+## Dealer implementation definition of done
+
+Review dealer evidence before editing adapters. Add deterministic fixtures and link them to research through the [traceability workflow](docs/REGRESSION_TRACEABILITY.md). Reuse shared assertions and run the [local suite](docs/TESTING.md#local-regression-workflow) at both deployment paths. Automated tests must never open dealer destinations.
+
+Use the [central logger](docs/ARCHITECTURE.md#runtime-diagnostics) at meaningful diagnostic boundaries. Keep diagnostic facts, operational disclosure codes, criterion assessments and historical evidence separate. Record mappings, limitations and supported scope. A generated URL alone is insufficient for implementation completion.
+
+Justify owner checks with live, physical-device or materially changed behavior. Reuse accepted shared behavior and equivalent research. Reconcile new evidence, qualifications and exceptions, preserve prior observations, and update traceability, project status and handoff before closing acceptance.

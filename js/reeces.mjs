@@ -23,8 +23,7 @@ function reviewedMethod(method) {
   }
 }
 
-function buildUrl(method, values) {
-  const url = safeSearchEndpoint(method.endpoint, endpoint);
+function buildUrl(url, method, values) {
   // Preserve the captured form’s ordering and blank fields, including for the replay fixture.
   const parameters = new Map();
   for (const binding of method.bindings) {
@@ -45,100 +44,102 @@ function buildUrl(method, values) {
   return url.href;
 }
 
-export function reeces(criteria, dealer, planCompanyLinks) {
+export function reeces(criteria, dealer, planCompanyLinks, onInvalidConfiguration = () => {}) {
   const identity = { dealerId: dealer.id, dealerName: dealer.displayName, links: [] };
   const method = dealer.methods.find(item => item.id === 'advanced' && item.kind === 'nativeGet' &&
     ['candidate', 'available'].includes(item.status));
   if (!method) return { ...identity, status: 'unavailable', reason: 'The advanced search method is unavailable.' };
   try {
     reviewedMethod(method);
-    const applied = [];
-    const incomplete = [];
-    const unenforced = [];
-    const disclosureCodes = [];
-    const evidenceIds = new Set();
-    const plan = planCompanyLinks(criteria.companies, { combined: ['CGC', 'CBCS'] });
-    const { title, issue, gradeMin, gradeMax, gradeMode, certification, companies, includeForeign } = criteria;
-    let { priceMin, priceMax } = criteria;
-    const priceRequested = priceMin !== null || priceMax !== null;
-    if (priceRequested && (dealer.currency.mode !== 'fixed' || dealer.currency.code !== 'USD')) {
-      priceMin = priceMax = null;
-      unenforced.push('Price: compatible USD filtering is unavailable.');
-    }
-    const noBounds = !gradeMin && !gradeMax && !priceRequested;
-    const isThor = title === 'thor' && issue === '148' && !companies.length;
-    const thorRange = isThor && gradeMin === '4.0' && gradeMax === '6.5';
-    const isAsking = (bound, amount) => bound !== null && bound.replace(/\.0+$/, '') === amount;
-    const isReplay = noBounds && !companies.length &&
-      ((title === 'Action Comics' && issue === '520') || isThor);
-    const scopedCap = (title === 'Action Comics' && !issue && gradeMin === '9.8' && gradeMax === '9.8' &&
-      companies.length === 1 && companies[0] === 'CGC' && priceMin === null && isAsking(priceMax, '100')) ||
-      (thorRange && (priceMin === null || isAsking(priceMin, '50')) && isAsking(priceMax, '75'));
-    const scopedMinimum = thorRange && (
-      (isAsking(priceMin, '75') && priceMax === null) ||
-      (isAsking(priceMin, '50') && isAsking(priceMax, '75'))
-    );
-    const note = (text, key, confirmed = false) => {
-      (confirmed ? applied : incomplete).push(text);
-      for (const id of method.capabilities[key]?.evidenceIds ?? []) evidenceIds.add(id);
-    };
-    if (title) note(`Title: ${title}`, 'title', isReplay);
-    if (issue) note(`Issue: ${issue}`, 'issue', isReplay);
-    if (gradeMin || gradeMax) {
-      const description = gradeMode === 'exact' ? gradeMin :
-        gradeMin && gradeMax ? `${gradeMin}–${gradeMax}` : gradeMin ? `${gradeMin} or higher` : `${gradeMax} or lower`;
-      note(`Grade: ${description}`, { exact: 'gradeExact', min: 'gradeMinimum', max: 'gradeMaximum', range: 'gradeRange' }[gradeMode], thorRange && (!priceRequested || scopedCap || scopedMinimum));
-      if (!plan.certificationEnforced) {
-        unenforced.push('Raw grade intervals: native numeric bounds cannot guarantee inclusive overlap for raw listings.');
-      }
-    }
-    if (priceMin !== null || priceMax !== null) disclosureCodes.push('asking-price');
-    if (priceMin !== null) {
-      note(`Minimum asking price: $${priceMin}`, priceMax === null ? 'priceMinimum' : 'priceRange', scopedMinimum);
-      if (priceMax === null && !scopedMinimum) disclosureCodes.push('minimum-price-unconfirmed');
-    }
-    if (priceMax !== null) note(`Maximum asking price: $${priceMax}`, 'priceMaximum', scopedCap);
-    if (certification === 'raw') {
-      unenforced.push('Reece’s does not have a verified raw-only filter. Results may include professionally graded comics.');
-    }
-    if (plan.omittedCompanies.length) {
-      unenforced.push(`Unsupported grading companies on this method: ${plan.omittedCompanies.join(', ')}.`);
-      if (plan.supportedCompanies.length) disclosureCodes.push('partial-companies');
-    }
-    const certifiedUnenforced = certification === 'certified' && !plan.certificationEnforced;
-    if (plan.selections[0].length) {
-      const exactCgcReplay = !title && !issue && gradeMin === '9.9' && gradeMax === '9.9' &&
-        !priceRequested && plan.supportedCompanies.length === 1 && plan.supportedCompanies[0] === 'CGC';
-      if (exactCgcReplay) evidenceIds.add('closeout-cgc-99-private');
-      disclosureCodes.push('reece-grader-display');
-    }
-    if (!includeForeign) unenforced.push('Foreign-edition exclusion is unavailable. Foreign editions may still appear.');
-    if (!title && !issue && !gradeMin && !gradeMax && priceMin === null && priceMax === null && !plan.selections[0].length) {
-      if (certifiedUnenforced) unenforced.push('Certified-only filtering requires a supported grading company at Reece’s.');
-      return { ...identity, status: 'unavailable', reason: 'No requested criterion can be sent to Reece’s. Add a title, issue, grade, price or supported grading company.', unenforced };
-    }
-    if (certifiedUnenforced) unenforced.push('Certified-only filtering is unavailable without a supported company selection. Raw comics may appear.');
-    if (plan.kind === 'separate') disclosureCodes.push('separate-grader-links');
-    const links = plan.selections.map(selection => {
-      const graderKey = selection.length > 1 ? 'gradingCompaniesOr' : 'gradingCompany';
-      const linkEvidence = new Set(evidenceIds);
-      if (selection.length) {
-        for (const id of method.capabilities[graderKey]?.evidenceIds ?? []) linkEvidence.add(id);
-      }
-      return {
-        methodId: method.id, kind: 'nativeGet', label: selection.length ? selection.join(' or ') : 'Advanced search',
-        companies: selection,
-        url: buildUrl(method, { title, issue, gradeMin, gradeMax, priceMin, priceMax, gradingCompanies: selection }),
-        applied, incomplete: selection.length ? [...incomplete, `Grading company: ${selection.join(' or ')}`] : incomplete,
-        approximate: [], unenforced, disclosureCodes, evidenceIds: [...linkEvidence],
-      };
-    });
-    return { ...identity, status: 'generated', links,
-      companyCoverage: { requested: companies, supported: plan.supportedCompanies, omitted: plan.omittedCompanies,
-        certificationEnforced: certification === 'certified' && plan.certificationEnforced } };
+    safeSearchEndpoint(method.endpoint, endpoint);
   } catch {
+    onInvalidConfiguration();
     return { ...identity, status: 'unavailable', reason: 'Reece’s search configuration could not be used safely.' };
   }
+  const applied = [];
+  const incomplete = [];
+  const unenforced = [];
+  const disclosureCodes = [];
+  const evidenceIds = new Set();
+  const plan = planCompanyLinks(criteria.companies, { combined: ['CGC', 'CBCS'] });
+  const { title, issue, gradeMin, gradeMax, gradeMode, certification, companies, includeForeign } = criteria;
+  let { priceMin, priceMax } = criteria;
+  const priceRequested = priceMin !== null || priceMax !== null;
+  if (priceRequested && (dealer.currency.mode !== 'fixed' || dealer.currency.code !== 'USD')) {
+    priceMin = priceMax = null;
+    unenforced.push('Price: compatible USD filtering is unavailable.');
+  }
+  const noBounds = !gradeMin && !gradeMax && !priceRequested;
+  const isThor = title === 'thor' && issue === '148' && !companies.length;
+  const thorRange = isThor && gradeMin === '4.0' && gradeMax === '6.5';
+  const isAsking = (bound, amount) => bound !== null && bound.replace(/\.0+$/, '') === amount;
+  const isReplay = noBounds && !companies.length &&
+    ((title === 'Action Comics' && issue === '520') || isThor);
+  const scopedCap = (title === 'Action Comics' && !issue && gradeMin === '9.8' && gradeMax === '9.8' &&
+    companies.length === 1 && companies[0] === 'CGC' && priceMin === null && isAsking(priceMax, '100')) ||
+    (thorRange && (priceMin === null || isAsking(priceMin, '50')) && isAsking(priceMax, '75'));
+  const scopedMinimum = thorRange && (
+    (isAsking(priceMin, '75') && priceMax === null) ||
+    (isAsking(priceMin, '50') && isAsking(priceMax, '75'))
+  );
+  const note = (text, key, confirmed = false) => {
+    (confirmed ? applied : incomplete).push(text);
+    for (const id of method.capabilities[key]?.evidenceIds ?? []) evidenceIds.add(id);
+  };
+  if (title) note(`Title: ${title}`, 'title', isReplay);
+  if (issue) note(`Issue: ${issue}`, 'issue', isReplay);
+  if (gradeMin || gradeMax) {
+    const description = gradeMode === 'exact' ? gradeMin :
+      gradeMin && gradeMax ? `${gradeMin}–${gradeMax}` : gradeMin ? `${gradeMin} or higher` : `${gradeMax} or lower`;
+    note(`Grade: ${description}`, { exact: 'gradeExact', min: 'gradeMinimum', max: 'gradeMaximum', range: 'gradeRange' }[gradeMode], thorRange && (!priceRequested || scopedCap || scopedMinimum));
+    if (!plan.certificationEnforced) {
+      unenforced.push('Raw grade intervals: native numeric bounds cannot guarantee inclusive overlap for raw listings.');
+    }
+  }
+  if (priceMin !== null || priceMax !== null) disclosureCodes.push('asking-price');
+  if (priceMin !== null) {
+    note(`Minimum asking price: $${priceMin}`, priceMax === null ? 'priceMinimum' : 'priceRange', scopedMinimum);
+    if (priceMax === null && !scopedMinimum) disclosureCodes.push('minimum-price-unconfirmed');
+  }
+  if (priceMax !== null) note(`Maximum asking price: $${priceMax}`, 'priceMaximum', scopedCap);
+  if (certification === 'raw') {
+    unenforced.push('Reece’s does not have a verified raw-only filter. Results may include professionally graded comics.');
+  }
+  if (plan.omittedCompanies.length) {
+    unenforced.push(`Unsupported grading companies on this method: ${plan.omittedCompanies.join(', ')}.`);
+    if (plan.supportedCompanies.length) disclosureCodes.push('partial-companies');
+  }
+  const certifiedUnenforced = certification === 'certified' && !plan.certificationEnforced;
+  if (plan.selections[0].length) {
+    const exactCgcReplay = !title && !issue && gradeMin === '9.9' && gradeMax === '9.9' &&
+      !priceRequested && plan.supportedCompanies.length === 1 && plan.supportedCompanies[0] === 'CGC';
+    if (exactCgcReplay) evidenceIds.add('closeout-cgc-99-private');
+    disclosureCodes.push('reece-grader-display');
+  }
+  if (!includeForeign) unenforced.push('Foreign-edition exclusion is unavailable. Foreign editions may still appear.');
+  if (!title && !issue && !gradeMin && !gradeMax && priceMin === null && priceMax === null && !plan.selections[0].length) {
+    if (certifiedUnenforced) unenforced.push('Certified-only filtering requires a supported grading company at Reece’s.');
+    return { ...identity, status: 'unavailable', reason: 'No requested criterion can be sent to Reece’s. Add a title, issue, grade, price or supported grading company.', unenforced };
+  }
+  if (certifiedUnenforced) unenforced.push('Certified-only filtering is unavailable without a supported company selection. Raw comics may appear.');
+  if (plan.kind === 'separate') disclosureCodes.push('separate-grader-links');
+  const links = plan.selections.map(selection => {
+    const graderKey = selection.length > 1 ? 'gradingCompaniesOr' : 'gradingCompany';
+    const linkEvidence = new Set(evidenceIds);
+    if (selection.length) {
+      for (const id of method.capabilities[graderKey]?.evidenceIds ?? []) linkEvidence.add(id);
+    }
+    return {
+      methodId: method.id, kind: 'nativeGet', label: selection.length ? selection.join(' or ') : 'Advanced search',
+      companies: selection,
+      url: buildUrl(new URL(endpoint), method, { title, issue, gradeMin, gradeMax, priceMin, priceMax, gradingCompanies: selection }),
+      applied, incomplete: selection.length ? [...incomplete, `Grading company: ${selection.join(' or ')}`] : incomplete,
+      approximate: [], unenforced, disclosureCodes, evidenceIds: [...linkEvidence],
+    };
+  });
+  return { ...identity, status: 'generated', links,
+    companyCoverage: { requested: companies, supported: plan.supportedCompanies, omitted: plan.omittedCompanies,
+      certificationEnforced: certification === 'certified' && plan.certificationEnforced } };
 }
 
 export function safeSearchEndpoint(endpoint, approved) {

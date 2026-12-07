@@ -282,3 +282,21 @@ The owner passed nine of nine groups on December 7, 2026, including the expressl
 | T9 | Pass, local URL and presentation. Title-free CGC or CBCS exact 9.6. Dale used the exact group; Reece repeated both keys. No prices, omitted-company or overlap warnings. Dale showed sampled grade and company, Reece remained incompletely verified. Operational notes remained and internal narratives were absent. [Dale URL](https://www.dalerobertscomics.com/advanced-search?q=&title=&publisher=&age=&label=cgc_cbcs&condition=9.6&condition_max=9.6&pedigree=&price=&price_max=&genre=) · [Reece URL](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.6&condition_max=9.6&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC&grading_company%5B%5D=CBCS) |
 
 [Scoped December 7 dealer evidence](research/dealers/dale-roberts-comics.md#december-7-closeout-evidence) · [Defect closeout](ACCEPTANCE_REGISTER.md#056-owner-closeout)
+
+## Local regression workflow
+
+Run from the repository root with installed Node, Python 3 and Chromium. The application has no runtime dependency on these tools.
+
+```sh
+node tests/suite.mjs
+python3 tests/run_browser.py
+node tests/suite.mjs --list-tests | python3 tests/report_traceability.py
+python3 tests/validate_repository.py HEAD
+git diff --check
+```
+
+Use the browser runner's --chrome argument or CHROME_BINARY for a nonstandard installation. On the development Mac, an installed VS Code executable with ELECTRON_RUN_AS_NODE=1 can replace Node. The browser runner uses temporary profiles, loopback-only servers, external host resolution blocked, and root and nested deployment paths. The suite exercises 390 px and 1024 px app frames. A missing browser or browser failure fails the runner. The command-line suite counts browser-only checks as skipped. Physical iPhone and applicable future offline/PWA verification stay separate.
+
+The static validator checks approved v1 records, examples, archives, known seed invariants, links, evidence and whitespace. Supplying a Git revision adds preservation checks. The traceability reporter consumes registered suite IDs and supports --details for reverse links and exceptions. These commands can be CI steps after CI approval. [Fixture and coverage conventions](REGRESSION_TRACEABILITY.md)
+
+Before implementation, derive fixtures from research and identify gaps. Before owner acceptance, run the full suite, verify diagnostics and disclosure separation, and justify every live or device check. Record the observation needed, existing evidence and whether a URL, screenshot or concise confirmation suffices. Reuse accepted shared behavior unless a material change affects it. At closeout preserve evidence, record qualifications, update lifecycle and traceability, and report commit readiness.
