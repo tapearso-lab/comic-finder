@@ -125,3 +125,7 @@ The v1 currency object cannot encode a distinct operating assumption. Apply the 
 ### #052 IR-003 revision after owner acceptance
 
 The #050 fallback dropped the entire company constraint when complete OR was unavailable. In Thor #148 acceptance, requesting CGC or PSA removed CGC and returned raw inventory alongside CGC copies. The owner rejected that tradeoff. #052 supersedes the earlier fallback with disclosed partial coverage, preserving other criteria. Choose full combined, exact group or complete separate links first. For partial coverage choose the largest supported requested set, with the same ordering for ties. With no representable company, retain any independently supported certified-only filter. Never add an unrequested company or describe a subset as complete. [Defect register](ACCEPTANCE_REGISTER.md)
+
+### #055 IR-003 reconciliation
+
+The latest approved policy remains #052, accepted for Reece’s in #053. Dale Roberts retaining CGC while disclosing omitted PSA is compliant, including when the grader is the sole meaningful filter. CF-001 remains closed. The contrary testing expectation is a policy discrepancy. The owner passed T7 in #056 under Option A, confirming the existing policy. Options B and C remain historical proposals requiring separate authorization. [Options and consequences](IMPLEMENTATION_DECISIONS.md#055-grader-policy-reconciliation)

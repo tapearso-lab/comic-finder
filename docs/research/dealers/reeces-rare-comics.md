@@ -178,3 +178,11 @@ The owner passed all 12 retests and approved the advanced method in scope. The [
 - R12 confirmed Open Search and Copy URL equality and the raw-only, raw interval and foreign-exclusion warnings. R10 confirmed scoped $75 and incompletely validated $74 disclosures, with no new live $74 inventory evidence.
 
 The advanced method is available with passing acceptance. Discovery and priority research remain complete and production remains notReady. Strict raw-only, raw overlap, foreign exclusion, unsupported grader selections and price generalization remain limited. Dynamic inventory can change.
+
+### #055 disclosure regression
+
+The exact CGC 9.9 replay remains scoped evidence. The application carries its reference internally and displays the practical CGC checkbox caveat through the shared disclosure catalog. Reece’s generated URLs, partial grader policy and accepted metadata are unchanged. The revised presentation path awaits targeted owner regression. [Focused retests](../../TESTING.md#dale-roberts-focused-owner-retest)
+
+### PSA discovery and December 7 implementation reconciliation
+
+The captured advanced form lists a visible PSA checkbox with value `PSA`. The approved live directory mapping and accepted adapter cover CGC and CBCS. The available evidence does not establish positive PSA filtering, private replay or reliable mixed PSA OR behavior. Retaining CGC and explicitly reporting omitted PSA in Test 7 follows the approved #052 subset policy. This is an intentional evidence limit and does not change existing Reece’s acceptance. If the owner prioritizes PSA, capture a known PSA listing and a non-PSA comparison, verify a PSA-only query, then test a representative mixed selection and fresh replay before considering a mapping change. [Policy](../../DECISIONS.md#052-ir-003-revision-after-owner-acceptance) · [Acceptance](../../TESTING.md#dale-roberts-december-7-owner-acceptance)

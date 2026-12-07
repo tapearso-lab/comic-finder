@@ -8959,13 +8959,15 @@
         },
         "behavior": {
           "status": "priorityComplete",
-          "lastDate": "2026-12-01"
+          "lastDate": "2026-12-07"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-07",
+          "reference": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance"
         },
         "production": {
           "status": "notReady"
@@ -8975,7 +8977,7 @@
         {
           "id": "advanced",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "capabilities": {
             "keywords": {
               "support": "native",
@@ -8990,7 +8992,8 @@
               "validation": "observed",
               "evidenceIds": [
                 "advanced-form",
-                "advanced-matches"
+                "advanced-matches",
+                "owner-dec06-title-batman"
               ]
             },
             "gradingCompany": {
@@ -8998,7 +9001,10 @@
               "validation": "observed",
               "evidenceIds": [
                 "advanced-form",
-                "holders-and-certified-grades"
+                "holders-and-certified-grades",
+                "owner-dec06-cgc-only",
+                "owner-dec06-cbcs-only",
+                "owner-dec06-cbcs-96"
               ]
             },
             "gradeMinimum": {
@@ -9006,7 +9012,8 @@
               "validation": "observed",
               "evidenceIds": [
                 "advanced-form",
-                "holders-and-certified-grades"
+                "holders-and-certified-grades",
+                "owner-dec06-raw-minimum"
               ]
             },
             "gradeMaximum": {
@@ -9014,14 +9021,17 @@
               "validation": "observed",
               "evidenceIds": [
                 "advanced-form",
-                "holders-and-certified-grades"
+                "holders-and-certified-grades",
+                "owner-dec06-raw-maximum"
               ]
             },
             "priceMinimum": {
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "price-floor"
+                "price-floor",
+                "owner-dec06-raw-floor",
+                "owner-dec06-price-min"
               ],
               "note": "Limited to the historical Batman raw 4.0–5.0 query and its tested price bounds. USD is designated by the product owner."
             },
@@ -9029,15 +9039,20 @@
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "price-cap"
+                "price-cap",
+                "owner-dec06-raw-cap",
+                "owner-dec06-price-max",
+                "owner-dec07-standalone-cap-9999"
               ],
-              "note": "Limited to the historical Batman raw 4.0–5.0 query and its tested price bounds. USD is designated by the product owner."
+              "note": "Scoped to the exact documented outgoing criteria. See the linked December 1 and December 7 evidence for the tested asking-price bounds. USD is owner designated."
             },
             "issue": {
               "support": "approximate",
               "validation": "observed",
               "evidenceIds": [
-                "issue-keyword"
+                "issue-keyword",
+                "owner-dec06-issue-130",
+                "owner-dec07-keyword-equal-9999"
               ],
               "note": "Issue numbers use keyword text. No dedicated issue-number filter was captured."
             },
@@ -9045,7 +9060,9 @@
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "holders-and-certified-grades"
+                "holders-and-certified-grades",
+                "owner-dec06-cgc-98",
+                "owner-dec06-raw-only"
               ]
             },
             "rawOnly": {
@@ -9053,14 +9070,19 @@
               "validation": "observed",
               "evidenceIds": [
                 "holders-and-certified-grades",
-                "raw-grade-endpoints"
+                "raw-grade-endpoints",
+                "owner-dec06-raw-only",
+                "owner-dec06-raw-exact"
               ]
             },
             "gradingCompaniesOr": {
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "holders-and-certified-grades"
+                "holders-and-certified-grades",
+                "owner-dec06-pair-only",
+                "owner-dec06-pair-96",
+                "owner-dec06-pair-batman"
               ],
               "note": "Only the CGC/CBCS pair has a captured combined selector. Arbitrary combinations and any-certified behavior remain unverified. The CGC+CBCS lookup key records the pair literal for future reviewed translation. The shared scalar mapping cannot consume a company array."
             },
@@ -9068,7 +9090,12 @@
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "holders-and-certified-grades"
+                "holders-and-certified-grades",
+                "owner-dec06-cgc-98",
+                "owner-dec06-raw-exact",
+                "owner-dec06-cbcs-96",
+                "owner-dec06-pair-96",
+                "owner-dec06-cgc-99"
               ]
             },
             "gradeRange": {
@@ -9076,7 +9103,8 @@
               "validation": "observed",
               "evidenceIds": [
                 "holders-and-certified-grades",
-                "raw-grade-endpoints"
+                "raw-grade-endpoints",
+                "owner-dec06-raw-bounded"
               ]
             },
             "priceRange": {
@@ -9084,9 +9112,14 @@
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "price-range",
-                "drc-16-private-replay"
+                "drc-16-private-replay",
+                "owner-dec06-raw-equal",
+                "owner-dec06-price-equal",
+                "owner-dec06-price-range",
+                "owner-dec06-raw-bounded",
+                "owner-dec07-keyword-equal-9999"
               ],
-              "note": "Limited to the historical Batman raw 4.0–5.0 query and its tested price bounds. USD is designated by the product owner."
+              "note": "Scoped to the exact documented outgoing criteria. See the linked December 1 and December 7 evidence for the tested asking-price bounds. USD is owner designated."
             },
             "directReplay": {
               "support": "native",
@@ -9098,7 +9131,13 @@
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-07",
+            "implementationRevision": "sha256:1d03c86fa10c2b9b0c4ee073d4c877605a41506276567c1f614cc168bfec4387",
+            "metadataRevision": "sha256:d610dbf4511ccaaf270cde1895740b36cada34ddc7aa38572f8e2a6e40f2d7d0",
+            "references": [
+              "docs/TESTING.md#dale-roberts-december-7-owner-acceptance"
+            ]
           },
           "endpoint": "https://www.dalerobertscomics.com/advanced-search",
           "bindings": [
@@ -9536,6 +9575,606 @@
             {
               "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#dale-roberts-december-1-outcomes",
               "id": "DRC-16"
+            }
+          ]
+        },
+        "owner-dec06-partial-96": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "counts",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Partial CGC or PSA kept CGC, exact 9.6, displayed 485 books. No complete inventory inspection."
+        },
+        "owner-dec06-partial-batman": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "counts",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "cgc",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Partial CGC or PSA kept CGC, Batman, displayed 80 books."
+        },
+        "owner-dec06-issue-130": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "batman #130",
+              "title": "",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Two raw Batman #130 VG+ 4.5 copies at $99.99. Issue matching was labeled approximate. This adds the exact lowercase URL to the previously reported case."
+        },
+        "owner-dec06-title-batman": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "565 displayed. The first six visible matched Batman. Later raw Batman searches included Detective Comics and World’s Finest. Both app cards appeared in approved order."
+        },
+        "owner-dec06-cgc-98": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc",
+              "gradeMin": "9.8",
+              "gradeMax": "9.8",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "411 displayed. Six fully visible listings matched CGC 9.8. Reece’s internal replay note appeared in the app."
+        },
+        "owner-dec06-pair-batman": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "cgc_cbcs",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "80 displayed. Visible listings were CGC and owner confirmed no CBCS Batman inventory. App sent CGC/CBCS and disclosed omitted PSA. No positive CBCS match in this query."
+        },
+        "owner-dec06-raw-cap": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "5.0",
+              "priceMin": "",
+              "priceMax": "149.99"
+            }
+          },
+          "finding": "16 displayed; six visible met maximum $149.99 in Batman raw 4.0–5.0."
+        },
+        "owner-dec06-raw-floor": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "5.0",
+              "priceMin": "129.99",
+              "priceMax": ""
+            }
+          },
+          "finding": "Eight displayed; six fully visible met grade and price, including Batman #114 at $129.99. This is a new exact full-default URL and sample for the previously studied floor."
+        },
+        "owner-dec06-raw-equal": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "5.0",
+              "priceMin": "149.99",
+              "priceMax": "149.99"
+            }
+          },
+          "finding": "Two observed copies, Batman #148 and #163, raw 4.0 at exactly $149.99."
+        },
+        "owner-dec06-raw-exact": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "4.5",
+              "gradeMax": "4.5",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Eight displayed; six fully visible matched raw 4.5."
+        },
+        "owner-dec06-raw-minimum": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "8.0",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "318 displayed; six visible were raw 8.0. Higher grades not independently confirmed in the sample."
+        },
+        "owner-dec06-raw-maximum": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "",
+              "gradeMax": "4.0",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Eight displayed; six visible listings were raw 3.0, 3.5 or 4.0."
+        },
+        "owner-dec06-any-99": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "observation",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Zero results with no holder key restriction. Unrestricted certified-only limitation displayed."
+        },
+        "owner-dec06-cgc-99": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "observation",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc",
+              "gradeMin": "9.9",
+              "gradeMax": "9.9",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Zero results; CGC and both grade settings reflected. Execution and reflection only."
+        },
+        "owner-dec06-raw-only": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "raw",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "7,182 displayed; visible sample was raw."
+        },
+        "owner-dec06-cgc-only": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "1,681 displayed; visible sample was CGC."
+        },
+        "owner-dec06-cbcs-only": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cbcs",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Ten displayed; visible descriptions and holders consistent with CBCS, lower row partly cropped."
+        },
+        "owner-dec06-pair-only": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "counts",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc_cbcs",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "1,691 displayed, exactly 1,681 CGC plus 10 CBCS. No exhaustive inspection."
+        },
+        "owner-dec06-pair-98": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "counts",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc_cbcs",
+              "gradeMin": "9.8",
+              "gradeMax": "9.8",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "411 displayed; owner confirmed no CBCS 9.8 inventory. No positive CBCS 9.8 match."
+        },
+        "owner-dec06-cbcs-96": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cbcs",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Three matching CBCS 9.6 copies: Incredible Hulk #129 $224.99, #155 $249.99, and Superman’s Pal Jimmy Olsen #135 $249.99."
+        },
+        "owner-dec06-pair-96": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "",
+              "gradingSelection": "cgc_cbcs",
+              "gradeMin": "9.6",
+              "gradeMax": "9.6",
+              "priceMin": "",
+              "priceMax": ""
+            }
+          },
+          "finding": "Owner confirmed positive combined behavior. Screenshot showed 488 displayed, reconciled as 485 CGC plus three CBCS. No exhaustive inspection."
+        },
+        "owner-dec06-price-min": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "100",
+              "priceMax": ""
+            }
+          },
+          "finding": "173 displayed with $100 floor. Visible sample satisfied restrictions."
+        },
+        "owner-dec06-price-max": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": "100"
+            }
+          },
+          "finding": "392 displayed with $100 cap. Visible sample satisfied restrictions."
+        },
+        "owner-dec06-price-range": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "75",
+              "priceMax": "150"
+            }
+          },
+          "finding": "163 displayed with $75–$150. Visible sample satisfied restrictions."
+        },
+        "owner-dec06-raw-bounded": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "raw",
+              "gradeMin": "4.0",
+              "gradeMax": "6.0",
+              "priceMin": "75",
+              "priceMax": "150"
+            }
+          },
+          "finding": "19 displayed. Visible raw listings: Batman #114 4.0 $129.99, #124 5.0 $139.99, two #130 4.5 $99.99, #135 6.0 $139.99 and #135 5.0 $119.99. Both grade endpoints observed. Raw overlap limitation displayed."
+        },
+        "owner-dec06-price-equal": {
+          "kind": "browser",
+          "date": "2026-12-06",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner December 6 observation for the exact reported advanced URL.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "99.99",
+              "priceMax": "99.99"
+            }
+          },
+          "finding": "28 displayed with equal $99.99 bounds. All six fully visible listings were $99.99."
+        },
+        "owner-dec07-standalone-cap-9999": {
+          "kind": "browser",
+          "date": "2026-12-07",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-7-closeout-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner-observed inventory for the exact generated URL; no fresh private replay claimed.",
+            "inputs": {
+              "keywords": "",
+              "title": "batman",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "",
+              "priceMax": "99.99"
+            }
+          },
+          "finding": "392 displayed. Six visible listings satisfied the cap. Two Batman #130 copies priced exactly $99.99 establish inclusion at the tested boundary; other listings were not exhaustively inspected.",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+              "id": "T5"
+            }
+          ]
+        },
+        "owner-dec07-keyword-equal-9999": {
+          "kind": "browser",
+          "date": "2026-12-07",
+          "source": "docs/research/dealers/dale-roberts-comics.md#december-7-closeout-evidence",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "advanced",
+            "applicability": "exactTestCase",
+            "conditions": "Owner-observed inventory for the exact generated URL; no fresh private replay claimed.",
+            "inputs": {
+              "keywords": "batman #130",
+              "title": "",
+              "gradingSelection": "",
+              "gradeMin": "",
+              "gradeMax": "",
+              "priceMin": "99.99",
+              "priceMax": "99.99"
+            }
+          },
+          "finding": "Two displayed matches, both Batman #130 VG+ 4.5 at $99.99, in the tested Batman #130 keyword query with equal asking-price bounds. This does not establish exact issue or foreign-edition filtering.",
+          "testRefs": [
+            {
+              "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
+              "id": "T6"
             }
           ]
         }

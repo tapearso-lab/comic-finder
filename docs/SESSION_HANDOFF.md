@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 6, 2026 (US Central)
+**Last updated:** December 7, 2026 (US Central)
 
 **Current phase:** Phase 1 research consolidation and implementation readiness review
 
-**Last completed Codex prompt:** #053 — Reece’s Acceptance Closeout
+**Last completed Codex prompt:** #056 — Dale Roberts Acceptance Closeout, Evidence Reconciliation and Architecture Verification
 
-**Next action:** Review and commit the Reece’s milestone through GitHub Desktop. Dale Roberts requires separate authorization. [Passed retests](TESTING.md#reece-scoped-owner-acceptance-closeout)
+**Next action:** Await owner review and commit authorization for the Dale Roberts closeout. High Grade Comics remains next under separate authorization.
 
 ## Most recent working session
 
@@ -80,9 +80,15 @@ Prompt #052 corrected partial grader coverage and validation visibility, documen
 
 Prompt #053 recorded all 12 owner passes, closed CF-001 and CF-002, and accepted the Reece’s advanced method in scope. Production status remains notReady. [Acceptance record](TESTING.md#reece-scoped-owner-acceptance-closeout)
 
+Prompt #054 added Dale Roberts using the shared planner and result controller. Chrome passed 122 checks at root and under /comic-finder/. Reece’s source and accepted record remain unchanged.
+
+Prompt #055 separated operational Dealer notes from internal evidence, reconciled Dale Roberts’ December 6 results, and preserved #052 grader OR behavior. [Defects and policy gate](ACCEPTANCE_REGISTER.md#055-findings)
+
+Prompt #056 recorded December 7 owner acceptance and verified 135 Chrome checks at each deployment path. The command-line suite passed 129 with six browser-only skips. The static review verified all 255 prior evidence records and two additions.
+
 ## Git and uncommitted work
 
-Prompt #051 started clean on main at `1489e6d`, matching local origin/main, with planning work committed. The application, tests and documentation are uncommitted. Chrome passed all 78 deterministic checks, including a 390 px local form smoke test under the nested base path. Reece’s implementation status is separate from unchanged candidate, acceptance and production statuses. Prompt #052 began at the same commit with #051 still uncommitted, and preserved that work. No staging or release actions occurred.
+Prompt #054 started clean on main at `a9b4a08`, matching local origin/main, with Reece’s committed. Dale Roberts code, targeted tests and documentation remain unstaged. No release actions occurred.
 
 ## Stopping point and outstanding validation
 
@@ -103,9 +109,9 @@ Prompt #051 started clean on main at `1489e6d`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Owner reviews and commits the combined #051–053 milestone. The checkout remains on `1489e6d` with all three prompts’ work unstaged.
-2. Preserve Reece’s scoped price, grader, raw and foreign-edition limitations. Fresh selected-grader replay applies to the exact title-free CGC 9.9 fixture only.
-3. Start Dale Roberts only on separate owner authorization. Physical iPhone and broader application release checks remain outstanding.
+1. Review the #054–056 unstaged changes at `a9b4a08`. Local `origin/main` matched at the start. Reece’s accepted slice is already committed.
+2. Dale Roberts passed all nine groups in [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance). CF-003–005 are closed, and T7 confirms the #052 subset policy. The two new live observations are limited to T5 and T6.
+3. Preserve the accepted T4A retained-price qualification, pending physical iPhone verification, UX-006, and Reece’s unvalidated PSA discovery. There are 13 active, 4 archived, 2 implemented and accepted, 1 committed and 0 production-ready. Eleven implementations remain.
 
 ## Resume in ChatGPT
 
@@ -113,7 +119,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #051–053 changes and recheck the proposed files before any authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The foundation milestone is committed. Review the #054–056 changes and recheck the proposed files before any authorized commit.
 
 ## Required reading
 
@@ -135,4 +141,4 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 - **Research versus configuration:** The directory now records candidate methods and scoped evidence. All seed verification dates were null. Reece’s advanced method is available with scoped passing acceptance. Production readiness is notReady. Nine active dealers record fixed USD for applicable routes, including Heritage current bids. Four retain unknown v1 mode. All 13 have owner-designated USD operating defaults.
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, dealer-specific grade aliases and company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
-- **Implementation and testing:** The planned adapter, settings and offline interfaces have no application implementation, so acceptance cases provide expectations rather than pass results. Claims of a working portal, tested PWA installation or deployable dealer adapters lack supporting evidence.
+- **Implementation and testing:** Two local adapters have scoped acceptance. Settings and offline application-shell work and physical iPhone installation verification remain open.

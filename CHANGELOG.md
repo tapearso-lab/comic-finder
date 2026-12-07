@@ -1,6 +1,15 @@
 # Changelog
 
+## December 7, 2026 · Dale Roberts acceptance closeout (#056)
+
+- Recorded nine passing owner acceptance groups, including the accepted retained-price qualification. Closed CF-003–005 and confirmed the approved grading-company subset policy.
+- Added separate exact-query price observations, reconciled Reece’s PSA discovery, and added local regression coverage. Dale Roberts remains uncommitted and production readiness remains open.
+
 ## Unreleased
+
+- Separated operational Dealer notes from research evidence, reconciled Dale Roberts owner findings, and corrected scope-sensitive disclosures without changing the approved grader policy.
+
+- Added Dale Roberts Comics as the second native dealer. One request now generates separate Reece’s and Dale Roberts cards. Added dealer-specific disclosures, DRC-16 replay regression and owner acceptance checks.
 
 - Closed CF-001 and CF-002 after all 12 owner retests passed. Recorded scoped Reece’s advanced method acceptance and exact title-free CGC 9.9 private replay with the checkbox display limitation.
 

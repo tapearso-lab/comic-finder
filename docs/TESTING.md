@@ -207,3 +207,78 @@ The owner passed all 12 retests on December 6, 2026 and approved scoped acceptan
 | R12 | Pass | Thor #148, Raw only, grades 4.0–6.5, maximum $75 and foreign editions excluded. All three required warnings appeared, covering raw intervals, strict raw-only and foreign exclusion. Owner confirmed Open Search and Copy URL match. [Exact copied URL](https://reececomics.com/search?title=thor&issue_number=148&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=6.5&price_min=&price_max=75&since=&pedigree=) |
 
 CF-001 and CF-002 are closed. Scoped method acceptance does not authorize deployment. Physical iPhone, iOS Safari, mobile clipboard, broader accessibility, settings, offline PWA and deployment acceptance remain scheduled separately. [Register](ACCEPTANCE_REGISTER.md) · [Dealer scope](research/dealers/reeces-rare-comics.md#december-6-acceptance-closeout)
+
+## Dale Roberts owner acceptance
+
+Use [local startup](../README.md#run-locally). Reset before each test. Defaults are Any certification, Any grade, blank title/issue/prices and Include foreign editions selected. Record the generated URL for each card and the pass/fail, device and date. Inspect dealer results only by opening links manually. Historical counts are context. If current inventory cannot demonstrate a boundary, mark that live check inconclusive even if the application behavior passes.
+
+Unless otherwise specified, Dale Roberts sends its captured form blanks for unused fields. The route is `https://www.dalerobertscomics.com/advanced-search`.
+
+| Test | Form inputs | Application outcome and URL checks | Owner live inspection and pass evidence |
+| --- | --- | --- | --- |
+| DRC-A01 | Title Batman, issue 130 | Two cards, Reece’s first, then Dale Roberts. Reece’s uses native title/issue fields. Dale Roberts uses `q=Batman+%23130`, with a blank title and an approximate-issue disclosure. | Inspect series and issues. Historic December 1 search showed two Batman #130 raw 4.5 copies. Record currently observed titles and any keyword leakage, with count optional. |
+| DRC-A02 | Title Batman; leave issue blank | Dale Roberts uses `title=Batman` and blank `q`. Both cards remain actionable. | Open Dale Roberts and inspect matching series, expanding groups as needed. Record one positive result or an inconclusive inventory outcome. |
+| DRC-A03 | Certified only, CGC; exact 9.8; no title/issue | Dale Roberts sets `label=cgc&condition=9.8&condition_max=9.8` with title and q blank. Reece’s uses its independent company and grade keys. | Note holder and grade on actual listings. Record positive title-free matching or explain why inventory could not confirm it. DRC-01–13 support title-free certified behavior without exact case attribution. |
+| DRC-A04 | Title Batman, Certified only, CGC and CBCS and PSA, range 4.0–6.5 | Dale Roberts sets `label=cgc_cbcs` and discloses omitted PSA. Reece’s independently repeats CGC and CBCS. Repeat with CBCS alone for `label=cbcs`, and PSA alone for a meaningful broader search with explicit certified-only and raw warnings. | Compare listed holders and grade bounds for supported variants where inventory permits. Record exact copied URLs and the observed scope. The documented combined holder is limited to CGC/CBCS. |
+| DRC-A05 | Title exactly batman, Raw only, range 4.0–5.0, min 129.99, max 149.99 | Dale Roberts exactly reproduces [DRC-16](https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99), with its scoped omission. Reece’s warns raw-only is unenforced. Dale Roberts warns raw interval overlap is unenforced. | Compare Open and Copy on both cards. Replay Dale Roberts in a fresh private session, check retained filters, numeric boundaries and asking prices where current listings allow. |
+| DRC-A06 | Same raw batman and grades, maximum 99.99 only; repeat with minimum 129.99 only | Cap sends `price=&price_max=99.99`; floor sends `price=129.99&price_max=`. Other blank keys remain. Asking-price and final-cost warning visible. | Compare the available displayed copies with DRC-14 and DRC-15. Record evidence of inclusion at a bound if available, or scoped inconclusive outcome. |
+| DRC-A07 | Title Batman, issue 130, Raw only, exact 4.5, min/max each 99.99, foreign editions unchecked | Keyword q, `label=raw`, both bounds `4.5`, both price fields `99.99`, no foreign filter. Issue approximation, unverified equal-price behavior, raw overlap and foreign exclusion disclosed. | Inspect current matching listing details rather than assuming the old copies remain. Compare exact URLs copied and opened per card. Record observed positive cases or defer live equal-bound behavior. |
+| DRC-A08 | Raw only, no title or other criteria; then Certified only, Any company | Raw-only produces a Dale Roberts title-free holder link while Reece’s explains why it cannot. Certified-only with no other supported criterion produces no search links on either card. | Confirm native Raw selection and examine visible holders where useful. This checks independent route availability without requiring raw inventory counts. |
+| DRC-A09 | At 390 px, generate Batman; then submit min price 100 and max 75; correct to 50–75 and reset | Both cards fit; each Copy action co-locates with its own link. Invalid submission clears both cards and focuses Maximum price; correcting permits resubmission; reset clears results and feedback. | Verify in the local browser and compare copied payloads with hrefs before the invalid step. No live check needed. Simulated mobile is separate from physical-device acceptance. |
+
+Reece’s scoped accepted fixture regressions cover shared behavior. The owner need only spot-check its card in this milestone unless a regression appears. Dale Roberts method remains a candidate until separately accepted.
+
+## Dale Roberts December 6 reconciliation
+
+| Original case | Disposition |
+| --- | --- |
+| DRC-A01 | Passed in scope. Both cards appeared in order and approximate Batman #130 keyword returned the two owner-observed matches. |
+| DRC-A02 | Passed with scope. Native Batman title URL and positive visible sample recorded. Related series can appear under title searches. |
+| DRC-A03 | Live fixture passed in scope with six visible CGC 9.8 samples. CF-003 exposed the Reece’s replay-history note; correction passes automation and awaits targeted retest. |
+| DRC-A04 | Partial evidence. Batman CGC/CBCS/PSA without bounds retained the supported group. Other partial and full-pair probes are recorded. Exact original 4.0–6.5 combination remains unverified. Test expectation is pending IR-003 confirmation, with approved #052 behavior retained. |
+| DRC-A05 | Dealer replay passed. Exact DRC-16 copied URL worked fresh privately and all four listings matched. CF-003 note corrected in automation; per-card Open/Copy equality as a separate owner check remains open. |
+| DRC-A06 | $129.99 standalone floor passed in sampled scope. Owner checked $149.99 cap, with six visible qualifying listings. Exact original $99.99 cap with full defaults remains unverified in this app run. |
+| DRC-A07 | Exact combined case unverified. Separate raw grade, equal decimal price, approximation and foreign-exclusion checks provide partial evidence. Defer repeating the entire combination unless required for acceptance scope. |
+| DRC-A08 | Title-free raw and unsupported-only cases recorded. Two-dealer independent no-link behavior is deterministic; exact original multi-card presentation should be checked in the targeted retest. |
+| DRC-A09 | Owner multi-dealer mobile, validation, reset and per-card copying remain unverified. Desktop/mobile local regression passes. |
+
+Additional owner results include raw exact and one-sided grades, separate and grouped holder searches, standalone no-grade prices, equal decimal prices, combined raw grade/price, refusal to launch unsupported-only requests, and zero-result 9.9 execution without positive inventory evidence. [Exact supplied URLs, samples and counts](research/dealers/dale-roberts-comics.md#december-6-local-implementation-acceptance-evidence)
+
+## Dale Roberts focused owner retest
+
+This is the historical #055 retest plan. See the [December 7 disposition](#dale-roberts-december-7-owner-acceptance) below.
+
+1. Local only: Certified only, CGC, exact 9.9, title and issue blank. Reece’s emits both 9.9 bounds and its CGC key. Only the operational checkbox warning is relevant. Repeat at 9.8. Dale sends `label=cgc` and matching bounds; 9.8 receives sample wording, while the zero-result 9.9 case remains incompletely validated. No replay stories, test IDs or dates. Capture both cards.
+2. Local only: lowercase batman, Raw only, range 4.0–5.0, $129.99–$149.99, foreign editions unchecked. The [exact DRC-16 URL](https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99) is unchanged. Confirm practical overlap, foreign edition, price and related-series notes with no named historical test. Compare both cards’ exact copied URLs and Open destinations.
+3. Local only: Certified only, Any company and exact 9.8. Both broader links disclose unenforced certification and raw interval applicability. Switch to Any grade with no other terms and verify both cards explain unavailable certified-only search without suggesting raw results may appear.
+4. At 390 px, generate Batman #130, verify ordered cards and exact independent copy actions, reverse price bounds to clear links and focus the error, then correct and resubmit. Reset and confirm no stale links. No dealer page required. Capture viewport and outcomes.
+5. Policy-dependent: confirm A before final closeout. Under A, title-free CGC or PSA exact 9.6 keeps Dale `label=cgc` and discloses PSA. If B or C is authorized, design separate cross-dealer retests before changing the expectation.
+
+Historical DRC-16 live replay need not be repeated for the disclosure-only change. Other unverified combinations can stay outside explicitly scoped method acceptance.
+
+## Dale Roberts December 7 owner acceptance
+
+The owner passed nine of nine groups on December 7, 2026, including the expressly accepted T4A qualification. The acceptance binds to the inspected #055 working tree at `a9b4a08`. Hashes use the [Reece acceptance convention](#reece-scoped-owner-acceptance-closeout), with the retested Dale Roberts record for the metadata revision.
+
+- Implementation revision: `sha256:1d03c86fa10c2b9b0c4ee073d4c877605a41506276567c1f614cc168bfec4387`.
+- Metadata revision: `sha256:d610dbf4511ccaaf270cde1895740b36cada34ddc7aa38572f8e2a6e40f2d7d0`.
+- #056 adds evidence, acceptance bookkeeping and exact-scoped disposition labels for T5/T6 without changing emitted URLs or the approved grader planner. Regression tests cover the label change. No additional owner replay is required to record the already completed acceptance.
+
+| Test | Outcome and evidence |
+| --- | --- |
+| T1 | Pass, local. Title-free CGC exact 9.9 preserved order and both incompletely verified statuses, practical checkbox and series-grouping guidance, with no internal narratives. No live inspection. |
+| T2 | Pass, local. Same at 9.8. Reece’s status unchanged. Dale’s grade had matching samples, while CGC enforcement was separately shown as incompletely verified. No new live inspection. |
+| T3 | Pass, application and URL. Batman raw 4.0–5.0, $129.99–$149.99, foreign editions excluded. Both Open actions worked and copied URLs matched. Raw-only versus native Unslabbed, overlap, foreign exclusion, asking price and related-series/grouping wording were correct. No new private or exhaustive live check. [Reece URL](https://reececomics.com/search?title=batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=4.0&condition_max=5.0&price_min=129.99&price_max=149.99&since=&pedigree=) · [Dale URL](https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99) |
+| T4A | Pass with owner qualification. Title-free Certified only / Any company exact 9.8 retained $129.99 and $149.99 inadvertently. Both broader searches showed certification and raw interval limits, applicable price guidance and no foreign exclusion or internal narratives. Blank-price suppression was not independently owner-tested and is now covered by automation. |
+| T4B | Pass, local. Title-free Certified only / Any company, Any grade and no prices produced explanations and no links. No raw, price or result warnings appeared. |
+| T5 | Pass, application and live sample. Batman, Any condition/grade, $99.99 cap only. Both preserved title and cap. Dale displayed 392, with six visible qualifying and two exactly at the cap. [Dale URL](https://www.dalerobertscomics.com/advanced-search?q=&title=batman&publisher=&age=&label=&condition=&condition_max=&pedigree=&price=&price_max=99.99&genre=) |
+| T6 | Pass, application and live scope. Batman #130, Any condition/grade, $99.99–$99.99, foreign editions excluded. Keyword encoding and approximate issue/foreign warnings were correct. Two raw 4.5 copies at $99.99. No irrelevant grade/certification warnings or research narratives. [Dale URL](https://www.dalerobertscomics.com/advanced-search?q=batman+%23130&title=&publisher=&age=&label=&condition=&condition_max=&pedigree=&price=99.99&price_max=99.99&genre=) |
+| T7 | Pass, local. Batman CGC or PSA, 8.0–9.8 and $100–$500. Both transmitted CGC, disclosed omitted PSA, kept bounds, and showed no raw overlap or internal narratives. No live sites opened. [Dale URL](https://www.dalerobertscomics.com/advanced-search?q=&title=batman&publisher=&age=&label=cgc&condition=8.0&condition_max=9.8&pedigree=&price=100&price_max=500&genre=) · [Reece URL](https://reececomics.com/search?title=batman&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=8.0&condition_max=9.8&price_min=100&price_max=500&since=&pedigree=&grading_company%5B%5D=CGC) |
+| T8A | Pass, owner confirmed responsive layout without clipped controls or horizontal scrolling. Device type unreported. |
+| T8B | Pass, owner confirmed independent copy actions for both cards. |
+| T8C | Pass, reversed prices rejected. |
+| T8D | Pass, reversed grades rejected. |
+| T8E | Pass, reset restored all defaults including foreign-edition inclusion. |
+| T9 | Pass, local URL and presentation. Title-free CGC or CBCS exact 9.6. Dale used the exact group; Reece repeated both keys. No prices, omitted-company or overlap warnings. Dale showed sampled grade and company, Reece remained incompletely verified. Operational notes remained and internal narratives were absent. [Dale URL](https://www.dalerobertscomics.com/advanced-search?q=&title=&publisher=&age=&label=cgc_cbcs&condition=9.6&condition_max=9.6&pedigree=&price=&price_max=&genre=) · [Reece URL](https://reececomics.com/search?title=&issue_number=&publisher=&signature_series=0&page_quality=&condition_min=9.6&condition_max=9.6&price_min=&price_max=&since=&pedigree=&grading_company%5B%5D=CGC&grading_company%5B%5D=CBCS) |
+
+[Scoped December 7 dealer evidence](research/dealers/dale-roberts-comics.md#december-7-closeout-evidence) · [Defect closeout](ACCEPTANCE_REGISTER.md#056-owner-closeout)

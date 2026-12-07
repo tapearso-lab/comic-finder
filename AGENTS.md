@@ -29,3 +29,7 @@
 | AGENTS.md | Development governance. |
 
 Link to authoritative sources and avoid maintaining duplicate authoritative records. Keep the capability matrix consistent with the dealer directory and detailed evidence until automated generation is implemented.
+
+## Search disclosure boundary
+
+Keep research narratives, test IDs, replay history, dates and evidence references in the internal evidence channel. Adapters classify requested criteria and supply operational disclosure codes. Render Dealer notes only through the reviewed shared disclosure catalog. Keep criterion and unavailable-search messages explicitly user-facing. Never render raw metadata notes, evidence findings or mixed-purpose adapter strings. Add an isolation regression using synthetic internal evidence when extending this contract. [Architecture](docs/ARCHITECTURE.md#operational-disclosures-and-research-evidence)

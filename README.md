@@ -12,11 +12,11 @@ From the repository root on the owner’s Mac:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [Comic Finder locally](http://127.0.0.1:8000/). Stop the server with **Ctrl+C** in the terminal. Python 3 and a standard browser are enough. The app loads the version 1 directory and launches only user-initiated Reece’s links. There are no live inventory results in Comic Finder.
+Open [Comic Finder locally](http://127.0.0.1:8000/). Stop the server with **Ctrl+C** in the terminal. Python 3 and a standard browser are enough. The app loads the version 1 directory and generates separate user-initiated links for Reece’s and Dale Roberts Comics. There are no live inventory results in Comic Finder.
 
-Run the [deterministic browser tests](http://127.0.0.1:8000/tests/) with the same server. They do not contact Reece’s. Optional command-line checks with Node already installed use `node tests/suite.mjs`. On this Mac, VS Code’s bundled engine also runs them with `ELECTRON_RUN_AS_NODE=1 '/Applications/Visual Studio Code.app/Contents/MacOS/Code' tests/suite.mjs`; DOM tests require the browser page.
+Run the [deterministic browser tests](http://127.0.0.1:8000/tests/) with the same server. They do not contact dealer sites. Optional command-line checks with Node already installed use `node tests/suite.mjs`. On this Mac, VS Code’s bundled engine also runs them with `ELECTRON_RUN_AS_NODE=1 '/Applications/Visual Studio Code.app/Contents/MacOS/Code' tests/suite.mjs`; DOM tests require the browser page.
 
-The root `index.html` and `styles.css` contain the interface. `js/app.mjs` connects the form to the criteria model, `js/search.mjs` loads metadata and coordinates adapters, `js/reeces.mjs` translates Reece’s criteria, and `js/view.mjs` renders links and handles exact copying. All paths are relative for eventual subdirectory hosting.
+The root `index.html` and `styles.css` contain the interface. `js/app.mjs` connects the form to the criteria model, `js/search.mjs` loads metadata and coordinates adapters, `js/reeces.mjs` and `js/dale-roberts.mjs` translate dealer-specific criteria, and `js/view.mjs` renders links and handles exact copying. All paths are relative for eventual subdirectory hosting.
 
 ## Project documentation
 
@@ -39,4 +39,4 @@ Review every file and staged diff before committing. Ignore rules help prevent a
 
 The [owner-approved implementation order](docs/DECISIONS.md#approved-dealer-implementation-sequence) starts with Reece’s Rare Comics.
 
-The [four foundational contracts](docs/DECISIONS.md#approved-phase-1-foundational-contracts) are approved. The next separately authorized task is the Reece’s-first application slice.
+The [four foundational contracts](docs/DECISIONS.md#approved-phase-1-foundational-contracts) are approved. Dale Roberts is implemented and passed [scoped owner acceptance](docs/TESTING.md#dale-roberts-december-7-owner-acceptance). Reece’s acceptance is committed. Dale Roberts acceptance and shared disclosure corrections are pending an owner-authorized commit.

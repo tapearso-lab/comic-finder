@@ -74,3 +74,18 @@ Pass the checkbox state as one search criterion. Keep dealer-specific edition ru
 ## Future architecture
 
 Python, FastAPI, PostgreSQL and Supabase are provisional options for later phases. Integration methods and hosting choices require separate decisions.
+
+## Operational disclosures and research evidence
+
+- Research and validation evidence belongs to the report and v1 evidence dictionary. Preserve captured cases and provenance. Link internal diagnostics through result `evidenceIds`; the UI never reads them.
+- Adapters translate criteria and assess confidence within the actual outgoing query. `applied` is supported within scope, `observed` represents visible matching samples, and `incomplete` is transmitted with incomplete behavioral validation. Approximate and unenforced fields are explicit user-facing descriptions. A URL alone or an empty result supplies no positive matching evidence.
+- Dealer notes are an allowlisted operational presentation channel. Adapters return `disclosureCodes`. The view calls `operationalNotes` in `js/disclosures.mjs`, which ignores unknown codes and uses reviewed messages. A partial grader message derives its company labels from that link’s selected companies. Raw research text and free-form `warnings` are outside this contract.
+- Use effective certified-only filtering to decide whether raw interval limitations apply. If no URL can be produced, explain the unsupported request without suggesting that a live result can contain raw comics.
+
+This compatible in-memory refinement leaves stored v1 records unchanged in shape. The catalog controls Dealer notes. Criterion wording and any new catalog entry still need evidence-scope review and targeted tests.
+
+### December 7 disclosure acceptance
+
+Previously both adapters put evidence narratives and operational warnings in the same free-form warnings array. The coordinator passed it through and the renderer printed every entry. The corrected adapter contract emits internal evidence IDs, separate criterion dispositions and reviewed disclosure codes. The application derives applicability from effective transmitted criteria. The view resolves codes through the shared catalog and renders criterion labels separately. Unknown codes and the evidence fields do not enter Dealer notes. No-link results bypass result-dependent notes.
+
+New adapters must use the shared catalog and code resolver for operational notes, keep provenance in internal fields, and review criterion wording for any new generated status. Exact scope matching can be sensitive to query encoding and defaults. Cover scope differences with deterministic fixtures, unknown-code isolation at the renderer, and tests for broader and unavailable searches. Owner T1–T4 and T7–T9 reviewed those paths across both dealers. [Acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance)

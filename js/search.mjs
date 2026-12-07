@@ -1,6 +1,10 @@
+import { daleRoberts } from './dale-roberts.mjs';
 import { reeces } from './reeces.mjs';
 
-const adapters = new Map([['reeces-rare-comics', reeces]]);
+const adapters = new Map([
+  ['reeces-rare-comics', reeces],
+  ['dale-roberts-comics', daleRoberts],
+]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;
 
@@ -65,9 +69,9 @@ export function planCompanyLinks(requested, { combined = [], groups = [], single
 
 export function generateSearch(criteria, directory) {
   const results = [];
-  for (const dealer of directory.dealers) {
-    const adapter = adapters.get(dealer.id);
-    if (dealer.enabled && adapter) results.push(adapter(criteria, dealer, planCompanyLinks));
+  for (const [id, adapter] of adapters) {
+    const dealer = directory.dealers.find(record => record.id === id);
+    if (dealer?.enabled) results.push(adapter(criteria, dealer, planCompanyLinks));
   }
   return { requested: criteria, dealers: results };
 }

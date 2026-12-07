@@ -59,3 +59,9 @@ Keep the authorized cross-dealer API survey in Phase 2 planning. Preserve the un
 ## #051 implementation checkpoint
 
 The local foundation and Reece’s portion of milestone C are implemented. The adapter reads reviewed v1 parameters, retains tested defaults and uses fixed USD for Reece’s. Under #052, unsupported companies are omitted individually with disclosure. The scoped Thor #148 minimum-only case is applied with evidence, while other minimum-only cases remain incompletely validated. The first slice treats an issue by itself as a meaningful native field with incomplete validation. Include foreign editions remains a default preference and adds no speculative parameter. Reece’s scoped owner acceptance passed in #053. Owner commit and separate authorization precede Dale Roberts. [Local startup](../README.md#run-locally) · [Owner checklist](TESTING.md#reece-owner-acceptance-for-the-local-slice)
+
+## #054 two-dealer checkpoint
+
+Dale Roberts is implemented after Reece’s. One normalized request is evaluated independently in registered order. The existing planner, form, validation, rendering and clipboard contract are reused. Dale Roberts’ scalar holder, keyword issue and replay behavior are localized to its adapter. Reece’s method source and acceptance are unchanged. Dale Roberts owner acceptance precedes High Grade Comics. [Acceptance checklist](TESTING.md#dale-roberts-owner-acceptance)
+
+The #055 disclosure boundary applies before subsequent dealer integrations. Dale Roberts passed [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance). Test 7 confirmed the existing IR-003 policy. High Grade Comics remains the next implementation after separate authorization. [Disclosure architecture](ARCHITECTURE.md#operational-disclosures-and-research-evidence)

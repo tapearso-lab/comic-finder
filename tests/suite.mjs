@@ -1,3 +1,4 @@
+import { operationalNotes } from '../js/disclosures.mjs';
 import { grades, normalizeCriteria, normalizeGrade, overlapsGrade } from '../js/criteria.mjs';
 import { generateSearch, loadDirectory, planCompanyLinks, validateDirectory } from '../js/search.mjs';
 import { copyExact, renderResults } from '../js/view.mjs';
@@ -116,14 +117,14 @@ await test('Invalid, negative, nonfinite and reversed prices', () => {
 await test('Minimum-only price warns and is incompletely validated', () => {
   const search = link({ priceMin: '75' });
   assert(search.incomplete.includes('Minimum asking price: $75'));
-  assert(search.warnings.some(warning => /remains incompletely validated/.test(warning)));
+  assert(operationalNotes(search).some(warning => /remains incompletely validated/.test(warning)));
 });
 await test('Scoped price cap and asking-price label', () => {
   const search = link({ title: 'Action Comics', gradeMode: 'exact', gradeMin: '9.8',
     certification: 'certified', companies: ['CGC'], priceMax: '100' });
   assert(search.applied.includes('Maximum asking price: $100'));
   assert(search.evidenceIds.includes('price-cap'));
-  assert(search.warnings.some(warning => warning.includes('advertised asking prices in USD')));
+  assert(operationalNotes(search).some(warning => warning.includes('advertised asking prices in USD')));
   assert(link({ title: 'Batman', priceMax: '100' }).incomplete.includes('Maximum asking price: $100'));
 });
 
@@ -153,10 +154,10 @@ await test('Minimum-only price confirms only the exact owner scope', () => {
   const scoped = link({ ...thorGrades, priceMin: '75' });
   assert(scoped.applied.includes('Minimum asking price: $75'));
   assert(scoped.evidenceIds.includes('acceptance-thor-price-min'));
-  assert(!scoped.warnings.some(warning => warning.includes('incompletely validated')));
+  assert(!operationalNotes(scoped).some(warning => warning.includes('incompletely validated')));
   const other = link({ ...thorGrades, priceMin: '74' });
   assert(other.incomplete.includes('Minimum asking price: $74'));
-  assert(other.warnings.some(warning => warning.includes('remains incompletely validated')));
+  assert(operationalNotes(other).some(warning => warning.includes('remains incompletely validated')));
 });
 
 await test('Title-only and string issue identifiers', () => {
@@ -173,22 +174,21 @@ await test('Both individual company routes and selected-grader caution', () => {
   for (const company of ['CGC', 'CBCS']) {
     const input = { certification: 'certified', companies: [company] };
     equal(query(input).getAll('grading_company[]'), [company]);
-    assert(link(input).warnings.some(warning => warning.includes('private replay')));
+    assert(operationalNotes(link(input)).some(warning => warning.includes('CGC unchecked')));
   }
 });
 await test('Private replay disclosure is exact and retains checkbox limitation', () => {
   const input = { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.9' };
   const exact = link(input);
   assert(exact.evidenceIds.includes('closeout-cgc-99-private'));
-  assert(exact.warnings.some(warning => warning.includes('fresh Firefox private session')));
-  assert(exact.warnings.some(warning => warning.includes('exclusion of other grading companies')));
+  equal(exact.disclosureCodes, ['reece-grader-display']);
   for (const other of [{ title: 'Thor' }, { priceMax: '750' }, { companies: ['CGC', 'CBCS'] }, { companies: ['CBCS'] }]) {
     const nearby = link({ ...input, ...other });
     assert(!nearby.evidenceIds.includes('closeout-cgc-99-private'));
-    assert(nearby.warnings.some(warning => warning.includes('not independently replayed')));
-    assert(nearby.warnings.some(warning => warning.includes('CGC unchecked')));
+    assert(nearby.disclosureCodes.includes('reece-grader-display'));
+    assert(operationalNotes(nearby).some(warning => warning.includes('CGC unchecked')));
   }
-  assert(exact.warnings.some(warning => warning.includes('CGC unchecked')));
+  assert(operationalNotes(exact).some(warning => warning.includes('CGC unchecked')));
 });
 await test('Unrestricted and raw ignore stale company selections', () => {
   for (const certification of ['any', 'raw']) {
@@ -225,7 +225,7 @@ for (const [requested, supported] of [
     assert(card.companyCoverage.certificationEnforced);
     for (const omitted of card.companyCoverage.omitted) assert(search.unenforced.some(note => note.includes(omitted)));
     assert(!search.unenforced.some(note => note.includes('Raw comics may appear')));
-    assert(search.warnings.includes(`This search includes ${supported.join(' or ')} only.`));
+    assert(operationalNotes(search).includes(`This search includes ${supported.join(' or ')} only.`));
   });
 }
 await test('No meaningful criterion yields no links', () => {
@@ -278,12 +278,13 @@ await test('Synthetic independent certified-only survives missing or unrestricte
 });
 await test('Synthetic multiple links render one dealer and independent exact actions', () => {
   const fixture = result({ title: '<img src=x onerror=alert(1)>', issue: '181' });
-  const [original] = fixture.dealers[0].links;
-  const saved = fixture.dealers[0];
+  const [saved] = fixture.dealers;
+  fixture.dealers = [saved];
+  const [original] = saved.links;
   saved.links = planCompanyLinks(selected, { singles: selected }).selections.map(([company]) => {
     const url = new URL(original.url);
     url.searchParams.append('grading_company[]', company);
-    return { ...original, url: url.href, label: company, warnings: [`Test warning for ${company}`] };
+    return { ...original, url: url.href, label: company, companies: [company], disclosureCodes: ['partial-companies'] };
   });
   const container = document.createElement('div');
   renderResults(container, fixture);
@@ -292,7 +293,7 @@ await test('Synthetic multiple links render one dealer and independent exact act
   equal([...container.querySelectorAll('a')].map(a => a.href), saved.links.map(item => item.url));
   for (const anchor of container.querySelectorAll('a')) assert(anchor.rel.includes('noopener'));
   equal(container.querySelectorAll('button').length, 2);
-  assert(container.textContent.includes('Test warning for CBCS') && container.textContent.includes('Test warning for CGC'));
+  assert(container.textContent.includes('This search includes CBCS only.') && container.textContent.includes('This search includes CGC only.'));
   assert(!container.querySelector('img'));
 }, true);
 await test('Clipboard copies exact URL and reports failures', async () => {
@@ -331,7 +332,122 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   equal(new URL(search.url).searchParams.get('price_max'), '');
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
-await test('Only Reece’s is operational', () => equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), ['reeces-rare-comics']));
+const order = ['reeces-rare-comics', 'dale-roberts-comics'];
+function dale(input, data = directory) {
+  return result(input, data).dealers.find(d => d.dealerId === order[1]);
+}
+function daleLink(input) {
+  const card = dale(input);
+  equal(card.links.length, 1);
+  return card.links[0];
+}
+const daleParams = input => new URL(daleLink(input).url).searchParams;
+const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
+  priceMin: '129.99', priceMax: '149.99' };
+const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
+await test('Exactly the two implemented dealers appear in approved order', () => {
+  equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
+  const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
+  equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
+});
+await test('Dale Roberts exact DRC-16 replay and scoped omission', () => {
+  equal(daleLink(replayInput).url, replayUrl);
+  assert(daleLink(replayInput).evidenceIds.includes('drc-16-private-replay'));
+  for (const [key, value] of [['title', 'Batman'], ['priceMax', '150'], ['issue', '130']]) {
+    const other = { ...replayInput, [key]: value };
+    const params = daleParams(other);
+    for (const blank of ['publisher', 'age', 'pedigree', 'genre']) equal(params.get(blank), '');
+    assert(params.has('q'));
+    assert(!daleLink(other).evidenceIds.includes('drc-16-private-replay'));
+  }
+});
+await test('Dale Roberts title, keyword issue and safe punctuation', () => {
+  equal(daleParams({ title: 'Batman' }).get('title'), 'Batman');
+  equal(daleParams({ title: 'Batman' }).get('q'), '');
+  const both = daleLink({ title: 'Batman', issue: '130' });
+  equal(new URL(both.url).searchParams.get('q'), 'Batman #130');
+  equal(new URL(both.url).searchParams.get('title'), '');
+  assert(both.approximate.some(note => note.includes('keywords')));
+  assert(both.evidenceIds.includes('issue-keyword'));
+  const encoded = daleParams({ title: "A & B's +", issue: '#1/2 &price=0' });
+  equal(encoded.get('q'), "A & B's + #1/2 &price=0");
+  equal(encoded.getAll('price'), ['']);
+  equal(daleParams({ issue: 'Annual' }).get('q'), '#Annual');
+});
+for (const [mode, gradeMin, gradeMax, expected] of [
+  ['any', '', '', ['', '']], ['exact', '9.8', '', ['9.8', '9.8']],
+  ['min', '4.0', '', ['4.0', '']], ['max', '', '6.5', ['', '6.5']],
+  ['range', '4.0', '5.0', ['4.0', '5.0']], ['range', '4.5', '4.5', ['4.5', '4.5']],
+]) {
+  await test(`Dale Roberts numeric grade mode ${mode} ${gradeMin}/${gradeMax}`, () => {
+    const params = daleParams({ title: 'batman', gradeMode: mode, gradeMin, gradeMax });
+    equal([params.get('condition'), params.get('condition_max')], expected);
+  });
+}
+for (const [priceMin, priceMax, expected] of [
+  ['', '', ['', '']], ['129.99', '', ['129.99', '']], ['', '99.99', ['', '99.99']],
+  ['129.99', '149.99', ['129.99', '149.99']], ['99.99', '99.99', ['99.99', '99.99']],
+]) {
+  await test(`Dale Roberts price bounds ${priceMin}/${priceMax}`, () => {
+    const search = daleLink({ ...replayInput, priceMin, priceMax });
+    const params = new URL(search.url).searchParams;
+    equal([params.get('price'), params.get('price_max')], expected);
+    if (priceMin || priceMax) assert(operationalNotes(search).some(note => note.includes('USD')));
+    if (priceMin === '99.99') assert(search.incomplete.includes('Minimum asking price: $99.99'));
+  });
+}
+for (const [companies, label] of [
+  [['CGC'], 'cgc'], [['CBCS'], 'cbcs'], [['CBCS', 'CGC'], 'cgc_cbcs'],
+  [['CGC', 'PSA'], 'cgc'], [['CGC', 'CBCS', 'PGX'], 'cgc_cbcs'], [['PSA', 'PGX'], ''], [[], ''],
+]) {
+  await test(`Dale Roberts certification ${companies.join('/') || 'Any company'}`, () => {
+    const card = dale({ title: 'Batman', certification: 'certified', companies });
+    const [search] = card.links;
+    equal(new URL(search.url).searchParams.getAll('label'), [label]);
+    equal(card.companyCoverage.certificationEnforced, Boolean(label));
+    for (const company of companies.filter(value => !['CGC', 'CBCS'].includes(value))) {
+      assert(search.unenforced.some(note => note.includes(company)));
+    }
+    equal(search.unenforced.some(note => note.includes('Raw comics may appear')), !label);
+  });
+}
+await test('Dale Roberts title-free certified grade and raw-only versus Reece’s', () => {
+  const params = daleParams({ certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.8' });
+  equal([params.get('title'), params.get('q'), params.get('label'), params.get('condition')], ['', '', 'cgc', '9.8']);
+  const input = { certification: 'raw' };
+  const [reece, daleCard] = result(input).dealers;
+  equal(reece.status, 'unavailable');
+  equal(new URL(daleCard.links[0].url).searchParams.get('label'), 'raw');
+  equal(dale({ certification: 'certified', companies: ['PSA'] }).status, 'unavailable');
+  equal(dale({}).status, 'unavailable');
+});
+await test('Cross-dealer combined intent, separate URL semantics and disclosures', () => {
+  const input = { title: 'Batman', issue: '130', certification: 'certified', companies: ['CGC', 'CBCS', 'PSA'],
+    gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0', priceMin: '50', priceMax: '100', includeForeign: false };
+  const search = result(input);
+  equal(search.requested, criteria(input));
+  const [[reece], [daleSearch]] = search.dealers.map(card => card.links);
+  const rp = new URL(reece.url).searchParams;
+  const dp = new URL(daleSearch.url).searchParams;
+  equal(rp.get('issue_number'), '130');
+  equal(rp.getAll('grading_company[]'), ['CGC', 'CBCS']);
+  equal([dp.get('q'), dp.get('label'), dp.get('condition'), dp.get('condition_max'), dp.get('price'), dp.get('price_max')],
+    ['Batman #130', 'cgc_cbcs', '4.0', '5.0', '50', '100']);
+  assert(reece.approximate.length === 0 && daleSearch.approximate.length === 1);
+  for (const item of [reece, daleSearch]) {
+    assert(item.unenforced.some(note => note.includes('PSA')));
+    assert(item.unenforced.some(note => note.includes('Foreign editions may still appear')));
+    assert(!item.unenforced.some(note => note.includes('Raw comics may appear')));
+  }
+});
+await test('Invalid Dale Roberts route does not block Reece’s', () => {
+  const data = structuredClone(directory);
+  data.dealers.find(d => d.id === order[1]).methods[0].endpoint = 'https://example.org/';
+  const [reece, daleCard] = result({ title: 'Batman' }, data).dealers;
+  equal(reece.status, 'generated');
+  equal(daleCard.status, 'unavailable');
+});
+
 
 async function withLocalApp(width, run) {
   const frame = document.createElement('iframe');
@@ -461,6 +577,152 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
     assert(root.textContent.includes('URL copied.'), 'Missing copy confirmation');
   });
 }, true);
+
+await test('Both mobile cards copy their own exact URLs and reset cleanly', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    update('title', 'Batman');
+    update('issue', '130');
+    form.requestSubmit();
+    const cards = [...doc.querySelectorAll('#results article')];
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics']);
+    assert(cards[1].textContent.includes('as keywords'));
+    assert(!cards[0].textContent.includes('as keywords'));
+    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
+    const writes = [];
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+    for (const card of cards) {
+      card.querySelector('button').click();
+      await new Promise(resolve => setTimeout(resolve, 0));
+      assert(card.textContent.includes('URL copied.'));
+    }
+    equal(writes, cards.map(card => card.querySelector('a').href));
+    form.elements.priceMin.value = '-1';
+    form.requestSubmit();
+    assert(!doc.querySelector('#results a, #results button'));
+    assert(doc.querySelector('#error-priceMin'));
+    form.reset();
+    await Promise.resolve();
+    assert(!doc.querySelector('#results article, #error-priceMin'));
+  });
+}, true);
+
+await test('Display contract ignores mixed-purpose warnings, evidence and unknown codes', () => {
+  const model = result({ certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.9' });
+  const [item] = model.dealers[0].links;
+  const marker = 'INTERNAL-X55 RESEARCH NARRATIVE';
+  item.warnings = [marker];
+  item.research = { finding: marker };
+  item.evidenceIds.push(marker);
+  item.disclosureCodes.push(marker, 'constructor');
+  equal(operationalNotes(item), ['The dealer’s reopened filter panel may show CGC unchecked even when it is present in the URL.']);
+  const container = document.createElement('div');
+  renderResults(container, model);
+  assert(!container.textContent.includes(marker));
+  assert(!container.textContent.includes('private'));
+  assert(container.textContent.includes('CGC unchecked'));
+  assert(item.evidenceIds.includes('closeout-cgc-99-private') && item.evidenceIds.includes(marker));
+}, true);
+
+await test('Reece title-free CGC 9.8 and 9.9 keep evidence scope without replay notes', () => {
+  for (const gradeMin of ['9.8', '9.9']) {
+    const item = link({ certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin });
+    equal(item.disclosureCodes, ['reece-grader-display']);
+    equal(item.evidenceIds.includes('closeout-cgc-99-private'), gradeMin === '9.9');
+  }
+});
+await test('DRC-16 evidence remains internal and operational limitations stay relevant', () => {
+  const item = daleLink({ ...replayInput, includeForeign: false });
+  equal(item.url, replayUrl);
+  assert(item.evidenceIds.includes('drc-16-private-replay'));
+  assert(!operationalNotes(item).some(note => /DRC|replay/.test(note)));
+  assert(item.unenforced.some(note => note.includes('Raw grade intervals')));
+  assert(item.unenforced.some(note => note.includes('Foreign editions may still appear')));
+  assert(operationalNotes(item).some(note => note.includes('Shipping')));
+  const title = daleLink({ title: 'batman' });
+  assert(operationalNotes(title).some(note => note.includes('Related series')));
+  assert(!title.disclosureCodes.includes('asking-price'));
+});
+await test('No link avoids raw-result speculation; effective broad grade searches disclose overlap', () => {
+  for (const companies of [[], ['PSA']]) {
+    const input = { certification: 'certified', companies };
+    for (const card of result(input).dealers) {
+      equal(card.status, 'unavailable');
+      assert(card.unenforced.some(note => note.includes('Certified-only')));
+      assert(!card.unenforced.some(note => note.includes('Raw comics may appear')));
+    }
+    for (const card of result({ ...input, gradeMode: 'exact', gradeMin: '9.8', includeForeign: false }).dealers) {
+      const [item] = card.links;
+      assert(item.unenforced.some(note => note.includes('Raw comics may appear')));
+      assert(item.unenforced.some(note => note.includes('Raw grade intervals')));
+      assert(item.unenforced.some(note => note.includes('Foreign editions may still appear')));
+    }
+  }
+});
+await test('Approved partial policy keeps a meaningful title-free CGC filter', () => {
+  const input = { certification: 'certified', companies: ['CGC','PSA'] };
+  equal(query(input).getAll('grading_company[]'), ['CGC']);
+  equal(daleParams(input).get('label'), 'cgc');
+  for (const card of result(input).dealers) assert(card.links[0].unenforced.some(note => note.includes('PSA')));
+});
+const daleOwnerExact = (companies, grade) => daleLink({
+  certification: 'certified', companies, gradeMode: 'exact', gradeMin: grade,
+});
+for (const [companies, grade, label, gradeBucket] of [
+  [['CGC'], '9.8', 'cgc', 'observed'],
+  [['CBCS'], '9.6', 'cbcs', 'applied'],
+  [['CGC','CBCS'], '9.6', 'cgc_cbcs', 'observed'],
+  [['CGC'], '9.9', 'cgc', 'incomplete'],
+]) {
+  await test(`Exact Dale scope ${label} ${grade} and ${gradeBucket} confidence`, () => {
+    const item = daleOwnerExact(companies, grade);
+    const params = new URL(item.url).searchParams;
+    equal([params.get('label'), params.get('condition'), params.get('condition_max')], [label, grade, grade]);
+    assert(item[gradeBucket].includes(`Grade: ${grade}`), JSON.stringify(item));
+  });
+}
+await test('Dale observed exact decimal price does not generalize across requests', () => {
+  const input = { title: 'batman', priceMin: '99.99', priceMax: '99.99' };
+  assert(daleLink(input).observed.includes('Minimum asking price: $99.99'));
+  assert(daleLink({ ...input, title: 'Batman' }).incomplete.includes('Minimum asking price: $99.99'));
+  assert(daleLink({ ...replayInput, priceMin: '149.99' }).applied.includes('Minimum asking price: $149.99'));
+});
+
+await test('Owner T4A intended blank prices omit price and foreign disclosures', () => {
+  const input = { certification: 'certified', companies: [], gradeMode: 'exact', gradeMin: '9.8', includeForeign: true };
+  const cards = result(input).dealers;
+  equal(cards.length, 2);
+  for (const card of cards) {
+    equal(card.links.length, 1);
+    const [item] = card.links;
+    assert(item.unenforced.some(note => note.includes('Raw comics may appear')));
+    assert(item.unenforced.some(note => note.includes('Raw grade intervals')));
+    assert(!item.unenforced.some(note => note.includes('Foreign editions')));
+    assert(!item.disclosureCodes.includes('asking-price'));
+    assert(!operationalNotes(item).some(note => /replay|private/i.test(note)));
+  }
+  equal([query(input).get('price_min'), query(input).get('price_max')], ['', '']);
+  equal([daleParams(input).get('price'), daleParams(input).get('price_max')], ['', '']);
+});
+
+await test('Owner T5 exact standalone cap is sampled within its full scope', () => {
+  const item = daleLink({ title: 'batman', priceMax: '99.99' });
+  equal(item.url, 'https://www.dalerobertscomics.com/advanced-search?q=&title=batman&publisher=&age=&label=&condition=&condition_max=&pedigree=&price=&price_max=99.99&genre=');
+  assert(item.observed.includes('Maximum asking price: $99.99'));
+  assert(item.evidenceIds.includes('owner-dec07-standalone-cap-9999'));
+  assert(daleLink({ title: 'batman', priceMax: '99.98' }).incomplete.includes('Maximum asking price: $99.98'));
+});
+
+await test('Owner T6 equal decimal bounds retain keyword and foreign limitations', () => {
+  const input = { title: 'batman', issue: '130', priceMin: '99.99', priceMax: '99.99', includeForeign: false };
+  const item = daleLink(input);
+  equal(item.url, 'https://www.dalerobertscomics.com/advanced-search?q=batman+%23130&title=&publisher=&age=&label=&condition=&condition_max=&pedigree=&price=99.99&price_max=99.99&genre=');
+  assert(item.applied.includes('Minimum asking price: $99.99'));
+  assert(item.applied.includes('Maximum asking price: $99.99'));
+  assert(item.evidenceIds.includes('owner-dec07-keyword-equal-9999'));
+  assert(item.approximate.some(note => note.includes('keywords')));
+  assert(item.unenforced.some(note => note.includes('Foreign editions may still appear')));
+  assert(!daleLink({ ...input, issue: '131' }).evidenceIds.includes('owner-dec07-keyword-equal-9999'));
+});
 
 const summary = `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
 if (browser) {

@@ -818,3 +818,7 @@ Use the three examples as fixture patterns. For the remaining 14, carry forward 
 Canonical grade aliases, company-specific grading mappings, search-engine query conventions, settings and cache versions, Worldwide Comics’ canonical domain, future infrastructure and the next dealer remain open. See the [decision log](../DECISIONS.md#open-decisions). Currency conversion design remains deferred. No conflict among R01–R08 prevents design approval.
 
 Before method acceptance, confirm QualityComix pending behavior when omitted and review any unknown fixed-parameter effects. For ComicConnect, compare the captured categories and omission, and assess compatibility with the selected-by-default foreign-edition checkbox before deciding a launch category. Candidate routes and the illustrative adapter identifier establish neither implementation nor release eligibility. Matrix comparison remains manual in Phase 1.
+
+### Operational display guidance
+
+Internal dealer/method notes, evidence findings and even legacy limitation warning prose may contain historical context. Preserve them for provenance. Adapters translate a relevant limitation into a reviewed operational disclosure code or explicit user-facing criterion message. Do not copy metadata strings into result notes. The application result contract does not change v1 shape or require migration. [Disclosure boundary](../ARCHITECTURE.md#operational-disclosures-and-research-evidence)

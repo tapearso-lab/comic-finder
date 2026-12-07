@@ -46,3 +46,9 @@ Use two optional validated USD inputs. Reject negatives, nonfinite or nonnumeric
 The owner designated all 13 active dealers USD by default in normal US use. WTC, HipComic, Superworld and Shortboxed retain unknown v1 currency mode. Their approved operating assumption is separate. WTC and HipComic price support can be evaluated in their later batches. Preserve known market-switching warnings. Unsupported bounds or a known incompatible currency remain unenforced. Never switch market through undocumented parameters. [Currency rules](research/DEALER_METADATA_SCHEMA.md#currency)
 
 Retain Heritage’s approved current-auction scope. Treat pending, sold, upcoming, out-of-stock, gallery and historical inventory as separate concepts. Avoid silent optional restrictions. Where active or format criteria are requested but unenforceable, warn that out-of-scope results can appear. Show auction/current bid and fixed ask distinctions in the result card before the user follows the link. [Open policy decision](IMPLEMENTATION_DECISIONS.md#prioritized-register)
+
+## #054 milestone update
+
+Dale Roberts `advanced` is implemented and passed [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance). The change is uncommitted and production readiness remains open. Its registered position follows Reece’s. Keyword issue approximation, exact DRC-16 omission, standalone/equal price limits and the foreign-edition disclosure remain scope-sensitive. [Owner checklist](TESTING.md#dale-roberts-owner-acceptance)
+
+The #055 reconciliation records scoped Dale Roberts samples and local corrections. No acceptance status changed. The owner should confirm the unchanged #052 grader policy before final closeout. [Evidence and retest](TESTING.md#dale-roberts-december-6-reconciliation)

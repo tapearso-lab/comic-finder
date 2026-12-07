@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 6, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 7, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The initial local application and Reece’s adapter are implemented. Reece’s advanced method passed scoped owner acceptance.
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The local application and the Reece’s and Dale Roberts adapters are implemented. Both advanced methods passed scoped owner acceptance. Reece’s is committed. Dale Roberts and the shared disclosure correction await an owner-authorized commit. [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance).
 
 ## Approved architecture, stack and development environment
 
@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. Reece’s is the only implemented adapter and its advanced method is available with scoped passing acceptance. Other methods remain candidates and production readiness remains pending. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. Both implemented advanced methods are available with scoped passing acceptance. Other methods remain candidates. Progress is 2 implemented, 2 accepted, 1 committed, 0 production-ready and 11 implementations remaining. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next milestone: owner review and milestone commit, then Dale Roberts following separate authorization.** All 12 Reece’s retests passed and CF-001/CF-002 are closed. [Acceptance record](TESTING.md#reece-scoped-owner-acceptance-closeout) · [Register](ACCEPTANCE_REGISTER.md)
+**Next milestone: owner review and authorization to commit the Dale Roberts closeout.** High Grade Comics remains next after separate implementation authorization.
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 
@@ -89,4 +89,4 @@ Dealer forms and result counts can change. Form controls, parameter reflection a
 
 The approved foundation and preserved search mappings support future Phase 1 implementation planning. Production search templates, adapters, browser acceptance and deployment evidence are absent. Continuity documents summarize readiness at the capability level. Detailed gaps belong in the linked dealer or project records. [Session gap audit](SESSION_HANDOFF.md#documentation-gap-audit)
 
-The #049 sequence starts with Reece’s, Dale Roberts and High Grade Comics. Shared foundation work awaits implementation authorization.
+The #049 sequence starts with Reece’s, Dale Roberts and High Grade Comics. Dale Roberts passed scoped owner acceptance. The tested price and disclosure scopes are recorded in TESTING.md.

@@ -1,3 +1,5 @@
+import { operationalNotes } from './disclosures.mjs';
+
 function element(tag, text) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -74,11 +76,12 @@ function showLink(link) {
   });
 
   section.append(actions, status, manual);
-  appendList(section, 'Applied in the documented scope', link.applied);
-  appendList(section, 'Sent · dealer enforcement incompletely validated', link.incomplete);
+  appendList(section, 'Applied in the supported scope', link.applied);
+  appendList(section, 'Sent · matching listings observed', link.observed ?? []);
+  appendList(section, 'Sent · filtering not fully verified', link.incomplete);
   appendList(section, 'Approximate', link.approximate);
   appendList(section, 'Unenforced', link.unenforced);
-  appendList(section, 'Dealer notes', link.warnings);
+  appendList(section, 'Dealer notes', operationalNotes(link));
   return section;
 }
 

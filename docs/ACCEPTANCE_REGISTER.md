@@ -20,3 +20,20 @@ These are deferred proposals, with a proposed review after Reece’s, Dale Rober
 | UX-003 | Medium | Use two grading-company columns where space permits. |
 | UX-004 | High | Compact result cards with expandable details. |
 | UX-005 | Medium | Use simpler language for technical disclosures. |
+
+## #055 findings
+
+| ID | Priority | Status | Finding, correction and verification |
+| --- | --- | --- | --- |
+| CF-003 | High | Closed · owner verified December 7 | Reece’s CGC 9.8 result described the historical private 9.9 replay, and DRC-16 named its private test. Both adapters mixed research narrative and operational prose in free-form warnings, which the renderer printed verbatim. Review-only internal evidence and catalog-only Dealer notes now have separate paths. Browser isolation and both scoped replay regressions pass. |
+| CF-004 | Medium | Closed · owner verified December 7 | Positive owner samples frequently remained in the generic incomplete bucket. Dale’s adapter now classifies exact outgoing queries using scoped confirmations, samples and otherwise incomplete validation. Scope tests include CGC 9.8, CBCS 9.6 and zero CGC 9.9. |
+| CF-005 | Low | Closed · owner verified December 7 | No-link paths speculated about raw results and raw overlap used inconsistent requested/effective certification logic. Both adapters distinguish unavailable search from broader links and test possible raw overlap by effective filtering. Dale title searches disclose related series. |
+| IR-003 discrepancy | High | Resolved · current policy confirmed | CGC or PSA reproductions kept CGC, consistent with #052 and closed CF-001. Test 7 passed under the current policy. Alternatives require separate approval. Characterization regressions preserve the current policy. |
+| UX-005 | Medium | Deferred | Include replacing “supported holder” terminology with plain grading-company language in the disclosure copy review. |
+| UX-006 | Low proposed | Deferred | Adjacent dealer cards could use additional vertical spacing. No general layout change in #055. |
+
+[Acceptance reconciliation](TESTING.md#dale-roberts-december-6-reconciliation) · [Disclosure architecture](ARCHITECTURE.md#operational-disclosures-and-research-evidence)
+
+### #056 owner closeout
+
+CF-003–005 were corrected in #055 with owner retest pending at that time. The December 7 owner tests close all three. T1–T3 and T9 verified criterion-specific scope and clean dealer notes. T4A and T4B verified applicability and no-link behavior, subject to T4A’s accepted retained-price qualification. T7 confirmed the approved #052 policy. CF-001 and CF-002 retain their existing disposition. UX-006 stays deferred, and the unspecified device in T8A leaves physical iPhone verification outstanding. [Acceptance record](TESTING.md#dale-roberts-december-7-owner-acceptance)

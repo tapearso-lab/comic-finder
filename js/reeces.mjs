@@ -1,5 +1,4 @@
 const endpoint = 'https://reececomics.com/search';
-const priceWarning = 'Price bounds apply to advertised asking prices in USD. Shipping, taxes and fees may increase the final cost.';
 const formFields = new Map([
   ['title', 'title'], ['issue', 'issue_number'], ['gradeMin', 'condition_min'],
   ['gradeMax', 'condition_max'], ['priceMin', 'price_min'], ['priceMax', 'price_max'],
@@ -56,8 +55,9 @@ export function reeces(criteria, dealer, planCompanyLinks) {
     const applied = [];
     const incomplete = [];
     const unenforced = [];
-    const warnings = [];
+    const disclosureCodes = [];
     const evidenceIds = new Set();
+    const plan = planCompanyLinks(criteria.companies, { combined: ['CGC', 'CBCS'] });
     const { title, issue, gradeMin, gradeMax, gradeMode, certification, companies, includeForeign } = criteria;
     let { priceMin, priceMax } = criteria;
     const priceRequested = priceMin !== null || priceMax !== null;
@@ -88,44 +88,37 @@ export function reeces(criteria, dealer, planCompanyLinks) {
       const description = gradeMode === 'exact' ? gradeMin :
         gradeMin && gradeMax ? `${gradeMin}–${gradeMax}` : gradeMin ? `${gradeMin} or higher` : `${gradeMax} or lower`;
       note(`Grade: ${description}`, { exact: 'gradeExact', min: 'gradeMinimum', max: 'gradeMaximum', range: 'gradeRange' }[gradeMode], thorRange && (!priceRequested || scopedCap || scopedMinimum));
-      if (certification !== 'certified') {
+      if (!plan.certificationEnforced) {
         unenforced.push('Raw grade intervals: native numeric bounds cannot guarantee inclusive overlap for raw listings.');
       }
     }
-    if (priceMin !== null || priceMax !== null) warnings.push(priceWarning);
+    if (priceMin !== null || priceMax !== null) disclosureCodes.push('asking-price');
     if (priceMin !== null) {
       note(`Minimum asking price: $${priceMin}`, priceMax === null ? 'priceMinimum' : 'priceRange', scopedMinimum);
-      if (priceMax === null && !scopedMinimum) warnings.push('Minimum-only asking price was verified for the tested Thor #148 query. Enforcement for this query remains incompletely validated.');
+      if (priceMax === null && !scopedMinimum) disclosureCodes.push('minimum-price-unconfirmed');
     }
     if (priceMax !== null) note(`Maximum asking price: $${priceMax}`, 'priceMaximum', scopedCap);
-    const plan = planCompanyLinks(companies, { combined: ['CGC', 'CBCS'] });
     if (certification === 'raw') {
-      unenforced.push(method.limitations?.find(limit => limit.code === 'raw-filter-unenforced')?.warning ??
-        'Raw-only filtering is unverified. Certified comics may appear.');
+      unenforced.push('Reece’s does not have a verified raw-only filter. Results may include professionally graded comics.');
     }
     if (plan.omittedCompanies.length) {
       unenforced.push(`Unsupported grading companies on this method: ${plan.omittedCompanies.join(', ')}.`);
-      if (plan.supportedCompanies.length) warnings.push(`This search includes ${plan.supportedCompanies.join(' or ')} only.`);
+      if (plan.supportedCompanies.length) disclosureCodes.push('partial-companies');
     }
-    if (certification === 'certified' && !plan.certificationEnforced) {
-      unenforced.push('Certified-only filtering is unavailable without a supported company selection. Raw comics may appear.');
-    }
+    const certifiedUnenforced = certification === 'certified' && !plan.certificationEnforced;
     if (plan.selections[0].length) {
       const exactCgcReplay = !title && !issue && gradeMin === '9.9' && gradeMax === '9.9' &&
         !priceRequested && plan.supportedCompanies.length === 1 && plan.supportedCompanies[0] === 'CGC';
-      if (exactCgcReplay) {
-        warnings.push('The title-free CGC 9.9 URL returned matching copies in an owner’s fresh Firefox private session. This did not establish exclusion of other grading companies.');
-        evidenceIds.add('closeout-cgc-99-private');
-      } else {
-        warnings.push('Fresh private replay is confirmed for the tested title-free CGC 9.9 URL only. This grader query was not independently replayed in a fresh private session.');
-      }
-      warnings.push('The dealer’s reopened filter panel may show CGC unchecked even when it is present in the URL.');
+      if (exactCgcReplay) evidenceIds.add('closeout-cgc-99-private');
+      disclosureCodes.push('reece-grader-display');
     }
     if (!includeForeign) unenforced.push('Foreign-edition exclusion is unavailable. Foreign editions may still appear.');
     if (!title && !issue && !gradeMin && !gradeMax && priceMin === null && priceMax === null && !plan.selections[0].length) {
+      if (certifiedUnenforced) unenforced.push('Certified-only filtering requires a supported grading company at Reece’s.');
       return { ...identity, status: 'unavailable', reason: 'No requested criterion can be sent to Reece’s. Add a title, issue, grade, price or supported grading company.', unenforced };
     }
-    if (plan.kind === 'separate') warnings.push('This dealer requires separate searches for the requested companies.');
+    if (certifiedUnenforced) unenforced.push('Certified-only filtering is unavailable without a supported company selection. Raw comics may appear.');
+    if (plan.kind === 'separate') disclosureCodes.push('separate-grader-links');
     const links = plan.selections.map(selection => {
       const graderKey = selection.length > 1 ? 'gradingCompaniesOr' : 'gradingCompany';
       const linkEvidence = new Set(evidenceIds);
@@ -137,7 +130,7 @@ export function reeces(criteria, dealer, planCompanyLinks) {
         companies: selection,
         url: buildUrl(method, { title, issue, gradeMin, gradeMax, priceMin, priceMax, gradingCompanies: selection }),
         applied, incomplete: selection.length ? [...incomplete, `Grading company: ${selection.join(' or ')}`] : incomplete,
-        approximate: [], unenforced, warnings, evidenceIds: [...linkEvidence],
+        approximate: [], unenforced, disclosureCodes, evidenceIds: [...linkEvidence],
       };
     });
     return { ...identity, status: 'generated', links,
