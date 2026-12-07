@@ -658,6 +658,17 @@
         "owner-batman-baseline",
         "owner-repeat-verification"
       ]
+    },
+    {
+      "id": "CF-006",
+      "component": "shared",
+      "source": "docs/ACCEPTANCE_REGISTER.md#057a-local-favicon-defect",
+      "category": "static-asset",
+      "tests": [
+        "CF-006 app and suite favicons resolve and decode at the mounted path"
+      ],
+      "before": "uncovered",
+      "coverage": "full"
     }
   ]
 }

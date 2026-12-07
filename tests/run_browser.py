@@ -13,7 +13,9 @@ from threading import Thread
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
-        pass
+        if (len(args) > 1 and str(args[1]) == '404' and
+                re.search(r'(?i)/favicon(?:\.|[? ])', str(args[0]))):
+            self.server.missing_favicons.append(str(args[0]))
 
 
 def run(chrome, server, path):
@@ -52,10 +54,14 @@ def main():
         for directory, path in ((root, '/tests/'), (nested, '/comic-finder/tests/')):
             handler = partial(Handler, directory=directory)
             with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+                server.missing_favicons = []
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
-                    success = run(chrome, server, path) and success
+                    passed = run(chrome, server, path)
+                    for request in server.missing_favicons:
+                        print(f'{path} unexpected favicon HTTP 404: {request}', flush=True)
+                    success = passed and not server.missing_favicons and success
                 finally:
                     server.shutdown()
                     thread.join()

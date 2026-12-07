@@ -37,3 +37,11 @@ These are deferred proposals, with a proposed review after Reece’s, Dale Rober
 ### #056 owner closeout
 
 CF-003–005 were corrected in #055 with owner retest pending at that time. The December 7 owner tests close all three. T1–T3 and T9 verified criterion-specific scope and clean dealer notes. T4A and T4B verified applicability and no-link behavior, subject to T4A’s accepted retained-price qualification. T7 confirmed the approved #052 policy. CF-001 and CF-002 retain their existing disposition. UX-006 stays deferred, and the unspecified device in T8A leaves physical iPhone verification outstanding. [Acceptance record](TESTING.md#dale-roberts-december-7-owner-acceptance)
+
+### #057A local favicon defect
+
+| ID | Priority | Status | Finding and remediation |
+| --- | --- | --- | --- |
+| CF-006 | Low | Corrected · browser regression verified | **Missing favicon generates repeated HTTP 404 errors.** The app and test page had no favicon declaration and no fallback favicon file. The browser’s implicit request had no asset to serve. Both pages now reference a locally hosted SVG speech balloon with a lightning bolt. Chrome verified HTTP 200, SVG decoding and no favicon HTTP 404s at either deployment path. |
+
+[Regression procedure](TESTING.md#local-regression-workflow) · [Browser icon asset](../favicon.svg)

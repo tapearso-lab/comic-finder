@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 research consolidation and implementation readiness review
 
-**Last completed Codex prompt:** #057 — Regression Automation, Test Architecture, Centralized Logging and Engineering Standards
+**Last completed Codex prompt:** #057A — Favicon Defect
 
-**Next action:** Await owner review and commit authorization for the #057 engineering milestone. High Grade Comics remains next under separate authorization.
+**Next action:** Await owner review and commit authorization for the #057A favicon correction. High Grade Comics remains next under separate authorization.
 
 ## Most recent working session
 
@@ -111,7 +111,7 @@ Prompt #054 started clean on main at `a9b4a08`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. The Reece’s and Dale Roberts accepted slices are committed. #057 started clean at 957f3dd on main, aligned with local origin/main. The engineering updates are uncommitted.
+1. The Reece’s and Dale Roberts accepted slices are committed. #057 started clean at 957f3dd on main, aligned with local origin/main. The engineering updates were subsequently committed at 5cb457a. Only the #057A favicon changes await commit authorization.
 2. Use the [local commands](TESTING.md#local-regression-workflow), [traceability index](REGRESSION_TRACEABILITY.md) and [logger contract](ARCHITECTURE.md#runtime-diagnostics). Keep the T4A qualification, physical iPhone release check, UX-005/006 and Reece’s unverified PSA discovery.
 3. There are 13 active, 4 archived, 2 implemented, 2 accepted, 2 committed and 0 production-ready. Eleven implementations remain. High Grade Comics is next after separate #058 authorization. [Prepared backlog](REGRESSION_TRACEABILITY.md#high-grade-comics-next-slice)
 
@@ -144,3 +144,7 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 - **Dealer coverage:** ComicConnect translations remain provisional, and QualityComix deferred filters still need evidence. Dale Roberts has scoped priority browser results, owner-designated fixed USD and a confirmed fresh replay for DRC-16. Superworld has scoped priority browser results and exact SWC-24 replay, with currency and omission unresolved. Dealers without browser evidence still require behavioral checks or documented unavailable outcomes. Worldwide Comics’ owner-approved domain differs from the historical seed.
 - **Requirements and design:** Dealer-specific foreign-edition mappings, dealer-specific grade aliases and company-label mappings, provider query conventions, settings schema, cache versioning, future backend, database, monitoring and ComicBase infrastructure remain open. Consult the [decision log](DECISIONS.md) for the approved scope and open decisions.
 - **Implementation and testing:** Two local adapters have scoped acceptance. Settings and offline application-shell work and physical iPhone installation verification remain open.
+
+## #057A local favicon closeout
+
+CF-006 added a local SVG browser icon and mount-relative declarations. Chrome passed 174 checks at each path with no favicon HTTP 404s. The command-line suite passed 165 with nine browser-only skips. [Defect record](ACCEPTANCE_REGISTER.md#057a-local-favicon-defect)

@@ -925,6 +925,25 @@ await test('Bad dealer configuration warns once and expected unsupported criteri
   equal(diagnostics.entries(), []);
 });
 
+await test('CF-006 app and suite favicons resolve and decode at the mounted path', async () => {
+  await withLocalApp(390, async ({ doc }) => {
+    const expected = new URL('../favicon.svg', import.meta.url).href;
+    for (const page of [doc, document]) {
+      const icons = page.querySelectorAll('link[rel="icon"]');
+      equal(icons.length, 1);
+      equal(icons[0].href, expected);
+      equal(icons[0].type, 'image/svg+xml');
+    }
+    const response = await fetch(expected, { cache: 'no-store' });
+    equal(response.status, 200);
+    equal(response.headers.get('content-type')?.split(';')[0], 'image/svg+xml');
+    const icon = new Image();
+    icon.src = expected;
+    await icon.decode();
+    assert(icon.naturalWidth > 0 && icon.naturalHeight > 0);
+  });
+}, true);
+
 if (!browser && process.argv.includes('--list-tests')) console.log(JSON.stringify([...testIds]));
 const summary = `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
 if (browser) {

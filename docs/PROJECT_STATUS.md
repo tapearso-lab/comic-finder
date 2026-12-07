@@ -4,7 +4,7 @@
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The local application and the Reece’s and Dale Roberts adapters are implemented. Both advanced methods passed scoped owner acceptance. Both dealer slices and the shared disclosure correction are committed at 957f3dd. The #057 engineering changes await owner review. [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance).
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. The local application and the Reece’s and Dale Roberts adapters are implemented. Both advanced methods passed scoped owner acceptance. Both dealer slices and the shared disclosure correction are committed at 957f3dd. The #057 engineering work is committed at 5cb457a. The #057A local favicon correction awaits owner review. [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance).
 
 ## Approved architecture, stack and development environment
 
