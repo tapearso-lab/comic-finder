@@ -65,7 +65,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "Both mobile cards copy their own exact URLs and reset cleanly"
+        "All four mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -283,6 +283,32 @@
         "High Grade config and unsafe result failures are private and isolated",
         "High Grade grouped card copies both independent destinations without internal evidence"
       ]
+    },
+    "qualitycomix": {
+      "replay": [
+        "fixture-qc-t02",
+        "QualityComix planned URLs preserve fields while leaving pending unset"
+      ],
+      "exact-99": [
+        "fixture-qc-t05",
+        "QualityComix planned URLs preserve fields while leaving pending unset"
+      ],
+      "batman-sample": [
+        "fixture-qc-t06",
+        "QualityComix planned URLs preserve fields while leaving pending unset"
+      ],
+      "batman-range": [
+        "fixture-qc-t07",
+        "QualityComix planned URLs preserve fields while leaving pending unset"
+      ],
+      "exact-98": [
+        "fixture-qc-t09",
+        "QualityComix planned URLs preserve fields while leaving pending unset"
+      ],
+      "pending-omission-batman": [
+        "fixture-qc-061-a",
+        "QualityComix accepted Batman URL matches Open Search and Copy URL"
+      ]
     }
   },
   "scenarios": [
@@ -374,7 +400,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "Both mobile cards copy their own exact URLs and reset cleanly"
+        "All four mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -386,7 +412,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "Both mobile cards copy their own exact URLs and reset cleanly"
+        "All four mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -426,7 +452,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "Both mobile cards copy their own exact URLs and reset cleanly"
+        "All four mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -748,6 +774,89 @@
       "coverage": "full"
     },
     {
+      "id": "T01",
+      "component": "qualitycomix",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#qualitycomix",
+      "category": "issue",
+      "tests": [],
+      "before": "planned",
+      "coverage": "planned"
+    },
+    {
+      "id": "T03",
+      "component": "qualitycomix",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#qualitycomix",
+      "category": "grading",
+      "tests": [],
+      "before": "planned",
+      "coverage": "planned"
+    },
+    {
+      "id": "T04",
+      "component": "qualitycomix",
+      "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#qualitycomix",
+      "category": "grading",
+      "tests": [],
+      "before": "planned",
+      "coverage": "planned"
+    },
+    {
+      "id": "QC-grade-vocabulary",
+      "category": "grading",
+      "tests": [
+        "QualityComix documented min URLs for all shared grades",
+        "QualityComix documented max URLs for all shared grades",
+        "QualityComix documented exact URLs for all shared grades",
+        "QualityComix full spectrum, price zero, paired issue fields and percent encoding"
+      ],
+      "component": "qualitycomix",
+      "before": "planned",
+      "coverage": "full",
+      "source": "docs/research/dealers/qualitycomix.md#060-local-implementation"
+    },
+    {
+      "id": "QC-local-integration",
+      "category": "browser",
+      "tests": [
+        "Exactly four implemented dealers appear in approved order",
+        "All four mobile cards copy their own exact URLs and reset cleanly",
+        "QualityComix preserves company OR and discloses broader certified fallback",
+        "QualityComix declines unsupported-only searches and preserves applicable criteria",
+        "QualityComix configuration failures stay isolated and diagnostics stay private",
+        "QualityComix grouped card copies both exact Open URLs and keeps evidence private"
+      ],
+      "component": "qualitycomix",
+      "before": "planned",
+      "coverage": "full",
+      "source": "docs/research/dealers/qualitycomix.md#060-local-implementation"
+    },
+    {
+      "id": "QC-pending-omission",
+      "category": "availability",
+      "tests": [
+        "QualityComix planned URLs preserve fields while leaving pending unset",
+        "fixture-qc-061-a",
+        "QualityComix accepted Batman URL matches Open Search and Copy URL"
+      ],
+      "component": "qualitycomix",
+      "before": "planned",
+      "coverage": "full",
+      "source": "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison"
+    },
+    {
+      "id": "QC-061-B",
+      "category": "availability",
+      "tests": [],
+      "manual": "Completed owner-only browser comparison. Preview behavior is historical and no app link emits pending=1.",
+      "aliases": [
+        "pending-preview-batman"
+      ],
+      "component": "qualitycomix",
+      "before": "planned",
+      "coverage": "manual",
+      "source": "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison"
+    },
+    {
       "id": "RR-grade-vocabulary",
       "component": "reeces-rare-comics",
       "source": "docs/REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit",
@@ -815,6 +924,7 @@
     }
   ],
   "retainedPlans": {
+    "qualitycomix": ["fallback", "basic-form"],
     "high-grade-comics": [
       "fallback",
       "homepage-discovery",
@@ -824,6 +934,7 @@
     ]
   },
   "baselinePlanned": [
-    "high-grade-comics"
+    "high-grade-comics",
+    "qualitycomix"
   ]
 }

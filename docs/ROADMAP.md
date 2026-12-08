@@ -44,3 +44,9 @@ Owner review begins with the shared grade, certification and price contracts. [R
 The [owner-approved #049 sequence](DECISIONS.md#approved-dealer-implementation-sequence) begins with Reece’s, Dale Roberts and High Grade Comics. The initial usable slice is independent of the specialized and limited routes. IR-001–004 await individual owner decisions.
 
 The #050 foundational contracts are approved. Next is the separately authorized #051 Reece’s slice. Potential enhancements include company-specific grades, alternate interval policy only if usage justifies it, deeper raw normalization, international/session currency support, conversion, total-cost filtering, authorized inventory retrieval, consolidated listings, historical transactions, market analysis and fuller Shortboxed integration. Existing phase boundaries remain in effect.
+
+### Upcoming Inventory Discovery
+
+Proposed capability for optionally finding publicly previewable inventory and scarce issues before ordinary purchase availability where the dealer confirms that relationship. Phase 2 could classify active and preview-only records by dealer and aggregate them through authorized interfaces. Phase 3 could match want lists and notify users when availability changes. Phase 4 could evaluate provisional or inactive prices separately from ordinary asking prices and completed sales.
+
+Implementation requires separate owner authorization and dealer-specific access permission, terms and rate-limit review. Scope research to publicly exposed and authorized interfaces. Unpublished product pages, hidden images, undocumented endpoints and restricted systems are outside this proposal. [QualityComix comparison](research/dealers/qualitycomix.md#061-pending-inventory-comparison)

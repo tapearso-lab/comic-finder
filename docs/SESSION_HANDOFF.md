@@ -2,11 +2,11 @@
 
 **Last updated:** December 8, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 1 implementation and acceptance complete
+**Current phase:** Phase 1 Batch 2, QualityComix accepted in scope
 
-**Last completed Codex prompt:** #059 — High Grade Comics Acceptance and Batch 1 Engineering Closeout
+**Last completed Codex prompt:** #061 — QualityComix Acceptance and Closeout
 
-**Next action:** Await owner review of the uncommitted Batch 1 closeout. QualityComix leads Batch 2 under separate authorization.
+**Next action:** Await owner review of #060–#061. The performance baseline is the next engineering activity. Superworld Comics is the next dealer implementation.
 
 ## Most recent working session
 
@@ -17,7 +17,7 @@ Prompt #019 performed an independent read-only review and found five items to co
 - **R01–R02.** Independent, revision-bound method acceptance and deterministic selection by eligible coverage, native preference and configured order.
 - **R03–R04.** Exact, reviewed conditional and reviewed general evidence applicability. Safe, documented native filters may run through accepted methods with explicit incomplete-validation disclosure.
 - **R05.** Fixed, selectable and unknown currency modes. The three schema examples, Dale Roberts Comics and MyComicShop are designated USD. Withhold USD amounts for unknown or incompatible filters and disclose the limitation. Conversion is deferred to a future shared component.
-- **R06.** Classify fixed parameters by purpose, disclose unavoidable restrictions and unresolved effects, and prevent silent optional restrictions or partial OR substitution. QualityComix pending behavior on omission remains an acceptance check.
+- **R06.** Classify fixed parameters by purpose, disclose unavoidable restrictions and unresolved effects, and prevent silent optional restrictions or partial OR substitution. QualityComix pending behavior on omission was an acceptance check, closed by the scoped #061 comparison.
 - **R07–R08.** Strict version and shape checks, validated migrations, and one consolidated Phase 1 file without build or generation infrastructure.
 
 The product owner confirmed the foundation commit and push before Prompt #021. That prompt prepared Dale Roberts Comics tests read-only. Prompt #022 reconciled the owner’s December 1 results, including the final DRC-14 revisit and inclusive DRC-15–16 price bounds. [Dealer evidence](research/dealers/dale-roberts-comics.md#december-1-browser-outcomes)
@@ -121,7 +121,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The Reece’s and Dale Roberts slices are committed. Review the uncommitted #058–#059 High Grade and Batch 1 closeout changes with the owner before any commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. All three Batch 1 slices are committed. Review the uncommitted #060 QualityComix implementation with the owner before any commit.
 
 ## Required reading
 
@@ -173,4 +173,22 @@ Reece’s and Dale Roberts now share the evidence-driven grade URL checks with H
 
 The command-line suite passed 203 with 11 browser-only skips. Chrome passed 214 at each path with zero failures, zero skips and no favicon HTTP 404s. Traceability resolved 296 scenarios, 112 referenced tests and 50 shared fixtures. All 257 historical evidence records and four archived reports match HEAD. Browser validation used local fixtures and simulated layouts. Physical iPhone, Safari and Firefox release flows, offline/PWA checks and other application-wide release verification remain open.
 
-The checkout remains on `main` at `1f585d4`, matching local `origin/main`. All #058–#059 work is unstaged and uncommitted. Await owner review and explicit authorization for repository or release actions. QualityComix is next under separate implementation authorization.
+The #059 closeout ended at `1f585d4` with work unstaged. Before #060, the owner committed and synchronized Batch 1 at `568e106`.
+
+## #060 QualityComix implementation
+
+The session began clean on `main` at `568e106`, matching local `origin/main`. The committed baseline passed 203 command-line checks with 11 browser-only skips and 214 Chrome checks at each deployment path. All 257 historical evidence records and four archived reports were present. The baseline traceability inventory contained 296 scenarios, 112 referenced tests and 50 shared fixtures.
+
+QualityComix is the fourth implemented dealer and the first in Batch 2. Its advanced method remains a candidate with acceptance `notRun` and production `notReady`. The saved selectors supply all 25 grade IDs for minimum, maximum and exact intent. The adapter omits pending, retains Include Restored and uses the existing result and disclosure flow. Prior dealer implementations and accepted records were preserved. [Implementation and evidence](research/dealers/qualitycomix.md#060-local-implementation)
+
+The suite passed 216 command-line checks with 12 browser-only skips and 228 Chrome checks at both deployment paths with zero failures. #060 adds 75 grade URL cases across three registered tests and five historical-scope fixtures. Traceability resolves 302 scenarios, 127 referenced tests and 55 shared fixtures. Metadata validation preserved all 257 evidence records and four archives against `568e106`. The working tree contains only unstaged #060 changes.
+
+At #060, the pending omission comparison remained open. #061 records the comparison and subsequent acceptance. Physical iPhone verification remains a release gate. Superworld requires separate implementation authorization. [Owner check](TESTING.md#qualitycomix-owner-acceptance)
+
+## #061 QualityComix acceptance and closeout
+
+QualityComix passed scoped owner acceptance after the Firefox private-browser comparison and final regressions. Test A established ordinary shopping execution for the exact generated Batman URL with `restored=1` and pending omitted. Test B observed preview behavior under the explicit Include Pending setting. Exact lifecycle, completeness and availability remain unknown. The adapter’s URL behavior was preserved, and its disclosure now describes preview-only records. [Owner evidence](research/dealers/qualitycomix.md#061-pending-inventory-comparison) · [Acceptance](TESTING.md#qualitycomix-owner-acceptance)
+
+The suite passed 217 command-line tests with 13 browser-only skips and 230 Chrome tests at each deployment path, with zero failures. It retains all 300 grade mapping cases. Traceability resolves 304 scenarios, 129 referenced tests and 56 shared fixtures. All 257 historical evidence records and four archives match HEAD, with two new owner evidence records. There are four implemented, four accepted, three committed and zero production-ready dealers.
+
+The checkout is on `main` at `568e106`, matching local `origin/main`. #060–#061 remain unstaged and uncommitted. Await owner review. The performance baseline is next in engineering and Superworld Comics is the next dealer. Upcoming Inventory Discovery remains a future proposal. Physical iPhone, release browser and offline/PWA verification remain open.

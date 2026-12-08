@@ -2,7 +2,7 @@
 
 **Assessment for owner review · December 6, 2026 · Prompt #048**
 
-**Batch 1 is implemented and accepted in scope.** Reece’s and Dale Roberts are committed. High Grade and #059 closeout remain uncommitted. Keep method-specific uncertainties scoped to acceptance and feature gates. [Decision register](IMPLEMENTATION_DECISIONS.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)
+**Batch 1 is implemented and accepted in scope.** The Batch 1 closeout is committed. QualityComix is implemented and accepted in scope. Keep method-specific uncertainties scoped to acceptance and feature gates. [Decision register](IMPLEMENTATION_DECISIONS.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 The clean baseline was `main` at `94bce699b38be3aed3dda53c801830d17e345274`, matching locally recorded `origin/main`. All 13 active dealers have scoped priority research. Four archived dealers complete the disposition of the original 17. The directory has 46 candidate methods and 217 evidence records. No implementation, method acceptance or production readiness follows from these counts. The approved schema is [DEALER_METADATA_SCHEMA.md](research/DEALER_METADATA_SCHEMA.md). The proposed filename in the prompt is historical.
 
@@ -53,4 +53,4 @@ Dale Roberts `advanced` is implemented and passed [December 7 owner acceptance](
 
 The #055 reconciliation records scoped Dale Roberts samples and local corrections. The owner subsequently confirmed the unchanged #052 grader policy and closed the defects in #056. [Evidence and retest](TESTING.md#dale-roberts-december-6-reconciliation)
 
-Batch 1 closed with [High Grade scoped acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) and [exhaustive grade URL coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit). QualityComix requires separate implementation authorization.
+Batch 1 closed with [High Grade scoped acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) and [exhaustive grade URL coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit). QualityComix implementation was authorized in #060. Its [scoped acceptance](TESTING.md#qualitycomix-owner-acceptance) closed in #061.

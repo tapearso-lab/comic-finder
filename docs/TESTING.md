@@ -328,3 +328,16 @@ Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-cl
 - Metadata revision `sha256:d044d0902ab36f6557e1ffea9e944a65a9fcdf0c24db34d346798ac78263a061`
 
 The historical evidence retains its original behavioral scope. Newly documented parameters may still show incomplete verification. Current inventory was not checked. Quick search, the substring route, list and range issue syntax, Google fallback, broader omission and replay behavior, and positive PSA and CGC 9.9 results retain their documented limitations. The method is available with scoped acceptance. Production remains `notReady`, with physical iPhone and other application-wide release checks open. [Dealer evidence](research/dealers/high-grade-comics.md#058b-firefox-grade-selector-capture) · [Batch 1 coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)
+
+## QualityComix owner acceptance
+
+On December 8, 2026, the owner accepted QualityComix’s advanced GET for ordinary shopping after the Firefox private-browser comparison. The accepted URL keeps `restored=1` and omits `pending`. Test A confirmed execution and observed shopping controls for the exact Batman request. Test B was a separate manual comparison of the public Include Pending control. Its observed preview-only behavior does not establish inventory lifecycle or availability. [Owner evidence](research/dealers/qualitycomix.md#061-pending-inventory-comparison)
+
+The accepted scope covers all 25 shared grade IDs in minimum, maximum and exact modes, bounded searches, title and paired numeric issue fields, meaningful title-free searches, raw and Certified controls, separate supported grader links and partial-company disclosures, documented USD bounds, and raw interval and foreign-edition limitations. It includes shared diagnostics, failure isolation and operational disclosures. Existing filtering limitations remain scoped. The deterministic fixture and browser test assert the exact Test A URL, unchanged unrestricted parameters, and Open/Copy equality. No further owner live checks are required for this scoped acceptance.
+
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `568e106`. The metadata revision includes #061’s evidence and precedes the acceptance and availability field updates.
+
+- Implementation revision `sha256:138ff4d10aac20fc4193f2a52a3db31b69c92fad6761941885687a6b8e24c93c`
+- Metadata revision `sha256:457497e9865b4d7918cedcfdad20c70c2b76c9f2121c83db9cdaf9c83155415e`
+
+The advanced method is `available` with scoped passing acceptance. Production remains `notReady`. Physical iPhone verification and application-wide browser and offline/PWA checks remain open.

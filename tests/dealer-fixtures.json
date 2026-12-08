@@ -1666,5 +1666,155 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-qc-t02",
+    "evidenceId": "replay",
+    "criteria": {
+      "title": "Incredible Hulk",
+      "issue": "340",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "qualitycomix",
+        "url": "https://www.qualitycomix.com/comics/search?title=Incredible+Hulk&min_issue=340&max_issue=340&grading_company=CGC&min_comic_grade_id=4&max_comic_grade_id=4&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1",
+        "incomplete": [
+          "Title: Incredible Hulk",
+          "Issue: 340",
+          "Grading company: CGC",
+          "Grade: 9.8"
+        ],
+        "codes": [
+          "qualitycomix-pending",
+          "qualitycomix-equal-grade-heading"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-qc-t05",
+    "evidenceId": "exact-99",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "qualitycomix",
+        "url": "https://www.qualitycomix.com/comics/search?title=&min_issue=&max_issue=&grading_company=CGC&min_comic_grade_id=3&max_comic_grade_id=3&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1",
+        "incomplete": [
+          "Grading company: CGC",
+          "Grade: 9.9"
+        ],
+        "codes": [
+          "qualitycomix-pending",
+          "qualitycomix-equal-grade-heading"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-qc-t06",
+    "evidenceId": "batman-sample",
+    "criteria": {
+      "title": "Batman",
+      "certification": "raw",
+      "gradeMode": "min",
+      "gradeMin": "4.0",
+      "priceMax": "100"
+    },
+    "expected": [
+      {
+        "dealer": "qualitycomix",
+        "url": "https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=100&restored=1",
+        "incomplete": [
+          "Raw only",
+          "Grade: 4.0 or higher",
+          "Maximum asking price: $100"
+        ],
+        "codes": [
+          "qualitycomix-pending"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-qc-t07",
+    "evidenceId": "batman-range",
+    "criteria": {
+      "title": "Batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "qualitycomix",
+        "url": "https://www.qualitycomix.com/comics/search?title=Batman&min_issue=&max_issue=&grading_company=Raw+Books&min_comic_grade_id=18&max_comic_grade_id=16&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1",
+        "incomplete": [
+          "Raw only",
+          "Grade: 4.0–5.0"
+        ],
+        "codes": [
+          "qualitycomix-pending"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-qc-t09",
+    "evidenceId": "exact-98",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "qualitycomix",
+        "url": "https://www.qualitycomix.com/comics/search?title=&min_issue=&max_issue=&grading_company=CGC&min_comic_grade_id=4&max_comic_grade_id=4&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1",
+        "incomplete": [
+          "Grading company: CGC",
+          "Grade: 9.8"
+        ],
+        "codes": [
+          "qualitycomix-pending",
+          "qualitycomix-equal-grade-heading"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-qc-061-a",
+    "evidenceId": "pending-omission-batman",
+    "criteria": {
+      "title": "batman"
+    },
+    "expected": [
+      {
+        "dealer": "qualitycomix",
+        "url": "https://www.qualitycomix.com/comics/search?title=batman&min_issue=&max_issue=&grading_company=&min_comic_grade_id=0&max_comic_grade_id=0&comic_pedigree_id=0&comic_title_publisher_id=&min_price=&max_price=&restored=1",
+        "incomplete": [
+          "Title: batman"
+        ],
+        "codes": [
+          "qualitycomix-pending"
+        ]
+      }
+    ]
   }
 ]

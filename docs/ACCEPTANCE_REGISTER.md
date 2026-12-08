@@ -49,3 +49,7 @@ CF-003–005 were corrected in #055 with owner retest pending at that time. The 
 ### #059 Batch 1 acceptance closeout
 
 The owner accepted Bob’s Book Finder’s advanced method within its documented scope. The permanent 225-case grade URL regression closes the Batch 1 engineering gate. Physical iPhone verification and application-wide release testing remain open. [High Grade acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) · [Batch 1 traceability](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)
+
+### #060 QualityComix owner review
+
+The #061 owner comparison closed the pending omission gate. The owner accepted the ordinary shopping route in scope. Preview inventory semantics and completeness remain unconfirmed. Production release gates remain open. [Acceptance](TESTING.md#qualitycomix-owner-acceptance)

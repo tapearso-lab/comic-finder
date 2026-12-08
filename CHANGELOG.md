@@ -1,5 +1,15 @@
 # Changelog
 
+## December 8, 2026 · QualityComix scoped acceptance (#061)
+
+- Recorded the owner’s private-browser Include Pending comparison and accepted the ordinary search with pending omitted.
+- Updated the preview-inventory disclosure, added the exact accepted URL and Copy/Open regressions, and recorded Upcoming Inventory Discovery as a future proposal.
+
+## December 8, 2026 · QualityComix implementation (#060)
+
+- Integrated the advanced native GET as the fourth dealer with complete grade IDs, paired issue fields, supported condition and grader selection, and USD bounds.
+- Added 75 grade URL cases and scoped historical comparisons. The optional pending parameter stays omitted. #061 records the subsequent owner acceptance.
+
 ## December 8, 2026 · Batch 1 engineering and acceptance closeout (#059)
 
 - Recorded scoped owner acceptance for High Grade’s advanced method. Production readiness remains pending.

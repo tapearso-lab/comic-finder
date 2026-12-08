@@ -8,6 +8,10 @@ const messages = new Map([
   ['high-grade-certified-coverage', 'Any Third-Party Grader has shown multiple companies. Complete coverage and raw exclusion are unverified.'],
   ['high-grade-grader-heading', 'The results heading can say CGC/PGX Graded Books Only for CBCS. Check the holder on the listing.'],
   ['high-grade-displayed-price', 'Bounds apply to displayed USD prices. Make An Offer or Spin the Wheel may apply. Shipping, taxes and fees can affect the final cost.'],
+  ['qualitycomix-pending', 'Include Pending is left unset. Preview-only records may be outside these results.'],
+  ['qualitycomix-equal-grade-heading', 'The results heading may say “and up” even when both grade bounds are sent. Check the applied filters and listing grades.'],
+  ['qualitycomix-certified-coverage', 'The dealer’s Certified filter is sent. Its company coverage and raw exclusion are unverified.'],
+  ['qualitycomix-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

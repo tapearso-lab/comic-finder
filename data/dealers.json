@@ -4464,13 +4464,15 @@
         },
         "behavior": {
           "status": "priorityComplete",
-          "lastDate": "2026-11-29"
+          "lastDate": "2026-12-08"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-08",
+          "reference": "docs/TESTING.md#qualitycomix-owner-acceptance"
         },
         "production": {
           "status": "notReady"
@@ -4480,7 +4482,7 @@
         {
           "id": "advanced",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://www.qualitycomix.com/comics/search",
           "bindings": [
             {
@@ -4624,7 +4626,7 @@
               ]
             },
             "anyCertified": {
-              "support": "unknown",
+              "support": "native",
               "validation": "observed",
               "evidenceIds": [
                 "form"
@@ -4714,7 +4716,14 @@
             }
           ],
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-08",
+            "implementationRevision": "sha256:138ff4d10aac20fc4193f2a52a3db31b69c92fad6761941885687a6b8e24c93c",
+            "metadataRevision": "sha256:457497e9865b4d7918cedcfdad20c70c2b76c9f2121c83db9cdaf9c83155415e",
+            "references": [
+              "docs/TESTING.md#qualitycomix-owner-acceptance",
+              "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison"
+            ]
           }
         },
         {
@@ -4911,6 +4920,48 @@
             }
           ]
         },
+        "pending-omission-batman": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-08",
+          "source": "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Exact generated Batman URL in Firefox private browsing, with restored=1 and pending omitted. Scope is successful execution and inspected shopping controls.",
+            "inputs": {
+              "title": "batman"
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "137 results reported. Inspected rows included covers and Add controls, related Batman titles and coverless or incomplete listings.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison",
+              "id": "QC-061-A"
+            }
+          ]
+        },
+        "pending-preview-batman": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-08",
+          "source": "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Same Batman GET in Firefox private browsing with pending=1. Historical comparison only.",
+            "inputs": {
+              "title": "batman"
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "2,626 results reported. The inspected Preview image was noninteractive and the cover-area link led to the homepage. No functional purchase mechanism or product page was observed for the inspected listing.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/qualitycomix.md#061-pending-inventory-comparison",
+              "id": "QC-061-B"
+            }
+          ]
+        },
         "fallback": {
           "kind": "discovery",
           "date": "2026-11-29",
@@ -4936,7 +4987,7 @@
         "mode": "fixed",
         "code": "USD"
       },
-      "notes": "Browser evidence dated 2026-11-29 covers advanced GET replay, filter recognition, title-free exact CGC 9.9, and sampled CGC 9.8, raw grades and maximum price. Deferred capability checks and adapter testing remain open. See docs/research/dealers/qualitycomix.md."
+      "notes": "Browser evidence dated 2026-11-29 covers advanced GET replay, filter recognition, title-free exact CGC 9.9, and sampled CGC 9.8, raw grades and maximum price. Owner accepted the advanced adapter with pending omitted after the scoped December 8 private-browser comparison. Pending lifecycle and other deferred capability checks remain open. See docs/research/dealers/qualitycomix.md."
     },
     {
       "id": "wtc-comics",
