@@ -1,3 +1,4 @@
+import { highGradeComics } from './high-grade-comics.mjs';
 import { daleRoberts } from './dale-roberts.mjs';
 import { logger } from './logger.mjs';
 import { reeces } from './reeces.mjs';
@@ -5,6 +6,7 @@ import { reeces } from './reeces.mjs';
 const adapters = new Map([
   ['reeces-rare-comics', { run: reeces, host: 'reececomics.com' }],
   ['dale-roberts-comics', { run: daleRoberts, host: 'www.dalerobertscomics.com' }],
+  ['high-grade-comics', { run: highGradeComics, host: 'www.highgradecomics.com' }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;
@@ -110,6 +112,10 @@ export function generateSearch(criteria, directory, { diagnostics = logger, regi
         throw new Error('Invalid dealer result.');
       }
       if (result.links.every(link => safeDestination(link?.url, host))) {
+        diagnostics.emit('adapter.planned', { ...scope, context: {
+          linkCount: result.links.length,
+          omittedCompanyCount: result.companyCoverage?.omitted.length,
+        } });
         results.push(result);
         continue;
       }

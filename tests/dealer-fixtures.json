@@ -965,5 +965,706 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-hgc-09a",
+    "evidenceId": "replay-45",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "title": "batman",
+      "issue": "73",
+      "gradeMode": "exact",
+      "gradeMin": "4.5"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "applied": [
+          "Issue: 73",
+          "Grade: 4.5",
+          "Grading company: CGC"
+        ],
+        "noRaw": true,
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=2&min_grade_index=4.5&max_grade_index=4.5&min_price=&max_price=&location_id=0&submit=Search"
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-10",
+    "evidenceId": "grade-minimum",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "min",
+      "gradeMin": "4.5"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Grade: 4.5 or higher"
+        ],
+        "incomplete": [
+          "Issue: 73"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "4.5",
+          "max_grade_index": "0",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-11",
+    "evidenceId": "grade-maximum",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "max",
+      "gradeMax": "4.5"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Grade: 4.5 or lower"
+        ],
+        "incomplete": [
+          "Issue: 73"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "0",
+          "max_grade_index": "4.5",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-12",
+    "evidenceId": "grade-range",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "4.5",
+      "gradeMax": "5.5"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Grade: 4.5\u20135.5"
+        ],
+        "incomplete": [
+          "Issue: 73"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "4.5",
+          "max_grade_index": "5.5",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-13",
+    "evidenceId": "exact-99",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "incomplete": [
+          "Grade: 9.9",
+          "Grading company: CGC"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "9.9",
+          "max_grade_index": "9.9",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-14",
+    "evidenceId": "exact-98",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Grade: 9.8",
+          "Grading company: CGC"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "9.8",
+          "max_grade_index": "9.8",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-15",
+    "evidenceId": "price-15",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "priceMin": "1350"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "codes": [
+          "high-grade-displayed-price"
+        ],
+        "observed": [
+          "Minimum displayed price: $1350"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "1350",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-16",
+    "evidenceId": "price-16",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "priceMax": "1350"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "codes": [
+          "high-grade-displayed-price"
+        ],
+        "observed": [
+          "Maximum displayed price: $1350"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "",
+          "max_price": "1350",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-17",
+    "evidenceId": "price-17",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "priceMin": "1350",
+      "priceMax": "1750"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "codes": [
+          "high-grade-displayed-price"
+        ],
+        "observed": [
+          "Minimum displayed price: $1350",
+          "Maximum displayed price: $1750"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "1350",
+          "max_price": "1750",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-18",
+    "evidenceId": "price-18",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "priceMin": "1350",
+      "priceMax": "1350"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "codes": [
+          "high-grade-displayed-price"
+        ],
+        "observed": [
+          "Minimum displayed price: $1350",
+          "Maximum displayed price: $1350"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "1350",
+          "max_price": "1350",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-19",
+    "evidenceId": "price-19",
+    "criteria": {
+      "title": "batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "4.5",
+      "gradeMax": "5.5",
+      "priceMin": "250",
+      "priceMax": "1350"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "applied": [
+          "Maximum displayed price: $1350"
+        ],
+        "approximate": [
+          "matches the start"
+        ],
+        "codes": [
+          "high-grade-displayed-price",
+          "related-series"
+        ],
+        "noRaw": true,
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=2&min_grade_index=4.5&max_grade_index=5.5&min_price=250&max_price=1350&location_id=0&submit=Search",
+        "observed": [
+          "Issue: 73",
+          "Grade: 4.5\u20135.5",
+          "Grading company: CGC"
+        ],
+        "incomplete": [
+          "Minimum displayed price: $250"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-20",
+    "evidenceId": "grader-cbcs",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Grading company: CBCS"
+        ],
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=4&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search"
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-21",
+    "evidenceId": "grader-pgx",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "PGX"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Grading company: PGX"
+        ],
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=3&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search"
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-22",
+    "evidenceId": "grader-psa",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "PSA"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "incomplete": [
+          "Grading company: PSA"
+        ],
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=5&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search"
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-23",
+    "evidenceId": "any-certified",
+    "criteria": {
+      "certification": "certified"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "observed": [
+          "Any third-party grader"
+        ],
+        "codes": [
+          "high-grade-certified-coverage"
+        ],
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=-1&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search"
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-24",
+    "evidenceId": "raw-range",
+    "criteria": {
+      "title": "batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "applied": [
+          "Raw only",
+          "Grade: 4.0\u20135.0"
+        ],
+        "unenforced": [
+          "Raw grade intervals"
+        ],
+        "url": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=batman&title_contains=&issue_numbers=&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=1&min_grade_index=4&max_grade_index=5&min_price=&max_price=&location_id=0&submit=Search"
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-25-prefix",
+    "evidenceId": "title-contains",
+    "criteria": {
+      "title": "Spider-Man",
+      "issue": "129"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "approximate": [
+          "matches the start"
+        ],
+        "incomplete": [
+          "Issue: 129"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Spider-Man",
+          "title_contains": "",
+          "issue_numbers": "129",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ],
+    "historicalUrl": "https://www.highgradecomics.com/search-results/?dynamic=search_results&title_starts_with=&title_contains=Spider-Man&issue_numbers=129&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search"
+  },
+  {
+    "id": "fixture-hgc-prefix",
+    "evidenceId": "title-issues",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "approximate": [
+          "matches the start"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-holder-raw",
+    "evidenceId": "holder-control",
+    "criteria": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "raw"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "incomplete": [
+          "Raw only"
+        ],
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "Batman",
+          "title_contains": "",
+          "issue_numbers": "73",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "1",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-bounded-minimum",
+    "source": "HGC-grade-vocabulary",
+    "criteria": {
+      "gradeMode": "range",
+      "gradeMin": "9.9",
+      "gradeMax": "10.0"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "9.9",
+          "max_grade_index": "10",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 9.9–10.0"
+        ],
+        "unenforced": [
+          "Raw grade intervals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-hgc-bounded-maximum",
+    "source": "HGC-grade-vocabulary",
+    "criteria": {
+      "gradeMode": "range",
+      "gradeMin": "3.5",
+      "gradeMax": "4.5"
+    },
+    "expected": [
+      {
+        "dealer": "high-grade-comics",
+        "parameters": {
+          "dynamic": "search_results",
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "pedigree_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "3.5",
+          "max_grade_index": "4.5",
+          "min_price": "",
+          "max_price": "",
+          "location_id": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 3.5–4.5"
+        ],
+        "unenforced": [
+          "Raw grade intervals"
+        ]
+      }
+    ]
   }
 ]

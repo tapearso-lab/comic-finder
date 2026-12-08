@@ -65,6 +65,8 @@ def inventory(index, dealers, implemented):
     for dealer_id, dealer in dealers.items():
         evidence = dealer['evidence']
         mapped = index['implemented'].get(dealer_id, {})
+        retained = set(index.get('retainedPlans', {}).get(dealer_id, []))
+        assert retained <= evidence.keys() and not retained.intersection(mapped)
         assert mapped.keys() <= evidence.keys(), dealer_id
         assert all(evidence[key]['kind'] == 'browser' for key in mapped)
         aliases = {alias for row in explicit if row['component'] == dealer_id for alias in row.get('aliases', [])}
@@ -75,7 +77,7 @@ def inventory(index, dealers, implemented):
             tests = mapped.get(evidence_id, [])
             status = 'partial' if tests else 'planned'
             manual = 'Run only if new live evidence is required. Inventory and dealer enforcement remain external.'
-            if dealer_id in implemented and not tests:
+            if dealer_id in implemented and not tests and evidence_id not in retained:
                 assert evidence_id in {'form', 'fallback', 'basic-form', 'homepage-discovery', 'advanced-form',
                                        'basic-matches', 'hulk-replay'}, (dealer_id, evidence_id)
                 status = 'manual'
@@ -92,8 +94,9 @@ def inventory(index, dealers, implemented):
                 'source': record['source'], 'evidenceIds': [evidence_id],
                 'testRefs': record.get('testRefs', []), 'date': record['date'],
                 'scope': record['scope'], 'finding': record['finding'], 'tests': tests,
-                'coverage': status, 'before': status,
-                'beforeLocal': ('partial' if any(t.startswith('drc-fixture-') for t in tests) else
+                'coverage': status, 'before': 'planned' if dealer_id in index.get('baselinePlanned', []) else status,
+                'beforeLocal': ('n/a' if dealer_id in index.get('baselinePlanned', []) else
+                                'partial' if any(t.startswith('drc-fixture-') for t in tests) else
                                 'complete' if tests else 'n/a'),
                 'local': 'complete' if tests else 'n/a',
                 'manual': manual,

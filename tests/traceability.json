@@ -217,6 +217,72 @@
       "owner-dec07-keyword-equal-9999": [
         "Owner T6 equal decimal bounds retain keyword and foreign limitations"
       ]
+    },
+    "high-grade-comics": {
+      "replay-45": [
+        "fixture-hgc-09a",
+        "High Grade scope does not transfer confirmation to a changed grade, price or title"
+      ],
+      "grade-minimum": [
+        "fixture-hgc-10"
+      ],
+      "grade-maximum": [
+        "fixture-hgc-11"
+      ],
+      "grade-range": [
+        "fixture-hgc-12"
+      ],
+      "exact-99": [
+        "fixture-hgc-13"
+      ],
+      "exact-98": [
+        "fixture-hgc-14"
+      ],
+      "price-15": [
+        "fixture-hgc-15"
+      ],
+      "price-16": [
+        "fixture-hgc-16"
+      ],
+      "price-17": [
+        "fixture-hgc-17"
+      ],
+      "price-18": [
+        "fixture-hgc-18"
+      ],
+      "price-19": [
+        "fixture-hgc-19"
+      ],
+      "grader-cbcs": [
+        "fixture-hgc-20"
+      ],
+      "grader-pgx": [
+        "fixture-hgc-21"
+      ],
+      "grader-psa": [
+        "fixture-hgc-22"
+      ],
+      "any-certified": [
+        "fixture-hgc-23"
+      ],
+      "raw-range": [
+        "fixture-hgc-24"
+      ],
+      "title-issues": [
+        "fixture-hgc-prefix"
+      ],
+      "holder-control": [
+        "fixture-hgc-holder-raw"
+      ],
+      "advanced-form": [
+        "fixture-hgc-09a",
+        "fixture-hgc-19",
+        "fixture-hgc-24",
+        "High Grade preserves company OR as labeled single-grader links with disclosed omissions",
+        "High Grade preserves eligible criteria and declines unsupported-only searches",
+        "High Grade config and unsafe result failures are private and isolated",
+        "High Grade grouped card copies both independent destinations without internal evidence"
+      ]
     }
   },
   "scenarios": [
@@ -669,6 +735,95 @@
       ],
       "before": "uncovered",
       "coverage": "full"
+    },
+    {
+      "id": "HGC-25 boundary",
+      "component": "high-grade-comics",
+      "source": "docs/research/dealers/high-grade-comics.md#058-local-implementation",
+      "category": "title",
+      "tests": [
+        "fixture-hgc-25-prefix"
+      ],
+      "before": "planned",
+      "coverage": "full"
+    },
+    {
+      "id": "RR-grade-vocabulary",
+      "component": "reeces-rare-comics",
+      "source": "docs/REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit",
+      "category": "grading",
+      "tests": [
+        "Reece documented min URLs for all shared grades",
+        "Reece documented max URLs for all shared grades",
+        "Reece documented exact URLs for all shared grades"
+      ],
+      "before": "planned",
+      "coverage": "full"
+    },
+    {
+      "id": "DRC-grade-vocabulary",
+      "component": "dale-roberts-comics",
+      "source": "docs/REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit",
+      "category": "grading",
+      "tests": [
+        "Dale Roberts documented min URLs for all shared grades",
+        "Dale Roberts documented max URLs for all shared grades",
+        "Dale Roberts documented exact URLs for all shared grades"
+      ],
+      "before": "planned",
+      "coverage": "full"
+    },
+    {
+      "id": "HGC-grade-vocabulary",
+      "component": "high-grade-comics",
+      "source": "docs/research/dealers/high-grade-comics.md#058b-firefox-grade-selector-capture",
+      "category": "grading",
+      "tests": [
+        "High Grade documented min URLs for all shared grades",
+        "High Grade documented max URLs for all shared grades",
+        "High Grade documented exact URLs for all shared grades",
+        "High Grade full spectrum, normalized aliases and unrestricted bounds",
+        "High Grade rejects native-only and invalid grades at the shared input boundary",
+        "High Grade newly mapped grade renders as sent with incomplete verification",
+        "fixture-hgc-bounded-minimum",
+        "fixture-hgc-bounded-maximum"
+      ],
+      "before": "planned",
+      "coverage": "full"
+    },
+    {
+      "id": "HGC-partial-grade-minimum",
+      "component": "high-grade-comics",
+      "source": "docs/TESTING.md#high-grade-grade-boundary-reconciliation",
+      "category": "grading",
+      "tests": [
+        "High Grade retains a mapped minimum when the adapter receives an unmapped opposite bound"
+      ],
+      "before": "uncovered",
+      "coverage": "full"
+    },
+    {
+      "id": "HGC-partial-grade-maximum",
+      "component": "high-grade-comics",
+      "source": "docs/TESTING.md#high-grade-grade-boundary-reconciliation",
+      "category": "grading",
+      "tests": [
+        "High Grade retains a mapped maximum when the adapter receives an unmapped opposite bound"
+      ],
+      "before": "uncovered",
+      "coverage": "full"
     }
+  ],
+  "retainedPlans": {
+    "high-grade-comics": [
+      "fallback",
+      "homepage-discovery",
+      "basic-form",
+      "external-form",
+      "title-contains"
+    ]
+  },
+  "baselinePlanned": [
+    "high-grade-comics"
   ]
 }

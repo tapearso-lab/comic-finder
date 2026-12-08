@@ -102,3 +102,7 @@ The dependency-free [logger](../js/logger.mjs) centralizes runtime diagnostic ev
 - The context admits title and issue presence, grade mode, price-bound presence and small counts. It excludes full URLs, criteria values, cookies, browser storage and exception payloads. A future diagnostic export can use the sanitized snapshot with a separately approved UI. Copy/export and iPhone troubleshooting controls remain deferred.
 
 Directory loading, search coordination, adapter configuration and clipboard fallback are logging boundaries. Evidence and provenance remain in the directory and reports. Criterion dispositions remain scope-derived, operational notes remain in the disclosure catalog, and test output remains in the runner. Runtime log events never enter these display paths.
+
+### High Grade advanced adapter
+
+High Grade reuses the approved planner’s separate-link representation and the existing dealer card renderer. The adapter keeps the dealer’s single grader value per URL, retains the unrestricted values recorded in submitted URLs and checks the bindings and endpoint before serialization. Both grade selectors use the same 25 documented shared mappings. Only reviewed exact or control-specific outgoing values affect criterion confidence. The diagnostic planner event adds bounded link and omitted-company counts without URLs or entered values. [Dealer implementation](research/dealers/high-grade-comics.md#058-local-implementation)

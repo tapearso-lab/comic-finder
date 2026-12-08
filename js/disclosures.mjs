@@ -4,6 +4,10 @@ const messages = new Map([
   ['minimum-price-unconfirmed', 'Minimum-only asking price remains incompletely validated for this search.'],
   ['reece-grader-display', 'The dealer’s reopened filter panel may show CGC unchecked even when it is present in the URL.'],
   ['grouped-series', 'Dealer results can be grouped by series. Expand a series to inspect its listings.'],
+  ['high-grade-variants', 'Other volumes or variants may appear. Check the issue and edition on the listing.'],
+  ['high-grade-certified-coverage', 'Any Third-Party Grader has shown multiple companies. Complete coverage and raw exclusion are unverified.'],
+  ['high-grade-grader-heading', 'The results heading can say CGC/PGX Graded Books Only for CBCS. Check the holder on the listing.'],
+  ['high-grade-displayed-price', 'Bounds apply to displayed USD prices. Make An Offer or Spin the Wheel may apply. Shipping, taxes and fees can affect the final cost.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

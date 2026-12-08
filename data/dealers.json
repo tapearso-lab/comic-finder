@@ -8024,10 +8024,12 @@
           "lastDate": "2026-12-04"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-08",
+          "reference": "docs/TESTING.md#059-high-grade-comics-scoped-owner-acceptance"
         },
         "production": {
           "status": "notReady"
@@ -8037,7 +8039,7 @@
         {
           "id": "advanced",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://www.highgradecomics.com/search-results/",
           "bindings": [
             {
@@ -8132,12 +8134,31 @@
               "PSA": "5"
             },
             "grades": {
+              "0.5": "0.5",
+              "1.0": "1",
+              "1.5": "1.5",
+              "1.8": "1.8",
+              "2.0": "2",
+              "2.5": "2.5",
+              "3.0": "3",
+              "3.5": "3.5",
               "4.0": "4",
               "4.5": "4.5",
               "5.0": "5",
               "5.5": "5.5",
+              "6.0": "6",
+              "6.5": "6.5",
+              "7.0": "7",
+              "7.5": "7.5",
+              "8.0": "8",
+              "8.5": "8.5",
+              "9.0": "9",
+              "9.2": "9.2",
+              "9.4": "9.4",
+              "9.6": "9.6",
               "9.8": "9.8",
-              "9.9": "9.9"
+              "9.9": "9.9",
+              "10.0": "10"
             }
           },
           "capabilities": {
@@ -8288,7 +8309,13 @@
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-08",
+            "implementationRevision": "sha256:0fc10a5fe379f871a0ae1cff8ce7971a699667321eaad0bdc65d51a46f2ed0f9",
+            "metadataRevision": "sha256:d044d0902ab36f6557e1ffea9e944a65a9fcdf0c24db34d346798ac78263a061",
+            "references": [
+              "docs/TESTING.md#059-high-grade-comics-scoped-owner-acceptance"
+            ]
           },
           "limitations": [
             {

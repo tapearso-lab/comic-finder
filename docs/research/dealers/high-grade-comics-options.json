@@ -1,0 +1,488 @@
+[
+  {
+    "field": "min_grade_index",
+    "options": [
+      {
+        "label": "(No Min.)",
+        "value": "0",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Gem Mint",
+        "value": "10",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Mint",
+        "value": "9.9",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM/M",
+        "value": "9.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM+",
+        "value": "9.6",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM/NM+",
+        "value": "9.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM",
+        "value": "9.4",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM-/NM",
+        "value": "9.3",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM-",
+        "value": "9.2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF/NM",
+        "value": "9",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF+",
+        "value": "8.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF/VF+",
+        "value": "8.2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF",
+        "value": "8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF-/VF",
+        "value": "7.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF-",
+        "value": "7.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F/VF",
+        "value": "7",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F+",
+        "value": "6.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F/F+",
+        "value": "6.2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F",
+        "value": "6",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F-/F",
+        "value": "5.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F-",
+        "value": "5.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG/F",
+        "value": "5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG+",
+        "value": "4.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG",
+        "value": "4",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG-",
+        "value": "3.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G/VG",
+        "value": "3",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G+",
+        "value": "2.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G",
+        "value": "2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G-",
+        "value": "1.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Fr/G",
+        "value": "1.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Fr",
+        "value": "1",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Pr",
+        "value": "0.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Coverless",
+        "value": "0.3",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Wrap/Page",
+        "value": "0.1",
+        "default": false,
+        "disabled": false,
+        "group": null
+      }
+    ]
+  },
+  {
+    "field": "max_grade_index",
+    "options": [
+      {
+        "label": "(No Max.)",
+        "value": "0",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Gem Mint",
+        "value": "10",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Mint",
+        "value": "9.9",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM/M",
+        "value": "9.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM+",
+        "value": "9.6",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM/NM+",
+        "value": "9.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM",
+        "value": "9.4",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM-/NM",
+        "value": "9.3",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "NM-",
+        "value": "9.2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF/NM",
+        "value": "9",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF+",
+        "value": "8.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF/VF+",
+        "value": "8.2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF",
+        "value": "8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF-/VF",
+        "value": "7.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VF-",
+        "value": "7.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F/VF",
+        "value": "7",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F+",
+        "value": "6.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F/F+",
+        "value": "6.2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F",
+        "value": "6",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F-/F",
+        "value": "5.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "F-",
+        "value": "5.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG/F",
+        "value": "5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG+",
+        "value": "4.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG",
+        "value": "4",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "VG-",
+        "value": "3.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G/VG",
+        "value": "3",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G+",
+        "value": "2.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G",
+        "value": "2",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "G-",
+        "value": "1.8",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Fr/G",
+        "value": "1.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Fr",
+        "value": "1",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Pr",
+        "value": "0.5",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Coverless",
+        "value": "0.3",
+        "default": false,
+        "disabled": false,
+        "group": null
+      },
+      {
+        "label": "Wrap/Page",
+        "value": "0.1",
+        "default": false,
+        "disabled": false,
+        "group": null
+      }
+    ]
+  }
+]

@@ -64,8 +64,10 @@ The local foundation and Reece’s portion of milestone C are implemented. The a
 
 Dale Roberts is implemented after Reece’s. One normalized request is evaluated independently in registered order. The existing planner, form, validation, rendering and clipboard contract are reused. Dale Roberts’ scalar holder, keyword issue and replay behavior are localized to its adapter. Reece’s method source and acceptance are unchanged. Dale Roberts owner acceptance precedes High Grade Comics. [Acceptance checklist](TESTING.md#dale-roberts-owner-acceptance)
 
-The #055 disclosure boundary applies before subsequent dealer integrations. Dale Roberts passed [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance). Test 7 confirmed the existing IR-003 policy. High Grade Comics remains the next implementation after separate authorization. [Disclosure architecture](ARCHITECTURE.md#operational-disclosures-and-research-evidence)
+The #055 disclosure boundary applies before subsequent dealer integrations. Dale Roberts passed [December 7 owner acceptance](TESTING.md#dale-roberts-december-7-owner-acceptance). Test 7 confirmed the existing IR-003 policy. High Grade Comics followed under #058 authorization. [Disclosure architecture](ARCHITECTURE.md#operational-disclosures-and-research-evidence)
 
 ## Engineering gate for #058 and later
 
 Use the [regression workflow](TESTING.md#local-regression-workflow), [dealer definition of done](../AGENTS.md#dealer-implementation-definition-of-done) and [High Grade backlog](REGRESSION_TRACEABILITY.md#high-grade-comics-next-slice). Preserve scoped existing evidence and justify each new owner check against the verified local fixture.
+
+Batch 1 adapter implementation and scoped acceptance are complete. #059 records [High Grade acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) and [permanent grade URL coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit) for all three dealers. Subsequent dealer implementations and acceptances follow the [approved grade coverage gate](DECISIONS.md#058b-phase-1-native-grade-coverage) and [grading acceptance criteria](TESTING.md#grading-acceptance-after-implementation). QualityComix is first in Batch 2 under separate authorization.

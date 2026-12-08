@@ -45,3 +45,7 @@ CF-003–005 were corrected in #055 with owner retest pending at that time. The 
 | CF-006 | Low | Corrected · browser regression verified | **Missing favicon generates repeated HTTP 404 errors.** The app and test page had no favicon declaration and no fallback favicon file. The browser’s implicit request had no asset to serve. Both pages now reference a locally hosted SVG speech balloon with a lightning bolt. Chrome verified HTTP 200, SVG decoding and no favicon HTTP 404s at either deployment path. |
 
 [Regression procedure](TESTING.md#local-regression-workflow) · [Browser icon asset](../favicon.svg)
+
+### #059 Batch 1 acceptance closeout
+
+The owner accepted Bob’s Book Finder’s advanced method within its documented scope. The permanent 225-case grade URL regression closes the Batch 1 engineering gate. Physical iPhone verification and application-wide release testing remain open. [High Grade acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) · [Batch 1 traceability](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)

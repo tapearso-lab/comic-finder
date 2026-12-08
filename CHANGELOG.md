@@ -1,5 +1,21 @@
 # Changelog
 
+## December 8, 2026 · Batch 1 engineering and acceptance closeout (#059)
+
+- Recorded scoped owner acceptance for High Grade’s advanced method. Production readiness remains pending.
+- Added permanent Reece’s and Dale Roberts grade URL matrices against the saved form captures. Batch 1 now has 225 mapping cases across the three dealers. QualityComix is next under separate authorization.
+
+## December 8, 2026 · Phase 1 native grade coverage (#058B)
+
+- Mapped all 25 shared numeric grades for High Grade Comics, preserved both Firefox selectors and added deterministic URL checks for every grade in each mode.
+- Recorded the owner-approved Phase 1 coverage gate and audited the existing Reece’s and Dale Roberts mappings. High Grade awaits owner acceptance.
+
+## December 7, 2026 · High Grade Comics implementation (#058)
+
+- Added Bob’s Book Finder as the third local search adapter. Preserved the captured blanks and zeros, scoped validation and separate links for supported grader selections.
+- Added High Grade fixtures and verified existing dealer behavior. High Grade awaits owner acceptance.
+- #058A retains a mapped single grade boundary when the other is unavailable, with a specific disclosure. Clarified the six captured grade mappings and scoped PSA execution evidence.
+
 ## December 7, 2026 · Engineering foundation (#057)
 
 - Added repeatable local testing at both deployment paths, traceability to historical evidence and deterministic dealer fixtures.

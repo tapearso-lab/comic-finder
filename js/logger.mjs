@@ -6,12 +6,13 @@ const events = new Map([
   ['metadata.failed', ['ERROR', 'metadata', 'Dealer directory could not be initialized.']],
   ['search.started', ['DEBUG', 'search', 'Planning search.']],
   ['search.completed', ['INFO', 'search', 'Search planning completed.']],
+  ['adapter.planned', ['DEBUG', 'adapter', 'Dealer search plan prepared.']],
   ['adapter.configuration', ['WARN', 'adapter', 'Dealer configuration unavailable or invalid.']],
   ['adapter.failed', ['ERROR', 'adapter', 'Dealer adapter did not produce a valid result.']],
   ['adapter.invalid-url', ['ERROR', 'adapter', 'Dealer adapter produced an unsafe destination.']],
   ['clipboard.unavailable', ['WARN', 'clipboard', 'Clipboard unavailable. Manual copying offered.']],
 ]);
-const dealerIds = new Set(['reeces-rare-comics', 'dale-roberts-comics']);
+const dealerIds = new Set(['reeces-rare-comics', 'dale-roberts-comics', 'high-grade-comics']);
 const contextFields = new Map([
   ['hasTitle', value => typeof value === 'boolean'],
   ['hasIssue', value => typeof value === 'boolean'],
@@ -19,6 +20,8 @@ const contextFields = new Map([
   ['hasMaximumPrice', value => typeof value === 'boolean'],
   ['gradeMode', value => ['any', 'exact', 'min', 'max', 'range'].includes(value)],
   ['companyCount', value => Number.isSafeInteger(value) && value >= 0 && value <= 20],
+  ['linkCount', value => Number.isSafeInteger(value) && value >= 0 && value <= 20],
+  ['omittedCompanyCount', value => Number.isSafeInteger(value) && value >= 0 && value <= 20],
   ['dealerCount', value => Number.isSafeInteger(value) && value >= 0 && value <= 100],
 ]);
 

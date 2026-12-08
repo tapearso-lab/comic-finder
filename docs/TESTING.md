@@ -59,6 +59,7 @@ Heritage’s owner evidence covers current auctions only. Use exact HA-06D for t
 
 - Check Any condition and Any grade leave their respective dimensions unrestricted. Test Maximum grade or lower as an inclusive upper bound with no minimum.
 - Test CGC, CBCS, PGX, Other and Any company. For a multi-company request, exercise OR support and an unsupported dealer. Verify the unsupported case discloses the limitation without silently substituting AND or unrestricted company selection. Confirm that labels follow company-specific mappings and unsupported company–label combinations do not become native filters.
+- Compare saved native options to the full shared scale per route and bound. Verify the exact submitted literals for every mapped grade in minimum-only, maximum-only and exact searches where each mode is supported. Include representative ranges, the full spectrum where supported, unrestricted defaults, normalization, invalid inputs and claimed criterion dispositions. Document and disclose any native limitation. Use representative behavioral checks and preserve their scope, including zero-result cases. [Phase 1 grade coverage decision](DECISIONS.md#058b-phase-1-native-grade-coverage)
 - Verify the generated search action and criterion classifications using representative capability fixtures. For partially supported ranges, verify that the link carries only the supported bound and the other bound is disclosed as unsupported. Listing-level filtering belongs to later-phase testing.
 
 - For ComicConnect grade searches, verify that the dealer-specific warning explains boundary and catalog inconsistencies. Preserve inclusive inputs, including equal bounds, and disclose any unsupported or partial translation.
@@ -302,3 +303,28 @@ The static validator checks approved v1 records, examples, archives, known seed 
 Before implementation, derive fixtures from research and identify gaps. Before owner acceptance, run the full suite, verify diagnostics and disclosure separation, and justify every live or device check. Record the observation needed, existing evidence and whether a URL, screenshot or concise confirmation suffices. Reuse accepted shared behavior unless a material change affects it. At closeout preserve evidence, record qualifications, update lifecycle and traceability, and report commit readiness.
 
 CF-006 adds a browser check for the favicon declaration on the app and test pages, the resolved asset URL at each mount, HTTP 200, SVG content type and image decoding. The runner fails if the server sees a favicon HTTP 404. The tab icon is independent of future PWA manifest and install icons. [Defect record](ACCEPTANCE_REGISTER.md#057a-local-favicon-defect)
+
+## High Grade Comics owner review
+
+The advanced implementation was reviewed and accepted in #059. The procedure below records the review scope. The historical HGC-09A replay and HGC-19 combined search already support the exact generated URLs exercised in the suite. No new live dealer visit, private replay, screenshot or copied URL is required. The owner can approve the scoped implementation from the report and regression results.
+
+If a local review is useful, submit Batman #73, Certified only, CGC and CBCS, grades 4.5–5.5 and $250–$1,350, leaving Include foreign editions selected. High Grade should show two separately labeled links with the same title, issue, grade and price criteria. The card should identify title-prefix matching and displayed-price limitations. A concise confirmation that the two links and limitations are clear suffices. The only judgment added by this optional review is whether the dealer card communicates the separate-link coverage clearly. The browser regression already verifies the separate-link actions. No current inventory outcome is expected from this local review.
+
+Shared form validation, clipboard and Open equality, Reset, responsive layout and favicon checks are automated. Physical iPhone review remains a release gate. [Historical browser evidence](research/dealers/high-grade-comics.md#december-4-owner-browser-results)
+
+### High Grade grade boundary reconciliation
+
+#058A used 9.9–10.0 and 3.5–4.5 to exercise partial ranges before the complete capture. #058B fixtures now send both bounds for those same ranges. HGC-partial-grade-minimum and HGC-partial-grade-maximum still exercise one-sided fallback with synthetic unmapped values passed directly to adapter dispatch. The adapter preserves the documented bound, sends unrestricted `0` for the unmapped side and discloses the gap. Shared form validation rejects those synthetic values.
+
+HGC-grade-vocabulary compares generated minimum, maximum and exact URLs for all 25 grades with the saved Firefox option values. Additional checks cover representative bounded ranges, the full 0.5–10.0 range, unrestricted bounds, grade normalization, rejection of native-only values and the rendered **Sent · filtering not fully verified** label. Exact historical replay fixtures continue to verify previously scoped behavior. [Capture and limits](research/dealers/high-grade-comics.md#058b-firefox-grade-selector-capture)
+
+### #059 High Grade Comics scoped owner acceptance
+
+On December 8, 2026, the owner approved the #058 through #058B revisions subject to the final local regressions. The pass applies to Bob’s Book Finder’s advanced GET, all 25 numeric mappings in minimum, maximum and exact modes, and one-sided fallback when a requested bound cannot be mapped. It covers the documented title-prefix and numeric-issue limits, related-series and variant disclosures, separate links for supported grading companies, named omissions, and qualified PSA and any-certified behavior. The accepted price handling is limited to documented inclusive displayed USD bounds and includes the final-transaction-price caveat. Foreign-edition filtering remains unavailable. Centralized diagnostics, dealer failure isolation, disclosure separation and historical evidence preservation are included in the review.
+
+Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `1f585d4`. The metadata hash uses the reviewed High Grade dealer object before the #059 acceptance fields and advanced availability were recorded.
+
+- Implementation revision `sha256:0fc10a5fe379f871a0ae1cff8ce7971a699667321eaad0bdc65d51a46f2ed0f9`
+- Metadata revision `sha256:d044d0902ab36f6557e1ffea9e944a65a9fcdf0c24db34d346798ac78263a061`
+
+The historical evidence retains its original behavioral scope. Newly documented parameters may still show incomplete verification. Current inventory was not checked. Quick search, the substring route, list and range issue syntax, Google fallback, broader omission and replay behavior, and positive PSA and CGC 9.9 results retain their documented limitations. The method is available with scoped acceptance. Production remains `notReady`, with physical iPhone and other application-wide release checks open. [Dealer evidence](research/dealers/high-grade-comics.md#058b-firefox-grade-selector-capture) · [Batch 1 coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)

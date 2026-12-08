@@ -8,9 +8,12 @@ const browser = typeof document !== 'undefined';
 const directory = browser ? await loadDirectory() : validateDirectory(JSON.parse(
   await (await import('node:fs/promises')).readFile(new URL('../data/dealers.json', import.meta.url), 'utf8'),
 ));
-const fixtureUrl = new URL('./dealer-fixtures.json', import.meta.url);
-const fixtures = browser ? await (await fetch(fixtureUrl)).json() :
-  JSON.parse(await (await import('node:fs/promises')).readFile(fixtureUrl, 'utf8'));
+const readText = async path => {
+  const url = new URL(path, import.meta.url);
+  return browser ? (await fetch(url)).text() :
+    (await import('node:fs/promises')).readFile(url, 'utf8');
+};
+const fixtures = JSON.parse(await readText('./dealer-fixtures.json'));
 logger.setLevel('OFF');
 const testIds = new Set();
 let passed = 0;
@@ -340,7 +343,10 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   equal(new URL(search.url).searchParams.get('price_max'), '');
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
-const order = ['reeces-rare-comics', 'dale-roberts-comics'];
+const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
+const order = [...originalDealers, 'high-grade-comics'];
+const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
+const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
   return result(input, data).dealers.find(d => d.dealerId === order[1]);
 }
@@ -353,7 +359,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly the two implemented dealers appear in approved order', () => {
+await test('Exactly the three implemented dealers appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -592,7 +598,7 @@ await test('Both mobile cards copy their own exact URLs and reset cleanly', asyn
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -653,12 +659,12 @@ await test('DRC-16 evidence remains internal and operational limitations stay re
 await test('No link avoids raw-result speculation; effective broad grade searches disclose overlap', () => {
   for (const companies of [[], ['PSA']]) {
     const input = { certification: 'certified', companies };
-    for (const card of result(input).dealers) {
+    for (const card of originalCards(input)) {
       equal(card.status, 'unavailable');
       assert(card.unenforced.some(note => note.includes('Certified-only')));
       assert(!card.unenforced.some(note => note.includes('Raw comics may appear')));
     }
-    for (const card of result({ ...input, gradeMode: 'exact', gradeMin: '9.8', includeForeign: false }).dealers) {
+    for (const card of originalCards({ ...input, gradeMode: 'exact', gradeMin: '9.8', includeForeign: false })) {
       const [item] = card.links;
       assert(item.unenforced.some(note => note.includes('Raw comics may appear')));
       assert(item.unenforced.some(note => note.includes('Raw grade intervals')));
@@ -670,7 +676,7 @@ await test('Approved partial policy keeps a meaningful title-free CGC filter', (
   const input = { certification: 'certified', companies: ['CGC','PSA'] };
   equal(query(input).getAll('grading_company[]'), ['CGC']);
   equal(daleParams(input).get('label'), 'cgc');
-  for (const card of result(input).dealers) assert(card.links[0].unenforced.some(note => note.includes('PSA')));
+  for (const card of originalCards(input)) assert(card.links[0].unenforced.some(note => note.includes('PSA')));
 });
 const daleOwnerExact = (companies, grade) => daleLink({
   certification: 'certified', companies, gradeMode: 'exact', gradeMin: grade,
@@ -697,7 +703,7 @@ await test('Dale observed exact decimal price does not generalize across request
 
 await test('Owner T4A intended blank prices omit price and foreign disclosures', () => {
   const input = { certification: 'certified', companies: [], gradeMode: 'exact', gradeMin: '9.8', includeForeign: true };
-  const cards = result(input).dealers;
+  const cards = originalCards(input);
   equal(cards.length, 2);
   for (const card of cards) {
     equal(card.links.length, 1);
@@ -754,11 +760,19 @@ for (const fixture of fixtures) {
       equal(item.url, second.dealers.find(card => card.dealerId === expected.dealer).links[0].url);
       for (const [key, values] of Object.entries({
         disclosureCodes: expected.codes, applied: expected.applied, incomplete: expected.incomplete,
-        observed: expected.observed, unenforced: expected.unenforced,
+        observed: expected.observed, unenforced: expected.unenforced, approximate: expected.approximate,
       })) {
         for (const value of values ?? []) {
           assert(item[key].some(entry => entry.includes(value)), `${expected.dealer} missing ${key}: ${value}`);
         }
+      }
+      if (fixture.historicalUrl) {
+        const history = new URL(fixture.historicalUrl);
+        equal(history.searchParams.get('title_contains'), fixture.criteria.title);
+        equal(history.searchParams.get('title_starts_with'), '');
+        history.searchParams.set('title_starts_with', fixture.criteria.title);
+        history.searchParams.set('title_contains', '');
+        equal(item.url, history.href);
       }
       if (expected.omitted) equal(card.companyCoverage.omitted, expected.omitted);
       if (expected.noRaw) assert(!item.unenforced.some(note => /raw comics|raw grade/i.test(note)));
@@ -776,7 +790,7 @@ await test('Owner T3 Open and Copy use the exact fixture on both cards', async (
     form.requestSubmit();
     const writes = [];
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
-    const cards = [...doc.querySelectorAll('#results article')];
+    const cards = [...doc.querySelectorAll('#results article')].slice(0, originalDealers.length);
     equal(cards.map(card => card.querySelector('a').href), fixture.expected.map(item => item.url));
     for (const card of cards) card.querySelector('button').click();
     await Promise.resolve();
@@ -877,7 +891,7 @@ await test('Logger has no network or storage side effects and tolerates a broken
   }
   equal(fetchCalls, 0);
   if (storage) equal(Object.keys(storage), storageKeys);
-  equal(log.entries().map(item => item.searchId), [1, 1]);
+  equal(log.entries().map(item => item.searchId), [1, 1, 1, 1, 1]);
 });
 
 await test('Throwing or unsafe adapters are isolated and logged with search correlation', () => {
@@ -903,7 +917,7 @@ await test('Throwing or unsafe adapters are isolated and logged with search corr
     equal(model.dealers[0].links, []);
     equal(model.dealers[1].links[0].url, expected.links[0].url);
     const events = diagnostics.entries();
-    equal(events.map(item => [item.code, item.searchId]), [['search.started', 1], [code, 1], ['search.completed', 1]]);
+    equal(events.map(item => [item.code, item.searchId]), [['search.started', 1], [code, 1], ['adapter.planned', 1], ['search.completed', 1]]);
     equal(events[1].dealerId, 'reeces-rare-comics');
     assert(!JSON.stringify(model).includes(code) && !JSON.stringify(events).includes('private details'));
   }
@@ -916,7 +930,7 @@ await test('Bad dealer configuration warns once and expected unsupported criteri
   const diagnostics = createLogger({ sink: () => {} });
   const input = criteria({ title: 'Batman', certification: 'certified', companies: ['PSA'] });
   const output = generateSearch(input, data, { diagnostics });
-  equal(output.dealers.map(card => card.status), ['unavailable', 'generated']);
+  equal(output.dealers.map(card => card.status), ['unavailable', 'generated', 'generated']);
   equal(diagnostics.entries().map(item => [item.code, item.dealerId]), [
     ['adapter.configuration', 'reeces-rare-comics'],
   ]);
@@ -941,6 +955,230 @@ await test('CF-006 app and suite favicons resolve and decode at the mounted path
     icon.src = expected;
     await icon.decode();
     assert(icon.naturalWidth > 0 && icon.naturalHeight > 0);
+  });
+}, true);
+
+await test('High Grade preserves company OR as labeled single-grader links with disclosed omissions', () => {
+  const input = { title: 'Batman', issue: '73', certification: 'certified',
+    companies: ['CGC', 'CBCS', 'Other'], gradeMode: 'exact', gradeMin: 'VF-', priceMax: '149.99',
+    includeForeign: false };
+  const card = highGrade(input);
+  equal(card.companyCoverage.supported, ['CGC', 'CBCS']);
+  equal(card.companyCoverage.omitted, ['Other']);
+  equal(card.links.map(link => link.label), ['CGC', 'CBCS']);
+  for (const [index, item] of card.links.entries()) {
+    const url = new URL(item.url);
+    equal(url.searchParams.getAll('tp_grader_id'), [index === 0 ? '2' : '4']);
+    equal(url.searchParams.get('max_price'), '149.99');
+    equal(url.searchParams.get('issue_numbers'), '73');
+    equal([url.searchParams.get('min_grade_index'), url.searchParams.get('max_grade_index')], ['7.5', '7.5']);
+    assert(item.incomplete.includes('Grade: 7.5'));
+    assert(item.unenforced.some(note => note.includes('Other')));
+    assert(item.unenforced.some(note => note.includes('Foreign editions may still appear')));
+    assert(item.disclosureCodes.includes('separate-grader-links') && item.disclosureCodes.includes('partial-companies'));
+    assert(!item.unenforced.some(note => note.includes('Raw comics may appear')));
+  }
+});
+
+await test('High Grade preserves eligible criteria and declines unsupported-only searches', () => {
+  for (const request of [
+    {}, { issue: '67,72,78' }, { issue: '66-120' },
+    { certification: 'certified', companies: ['Other'] },
+    { includeForeign: false },
+  ]) {
+    const card = highGrade(request);
+    equal(card.status, 'unavailable');
+    equal(card.links, []);
+    assert(!card.unenforced.some(note => note.includes('may still appear')));
+  }
+  const input = { title: "A & B's +", issue: '#007', certification: 'certified', companies: ['Other'],
+    gradeMode: 'range', gradeMin: '9.9', gradeMax: '10.0', priceMin: '99.99', priceMax: '99.99' };
+  const [item] = highGrade(input).links;
+  const params = new URL(item.url).searchParams;
+  equal([...['title_starts_with', 'issue_numbers', 'tp_grader_id', 'min_grade_index', 'max_grade_index',
+    'min_price', 'max_price'].map(name => params.get(name))], ["A & B's +", '007', '0', '9.9', '10', '99.99', '99.99']);
+  assert(item.unenforced.some(note => note.includes('Raw comics may appear')));
+  assert(item.unenforced.some(note => note.includes('Other')));
+  const [issueOnly] = highGrade({ issue: '73' }).links;
+  assert(issueOnly.incomplete.includes('Issue: 73'));
+});
+
+async function readGradeOptions(dealerId, fields) {
+  const capture = await readText(`../docs/research/dealers/${dealerId}-options.tsv`);
+  const [, ...rows] = capture.trimEnd().split(/\r?\n/);
+  return fields.map(field => rows.map(row => row.split('\t'))
+    .filter(([form, name]) => form === 'advanced' && name === field)
+    .map(([, , value, , initial, disabled]) => ({
+      value, default: initial === 'True', disabled: disabled === 'True',
+    })));
+}
+
+const highGradeFields = ['min_grade_index', 'max_grade_index'];
+const highGradeOptions = JSON.parse(await readText('../docs/research/dealers/high-grade-comics-options.json'));
+const gradeBounds = (item, fields) => {
+  const parameters = new URL(item.url).searchParams;
+  return fields.map(field => parameters.getAll(field));
+};
+const highGradeBounds = item => gradeBounds(item, highGradeFields);
+
+for (const [dealerId, label, fields] of [
+  [order[0], 'Reece', ['condition_min', 'condition_max']],
+  [order[1], 'Dale Roberts', ['condition', 'condition_max']],
+  [order[2], 'High Grade', highGradeFields],
+]) {
+  const isHighGrade = dealerId === order[2];
+  const options = isHighGrade ? fields.map(field =>
+    highGradeOptions.find(selector => selector.field === field).options) :
+    await readGradeOptions(dealerId, fields);
+  const native = options.map(rows => new Map(rows
+    .filter(option => !option.disabled && normalizeGrade(option.value))
+    .map(option => [normalizeGrade(option.value), option.value])));
+  // High Grade's unrestricted zero is recorded in submitted URLs. Its capture has no default flag.
+  const unrestricted = options.map(rows => rows.find(option =>
+    !option.disabled && (isHighGrade ? option.value === '0' : option.default))?.value);
+
+  for (const [mode, sendMinimum, sendMaximum] of [
+    ['min', true, false], ['max', false, true], ['exact', true, true],
+  ]) {
+    await test(`${label} documented ${mode} URLs for all shared grades`, () => {
+      equal(native.map(values => values.size), [25, 25]);
+      equal(unrestricted, isHighGrade ? ['0', '0'] : ['', '']);
+      for (const [grade] of grades) {
+        const model = result({ title: 'Fixture Series', gradeMode: mode,
+          gradeMin: grade, gradeMax: grade, certification: 'certified', companies: ['CGC'] });
+        const card = model.dealers.find(item => item.dealerId === dealerId);
+        equal(card.links.length, 1);
+        const [item] = card.links;
+        equal(gradeBounds(item, fields), [
+          [sendMinimum ? native[0].get(grade) : unrestricted[0]],
+          [sendMaximum ? native[1].get(grade) : unrestricted[1]],
+        ]);
+        if (isHighGrade) {
+          const suffix = { min: ' or higher', max: ' or lower', exact: '' }[mode];
+          assert(item.incomplete.includes(`Grade: ${grade}${suffix}`));
+          for (const bucket of [item.applied, item.observed, item.unenforced]) {
+            assert(!bucket.some(note => /^Grade:|grade mapping|Raw grade intervals/i.test(note)));
+          }
+        }
+      }
+    });
+  }
+}
+
+await test('High Grade full spectrum, normalized aliases and unrestricted bounds', () => {
+  const [full] = highGrade({ gradeMode: 'range', gradeMin: ' PR ', gradeMax: '010.00' }).links;
+  equal(highGradeBounds(full), [['0.5'], ['10']]);
+  assert(full.incomplete.includes('Grade: 0.5–10.0'));
+  assert(full.unenforced.some(note => note.includes('Raw grade intervals')));
+  const [unrestricted] = highGrade({ title: 'Fixture Series', gradeMode: 'any',
+    gradeMin: '0.5', gradeMax: '10.0' }).links;
+  equal(highGradeBounds(unrestricted), [['0'], ['0']]);
+  assert(!unrestricted.incomplete.some(note => note.startsWith('Grade:')));
+  assert(!unrestricted.unenforced.some(note => note.includes('Raw grade intervals')));
+});
+
+await test('High Grade rejects native-only and invalid grades at the shared input boundary', () => {
+  for (const grade of ['0', '0.1', '0.3', '5.8', '6.2', '7.8', '8.2', '9.3', '9.5', 'Coverless', 'Wrap/Page', 'NaN']) {
+    for (const [gradeMode, field] of [['exact', 'gradeMin'], ['min', 'gradeMin'], ['max', 'gradeMax']]) {
+      const normalized = normalizeCriteria({ title: 'Fixture Series', gradeMode, [field]: grade });
+      assert(normalized.errors[field], `Expected rejection for ${gradeMode} ${grade}`);
+      assert(!normalized.criteria);
+    }
+  }
+});
+
+for (const [side, input, expected, sent, omitted] of [
+  ['minimum', { gradeMin: '9.9', gradeMax: '11.0' }, [['9.9'], ['0']], '9.9 or higher', 'Maximum grade 11.0'],
+  ['maximum', { gradeMin: '0.4', gradeMax: '4.5' }, [['0'], ['4.5']], '4.5 or lower', 'Minimum grade 0.4'],
+]) {
+  await test(`High Grade retains a mapped ${side} when the adapter receives an unmapped opposite bound`, () => {
+    // Exercise adapter fallback independently of public form validation.
+    const normalized = { ...criteria({ gradeMode: 'range', gradeMin: '0.5', gradeMax: '10.0' }), ...input };
+    const card = generateSearch(normalized, directory).dealers.find(item => item.dealerId === order[2]);
+    const [item] = card.links;
+    equal(highGradeBounds(item), expected);
+    assert(item.incomplete.includes(`Grade: ${sent}`));
+    assert(item.unenforced.some(note => note.includes(omitted)));
+  });
+}
+
+await test('High Grade newly mapped grade renders as sent with incomplete verification', () => {
+  const container = document.createElement('div');
+  renderResults(container, result({ gradeMode: 'exact', gradeMin: '10.0',
+    certification: 'certified', companies: ['CGC'] }));
+  const card = [...container.querySelectorAll('article')].at(-1);
+  assert(card.textContent.includes('Sent · filtering not fully verified'));
+  assert(card.textContent.includes('Grade: 10.0'));
+  const href = card.querySelector('a').href;
+  equal(highGradeBounds({ url: href }), [['10'], ['10']]);
+}, true);
+
+await test('High Grade scope does not transfer confirmation to a changed grade, price or title', () => {
+  const fixture = fixtures.find(item => item.id === 'fixture-hgc-09a');
+  for (const change of [{ gradeMin: '5.5' }, { priceMax: '1350' }, { title: 'Batman' }]) {
+    const [item] = highGrade({ ...fixture.criteria, ...change }).links;
+    assert(!item.evidenceIds.includes('replay-45'));
+    assert(!item.applied.length);
+  }
+  const [alias] = highGrade({ title: 'batman', certification: 'raw', gradeMode: 'range',
+    gradeMin: 'VG', gradeMax: 'Very Good/Fine' }).links;
+  equal(alias.url, fixtures.find(item => item.id === 'fixture-hgc-24').expected[0].url);
+  assert(alias.unenforced.some(note => note.includes('Raw grade intervals')));
+});
+
+await test('High Grade config and unsafe result failures are private and isolated', () => {
+  const data = structuredClone(directory);
+  const record = data.dealers.find(item => item.id === order[2]);
+  record.methods[0].fixedQuery.location_id.value = '1';
+  const input = criteria({ title: 'Synthetic private title', issue: '73',
+    certification: 'certified', companies: ['CGC', 'Other'] });
+  const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+  const reference = generateSearch(input, directory);
+  equal(generateSearch(input, directory, { diagnostics }), reference);
+  const planned = diagnostics.entries().find(item => item.dealerId === order[2]);
+  equal([planned.code, planned.searchId, planned.context], ['adapter.planned', 1, { linkCount: 1, omittedCompanyCount: 1 }]);
+  diagnostics.clear();
+  const failed = generateSearch(input, data, { diagnostics });
+  equal(failed.dealers.slice(0, 2), reference.dealers.slice(0, 2));
+  equal(failed.dealers[2].links, []);
+  equal(diagnostics.entries().find(item => item.code === 'adapter.configuration').dealerId, order[2]);
+  for (const [run, code] of [
+    [() => { throw Error('Synthetic private title'); }, 'adapter.failed'],
+    [() => ({ ...reference.dealers[2], links: [{ ...reference.dealers[2].links[0], url: 'https://example.test/' }] }), 'adapter.invalid-url'],
+  ]) {
+    diagnostics.clear();
+    const registry = new Map(order.map((id, index) => [id, {
+      run: index === 2 ? run : () => reference.dealers[index],
+      host: new URL(reference.dealers[index].links[0].url).host,
+    }]));
+    const model = generateSearch(input, directory, { diagnostics, registry });
+    equal(model.dealers.slice(0, 2), reference.dealers.slice(0, 2));
+    equal(model.dealers[2].status, 'unavailable');
+    equal(model.dealers[2].links, []);
+    const events = diagnostics.entries();
+    equal(events.find(event => event.code === code).dealerId, order[2]);
+    equal(new Set(events.map(event => event.searchId)).size, 1);
+    assert(!JSON.stringify(events).includes('Synthetic private title'));
+    assert(!JSON.stringify(model.dealers).includes(code));
+  }
+});
+
+await test('High Grade grouped card copies both independent destinations without internal evidence', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    update('certification', 'certified');
+    for (const name of ['CGC', 'CBCS', 'Other']) doc.querySelector(`[name="company"][value="${name}"]`).click();
+    form.requestSubmit();
+    const card = [...doc.querySelectorAll('#results article')].at(-1);
+    equal(card.querySelector('h3').textContent, 'High Grade Comics');
+    assert(card.textContent.includes('Unsupported grading companies on this method: Other.'));
+    const links = [...card.querySelectorAll('a')];
+    equal(links.map(a => new URL(a.href).searchParams.get('tp_grader_id')), ['2', '4']);
+    const writes = [];
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+    for (const button of card.querySelectorAll('button')) button.click();
+    await Promise.resolve();
+    equal(writes, links.map(link => link.href));
+    assert(!/grader-cbcs|HGC-20|adapter\.planned|private session/.test(card.textContent));
   });
 }, true);
 

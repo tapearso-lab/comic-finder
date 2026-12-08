@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 7, 2026 (US Central)
+**Last updated:** December 8, 2026 (US Central)
 
-**Current phase:** Phase 1 research consolidation and implementation readiness review
+**Current phase:** Phase 1 Batch 1 implementation and acceptance complete
 
-**Last completed Codex prompt:** #057A — Favicon Defect
+**Last completed Codex prompt:** #059 — High Grade Comics Acceptance and Batch 1 Engineering Closeout
 
-**Next action:** Await owner review and commit authorization for the #057A favicon correction. High Grade Comics remains next under separate authorization.
+**Next action:** Await owner review of the uncommitted Batch 1 closeout. QualityComix leads Batch 2 under separate authorization.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `a9b4a08`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. The Reece’s and Dale Roberts accepted slices are committed. #057 started clean at 957f3dd on main, aligned with local origin/main. The engineering updates were subsequently committed at 5cb457a. Only the #057A favicon changes await commit authorization.
-2. Use the [local commands](TESTING.md#local-regression-workflow), [traceability index](REGRESSION_TRACEABILITY.md) and [logger contract](ARCHITECTURE.md#runtime-diagnostics). Keep the T4A qualification, physical iPhone release check, UX-005/006 and Reece’s unverified PSA discovery.
-3. There are 13 active, 4 archived, 2 implemented, 2 accepted, 2 committed and 0 production-ready. Eleven implementations remain. High Grade Comics is next after separate #058 authorization. [Prepared backlog](REGRESSION_TRACEABILITY.md#high-grade-comics-next-slice)
+1. #058 began clean at 1f585d4 on main, aligned with local origin/main. The #057 engineering and #057A favicon milestones are committed.
+2. High Grade’s Bob’s Book Finder adapter is implemented and accepted in scope with all 25 shared numeric grades mapped in each mode. Production remains `notReady`. [Acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance)
+3. There are 13 active and four archived dealers, with three implemented, three accepted, two committed, zero production-ready and ten implementations remaining. Preserve the physical iPhone release gate, unverified PSA/CGC 9.9 inventory and deferred alternate methods.
 
 ## Resume in ChatGPT
 
@@ -121,7 +121,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The two accepted dealer slices are committed. Review the pending #057 changes before an authorized commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. The Reece’s and Dale Roberts slices are committed. Review the uncommitted #058–#059 High Grade and Batch 1 closeout changes with the owner before any commit.
 
 ## Required reading
 
@@ -148,3 +148,29 @@ Open the Comic Finder repository. Read the required documents, inspect current b
 ## #057A local favicon closeout
 
 CF-006 added a local SVG browser icon and mount-relative declarations. Chrome passed 174 checks at each path with no favicon HTTP 404s. The command-line suite passed 165 with nine browser-only skips. [Defect record](ACCEPTANCE_REGISTER.md#057a-local-favicon-defect)
+
+## #058 regression results
+
+The #058 suite passed 188 command-line checks with ten browser-only skips and 198 at each local Chrome deployment path. The 19 new fixtures verify seven exact advanced URLs, the HGC-25 prefix/substring boundary and recorded parameter controls. All 257 prior evidence records and all four archives were preserved.
+
+#058A preserved the six documented grade literals, added two one-sided partial-boundary fixtures, and reconciled the PSA distinction. High Grade remains awaiting owner acceptance. [Grade and PSA review](research/dealers/high-grade-comics.md#058a-grade-mappings-and-psa-reconciliation)
+
+## #058B closeout
+
+The owner supplied both complete Bob’s Book Finder selectors from Firefox and authorized implementation. High Grade now maps all 25 shared grades for both bounds. Newly documented mappings use incomplete-verification disclosures where behavioral evidence is unavailable. Scoped acceptance remains `notRun` and production remains `notReady`. [Capture and evidence](research/dealers/high-grade-comics.md#058b-firefox-grade-selector-capture)
+
+The command-line suite passed 197 checks with 11 browser-only skips. Chrome passed 208 at both deployment paths with zero failures and no favicon HTTP 404s. Repository validation preserved 257 historical evidence records and four archived reports against HEAD. Traceability resolves 294 scenarios, 106 referenced tests and 50 shared fixtures.
+
+The audit confirmed all 75 URL cases for each of Reece’s and Dale Roberts against saved options. At #058B, both had complete numeric mappings and representative standing checks. #059 adds exhaustive standing tests. No additional live grade searches are required by the audit. [Batch 1 audit](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)
+
+The checkout remained on `main` at `1f585d4` with #058–#058B uncommitted.
+
+## #059 closeout
+
+The owner approved High Grade’s Bob’s Book Finder advanced GET within the recorded scope. Method and dealer acceptance passed after final regressions. Production remains `notReady`. Batch 1 implementation and scoped acceptance are complete. [Acceptance record](TESTING.md#059-high-grade-comics-scoped-owner-acceptance)
+
+Reece’s and Dale Roberts now share the evidence-driven grade URL checks with High Grade. The suite covers 225 grade mapping cases in nine registered tests, with 150 new cases across six registered tests. Earlier adapters, dealer records and acceptance scopes were preserved. [Grade coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)
+
+The command-line suite passed 203 with 11 browser-only skips. Chrome passed 214 at each path with zero failures, zero skips and no favicon HTTP 404s. Traceability resolved 296 scenarios, 112 referenced tests and 50 shared fixtures. All 257 historical evidence records and four archived reports match HEAD. Browser validation used local fixtures and simulated layouts. Physical iPhone, Safari and Firefox release flows, offline/PWA checks and other application-wide release verification remain open.
+
+The checkout remains on `main` at `1f585d4`, matching local `origin/main`. All #058–#059 work is unstaged and uncommitted. Await owner review and explicit authorization for repository or release actions. QualityComix is next under separate implementation authorization.

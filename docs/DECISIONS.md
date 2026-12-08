@@ -129,3 +129,9 @@ The #050 fallback dropped the entire company constraint when complete OR was una
 ### #055 IR-003 reconciliation
 
 The latest approved policy remains #052, accepted for Reece’s in #053. Dale Roberts retaining CGC while disclosing omitted PSA is compliant, including when the grader is the sole meaningful filter. CF-001 remains closed. The contrary testing expectation is a policy discrepancy. The owner passed T7 in #056 under Option A, confirming the existing policy. Options B and C remain historical proposals requiring separate authorization. [Options and consequences](IMPLEMENTATION_DECISIONS.md#055-grader-policy-reconciliation)
+
+### #058B Phase 1 native grade coverage
+
+On December 8, 2026, the owner approved full coverage of the shared 25-grade scale wherever each Phase 1 dealer's native method permits it. This extends IR-001 from shared input to dealer mapping. Complete native parameter vocabulary capture is an implementation requirement. Preserve exact submitted values and document route-specific gaps. Never invent undocumented values.
+
+Native parameter support and behavioral verification are independent. An empty inventory result does not disqualify a documented value. Representative behavioral checks are sufficient when supported by documented mappings, automated URL-generation coverage for every mapped grade and disclosures that match the evidence. Document and disclose genuine dealer limitations. Apply this gate to subsequent Phase 1 dealers. [Requirements](REQUIREMENTS.md#grading-criteria) · [Implementation gate](../AGENTS.md#dealer-implementation-definition-of-done) · [Testing](TESTING.md#grading-acceptance-after-implementation)
