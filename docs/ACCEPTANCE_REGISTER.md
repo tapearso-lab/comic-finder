@@ -61,3 +61,11 @@ The owner accepted Superworld’s custom GET in #063 and waived the optional loc
 ### #064A MyComicShop owner review
 
 The Firefox capture closed the grade vocabulary gate and clarified the native CGC/CBCS pair. #065 records scoped owner acceptance based on the existing implementation, capture, historical evidence and regressions. No further owner-assisted testing was required. [Acceptance](TESTING.md#mycomicshop-owner-review)
+
+### #066 ComicConnect implementation gate
+
+The owner resolved the 9.9 policy in #066A and the local advanced adapter is implemented. Category and fresh replay checks remain scoped to #067. [Owner review](TESTING.md#comicconnect-owner-review)
+
+### #067A ComicConnect owner closeout
+
+Passed scoped owner acceptance on December 8, 2026. The advanced method is available and production remains `notReady`. The owner approved native All and accepted the existing terminal-grade limitations. The related-series notice reflects the observed reprint. Positive replay evidence applies to the exact All request. [Acceptance scope](TESTING.md#comicconnect-owner-review) · [Owner observations](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)

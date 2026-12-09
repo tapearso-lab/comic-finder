@@ -2231,13 +2231,15 @@
         },
         "behavior": {
           "status": "priorityComplete",
-          "lastDate": "2026-11-29"
+          "lastDate": "2026-12-08"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-08",
+          "reference": "docs/TESTING.md#comicconnect-owner-review"
         },
         "production": {
           "status": "notReady"
@@ -2247,7 +2249,7 @@
         {
           "id": "advanced",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://www.comicconnect.com/browse/",
           "bindings": [
             {
@@ -2268,6 +2270,20 @@
               "valueMap": "graders",
               "whenUnset": "literal",
               "unsetValue": "999"
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "min_grade",
+              "valueMap": "grades",
+              "whenUnset": "literal",
+              "unsetValue": ""
+            },
+            {
+              "input": "gradeMax",
+              "parameter": "max_grade",
+              "valueMap": "grades",
+              "whenUnset": "literal",
+              "unsetValue": ""
             }
           ],
           "capabilities": {
@@ -2335,9 +2351,9 @@
           },
           "fixedQuery": {
             "filtertype": {
-              "value": "Comics",
+              "value": "",
               "purpose": "unknownEffect",
-              "warning": "Comics was a historical probe setting. Category requirements, omission behavior and foreign-edition coverage remain unverified. Review before emitting this parameter."
+              "warning": "Blank is the captured All category default. Replay, omission and foreign-edition effects remain unverified."
             },
             "comments": {
               "value": "",
@@ -2378,7 +2394,35 @@
               "CGC": "2",
               "CBCS": "12",
               "PGX": "3",
+              "PSA": "19",
               "raw": "1"
+            },
+            "grades": {
+              "0.5": "0.50",
+              "1.0": "1.00",
+              "1.5": "1.50",
+              "1.8": "1.80",
+              "2.0": "2.00",
+              "2.5": "2.50",
+              "3.0": "3.00",
+              "3.5": "3.50",
+              "4.0": "4.00",
+              "4.5": "4.50",
+              "5.0": "5.00",
+              "5.5": "5.50",
+              "6.0": "6.00",
+              "6.5": "6.50",
+              "7.0": "7.00",
+              "7.5": "7.50",
+              "8.0": "8.00",
+              "8.5": "8.50",
+              "9.0": "9.00",
+              "9.2": "9.20",
+              "9.4": "9.40",
+              "9.6": "9.60",
+              "9.8": "9.80",
+              "9.9": "9.90",
+              "10.0": "10.00"
             }
           },
           "adapterId": "comicconnect-advanced",
@@ -2403,7 +2447,14 @@
             }
           ],
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-08",
+            "implementationRevision": "sha256:cdbd86da498e7bea2c9cd711d939a24869646f72c972def241a0a79d1b6551f1",
+            "metadataRevision": "sha256:80af26e8cf0d7d0174fa0cd0cffe17fd7eb7246270a84ba16e6b73c4e568f73a",
+            "references": [
+              "docs/TESTING.md#comicconnect-owner-review",
+              "docs/research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison"
+            ]
           }
         },
         {
@@ -2600,6 +2651,68 @@
             {
               "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#comicconnect-grading-investigation-t08at08h",
               "id": "T08A–T08H"
+            }
+          ]
+        },
+        "owner-dec08-all-replay": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-08",
+          "source": "docs/research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner Firefox private-session screenshot. Exact URL and full sample recorded in the dealer report.",
+            "inputs": {
+              "title": "Incredible Hulk",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.0",
+              "gradeMax": "9.8",
+              "includeForeign": true,
+              "priceMin": "",
+              "priceMax": "",
+              "filtertype": ""
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Fresh private replay returned 112 results. All four sampled listings matched title, CGC and 9.0–9.8. Three slab images corroborated grade; one result had listing text only. Applied Filters was blank.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison",
+              "id": "CC-067A"
+            }
+          ]
+        },
+        "owner-dec08-comics-comparison": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-08",
+          "source": "docs/research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner Firefox private-session screenshot. Exact URL and full sample recorded in the dealer report.",
+            "inputs": {
+              "title": "Incredible Hulk",
+              "issue": "",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.0",
+              "gradeMax": "9.8",
+              "includeForeign": true,
+              "priceMin": "",
+              "priceMax": "",
+              "filtertype": "Comics"
+            },
+            "applicability": "exactTestCase"
+          },
+          "finding": "Same private session returned 112 results with a different first four. All four were CGC within 9.0–9.8; one related series was a reprint. Applied Filters was blank. Equal counts do not establish equal inventory.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison",
+              "id": "CC-067B"
             }
           ]
         }

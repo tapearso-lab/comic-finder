@@ -105,7 +105,7 @@ Heritage’s owner evidence covers current auctions only. Use exact HA-06D for t
 - Compare eligible routes for enforced and approximate coverage, native preference and stable order ties. Verify a homepage action is disclosed as navigation and that an unenforced OR request never becomes a subset.
 - Exercise exact, reviewed conditional and reviewed general evidence scopes. Confirm an isolated test cannot expand its own applicability. Use an accepted method with a safe, incompletely validated native filter and verify the filter’s separate disclosure.
 - Test fixed USD, documented selectable USD, incompatible and unknown currency independently of price support. Verify owner-designated USD assumptions separately from fixed-mode evidence. Withhold known incompatible or unsupported amounts while preserving meaningful criteria.
-- Test fixed-parameter purposes and warnings. QualityComix test exclusions must not become approved application defaults. Confirm pending behavior on omission and disclose unresolved effects. Test omission independently of QualityComix’s historical T02, T05 and T09 outcomes. For ComicConnect, compare All, Comics, Foreign Books and category omission. Check route behavior and compatibility with Include foreign editions selected by default. Preserve an undecided category default until evidence supports a reviewed launch method.
+- Test fixed-parameter purposes and warnings. QualityComix test exclusions must not become approved application defaults. Confirm pending behavior on omission and disclose unresolved effects. Test omission independently of QualityComix’s historical T02, T05 and T09 outcomes. For ComicConnect, the scoped All and Comics comparison is complete. Foreign Books, category omission and foreign-edition coverage remain outside the reviewed behavior. [Owner review](#comicconnect-owner-review)
 - Validate all records in the single versioned file. Reject unknown fixed-shape fields and unsupported versions. Test migration before replacement and preserve stable dealer IDs and inclusion flags. [Schema specification](research/DEALER_METADATA_SCHEMA.md)
 
 ## Browser and deployment acceptance after implementation
@@ -371,3 +371,16 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 
 - Implementation revision `sha256:c39e6ad392dee5dce7d6dbac4d9b7d5a9f567f14923ca018a479b8b88b5d59d4`
 - Metadata revision `sha256:6f0ed82aabe23e28e10487a2222e6aec4db2ed52f729f017627febbc5d552b96`
+
+## ComicConnect owner review
+
+The owner passed scoped acceptance of the advanced method on December 8, 2026. The exact All URL replayed in fresh Firefox private browsing. In the same session the Comics comparison also loaded. Each displayed 112 results with a blank Applied Filters panel. Seven of eight sampled listings belonged to the original series. The eighth was a related title and reprint. All eight listed CGC and grades within the requested range. [Owner observations](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)
+
+The owner approved the native 10.00 ceiling for a requested upper 9.9. Tests cover exact, maximum and bounded requests and distinguish equal outgoing URLs with different user intent. The criterion is approximate, with possible 10.0 results and unverified 9.9 coverage. Exact 10.0 retains its disclosed minimum-only translation. [Approved boundary policy](research/dealers/comicconnect.md#066a-approved-99-ceiling)
+
+The owner retained the native All default. The local suite checks the exact replay URL and observed labels for title, CGC and 9.0–9.8, preserves incomplete verification for neighboring requests, and checks the related-series notice and evidence isolation. The acceptance preserves the existing scope for all other criteria, alternate routes and prior historical probes. Production remains `notReady`.
+
+Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-closeout) at baseline `aefe05e`. The reviewed dealer record includes the two new evidence records and behavior date before availability and acceptance are recorded.
+
+- Implementation revision `sha256:cdbd86da498e7bea2c9cd711d939a24869646f72c972def241a0a79d1b6551f1`
+- Metadata revision `sha256:80af26e8cf0d7d0174fa0cd0cffe17fd7eb7246270a84ba16e6b73c4e568f73a`

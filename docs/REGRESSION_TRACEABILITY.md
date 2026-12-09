@@ -25,7 +25,7 @@ When a dealer changes its interface, preserve the original record and scope new 
 
 | Dealer | First local fixtures and evidence boundaries |
 | --- | --- |
-| ComicConnect | Preserve category and fixed values. Cover equal and one-sided grade behavior with observed boundary anomalies. Category omission, foreign compatibility and high-grade inclusivity remain open. |
+| ComicConnect | The local adapter uses captured All and historical fixed fields. Preserve planned Comics URLs and T08 scopes independently. The #066A terminal 9.9 approximation is tested. [Reconciliation](#comicconnect-scenario-reconciliation) |
 | QualityComix | #060 implements paired issue fields and grade IDs. Historical planned URL comparisons omit the optional pending exclusion. [Case reconciliation](#qualitycomix-scenario-reconciliation) |
 | Superworld | Preserve the exact SWC-24 replay and assert where the app’s substring and numeric-single-issue route differ. Grade mappings, grader IDs and native defaults have local coverage. |
 | MyComicShop | Preserve combined and maximum replay, repeated empty keys, exact grades and price floor. Warn about reprints, price basis and catalog entries versus purchasable copies. |
@@ -55,7 +55,7 @@ Prompt #058B reviewed the active roster's existing artifacts. Use the documented
 | Reece’s and Dale Roberts advanced | Each has 27 saved options per bound. The Batch 1 audit and closeout below confirm complete standing coverage. [Reece’s options](research/dealers/reeces-rare-comics-options.tsv) · [Dale options](research/dealers/dale-roberts-comics-options.tsv) |
 | QualityComix advanced | Complete lists of 29 options per bound supply all 25 shared grades. Both selectors are compared against the saved capture in the local suite. [QualityComix options](research/dealers/qualitycomix-options.tsv) |
 | Superworld advanced | Each selector has 32 captured options, supplying all 25 shared values. Both bounds are checked against the capture. [Superworld options](research/dealers/superworld-comics-options.tsv) |
-| ComicConnect advanced | The extract has 77 options per grade bound, including non-comic scales. Identify comic-only values and keep unresolved exclusive-bound and category behavior separate from vocabulary coverage. [Option extract](research/dealers/comicconnect-options.tsv) |
+| ComicConnect advanced | Both 77-option selectors contain all 25 shared grades. The suite independently checks the captured bindings and distinguishes documented values from terminal limitations. [Option extract](research/dealers/comicconnect-options.tsv) |
 | Worldwide Comics advanced | The saved Condition selector has 26 options with serialized threshold lists. Capture and evidence are specific to that selector. Exact and custom ranges, maximum-only behavior and ambiguous traditional raw labels require separate treatment. [Option extract](research/dealers/worldwide-comics-options.tsv) · [Dealer findings](research/dealers/worldwide-comics.md) |
 | MyComicShop advanced | Complete Firefox capture gives 33 options per bound, including all 25 shared grades. Both bounds are checked independently. [Selector capture](research/dealers/mycomicshop-options.json) |
 | ComicLink Exchange and Auction | Condition and ConditionTo are documented with scoped examples. Complete per-channel option lists and special nonnumeric behavior still need reconciliation. [Dealer findings](research/dealers/comiclink.md) |
@@ -89,3 +89,13 @@ The saved form drives 75 grade URL cases across three registered tests. Sixteen 
 The sixth local adapter is `implemented` and passed scoped owner acceptance in #065. MCS-grade-vocabulary now compares both selectors independently against the full saved capture. It covers 75 grade cases across three registered tests, 62 more than #064 and 450 across all six dealers. Full-scale range tests send both documented bounds. The captured combined company label drives dedicated tests for pair, partial and any-certified searches.
 
 The exact one-sided 8.0, MCS-06 replay and MCS-13 minimum-price parameters produce three exact outgoing URLs. MCS-17 has a fourth fixture verifying the sole year-bound difference of the corresponding app request. Title-free 9.9, 10.0 and bounded controls keep their limited historical findings. The isolated headline observations behind MCS-07–09 stay insufficient where settings or attribution are missing. Historical year filtering and alternate routes remain deferred. [Scope and case details](research/dealers/mycomicshop.md#064-historical-url-reconciliation)
+
+## ComicConnect scenario reconciliation
+
+The grade matrix executes 75 local planning cases, including exact and maximum 9.9 with the approved native 10.00 ceiling and a partial exact 10.0 floor. Across seven local adapters the suite exercises 525 cases. The 25 minimum and both native selectors are fully documented. Additional tests cover bounded 9.9 requests, equal native URLs with different original intent and the corresponding dispositions and notices. This establishes local translation coverage while retaining existing live evidence scopes.
+
+Five fixtures link current serialization to captured form and historical observations. The tests compare planned T01 and T02 URLs to their current equivalents and keep the original T08 positive samples and grouped boundary observation at their historical scope. T08 URLs, ancillary settings and replay remain unverified. The #067A cases below record a separate owner replay and comparison. [Scope details](research/dealers/comicconnect.md#066-evidence-reconciliation)
+
+### #067A owner replay coverage
+
+CC-067A links the exact All fixture to owner-assisted fresh replay and the three matching-listing dispositions. Nearby title, issue, grader, range, edition and price requests and superseded evidence retain incomplete verification. CC-067B records the Comics-only parameter comparison and supports a title-only related-series and reprint notice. The browser suite checks the rendered notice and matching-listing label and keeps evidence identifiers internal. Both scenarios preserve the difference between deterministic assertions and sampled owner evidence. [Owner observations](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)

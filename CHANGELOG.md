@@ -1,5 +1,21 @@
 # Changelog
 
+## December 8, 2026 · ComicConnect scoped owner acceptance (#067A)
+
+- Recorded the private Firefox replay and category comparison. Retained the native All default and existing grade policy.
+- Added a related-series and reprint notice and matching-listing indicators for the exact observed All request.
+- Made the advanced method available with scoped acceptance. Production remains `notReady`.
+
+## December 8, 2026 · ComicConnect terminal-grade policy (#066A)
+
+- Implemented the owner-approved native 10.00 ceiling for requested upper 9.9, with explicit approximation and separate disclosures for identical outgoing URLs.
+- Completed the seventh dealer implementation. Scoped acceptance remains pending.
+
+## December 8, 2026 · ComicConnect native search candidate (#066)
+
+- Added the seventh local adapter with captured native grade values and documented upper-bound translation. Terminal 9.9 exactness and upper-bound policy remain open.
+- Added 75 grade planning cases, historical-scope fixtures, and explicit disclosures for unsupported pricing, company and edition constraints.
+
 ## December 8, 2026 · MyComicShop acceptance and Batch 2 closeout (#065)
 
 - Recorded scoped owner acceptance of MyComicShop’s advanced GET and closed Batch 2 implementation and acceptance.

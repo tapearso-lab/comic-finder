@@ -2446,5 +2446,137 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-cc-title-issue",
+    "criteria": {
+      "title": "Amazing Heroes",
+      "issue": "192"
+    },
+    "expected": [
+      {
+        "dealer": "comicconnect",
+        "url": "https://www.comicconnect.com/browse/?filtertype=&title=Amazing+Heroes&issue=192&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=&max_grade=&listing_type=&grader=999&button=&advanced_search_on=1",
+        "incomplete": []
+      }
+    ],
+    "source": "CC-local-form"
+  },
+  {
+    "id": "fixture-cc-translated-98",
+    "criteria": {
+      "title": "Incredible Hulk",
+      "issue": "340",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "comicconnect",
+        "url": "https://www.comicconnect.com/browse/?filtertype=&title=Incredible+Hulk&issue=340&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.80&max_grade=9.90&listing_type=&grader=2&button=&advanced_search_on=1",
+        "incomplete": [
+          "Grade: 9.8"
+        ]
+      }
+    ],
+    "evidenceId": "boundary-tests"
+  },
+  {
+    "id": "fixture-cc-terminal-range",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "9.9",
+      "gradeMax": "10.0"
+    },
+    "expected": [
+      {
+        "dealer": "comicconnect",
+        "url": "https://www.comicconnect.com/browse/?filtertype=&title=&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.90&max_grade=10.00&listing_type=&grader=2&button=&advanced_search_on=1",
+        "incomplete": [
+          "Grade: 9.9–10.0"
+        ]
+      }
+    ],
+    "evidenceId": "range-positive"
+  },
+  {
+    "id": "fixture-cc-min-99",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "min",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "comicconnect",
+        "url": "https://www.comicconnect.com/browse/?filtertype=&title=&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.90&max_grade=&listing_type=&grader=2&button=&advanced_search_on=1",
+        "incomplete": [
+          "Grade: 9.9 or higher"
+        ]
+      }
+    ],
+    "evidenceId": "min-99-positive"
+  },
+  {
+    "id": "fixture-cc-min-100",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "min",
+      "gradeMin": "10.0"
+    },
+    "expected": [
+      {
+        "dealer": "comicconnect",
+        "url": "https://www.comicconnect.com/browse/?filtertype=&title=&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=10.00&max_grade=&listing_type=&grader=2&button=&advanced_search_on=1",
+        "incomplete": [
+          "Grade: 10.0 or higher"
+        ]
+      }
+    ],
+    "evidenceId": "min-100-positive"
+  },
+  {
+    "id": "fixture-cc-owner-all",
+    "criteria": {
+      "title": "Incredible Hulk",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "9.0",
+      "gradeMax": "9.8",
+      "includeForeign": true
+    },
+    "expected": [
+      {
+        "dealer": "comicconnect",
+        "url": "https://www.comicconnect.com/browse/?filtertype=&title=Incredible+Hulk&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.00&max_grade=9.90&listing_type=&grader=2&button=&advanced_search_on=1",
+        "observed": [
+          "Title: Incredible Hulk",
+          "Grade: 9.0–9.8",
+          "Grading company: CGC"
+        ],
+        "codes": [
+          "comicconnect-related-titles"
+        ]
+      }
+    ],
+    "evidenceId": "owner-dec08-all-replay",
+    "source": "CC-067A"
   }
 ]

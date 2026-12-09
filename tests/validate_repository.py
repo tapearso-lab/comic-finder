@@ -144,7 +144,11 @@ for k in ('titleFree','gradingCompany'):assert cc['methods'][0]['capabilities'][
 assert qc['methods'][0]['fixedQuery']['pending']=={'value':'0','purpose':'optionalRestriction'}
 for i,d,keys in [(0,cc,('boundary-tests','range-positive','min-99-positive','min-100-positive')),(1,qc,('replay','exact-99','exact-98'))]:
  for k in keys:assert d['evidence'][k]==examples[i]['evidence'][k]
-assert cc['methods'][0]['fixedQuery']==examples[0]['methods'][0]['fixedQuery']
+actual_fixed = cc['methods'][0]['fixedQuery']
+historical_fixed = examples[0]['methods'][0]['fixedQuery']
+assert actual_fixed['filtertype']['value'] == ''
+assert historical_fixed['filtertype']['value'] == 'Comics'
+assert {k:v for k,v in actual_fixed.items() if k != 'filtertype'} == {k:v for k,v in historical_fixed.items() if k != 'filtertype'}
 assert cc['methods'][0]['capabilities']==examples[0]['methods'][0]['capabilities']
 assert reece['evidence']['fresh-replay']['scope']['inputs']==dict(title='Action Comics',issue='520',gradingCompanies=[])
 assert reece['evidence']['hulk-replay']['coverage']=='observation'

@@ -2,11 +2,11 @@
 
 **Last updated:** December 8, 2026 (US Central)
 
-**Current phase:** Phase 1, Batch 2 implementation and scoped acceptance complete
+**Current phase:** Phase 1 Batch 3, ComicConnect implemented and pending acceptance
 
-**Last completed Codex prompt:** #065A — Batch 2 Performance, Scalability and Architecture Review
+**Last completed Codex prompt:** #066A — ComicConnect Terminal-Grade Policy and Implementation Closeout
 
-**Next action:** Await owner review of #065A. The recommendation is to proceed to ComicConnect under separate #066 authorization.
+**Next action:** Await owner review and separate #067 acceptance. Category and replay remain scoped to that task.
 
 ## Most recent working session
 
@@ -246,3 +246,35 @@ The checkout remains on `main` at `af4836a`, matching local `origin/main`. #064�
 The session began clean on `main` at `e157b36`, matching local `origin/main`. MyComicShop and Batch 2 closeout were committed, bringing the project to six implemented, accepted and committed dealers. The benchmark used the same Mac and Chrome versions as #060A and measured both loopback deployment paths. Six-dealer partial submission p95 was 2.0 ms desktop and 7.3 ms at 4× CPU on root, with nine links. The 4× root synthetic 13- and 100-dealer planning plus detached rendering p95 was 2.5 and 18.3 ms. Startup remained 464,584 bytes. A read-only projection experiment remained outside application startup. [Review and decision](PERFORMANCE_REVIEW_BATCH_2.md)
 
 Recommend A, proceeding to ComicConnect under separate authorization. Recheck payload after the first two Batch 3 implementations. No production changes or optimization were made. The full functional workflow passed 254 command-line checks with 15 browser-only skips and 269 Chrome checks at both deployment paths, with zero failures. All 260 evidence records, four archives and six acceptance records were preserved. Benchmark outputs remain local, and review documentation and test-only harness edits are unstaged and uncommitted.
+
+## #066 ComicConnect implementation
+
+The checkout began clean on `main` at `aefe05e`, matching local `origin/main`, with Batch 2 and #065A committed. The local ComicConnect advanced GET is the seventh adapter. All 25 native values are documented per bound. It translates ordinary requested ceilings to the next shared captured value, withholds the unfaithful 9.9 ceiling, and discloses the minimum-only exact 10.0 fallback. Category defaults to captured All without a restriction. No new live evidence was collected. Lifecycle remains `inProgress`, acceptance `notRun`, production `notReady`. [Policy and evidence](research/dealers/comicconnect.md#066-native-adapter-and-vocabulary-audit)
+
+Validation passed 267 command-line checks with 16 browser-only skips and 283 Chrome tests per deployment path, with zero failures. Traceability resolves 314 scenarios, 182 referenced tests and 81 shared fixtures. The suite exercises 525 grade cases, including withheld and partial ComicConnect cases. All 260 historical evidence records and four archives were preserved. Startup totals 473,843 bytes uncompressed. [Payload checkpoint](PERFORMANCE.md#066-comicconnect-payload-checkpoint)
+
+There are six completed, accepted and committed dealers and one in-progress local candidate. #066 remains unstaged and uncommitted. Await owner guidance on 9.9. The proposed #069A checkpoint is after ComicLink acceptance, and the full checkpoint remains Batch 3 closeout.
+
+## #066A ComicConnect implementation closeout
+
+The checkout remained on `main` at `aefe05e`, matching local `origin/main`, with #066 unstaged. The owner approved Option B. A requested 9.9 ceiling now sends native 10.00 with an approximate grade disposition. The tests distinguish request intent when the outgoing URL matches a genuine 10.0 ceiling query. Existing exact 10.0 fallback and minimum-only catalog cautions remain scoped. No new live behavioral evidence was added. [Decision](DECISIONS.md#066a-comicconnect-99-upper-boundary)
+
+Validation passed 269 command-line tests with 16 browser-only skips and 285 Chrome tests per deployment path, with zero failures. The grade matrix remains at 525 planning cases. Traceability resolves 314 scenarios, 184 referenced tests and 81 shared fixtures. All 260 evidence records, four archives and six prior acceptance records were preserved. Startup totals 474,153 bytes. There are seven implemented dealers, six accepted, six committed and zero production-ready. #066–#066A remain unstaged and uncommitted. ComicConnect remains a candidate with acceptance notRun and production notReady pending #067.
+
+## #067 ComicConnect owner review checkpoint
+
+On December 8, 2026, local validation reproduced the #066A baseline on `main` at `aefe05e`, matching local `origin/main`. The saved selectors show All as the blank default and list Comics, Foreign Books, Artwork and other non-comic categories separately. Historical Comics URLs were planned test configurations. The effect of All versus Comics on live inventory remains unknown.
+
+Await owner observations and explicit acceptance. Review the generated All link for Incredible Hulk, any issue, CGC, inclusive 9.0–9.8, Include foreign editions selected and prices blank. It sends native `9.00` / `9.90`. Compare with Comics in the same Firefox private session by changing only `filtertype=` to `filtertype=Comics`. Record loading, visible filters, counts if shown and a small listing sample. No terminal-grade replay is requested.
+
+```text
+https://www.comicconnect.com/browse/?filtertype=&title=Incredible+Hulk&issue=&comments=&publisher_id=&genre=&creator=&pedigree=&min_grade=9.00&max_grade=9.90&listing_type=&grader=2&button=&advanced_search_on=1
+```
+
+## #067A ComicConnect scoped acceptance
+
+On December 8, 2026, the owner accepted the advanced method and retained native All. Both Firefox private-session URLs loaded with 112 displayed results. The exact All replay showed four matching listings. The Comics comparison showed a related-series reprint among its four CGC listings. Two evidence records preserve the screenshots' reported observations and limitations. The app recognizes samples only for the exact All request and displays a related-series notice on title searches. URL generation and the approved terminal-grade policy are unchanged. [Owner observations](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)
+
+The command line passed 271 checks with 16 browser-only skips. Chrome passed 287 checks at both deployment paths, with zero failures or skips. All 525 grade planning cases, 260 prior evidence records, four archives and six prior acceptance records were preserved. Traceability resolves 316 scenarios, 186 referenced tests and 82 shared fixtures. Startup totals 478,459 uncompressed bytes, leaving 21,541 bytes of headroom. [Payload](PERFORMANCE.md#067a-comicconnect-acceptance-payload)
+
+There are 13 active dealers, seven implemented and accepted, six committed and zero production-ready. ComicConnect is available and remains `notReady`. All #066–#067A changes remain unstaged and uncommitted on `main` at `aefe05e`, matching local `origin/main`. Batch 3 remains open. ComicLink requires separate authorization, with the #069A payload checkpoint after its acceptance.

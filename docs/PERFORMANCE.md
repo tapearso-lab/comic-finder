@@ -176,3 +176,13 @@ Acceptance metadata adds **537 bytes** over #064A. Startup is **464,584 bytes** 
 ## #065A measured Batch 2 checkpoint
 
 The committed six-dealer checkpoint at `e157b36` is documented in the [Batch 2 performance and architecture review](PERFORMANCE_REVIEW_BATCH_2.md). The payload remains 464,584 bytes. Local desktop and simulated mobile timings support proceeding to ComicConnect under separate authorization. Keep the 500,000-byte investigation threshold and review payload growth during Batch 3. The #060A baseline and all prior checkpoint records remain unchanged.
+
+## #066 ComicConnect payload checkpoint
+
+Seven local adapters total **473,843 bytes** uncompressed. The dealer directory is **380,476 bytes** (80.3%) and other assets total **93,367 bytes**. Startup grew **9,259 bytes** from Batch 2 and **27,853 bytes** from the four-dealer baseline. Headroom is **26,157 bytes**. No production optimization was performed. The proposed #069A interim checkpoint follows ComicLink acceptance, with full review still due at Batch 3 closeout.
+
+#066A startup totals **474,153 bytes** uncompressed, with **380,477 bytes** of dealer metadata and **93,676 bytes** of other assets. This is **310 bytes** above #066 and **9,569 bytes** above Batch 2 closeout, leaving **25,847 bytes** of headroom. The proposed #069A checkpoint, full Batch 3 review and optimization deferral remain unchanged.
+
+## #067A ComicConnect acceptance payload
+
+Startup totals **478,459 bytes** uncompressed, including **383,637 bytes** of dealer metadata and **94,822 bytes** of other startup assets. This adds **4,306 bytes** since #066A (3,160 metadata and 1,146 other) and **13,875 bytes** since Batch 2 closeout. Headroom against 500,000 bytes is **21,541 bytes**. The #069A interim checkpoint after ComicLink acceptance and the full Batch 3 checkpoint remain scheduled. The metadata optimization stays deferred.

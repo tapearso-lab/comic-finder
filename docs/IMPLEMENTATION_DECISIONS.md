@@ -127,3 +127,7 @@ Reece’s [scoped #053 method acceptance](TESTING.md#reece-scoped-owner-acceptan
 | C — offer labeled alternatives | Gives both focused and discovery-oriented choices. Adds actions and interpretation burden, and the broader branch needs other meaningful criteria. | Unapproved enhancement. Would require a result-selection and copy contract review, multiple-link tests and scoped acceptance on affected routes. |
 
 The #055 recommendation was Option A. The owner passed #056 Test 7 under Option A. [Current approved policy](DECISIONS.md#052-ir-003-revision-after-owner-acceptance). Options B and C require separate approval. IR-012 broader acceptance and presentation decisions remain open. The #055 operational disclosure boundary is a compatible refinement.
+
+### #066A ComicConnect terminal policy resolution
+
+The owner approved the [9.9 ceiling translation](DECISIONS.md#066a-comicconnect-99-upper-boundary). The 10.00 ceiling preserves a bounded discovery attempt with explicit approximation. The previously proposed withholding branch is superseded. The #067A replay and comparison support the [owner decision to retain All](DECISIONS.md#067a-comicconnect-category-default).

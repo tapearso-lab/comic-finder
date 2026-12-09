@@ -135,3 +135,13 @@ The latest approved policy remains #052, accepted for Reece’s in #053. Dale Ro
 On December 8, 2026, the owner approved full coverage of the shared 25-grade scale wherever each Phase 1 dealer's native method permits it. This extends IR-001 from shared input to dealer mapping. Complete native parameter vocabulary capture is an implementation requirement. Preserve exact submitted values and document route-specific gaps. Never invent undocumented values.
 
 Native parameter support and behavioral verification are independent. An empty inventory result does not disqualify a documented value. Representative behavioral checks are sufficient when supported by documented mappings, automated URL-generation coverage for every mapped grade and disclosures that match the evidence. Document and disclose genuine dealer limitations. Apply this gate to subsequent Phase 1 dealers. [Requirements](REQUIREMENTS.md#grading-criteria) · [Implementation gate](../AGENTS.md#dealer-implementation-definition-of-done) · [Testing](TESTING.md#grading-acceptance-after-implementation)
+
+## #066A ComicConnect 9.9 upper boundary
+
+The owner approved Option B for ComicConnect on December 8, 2026. A normalized requested ceiling of 9.9 sends its documented native 10.00 ceiling and retains the requested floor or blank minimum. The app classifies the requested grade criterion as approximate and discloses possible 10.0 results and unverified genuine 9.9 recall. This supersedes the provisional #066 withholding policy for that ceiling.
+
+Dispositions and disclosures follow normalized intent, including when the same URL represents a genuine 10.0 ceiling. Shared inclusive grades, raw interval overlap and other dealer behavior retain their existing contracts. Owner approval establishes a translation policy and adds no live result evidence or inventory post-filtering. [Dealer policy and evidence](research/dealers/comicconnect.md#066a-approved-99-ceiling)
+
+## #067A ComicConnect category default
+
+The owner approved retaining native All on December 8, 2026. All is the captured default, sent as `filtertype=`. The All and Comics links each displayed 112 results, with no obvious non-comic inventory among the eight sampled listings. The comparison showed no clear benefit from imposing Comics, and the native form lists Foreign Books separately. Broad discovery remains the Phase 1 policy. Full category equivalence, foreign-edition coverage and possible non-comic results outside the sample remain unresolved. [Owner comparison](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)

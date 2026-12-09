@@ -9,6 +9,7 @@ import { daleRoberts } from '../js/dale-roberts.mjs';
 import { highGradeComics } from '../js/high-grade-comics.mjs';
 import { qualityComix } from '../js/qualitycomix.mjs';
 import { myComicShop } from '../js/mycomicshop.mjs';
+import { comicConnect } from '../js/comicconnect.mjs';
 import { superworld } from '../js/superworld.mjs';
 
 const scenarios = {
@@ -34,6 +35,7 @@ const adapterEntries = [
   ['qualitycomix', qualityComix, 'www.qualitycomix.com'],
   ['superworld-comics', superworld, 'www.superworldcomics.com'],
   ['mycomicshop', myComicShop, 'www.mycomicshop.com'],
+  ['comicconnect', comicConnect, 'www.comicconnect.com'],
 ];
 const form = document.querySelector('#search');
 const results = document.querySelector('#result-content');

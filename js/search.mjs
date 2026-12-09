@@ -4,6 +4,7 @@ import { logger } from './logger.mjs';
 import { qualityComix } from './qualitycomix.mjs';
 import { reeces } from './reeces.mjs';
 import { myComicShop } from './mycomicshop.mjs';
+import { comicConnect } from './comicconnect.mjs';
 import { superworld } from './superworld.mjs';
 
 const adapters = new Map([
@@ -13,6 +14,7 @@ const adapters = new Map([
   ['qualitycomix', { run: qualityComix, host: 'www.qualitycomix.com' }],
   ['superworld-comics', { run: superworld, host: 'www.superworldcomics.com' }],
   ['mycomicshop', { run: myComicShop, host: 'www.mycomicshop.com' }],
+  ['comicconnect', { run: comicConnect, host: 'www.comicconnect.com' }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;

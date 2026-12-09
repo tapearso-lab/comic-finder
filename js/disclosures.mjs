@@ -20,6 +20,13 @@ const messages = new Map([
   ['mycomicshop-price-basis', 'The minimum applies to advertised USD prices. Results may include auctions or consignment. Eligible consignment premiums, shipping, taxes and other charges can affect final cost.'],
   ['mycomicshop-certified-coverage', 'The available certified-company filter covers CGC and CBCS only.'],
   ['mycomicshop-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
+  ['comicconnect-category-default', 'Uses the dealer’s All category and default sold-listing setting. Foreign-edition coverage is unverified.'],
+  ['comicconnect-related-titles', 'Title searches may include related series and reprints. Check the series and edition on each listing.'],
+  ['comicconnect-grade-successor', 'The upper filter uses the next shared grade because ComicConnect can exclude its entered upper boundary. Intermediate grades outside your requested range may appear.'],
+  ['comicconnect-exact-nine-nine', 'ComicConnect cannot reliably isolate 9.9. This search may include 10.0 books, and coverage of 9.9 listings is unverified.'],
+  ['comicconnect-maximum-nine-nine', 'ComicConnect uses a 10.0 upper boundary. Grade 10.0 books may appear outside your requested range, and coverage of 9.9 listings is unverified.'],
+  ['comicconnect-maximum-ten', 'The dealer can include 10.0 at the native 10.0 upper bound. Check the grades shown on listings.'],
+  ['comicconnect-high-grade-catalog', 'High minimum grades can surface listings with incorrect catalog grades. Check the grade shown on the comic or holder.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);
