@@ -3,12 +3,14 @@ import { daleRoberts } from './dale-roberts.mjs';
 import { logger } from './logger.mjs';
 import { qualityComix } from './qualitycomix.mjs';
 import { reeces } from './reeces.mjs';
+import { superworld } from './superworld.mjs';
 
 const adapters = new Map([
   ['reeces-rare-comics', { run: reeces, host: 'reececomics.com' }],
   ['dale-roberts-comics', { run: daleRoberts, host: 'www.dalerobertscomics.com' }],
   ['high-grade-comics', { run: highGradeComics, host: 'www.highgradecomics.com' }],
   ['qualitycomix', { run: qualityComix, host: 'www.qualitycomix.com' }],
+  ['superworld-comics', { run: superworld, host: 'www.superworldcomics.com' }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;

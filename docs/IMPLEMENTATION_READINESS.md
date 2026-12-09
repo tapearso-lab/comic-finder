@@ -54,3 +54,5 @@ Dale Roberts `advanced` is implemented and passed [December 7 owner acceptance](
 The #055 reconciliation records scoped Dale Roberts samples and local corrections. The owner subsequently confirmed the unchanged #052 grader policy and closed the defects in #056. [Evidence and retest](TESTING.md#dale-roberts-december-6-reconciliation)
 
 Batch 1 closed with [High Grade scoped acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) and [exhaustive grade URL coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit). QualityComix implementation was authorized in #060. Its [scoped acceptance](TESTING.md#qualitycomix-owner-acceptance) closed in #061.
+
+Superworld’s custom method was implemented in #062 and passed [scoped owner acceptance](TESTING.md#superworld-comics-owner-review) in #063. The historical prefix/range replay remains distinct from the implemented substring and single-issue path.

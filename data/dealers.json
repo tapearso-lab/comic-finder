@@ -7561,10 +7561,12 @@
           "lastDate": "2026-12-01"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-08",
+          "reference": "docs/TESTING.md#superworld-comics-owner-review"
         },
         "production": {
           "status": "notReady"
@@ -7574,7 +7576,7 @@
         {
           "id": "custom",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "capabilities": {
             "issue": {
               "support": "native",
@@ -7672,7 +7674,13 @@
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-08",
+            "implementationRevision": "sha256:33fcf940d0047e374d84db39f1c67440d23a615fd0f96b00c70fa15d8aef144f",
+            "metadataRevision": "sha256:dd94db5f640bab401f48b8f00baa59998f6ff0e6f3d384179c6ccde7f317ca1c",
+            "references": [
+              "docs/TESTING.md#superworld-comics-owner-review"
+            ]
           },
           "endpoint": "https://www.superworldcomics.com/book-results/",
           "bindings": [
@@ -7817,7 +7825,7 @@
                 "gradingCompaniesOr"
               ],
               "trigger": "unenforced",
-              "warning": "Superworld offers one grading-company selector. This search cannot apply an any-certified or multiple-company constraint.",
+              "warning": "Superworld offers one grading-company selector. Any-certified has no native setting. Supported requested companies may be searched through separate links.",
               "evidenceIds": [
                 "custom-form"
               ]

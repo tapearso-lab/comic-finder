@@ -156,3 +156,9 @@ Use three levels as workload grows. Smoke checks cover local shell/readiness, fa
 ## Checkpoints
 
 Record a performance run at the four-dealer baseline, at completion of Batches 2, 3 and 4, at Phase 1 release readiness, and after material architecture changes. Use comparable hardware, browser version, viewport, throttle, workloads and sample counts where practical. Record any changes in conditions and inspect both median and upper tail before attributing changes to code. Include payload sizes, cold and warm startup, synthetic and current-dealer search coverage, repeated-search retention and suite wall times. Log suspected regressions and scope a follow-up before implementing an optimization. Keep physical iPhone performance as a release-level verification requirement. [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
+
+## #062 Superworld payload checkpoint
+
+The five-dealer startup payload is **453,204 bytes** uncompressed, including a **376,905-byte** dealer directory. This is **7,214 bytes** above the #060A four-dealer baseline, leaving **46,796 bytes** against the provisional 500,000-byte target. The added adapter and registry entry use the existing graph. The benchmark recognizes the fifth adapter for the next checkpoint. No full timing benchmark was required at this individual integration. The next mandatory run is Batch 2 closeout. [Checkpoint methodology](#checkpoints)
+
+At #063 acceptance, the method and dealer acceptance records added **465 bytes** to the directory. It now totals **377,370 bytes**, with **453,669 bytes** in total uncompressed startup assets. That is **7,679 bytes** above the four-dealer baseline and leaves **46,331 bytes** against the 500,000-byte target. The owner approved retaining the architecture. The next full run remains Batch 2 closeout.

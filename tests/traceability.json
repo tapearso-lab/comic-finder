@@ -65,7 +65,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "All four mobile cards copy their own exact URLs and reset cleanly"
+        "All five mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -309,6 +309,41 @@
         "fixture-qc-061-a",
         "QualityComix accepted Batman URL matches Open Search and Copy URL"
       ]
+    },
+    "superworld-comics": {
+      "batman-baseline": [
+        "fixture-swc-batman"
+      ],
+      "issue-probes": [
+        "fixture-swc-single-67"
+      ],
+      "raw-batman": [
+        "fixture-swc-raw-unrestricted",
+        "fixture-swc-raw-45",
+        "fixture-swc-raw-range"
+      ],
+      "cgc-grade-probes": [
+        "fixture-swc-cgc-unrestricted",
+        "fixture-swc-cgc-exact-40",
+        "fixture-swc-cgc-min-40",
+        "fixture-swc-cgc-exact-98",
+        "fixture-swc-cgc-exact-99",
+        "fixture-swc-cgc-range-99"
+      ],
+      "cgc-maximum-40": [
+        "fixture-swc-cgc-max-40"
+      ],
+      "other-graders": [
+        "fixture-swc-cbcs",
+        "fixture-swc-pgx"
+      ],
+      "psa-exact-96": [
+        "fixture-swc-psa-96"
+      ],
+      "swc-24-replay": [
+        "fixture-swc-24-scope",
+        "Superworld SWC-24 replay stays distinct from the current substring route"
+      ]
     }
   },
   "scenarios": [
@@ -400,7 +435,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All four mobile cards copy their own exact URLs and reset cleanly"
+        "All five mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -412,7 +447,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "All four mobile cards copy their own exact URLs and reset cleanly"
+        "All five mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -452,7 +487,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All four mobile cards copy their own exact URLs and reset cleanly"
+        "All five mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -801,6 +836,76 @@
       "coverage": "planned"
     },
     {
+      "id": "SWC-form-vocabulary",
+      "category": "grading",
+      "aliases": [
+        "custom-form"
+      ],
+      "tests": [
+        "Superworld documented min URLs for all shared grades",
+        "Superworld documented max URLs for all shared grades",
+        "Superworld documented exact URLs for all shared grades",
+        "Superworld encodes title and single issue and preserves full grade spectrum"
+      ],
+      "coverage": "full",
+      "source": "docs/research/dealers/superworld-comics.md#062-local-implementation",
+      "component": "superworld-comics",
+      "before": "planned"
+    },
+    {
+      "id": "SWC-local-integration",
+      "category": "browser",
+      "tests": [
+        "Exactly five implemented dealers appear in approved order",
+        "All five mobile cards copy their own exact URLs and reset cleanly",
+        "Superworld plans separate native grader links without mapping Other to CGG",
+        "Superworld discloses unsupported price bounds and declines unsupported-only searches",
+        "Superworld configuration isolation and structured diagnostics preserve other dealers",
+        "Superworld fifth card copies separate exact Open URLs and excludes internal research"
+      ],
+      "coverage": "full",
+      "source": "docs/research/dealers/superworld-comics.md#062-local-implementation",
+      "component": "superworld-comics",
+      "before": "planned"
+    },
+    {
+      "id": "SWC-unattributed-29",
+      "category": "grading",
+      "tests": [],
+      "manual": "Original range bounds and test attribution are missing. No reconstruction is supported.",
+      "coverage": "insufficient",
+      "source": "docs/research/dealers/superworld-comics.md#062-historical-reconciliation",
+      "component": "superworld-comics",
+      "before": "planned"
+    },
+    {
+      "id": "SWC-05",
+      "category": "browser",
+      "tests": [],
+      "coverage": "planned",
+      "source": "docs/research/dealers/superworld-comics.md#062-historical-reconciliation",
+      "component": "superworld-comics",
+      "before": "planned"
+    },
+    {
+      "id": "SWC-06",
+      "category": "browser",
+      "tests": [],
+      "coverage": "planned",
+      "source": "docs/research/dealers/superworld-comics.md#062-historical-reconciliation",
+      "component": "superworld-comics",
+      "before": "planned"
+    },
+    {
+      "id": "SWC-14",
+      "category": "browser",
+      "tests": [],
+      "coverage": "planned",
+      "source": "docs/research/dealers/superworld-comics.md#062-historical-reconciliation",
+      "component": "superworld-comics",
+      "before": "planned"
+    },
+    {
       "id": "QC-grade-vocabulary",
       "category": "grading",
       "tests": [
@@ -818,8 +923,8 @@
       "id": "QC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly four implemented dealers appear in approved order",
-        "All four mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly five implemented dealers appear in approved order",
+        "All five mobile cards copy their own exact URLs and reset cleanly",
         "QualityComix preserves company OR and discloses broader certified fallback",
         "QualityComix declines unsupported-only searches and preserves applicable criteria",
         "QualityComix configuration failures stay isolated and diagnostics stay private",
@@ -924,6 +1029,7 @@
     }
   ],
   "retainedPlans": {
+    "superworld-comics": ["fallback", "homepage-discovery"],
     "qualitycomix": ["fallback", "basic-form"],
     "high-grade-comics": [
       "fallback",
@@ -935,6 +1041,7 @@
   },
   "baselinePlanned": [
     "high-grade-comics",
-    "qualitycomix"
+    "qualitycomix",
+    "superworld-comics"
   ]
 }

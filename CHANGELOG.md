@@ -1,5 +1,15 @@
 # Changelog
 
+## December 8, 2026 · Superworld Comics scoped acceptance (#063)
+
+- Recorded scoped owner acceptance of the custom GET and all 25 grade mappings. The owner waived the optional local UI demonstration based on automated coverage.
+- Preserved the SWC-24 historical replay scope and recorded the payload change from acceptance metadata.
+
+## December 8, 2026 · Superworld Comics implementation (#062)
+
+- Added the fifth dealer using the custom GET, Title Contains, single numeric issues, all 25 native grades and separate supported grader links.
+- Added 75 mapping cases and historical scope regressions. Price filtering remains unsupported and owner acceptance is pending.
+
 ## December 8, 2026 · QualityComix scoped acceptance (#061)
 
 - Recorded the owner’s private-browser Include Pending comparison and accepted the ordinary search with pending omitted.

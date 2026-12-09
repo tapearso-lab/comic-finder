@@ -1816,5 +1816,536 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-swc-batman",
+    "evidenceId": "batman-baseline",
+    "criteria": {
+      "title": "Batman"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "Batman",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [],
+        "approximate": [
+          "titles containing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-single-67",
+    "evidenceId": "issue-probes",
+    "criteria": {
+      "title": "Batman",
+      "issue": "67"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "Batman",
+          "issue_numbers": "67",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "0",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Issue: 67"
+        ],
+        "approximate": [
+          "titles containing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-raw-unrestricted",
+    "evidenceId": "raw-batman",
+    "criteria": {
+      "title": "Batman",
+      "certification": "raw"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "Batman",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "1",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Raw only"
+        ],
+        "approximate": [
+          "titles containing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-raw-45",
+    "evidenceId": "raw-batman",
+    "criteria": {
+      "title": "Batman",
+      "certification": "raw",
+      "gradeMode": "exact",
+      "gradeMin": "4.5"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "Batman",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "1",
+          "min_grade_index": "4.5",
+          "max_grade_index": "4.5",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Raw only",
+          "Grade: 4.5"
+        ],
+        "approximate": [
+          "titles containing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-raw-range",
+    "evidenceId": "raw-batman",
+    "criteria": {
+      "title": "Batman",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "Batman",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "1",
+          "min_grade_index": "4",
+          "max_grade_index": "5",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Raw only",
+          "Grade: 4.0–5.0"
+        ],
+        "approximate": [
+          "titles containing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-unrestricted",
+    "evidenceId": "cgc-grade-probes",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grading company: CGC"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-exact-40",
+    "evidenceId": "cgc-grade-probes",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "4.0"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "4",
+          "max_grade_index": "4",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 4.0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-min-40",
+    "evidenceId": "cgc-grade-probes",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "min",
+      "gradeMin": "4.0"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "4",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 4.0 or higher"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-max-40",
+    "evidenceId": "cgc-maximum-40",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "max",
+      "gradeMax": "4.0"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "0",
+          "max_grade_index": "4",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 4.0 or lower"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-exact-98",
+    "evidenceId": "cgc-grade-probes",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "9.8",
+          "max_grade_index": "9.8",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 9.8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-exact-99",
+    "evidenceId": "cgc-grade-probes",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "9.9",
+          "max_grade_index": "9.9",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 9.9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cgc-range-99",
+    "evidenceId": "cgc-grade-probes",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "9.9",
+      "gradeMax": "10.0"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "2",
+          "min_grade_index": "9.9",
+          "max_grade_index": "10",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 9.9–10.0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-cbcs",
+    "evidenceId": "other-graders",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "4",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grading company: CBCS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-pgx",
+    "evidenceId": "other-graders",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "PGX"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "5",
+          "min_grade_index": "0",
+          "max_grade_index": "0",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grading company: PGX"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-psa-96",
+    "evidenceId": "psa-exact-96",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "PSA"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.6"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "6",
+          "min_grade_index": "9.6",
+          "max_grade_index": "9.6",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grading company: PSA",
+          "Grade: 9.6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-swc-24-scope",
+    "evidenceId": "swc-24-replay",
+    "criteria": {
+      "title": "batman",
+      "issue": "66-120",
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "superworld-comics",
+        "method": "custom",
+        "parameters": {
+          "title_starts_with": "",
+          "title_contains": "batman",
+          "issue_numbers": "",
+          "publisher_id": "0",
+          "genre_id": "0",
+          "age_id": "0",
+          "tp_grader_id": "1",
+          "min_grade_index": "4",
+          "max_grade_index": "5",
+          "submit": "Search"
+        },
+        "incomplete": [
+          "Grade: 4.0–5.0",
+          "Raw only"
+        ],
+        "approximate": [
+          "titles containing"
+        ],
+        "unenforced": [
+          "single numeric issue",
+          "Raw grade intervals"
+        ]
+      }
+    ]
   }
 ]

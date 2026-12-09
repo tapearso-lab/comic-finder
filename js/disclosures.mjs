@@ -12,6 +12,8 @@ const messages = new Map([
   ['qualitycomix-equal-grade-heading', 'The results heading may say “and up” even when both grade bounds are sent. Check the applied filters and listing grades.'],
   ['qualitycomix-certified-coverage', 'The dealer’s Certified filter is sent. Its company coverage and raw exclusion are unverified.'],
   ['qualitycomix-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
+  ['superworld-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
+  ['superworld-submit-default', 'The search keeps the dealer’s standard submit setting. Behavior without it is unverified.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

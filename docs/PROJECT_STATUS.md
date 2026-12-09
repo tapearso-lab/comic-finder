@@ -4,7 +4,7 @@
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. Reece’s, Dale Roberts and High Grade Comics are implemented, accepted in scope and committed. QualityComix is implemented and accepted in scope as the first Batch 2 dealer. [QualityComix acceptance](TESTING.md#qualitycomix-owner-acceptance)
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 13-record active version 1 dealer directory. Reece’s, Dale Roberts and High Grade Comics are implemented, accepted in scope and committed. QualityComix is implemented, accepted in scope and committed as the first Batch 2 dealer. Superworld Comics is implemented and accepted in scope. [Superworld acceptance](TESTING.md#superworld-comics-owner-review)
 
 ## Approved architecture, stack and development environment
 
@@ -27,7 +27,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Search portal and local settings | Foundation and active dealer priority research complete. Batch 1 implementation and scoped owner acceptance complete. Batch 2 began with QualityComix. Application-wide release checks remain pending. |
+| 1 | Search portal and local settings | Foundation and active dealer priority research complete. Batch 1 implementation and scoped owner acceptance complete. Batch 2 includes accepted QualityComix and Superworld. Application-wide release checks remain pending. |
 | 2 | Authorized consolidated listings, availability, sorting and filtering | Deferred |
 | 3 | Personal want lists, alerts and synchronization | Deferred |
 | 4 | Market research, deduplication, price history, listing formats and exports | Deferred |
@@ -37,7 +37,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All three Batch 1 advanced methods are available with scoped passing acceptance. Progress is 4 implemented, 4 accepted, 3 committed, 0 production-ready and 9 implementations remaining. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All three Batch 1 advanced methods are available with scoped passing acceptance. Progress is 5 implemented, 5 accepted, 4 committed, 0 production-ready and 8 implementations remaining. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 | [WTC Comics](research/dealers/wtc-comics.md) | December 5 owner priority run complete. Native keyword and title-free catalog behavior recorded. | Issue and title approximate, grader tags imperfect, and price conditional on USD storefront. Currency initialization remains unresolved. |
 | [Reece’s Rare Comics](research/dealers/reeces-rare-comics.md) | Priority behavioral validation complete, including exact issue, grade, price and fresh private replay for Action Comics #520 with company unrestricted. | Counts support title-free exact, range and one-sided grades and CGC/CBCS OR behavior. Mixed inventory establishes that raw-only is unenforced. Grader-specific fresh private replay remains unconfirmed and the grader checkbox discrepancy persists. |
 | [Worldwide Comics](research/dealers/worldwide-comics.md) | December 5 owner priority validation complete. Exact WWC-08 fresh replay, numeric grades, price boundaries and For Sale behavior recorded. | Canonical homepage and fixed USD owner-approved. Preserve verification, raw grade and company limitations. |
-| [Superworld Comics](research/dealers/superworld-comics.md) | Priority browser validation complete. Native issue probes, raw and certified cases, grade boundaries and exact SWC-24 fresh private replay recorded. | Keep prefix and substring distinct. Omission, list syntax, broader grader/grade behavior, price and foreign editions remain open. Currency is unknown. |
+| [Superworld Comics](research/dealers/superworld-comics.md) | Priority browser validation complete. Native issue probes, raw and certified cases, grade boundaries and exact SWC-24 fresh private replay recorded. | The accepted custom GET uses Title Contains and numeric single issues, complete grade mappings and separate supported grader links. Price and edition exclusion lack native controls. Currency remains unknown. |
 | [High Grade Comics](research/dealers/high-grade-comics.md) | December 4 advanced priority run complete. Native issue, holder, grade, advertised price and exact HGC-09A replay recorded. | Both controls now map all 25 shared grades. USD is owner-designated. Quick search, Google, positive PSA and CGC 9.9, and omission remain open. |
 | [Dale Roberts Comics](research/dealers/dale-roberts-comics.md) | December 1 priority browser validation complete. Matching basic and advanced searches, title-free and holder searches, inclusive observed grade behavior and scoped price boundaries recorded. | Issue searches use keywords. Combined holder covers CGC/CBCS. Expand series to inspect results. Fresh private replay and omitted blank keys confirmed for DRC-16. Fixed USD is owner-designated. Foreign-edition behavior remains open. |
 
@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next dealer milestone: Superworld Comics under separate authorization.** #060A recorded the four-dealer performance baseline and established [batch and release checkpoints](PERFORMANCE.md#checkpoints). The first four dealers each have 75 permanent grade URL cases. Physical iPhone verification, release browser testing and offline/PWA checks remain open. [QualityComix acceptance](TESTING.md#qualitycomix-owner-acceptance) · [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
+**Next dealer: MyComicShop under separate implementation authorization.** The first five dealers have passed scoped acceptance and each has 75 permanent grade URL cases. The next full [performance checkpoint](PERFORMANCE.md#checkpoints) is Batch 2 closeout. Physical iPhone verification, release browser testing and offline/PWA checks remain open. [QualityComix acceptance](TESTING.md#qualitycomix-owner-acceptance) · [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 

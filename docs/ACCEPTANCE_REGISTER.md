@@ -53,3 +53,7 @@ The owner accepted Bob’s Book Finder’s advanced method within its documented
 ### #060 QualityComix owner review
 
 The #061 owner comparison closed the pending omission gate. The owner accepted the ordinary shopping route in scope. Preview inventory semantics and completeness remain unconfirmed. Production release gates remain open. [Acceptance](TESTING.md#qualitycomix-owner-acceptance)
+
+### #062 Superworld owner review
+
+The owner accepted Superworld’s custom GET in #063 and waived the optional local UI demonstration based on automated coverage. SWC-24 retains its exact historical replay scope. Production release checks remain open. [Acceptance](TESTING.md#superworld-comics-owner-review)

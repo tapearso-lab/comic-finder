@@ -344,7 +344,7 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
-const order = [...originalDealers, 'high-grade-comics', 'qualitycomix'];
+const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
 const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
@@ -359,7 +359,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly four implemented dealers appear in approved order', () => {
+await test('Exactly five implemented dealers appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -592,13 +592,13 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
   });
 }, true);
 
-await test('All four mobile cards copy their own exact URLs and reset cleanly', async () => {
+await test('All five mobile cards copy their own exact URLs and reset cleanly', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'Batman');
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -930,7 +930,7 @@ await test('Bad dealer configuration warns once and expected unsupported criteri
   const diagnostics = createLogger({ sink: () => {} });
   const input = criteria({ title: 'Batman', certification: 'certified', companies: ['PSA'] });
   const output = generateSearch(input, data, { diagnostics });
-  equal(output.dealers.map(card => card.status), ['unavailable', 'generated', 'generated', 'generated']);
+  equal(output.dealers.map(card => card.status), ['unavailable', 'generated', 'generated', 'generated', 'generated']);
   equal(diagnostics.entries().map(item => [item.code, item.dealerId]), [
     ['adapter.configuration', 'reeces-rare-comics'],
   ]);
@@ -1010,7 +1010,7 @@ async function readGradeOptions(dealerId, fields) {
   const options = rows.map(row => row.split('\t'))
     .map(columns => isQualityComix ? ['advanced', ...columns] : columns);
   return fields.map(field => options
-    .filter(([form, name]) => form === 'advanced' && name === field)
+    .filter(([form, name]) => form === (dealerId === 'superworld-comics' ? 'custom' : 'advanced') && name === field)
     .map(([, , value, label, initial, disabled]) => ({
       value, grade: normalizeGrade(isQualityComix ? label.split(' ').at(-1) : value),
       default: initial === 'True', disabled: disabled === 'True',
@@ -1019,6 +1019,7 @@ async function readGradeOptions(dealerId, fields) {
 
 const highGradeFields = ['min_grade_index', 'max_grade_index'];
 const qualityComixFields = ['min_comic_grade_id', 'max_comic_grade_id'];
+const superworldFields = ['min_grade_index', 'max_grade_index'];
 const highGradeOptions = JSON.parse(await readText('../docs/research/dealers/high-grade-comics-options.json'));
 const gradeBounds = (item, fields) => {
   const parameters = new URL(item.url).searchParams;
@@ -1031,9 +1032,10 @@ for (const [dealerId, label, fields] of [
   [order[1], 'Dale Roberts', ['condition', 'condition_max']],
   [order[2], 'High Grade', highGradeFields],
   [order[3], 'QualityComix', qualityComixFields],
+  [order[4], 'Superworld', superworldFields],
 ]) {
   const isHighGrade = dealerId === order[2];
-  const isQualityComix = dealerId === order[3];
+  const usesZero = [order[2], order[3], order[4]].includes(dealerId);
   const options = isHighGrade ? fields.map(field => highGradeOptions.find(selector => selector.field === field).options
     .map(option => ({ ...option, grade: normalizeGrade(option.value) }))) : await readGradeOptions(dealerId, fields);
   const native = options.map(rows => new Map(rows
@@ -1048,7 +1050,7 @@ for (const [dealerId, label, fields] of [
   ]) {
     await test(`${label} documented ${mode} URLs for all shared grades`, () => {
       equal(native.map(values => values.size), [25, 25]);
-      equal(unrestricted, isHighGrade || isQualityComix ? ['0', '0'] : ['', '']);
+      equal(unrestricted, usesZero ? ['0', '0'] : ['', '']);
       for (const [grade] of grades) {
         const model = result({ title: 'Fixture Series', gradeMode: mode,
           gradeMin: grade, gradeMax: grade, certification: 'certified', companies: ['CGC'] });
@@ -1059,7 +1061,7 @@ for (const [dealerId, label, fields] of [
           [sendMinimum ? native[0].get(grade) : unrestricted[0]],
           [sendMaximum ? native[1].get(grade) : unrestricted[1]],
         ]);
-        if (isHighGrade || isQualityComix) {
+        if (usesZero) {
           const suffix = { min: ' or higher', max: ' or lower', exact: '' }[mode];
           assert(item.incomplete.includes(`Grade: ${grade}${suffix}`));
           for (const bucket of [item.applied, item.observed, item.unenforced]) {
@@ -1286,7 +1288,7 @@ await test('QualityComix configuration failures stay isolated and diagnostics st
     change(data.dealers.find(item => item.id === order[3]).methods[0]);
     diagnostics.clear();
     const failed = generateSearch(input, data, { diagnostics });
-    equal(failed.dealers.slice(0, 3), reference.dealers.slice(0, 3));
+    equal(failed.dealers.filter((_, index) => index !== 3), reference.dealers.filter((_, index) => index !== 3));
     equal(failed.dealers[3].links, []);
     const events = diagnostics.entries();
     equal(events.filter(item => item.code === 'adapter.configuration').map(item => item.dealerId), [order[3]]);
@@ -1344,6 +1346,139 @@ await test('QualityComix accepted Batman URL matches Open Search and Copy URL', 
     equal(copied, open.href);
     assert(card.textContent.includes('Preview-only records may be outside these results.'));
     assert(!/pending[- ]sale|QC-061|2,626/i.test(card.textContent));
+  });
+}, true);
+
+const superworldCard = input => result(input).dealers.find(card => card.dealerId === order[4]);
+
+await test('Superworld SWC-24 replay stays distinct from the current substring route', async () => {
+  const research = await readText('../docs/research/dealers/superworld-comics.md');
+  const history = new URL(research.match(/\[exact advanced GET URL\]\(([^)]+)\)/)[1]);
+  equal(history.href, 'https://www.superworldcomics.com/book-results/?title_starts_with=batman&title_contains=&issue_numbers=66-120&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=1&min_grade_index=4&max_grade_index=5&submit=Search');
+  const fixture = fixtures.find(item => item.id === 'fixture-swc-24-scope');
+  const [item] = superworldCard(fixture.criteria).links;
+  const live = new URL(item.url);
+  equal(live.origin + live.pathname, history.origin + history.pathname);
+  equal([...live.searchParams], [...history.searchParams].map(([key, value]) =>
+    [key, { title_starts_with: '', title_contains: 'batman', issue_numbers: '' }[key] ?? value]));
+  for (const id of ['24-scope', 'raw-range', 'cgc-max-40', 'cgc-range-99', 'pgx', 'psa-96']) {
+    const related = fixtures.find(item => item.id === `fixture-swc-${id}`);
+    const [link] = superworldCard(related.criteria).links;
+    equal([link.applied, link.observed, link.evidenceIds], [[], [], []]);
+  }
+});
+
+await test('Superworld encodes title and single issue and preserves full grade spectrum', () => {
+  const [item] = superworldCard({ title: "A + B's ⚡ & issue=2", issue: '#007',
+    gradeMode: 'range', gradeMin: 'PR', gradeMax: '010.00' }).links;
+  equal(item.url, 'https://www.superworldcomics.com/book-results/?title_starts_with=&title_contains=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2&issue_numbers=007&publisher_id=0&genre_id=0&age_id=0&tp_grader_id=0&min_grade_index=0.5&max_grade_index=10&submit=Search');
+  equal(item.incomplete, ['Issue: 007', 'Grade: 0.5–10.0']);
+  assert(item.unenforced.some(note => note.includes('Raw grade intervals')));
+  assert(operationalNotes(item).some(note => note.includes('Foreign-edition coverage is unverified')));
+  const [issueOnly] = superworldCard({ issue: '67' }).links;
+  equal(new URL(issueOnly.url).searchParams.get('issue_numbers'), '67');
+});
+
+await test('Superworld plans separate native grader links without mapping Other to CGG', () => {
+  const card = superworldCard({ title: 'Batman', issue: '67', certification: 'certified',
+    companies: ['CBCS', 'CGC', 'PGX', 'PSA', 'Other'], gradeMode: 'exact', gradeMin: '9.8' });
+  equal(card.companyCoverage, { requested: ['CBCS', 'CGC', 'PGX', 'PSA', 'Other'],
+    supported: ['CBCS', 'CGC', 'PGX', 'PSA'], omitted: ['Other'], certificationEnforced: true });
+  equal(card.links.map(link => link.label), ['CBCS', 'CGC', 'PGX', 'PSA']);
+  for (const [i, link] of card.links.entries()) {
+    const params = new URL(link.url).searchParams;
+    equal(params.getAll('tp_grader_id'), [[ '4', '2', '5', '6' ][i]]);
+    equal(['title_contains', 'issue_numbers', ...superworldFields].map(key => params.get(key)), ['Batman', '67', '9.8', '9.8']);
+    assert(link.incomplete.includes(`Grading company: ${link.label}`));
+    assert(link.unenforced.some(note => note.includes('Other')));
+    assert(link.disclosureCodes.includes('partial-companies') && link.disclosureCodes.includes('separate-grader-links'));
+    assert(!link.unenforced.some(note => note.includes('Raw comics may appear')));
+  }
+  for (const companies of [[], ['Other']]) {
+    const noLink = superworldCard({ certification: 'certified', companies });
+    equal(noLink.links, []);
+    assert(noLink.unenforced.some(note => note.includes('Certified-only')));
+    const [fallback] = superworldCard({ title: 'Batman', certification: 'certified', companies }).links;
+    equal(new URL(fallback.url).searchParams.getAll('tp_grader_id'), ['0']);
+    assert(fallback.unenforced.includes('Raw comics may appear.'));
+    assert(!fallback.disclosureCodes.includes('partial-companies'));
+  }
+});
+
+await test('Superworld discloses unsupported price bounds and declines unsupported-only searches', () => {
+  for (const prices of [{ priceMin: '0' }, { priceMax: '200' }, { priceMin: '40', priceMax: '200' }]) {
+    const card = superworldCard(prices);
+    equal([card.status, card.links.length], ['unavailable', 0]);
+    const [link] = superworldCard({ title: 'Batman', includeForeign: false, ...prices }).links;
+    const params = new URL(link.url).searchParams;
+    equal(params.get('title_contains'), 'Batman');
+    assert(![...params.keys()].some(key => key.includes('price')));
+    for (const [field, value] of Object.entries(prices)) {
+      const boundary = field === 'priceMin' ? 'Minimum' : 'Maximum';
+      assert(card.unenforced.some(note => note.includes(`${boundary} price $${value}`)));
+      assert(link.unenforced.some(note => note.includes(`${boundary} price $${value}`)));
+    }
+    assert(link.unenforced.some(note => note.includes('Foreign-edition exclusion')));
+    assert(link.unenforced.some(note => note.includes('Foreign editions may still appear')));
+  }
+  for (const request of [{ issue: '67,72,78' }, { issue: '66-120' }, { includeForeign: false }]) {
+    equal(superworldCard(request).status, 'unavailable');
+  }
+});
+
+await test('Superworld configuration isolation and structured diagnostics preserve other dealers', () => {
+  const input = criteria({ title: 'Synthetic private title', certification: 'certified', companies: ['CGC', 'Other'] });
+  const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+  const reference = generateSearch(input, directory, { diagnostics });
+  const planned = diagnostics.entries().find(event => event.dealerId === order[4]);
+  equal([planned.code, planned.context], ['adapter.planned', { linkCount: 1, omittedCompanyCount: 1 }]);
+  assert(!JSON.stringify(diagnostics.entries()).includes('Synthetic private title'));
+  for (const change of [
+    method => { method.endpoint = 'https://example.test/book-results/'; },
+    method => { method.fixedQuery.title_starts_with.value = 'Batman'; },
+    method => { method.valueMaps['grade-max']['4.0'] = '7'; },
+    method => { method.valueMaps.graders.PSA = '3'; },
+  ]) {
+    diagnostics.clear();
+    const data = structuredClone(directory);
+    change(data.dealers.find(item => item.id === order[4]).methods[0]);
+    const failed = generateSearch(input, data, { diagnostics });
+    equal(failed.dealers.slice(0, 4), reference.dealers.slice(0, 4));
+    equal(failed.dealers[4].links, []);
+    const events = diagnostics.entries();
+    equal(events.filter(event => event.code === 'adapter.configuration').map(event => event.dealerId), [order[4]]);
+    equal(new Set(events.map(event => event.searchId)).size, 1);
+    assert(!JSON.stringify(events).includes('Synthetic private title'));
+  }
+});
+
+await test('Superworld fifth card copies separate exact Open URLs and excludes internal research', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    update('title', 'Batman');
+    update('certification', 'certified');
+    for (const company of ['CGC', 'CBCS', 'Other']) doc.querySelector(`[name="company"][value="${company}"]`).click();
+    form.requestSubmit();
+    const card = doc.querySelectorAll('#results article')[4];
+    equal(card.querySelector('h3').textContent, 'Superworld Comics');
+    const links = [...card.querySelectorAll('a')];
+    equal(links.map(a => new URL(a.href).searchParams.get('tp_grader_id')), ['2', '4']);
+    const writes = [];
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+    for (const button of card.querySelectorAll('button')) button.click();
+    await Promise.resolve();
+    equal(writes, links.map(link => link.href));
+    assert(card.textContent.includes('titles containing'));
+    assert(card.textContent.includes('Unsupported grading companies on this method: Other.'));
+    assert(!/SWC-24|adapter\.planned|private session/.test(card.textContent));
+
+    const model = result({ title: 'Batman' });
+    const [link] = model.dealers[4].links;
+    const marker = 'SYNTHETIC PRIVATE SUPERWORLD RESEARCH';
+    link.evidenceIds.push(marker);
+    link.disclosureCodes.push(marker);
+    const container = doc.createElement('div');
+    renderResults(container, model);
+    assert(!container.textContent.includes(marker));
   });
 }, true);
 

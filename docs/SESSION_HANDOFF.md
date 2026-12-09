@@ -2,11 +2,11 @@
 
 **Last updated:** December 8, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 2, QualityComix accepted in scope
+**Current phase:** Phase 1 Batch 2, Superworld accepted in scope
 
-**Last completed Codex prompt:** #060A — Performance Baseline and Scalability Governance
+**Last completed Codex prompt:** #063 — Superworld Comics Acceptance and Closeout
 
-**Next action:** Await owner review of #060A. Superworld Comics is the next dealer implementation under separate authorization.
+**Next action:** Await owner review of the uncommitted #062–#063 work. MyComicShop is next under separate implementation authorization.
 
 ## Most recent working session
 
@@ -200,3 +200,19 @@ The checkout began clean on `main` at `84d236e`, matching local `origin/main`, w
 The startup payload is 445,990 bytes uncompressed. At 4× CPU in the 390 px viewport, the four-dealer disclosure-heavy search had 4.30 ms submit p95, and the synthetic 13-dealer planning plus detached render p95 was 2.90 ms. No startup long tasks were reported. The 1,000-search probe retained stable node and listener counts, and the diagnostics buffer retained 100 events. Physical iPhone and hosted release measurements are still required. [Performance record](PERFORMANCE.md)
 
 Functional validation passed 217 command-line checks with 13 browser-only skips and 230 Chrome checks at both deployments, with zero failures. It preserved 259 evidence records and four archives and resolved 304 traceable scenarios. #060A changes remain unstaged and uncommitted. No optimization or subsequent dealer implementation was authorized in this session.
+
+## #062 Superworld Comics implementation
+
+The checkout began clean on `main` at `b713c76`, matching local `origin/main`. QualityComix acceptance and #060A performance tooling were committed. The baseline passed 217 command-line checks with 13 browser-only skips and 230 browser checks per path. The Superworld custom GET uses the existing substring binding, single numeric issues, complete grade maps and separate supported grader links. Price bounds are disclosed and omitted. The exact SWC-24 prefix/range replay remains historical evidence. No new live dealer verification is required for the scoped owner review. [Owner review](TESTING.md#superworld-comics-owner-review)
+
+The suite passed 241 command-line tests with 14 browser-only skips and 255 at each browser path, with zero failures. The matrix checks 375 grade mapping cases across five dealers. Traceability resolves 309 scenarios, 154 referenced tests and 72 shared fixtures. All 259 historical evidence records and four archives were preserved. The five-dealer startup payload is 453,204 bytes uncompressed. [Performance checkpoint](PERFORMANCE.md#062-superworld-payload-checkpoint)
+
+Superworld remains a candidate with acceptance `notRun` and production `notReady`. There are five implemented, four accepted, four committed and zero production-ready dealers. #062 is unstaged and uncommitted. MyComicShop is next under separate authorization. A full performance checkpoint remains due at Batch 2 closeout.
+
+## #063 Superworld acceptance and closeout
+
+The owner approved scoped acceptance and waived the optional local UI demonstration based on automated coverage. Superworld’s custom GET is `available`, acceptance is `passed`, and production stays `notReady`. SWC-24 remains evidence for the exact historical prefix and issue-range URL. No new live observations were recorded. [Acceptance](TESTING.md#superworld-comics-owner-review)
+
+The complete local suite passed 241 command-line tests with 14 browser-only skips and 255 Chrome tests per deployment path, with zero failures. It retained all 375 grade cases, 309 traceability scenarios, 154 referenced tests, 72 shared fixtures, 259 historical evidence records and four archives. Both acceptance revision hashes were verified. The acceptance metadata raised the startup payload by 465 bytes to 453,669. The next full performance checkpoint remains Batch 2 closeout. [Performance record](PERFORMANCE.md#062-superworld-payload-checkpoint)
+
+There are five implemented and accepted dealers, four committed, and zero production-ready. `main` remains at `b713c76`, matching local `origin/main`. #062–#063 remain unstaged and uncommitted. Await owner review and separate implementation authorization for MyComicShop. Release browser, physical iPhone and offline/PWA verification remain open.

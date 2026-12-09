@@ -39,3 +39,5 @@ December 6 Dale Roberts owner work added scoped exact/one-sided numeric samples,
 High Grade’s Bob’s Book Finder advanced adapter passed [scoped owner acceptance](../TESTING.md#059-high-grade-comics-scoped-owner-acceptance). Native single-grader links can be presented separately under the approved OR policy. The advanced form documents all 25 shared numeric grades on both controls. Behavioral verification remains scoped to the observed cases. [Implementation and limitations](dealers/high-grade-comics.md#058b-firefox-grade-selector-capture)
 
 QualityComix’s advanced adapter maps all 25 grades on both controls, uses separate CGC/CBCS links and leaves pending unset. Historical observations keep their original scope. [Implementation and limits](dealers/qualitycomix.md#060-local-implementation)
+
+Superworld’s custom GET passed [scoped owner acceptance](../TESTING.md#superworld-comics-owner-review). It uses Title Contains and single numeric issues, with all shared grade mappings and labeled separate links for supported companies. SWC-24 verifies its exact historical prefix/range request. [Implementation scope](dealers/superworld-comics.md#062-local-implementation)

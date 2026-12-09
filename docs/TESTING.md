@@ -345,3 +345,16 @@ The advanced method is `available` with scoped passing acceptance. Production re
 ## Performance checkpoints and regression levels
 
 Use the separate [performance benchmark](PERFORMANCE.md) at the current baseline, Batch 2, Batch 3 and Batch 4 completion, Phase 1 release readiness, and after material architecture changes. Record p50 and p95 with the browser and workload conditions. Investigate provisional target crossings without adding timing assertions to the functional suite. Run the complete applicable regression workflow before dealer acceptance. Smoke and targeted checks provide development feedback. Measure physical iPhone performance at release. Use `python3 tests/run_browser.py --timings` for optional browser suite wall times.
+
+## Superworld Comics owner review
+
+On December 8, 2026, the owner approved scoped acceptance of Superworld’s custom GET based on the #062 implementation report, historical evidence and automated coverage. The owner waived the optional local UI demonstration because the relevant behavior was already covered by automation. This approval adds no new live observations. The method is `available` with scoped acceptance `passed`. Production remains `notReady`.
+
+The accepted route uses Title Contains, one numeric issue, meaningful title-free searches, raw, and separate links for CGC, CBCS, PGX and PSA. It retains captured defaults and all 25 shared numeric grade mappings in minimum, maximum, exact and bounded searches. The six dealer-specific numeric values and distinct CGG option remain research evidence. Accepted disclosures cover partial and omitted companies, the absence of any-certified, raw interval limits, unsupported price bounds and price-only no-link handling, and unverified foreign-edition coverage or exclusion. Regression coverage includes five-dealer ordering, Open and Copy URL equality, structured logging and dealer failure isolation.
+
+SWC-24 remains evidence for its exact historical prefix and issue-range URL. The current title stays approximate, and issue and other native criteria retain their existing incomplete-verification classifications. Positive matching remains unverified for PGX, CGG and 10.0 in the recorded probes. No additional live test or selector capture is required for this acceptance. Physical iPhone, release browser and offline/PWA verification remain open. [Research scope](research/dealers/superworld-comics.md#062-local-implementation)
+
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `b713c76`, hashing the reviewed dealer record before adding acceptance fields and switching availability.
+
+- Implementation revision `sha256:33fcf940d0047e374d84db39f1c67440d23a615fd0f96b00c70fa15d8aef144f`
+- Metadata revision `sha256:dd94db5f640bab401f48b8f00baa59998f6ff0e6f3d384179c6ccde7f317ca1c`
