@@ -22,6 +22,10 @@ const scenarios = {
   partial: { title: 'Batman', issue: '73,74', certification: 'certified', companies: ['CGC', 'CBCS', 'Other'],
     gradeMode: 'range', gradeMin: '0.5', gradeMax: '10.0', includeForeign: false, priceMax: '150' },
   unsupported: { includeForeign: false },
+  exact100: { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '10.0' },
+  pair: { title: 'Batman', certification: 'certified', companies: ['CGC', 'CBCS'] },
+  anyCertified: { certification: 'certified' },
+  rawOnly: { certification: 'raw' },
 };
 const adapterEntries = [
   ['reeces-rare-comics', reeces, 'reececomics.com'],
@@ -101,10 +105,20 @@ export function measure(samples = 40) {
       metrics.submit.push(elapsed(() => form.requestSubmit()));
     }
     search[name] = { ...summarize(metrics), adapters: summarize(adapterSamples),
-      cards: results.querySelectorAll('article').length, links: results.querySelectorAll('a').length };
+      cards: results.querySelectorAll('article').length, links: results.querySelectorAll('a').length,
+      ...disclosureCounts(results) };
   }
   benchmarkContainer.replaceChildren();
   return { parse: stats(parse), validation: stats(validation), search, startupDirectoryRequests: before };
+}
+
+function disclosureCounts(container) {
+  return {
+    dealerNotes: [...container.querySelectorAll('h4')]
+      .filter(heading => heading.textContent === 'Dealer notes')
+      .reduce((count, heading) => count + heading.nextElementSibling.children.length, 0),
+    disclosureItems: container.querySelectorAll('article li').length,
+  };
 }
 
 function warmupForm() {
@@ -114,8 +128,8 @@ function summarize(metrics) {
   return Object.fromEntries(Object.entries(metrics).map(([key, values]) => [key, stats(values)]));
 }
 
-export function scale(samples = 40) {
-  const { criteria } = normalizeCriteria(scenarios.partial);
+export function scale(samples = 40, scenario = 'partial') {
+  const { criteria } = normalizeCriteria(scenarios[scenario]);
   const scale = {};
   for (const count of [4, 6, 11, 13, 25, 50, 100]) {
     const registry = new Map();
@@ -135,7 +149,8 @@ export function scale(samples = 40) {
       metrics.render.push(elapsed(() => renderResults(benchmarkContainer, model)));
       metrics.planAndRender.push(performance.now() - start);
     }
-    scale[count] = { ...summarize(metrics), links: benchmarkContainer.querySelectorAll('a').length };
+    scale[count] = { ...summarize(metrics), links: benchmarkContainer.querySelectorAll('a').length,
+      nodes: benchmarkContainer.querySelectorAll('*').length, ...disclosureCounts(benchmarkContainer) };
   }
   benchmarkContainer.replaceChildren();
   return scale;
@@ -146,6 +161,7 @@ export async function visibleFrame(samples = 10) {
   for (const [name, input] of Object.entries(scenarios)) {
     prepare(input);
     const values = [];
+    const first = performance.now();
     for (let i = 0; i < samples; i++) {
       await new Promise(resolve => requestAnimationFrame(() => resolve()));
       const start = performance.now();
@@ -154,7 +170,11 @@ export async function visibleFrame(samples = 10) {
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       values.push(performance.now() - start);
     }
-    timings[name] = stats(values);
+    const last = performance.now();
+    const tasks = globalThis.__comicFinderStartup.taskEntries;
+    timings[name] = { ...stats(values), longTasks: tasks?.filter(
+      task => task.start >= first && task.start <= last).map(task => task.duration) ?? null };
+
   }
   return timings;
 }
@@ -176,6 +196,17 @@ export function repeat(count, setup = false) {
       .filter(entry => entry.name.endsWith('/data/dealers.json')).length - resources,
     productionLogEvents: logger.entries().length,
   };
+}
+
+export function resetAndSubmit(count = 100) {
+  const maxCards = [];
+  for (let i = 0; i < count; i++) {
+    prepare(scenarios.partial);
+    form.requestSubmit();
+    maxCards.push(results.querySelectorAll('article').length);
+  }
+  form.reset();
+  return { count, maxCards: Math.max(...maxCards), finalResultElements: results.querySelectorAll('*').length };
 }
 
 export function diagnosticRing(count = 1000) {

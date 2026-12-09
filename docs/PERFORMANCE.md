@@ -172,3 +172,7 @@ At #064A vocabulary completion, uncompressed startup is **464,047 bytes**. Deale
 ## #065 Batch 2 acceptance payload
 
 Acceptance metadata adds **537 bytes** over #064A. Startup is **464,584 bytes** uncompressed, including **379,331 bytes** of dealer data and **85,253 bytes** of other assets. The committed Batch 1 closeout tree at `568e106` totals **435,260 bytes** over the same startup asset set definition. Batch 2 growth is **29,324 bytes**. Current headroom is **35,416 bytes** against 500,000. Run the mandatory full comparison in #065A after the combined MyComicShop commit. Payload composition and repeated work remain potential evaluation topics. Runtime metadata separation, generated configuration, lookup indexing, lazy loading, caching and test-runner changes require their own authorization.
+
+## #065A measured Batch 2 checkpoint
+
+The committed six-dealer checkpoint at `e157b36` is documented in the [Batch 2 performance and architecture review](PERFORMANCE_REVIEW_BATCH_2.md). The payload remains 464,584 bytes. Local desktop and simulated mobile timings support proceeding to ComicConnect under separate authorization. Keep the 500,000-byte investigation threshold and review payload growth during Batch 3. The #060A baseline and all prior checkpoint records remain unchanged.

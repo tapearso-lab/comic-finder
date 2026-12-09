@@ -10,6 +10,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const chrome = process.env.CHROME_BINARY ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const root = new URL('../', import.meta.url);
+const mount = process.argv[3] ?? '/';
+if (!['/', '/comic-finder/'].includes(mount)) throw Error('Use / or /comic-finder/ for the deployment path');
 const resources = new Map([
   ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
   ['data/dealers.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
@@ -18,7 +20,7 @@ const resources = new Map([
 ]);
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
-  const name = pathname === '/' ? 'index.html' : pathname.slice(1);
+  const name = pathname.startsWith(mount) ? (pathname.slice(mount.length) || 'index.html') : null;
   const type = resources.get(name);
   if (!type) {
     response.writeHead(404).end();
@@ -67,15 +69,17 @@ async function connect(url) {
 function observeStartup() {
   const supported = PerformanceObserver.supportedEntryTypes;
   const perf = globalThis.__comicFinderStartup = {
-    ready: null, lcp: null, longTasks: supported.includes('longtask') ? [] : null,
+    ready: null, lcp: null, taskEntries: supported.includes('longtask') ? [] : null,
   };
   if (supported.includes('largest-contentful-paint')) {
     new PerformanceObserver(list => {
       perf.lcp = list.getEntries().at(-1)?.startTime ?? perf.lcp;
     }).observe({ type: 'largest-contentful-paint', buffered: true });
   }
-  if (perf.longTasks) {
-    new PerformanceObserver(list => perf.longTasks.push(...list.getEntries().map(entry => entry.duration)))
+  if (perf.taskEntries) {
+    new PerformanceObserver(list => perf.taskEntries.push(...list.getEntries().map(entry => ({
+      start: entry.startTime, duration: entry.duration,
+    }))))
       .observe({ type: 'longtask', buffered: true });
   }
   const ready = new MutationObserver(() => {
@@ -130,7 +134,7 @@ async function measureSession(viewport, cpuRate, workloads) {
       const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.json'));
       if (!metadata) throw Error('Missing startup metadata timing');
       return { dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,
-        longTasks: sample.longTasks, metadataDuration: metadata.duration, metadataEnd: metadata.responseEnd,
+        longTasks: sample.taskEntries?.map(task => task.duration) ?? null, metadataDuration: metadata.duration, metadataEnd: metadata.responseEnd,
         metadataTransfer: metadata.transferSize,
         initProxy: metadata.startTime,
         resources: performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname) };
@@ -139,14 +143,15 @@ async function measureSession(viewport, cpuRate, workloads) {
     await call('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: false });
     if (cpuRate !== 1) await call('Emulation.setCPUThrottlingRate', { rate: cpuRate });
     await call('Page.addScriptToEvaluateOnNewDocument', { source: `(${observeStartup})()` });
-    await call('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
+    const url = `http://127.0.0.1:${server.address().port}${mount}`;
+    await call('Page.navigate', { url });
     const cold = await startup('');
     // Use the same profile, origin and tab. The query string avoids racing the old document.
-    await call('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/?warm` });
+    await call('Page.navigate', { url: `${url}?warm` });
     const warm = await startup('?warm');
     const outcome = { cold, warm, browser: await call('Browser.getVersion') };
     if (workloads) {
-      await evaluate(`import('/tests/performance-page.mjs').then(module => { globalThis.__bench = module; })`);
+      await evaluate(`import(${JSON.stringify(mount + 'tests/performance-page.mjs')}).then(module => { globalThis.__bench = module; })`);
       outcome.workloads = await evaluate('__bench.measure()');
       outcome.visibleFrame = await evaluate('__bench.visibleFrame()');
       outcome.memory = [];
@@ -156,8 +161,14 @@ async function measureSession(viewport, cpuRate, workloads) {
         outcome.memory.push({ count, ...repeated, heap: await call('Runtime.getHeapUsage'),
           dom: await call('Memory.getDOMCounters') });
       }
+      outcome.reset = await evaluate('__bench.resetAndSubmit()');
+      await call('HeapProfiler.collectGarbage');
+      outcome.reset.domAfterGc = await call('Memory.getDOMCounters');
+      outcome.reset.heapAfterGc = await call('Runtime.getHeapUsage');
       outcome.diagnostics = await evaluate('__bench.diagnosticRing()');
       outcome.scale = await evaluate('__bench.scale()');
+      outcome.scaleTitle = await evaluate("__bench.scale(40, 'title')");
+      outcome.scaleCompanies = await evaluate("__bench.scale(40, 'companies')");
     }
     return outcome;
   } finally {
@@ -178,7 +189,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 try {
   const files = Object.fromEntries(await Promise.all([...resources.keys()].filter(name => !name.startsWith('tests/'))
     .map(async name => [name, (await stat(new URL(name, root))).size])));
-  const output = { files, profiles: {} };
+  const output = { mount, files, profiles: {} };
   for (const [label, viewport, cpuRate] of [
     ['desktop', { width: 1024, height: 768 }, 1],
     ['mobileViewport', { width: 390, height: 844 }, 1],

@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1, Batch 2 implementation and scoped acceptance complete
 
-**Last completed Codex prompt:** #065 — MyComicShop Acceptance and Batch 2 Closeout
+**Last completed Codex prompt:** #065A — Batch 2 Performance, Scalability and Architecture Review
 
-**Next action:** Await owner review and the combined MyComicShop commit. #065A full performance comparison follows that commit. ComicConnect requires separate authorization.
+**Next action:** Await owner review of #065A. The recommendation is to proceed to ComicConnect under separate #066 authorization.
 
 ## Most recent working session
 
@@ -240,3 +240,9 @@ The owner accepted the documented MyComicShop advanced GET in scope using the #0
 Final validation passed 254 command-line tests with 15 browser-only skips and 269 Chrome tests at each deployment path with zero failures. All 450 grade cases, 311 traceability scenarios, 168 referenced tests, 76 fixtures, 260 evidence records and four archives were preserved. Existing acceptance records were checked against their committed records and documented hashes. MyComicShop’s two new acceptance hashes were verified against the reviewed implementation and pre-acceptance dealer object.
 
 The checkout remains on `main` at `af4836a`, matching local `origin/main`. #064–#065 remain unstaged and uncommitted. There are six implemented, six accepted, five committed and zero production-ready dealers, with seven implementations remaining. The 464,584-byte startup payload leaves 35,416 bytes of headroom. Await owner review and the combined MyComicShop commit before #065A. ComicConnect requires separate implementation authorization. [Performance checkpoint](PERFORMANCE.md#065-batch-2-acceptance-payload)
+
+## #065A Batch 2 performance review
+
+The session began clean on `main` at `e157b36`, matching local `origin/main`. MyComicShop and Batch 2 closeout were committed, bringing the project to six implemented, accepted and committed dealers. The benchmark used the same Mac and Chrome versions as #060A and measured both loopback deployment paths. Six-dealer partial submission p95 was 2.0 ms desktop and 7.3 ms at 4× CPU on root, with nine links. The 4× root synthetic 13- and 100-dealer planning plus detached rendering p95 was 2.5 and 18.3 ms. Startup remained 464,584 bytes. A read-only projection experiment remained outside application startup. [Review and decision](PERFORMANCE_REVIEW_BATCH_2.md)
+
+Recommend A, proceeding to ComicConnect under separate authorization. Recheck payload after the first two Batch 3 implementations. No production changes or optimization were made. The full functional workflow passed 254 command-line checks with 15 browser-only skips and 269 Chrome checks at both deployment paths, with zero failures. All 260 evidence records, four archives and six acceptance records were preserved. Benchmark outputs remain local, and review documentation and test-only harness edits are unstaged and uncommitted.
