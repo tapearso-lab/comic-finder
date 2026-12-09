@@ -145,3 +145,9 @@ Dispositions and disclosures follow normalized intent, including when the same U
 ## #067A ComicConnect category default
 
 The owner approved retaining native All on December 8, 2026. All is the captured default, sent as `filtertype=`. The All and Comics links each displayed 112 results, with no obvious non-comic inventory among the eight sampled listings. The comparison showed no clear benefit from imposing Comics, and the native form lists Foreign Books separately. Broad discovery remains the Phase 1 policy. Full category equivalence, foreign-edition coverage and possible non-comic results outside the sample remain unresolved. [Owner comparison](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)
+
+## #068A ComicLink certification and Exchange price compatibility
+
+The owner approved independent CGC and CBCS flags for the complete ComicLink advanced profiles. The combined flag serves the pair and explicit any-certified requests, with CGC/CBCS coverage disclosed. Shared company planning and R02 continue to apply unchanged elsewhere. The grouped result count differed from the sum of independent searches, with cause unresolved.
+
+For Exchange independent CBCS with two numeric grade bounds, preserve certification and grades and leave requested price fields blank. Four owner-reported failures establish a scoped reliability concern with unequal bounds and an unknown failure mechanism. Equal bounds are included as an approved precaution. The rule leaves one-sided grades, Auction prices, and other company representations unchanged. [Owner evidence and native profiles](research/dealers/comiclink.md#068a-owner-captures-and-observations)

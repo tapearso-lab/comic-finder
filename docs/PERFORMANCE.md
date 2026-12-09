@@ -186,3 +186,17 @@ Seven local adapters total **473,843 bytes** uncompressed. The dealer directory 
 ## #067A ComicConnect acceptance payload
 
 Startup totals **478,459 bytes** uncompressed, including **383,637 bytes** of dealer metadata and **94,822 bytes** of other startup assets. This adds **4,306 bytes** since #066A (3,160 metadata and 1,146 other) and **13,875 bytes** since Batch 2 closeout. Headroom against 500,000 bytes is **21,541 bytes**. The #069A interim checkpoint after ComicLink acceptance and the full Batch 3 checkpoint remain scheduled. The metadata optimization stays deferred.
+
+## #068 ComicLink local payload checkpoint
+
+Startup totals **487,655 bytes** uncompressed. Dealer metadata is **383,637 bytes** (78.67%), and other startup assets are **104,018 bytes**. Growth is **9,196 bytes** from ComicConnect acceptance, **23,071 bytes** from Batch 2 closeout and **41,665 bytes** from the four-dealer baseline. Headroom is **12,345 bytes** against the provisional 500,000-byte threshold. The change is in startup code. The #069A interim review remains due after ComicLink acceptance. No timing benchmark or optimization was performed.
+
+## #068A ComicLink implementation closeout payload
+
+Uncompressed startup totals **520,004 bytes**, including **414,811 bytes** of dealer metadata (79.77%) and **105,193 bytes** of other assets. Growth is **32,349 bytes** from #068, **41,545 bytes** from ComicConnect acceptance, **55,420 bytes** from Batch 2 closeout and **74,014 bytes** from #060A. The provisional 500,000-byte threshold is exceeded by **20,004 bytes**. Dealer metadata grew 31,174 bytes from #068, primarily from the new owner evidence and the complete native method configuration. Other startup assets grew 1,175 bytes.
+
+The overage is recorded for the scheduled #069A assessment immediately after ComicLink acceptance. Recheck against the same budget before advancing beyond that checkpoint. No timing benchmark or optimization was performed.
+
+## #069 ComicLink owner acceptance payload
+
+Uncompressed startup totals **530,783 bytes**, including **425,590 bytes** of dealer metadata and **105,193 bytes** of other assets. The six scoped replay records and acceptance metadata add **10,779 bytes** from #068A. Startup is **30,783 bytes** above the provisional 500,000-byte budget. #069A remains the immediate engineering checkpoint following the owner's combined ComicLink commit.

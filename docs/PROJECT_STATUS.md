@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 8, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 9, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Project objective and current development phase
 
@@ -27,7 +27,7 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Search portal and local settings | Foundation and active dealer priority research complete. Batch 1 implementation and scoped owner acceptance complete. Batch 2 implementation and scoped owner acceptance are complete. Batch 3 is in progress with ComicConnect implemented and accepted in scope. Application-wide release checks remain pending. |
+| 1 | Search portal and local settings | Foundation and active dealer priority research complete. Batch 1 implementation and scoped owner acceptance complete. Batch 2 implementation and scoped owner acceptance are complete. Batch 3 is in progress with ComicConnect and ComicLink accepted in scope. Application-wide release checks remain pending. |
 | 2 | Authorized consolidated listings, availability, sorting and filtering | Deferred |
 | 3 | Personal want lists, alerts and synchronization | Deferred |
 | 4 | Market research, deduplication, price history, listing formats and exports | Deferred |
@@ -37,12 +37,12 @@ The continuity session used a local macOS Git checkout with zsh. Target verifica
 
 ## Dealer research progress and implementation findings
 
-Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All three Batch 1 advanced methods are available with scoped passing acceptance. Progress is 7 implemented, 7 accepted, 6 committed and 0 production-ready. Six implementations remain. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
+Initial discovery is recorded for all 17 original dealers. All 13 active dealers have completed priority behavioral research (100%), with zero remaining. Four are archived or deferred, and all 17 original candidates have a recorded disposition. The table distinguishes documented or HTML-observed controls from browser-tested behavior. All three Batch 1 advanced methods are available with scoped passing acceptance. Progress is 8 implemented, 8 accepted, 7 committed and 0 production-ready. Five implementations remain. [Research methodology](research/README.md) · [Capability matrix](research/DEALER_CAPABILITY_MATRIX.md) · [Behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md) · [Dealer directory](../data/dealers.json)
 
 | Dealer | Research and behavioral evidence | Implementation finding or outstanding check |
 | --- | --- | --- |
 | [MyComicShop](research/dealers/mycomicshop.md) | Initial discovery challenged. December 2 owner priority run complete, including exact MCS-06 and MCS-17 replay. | Issue broadening, reprints and advertised-price limitations require disclosure. Advertised prices use owner-designated USD. Omission and catalog-versus-stock behavior remain open. |
-| [ComicLink](research/dealers/comiclink.md) | December 5 owner priority validation complete. Exchange and auction GETs replayed privately. | Exchange ask and active-auction current bid are separate. NG/PG leakage, combined grader limits and auction status caveats apply. |
+| [ComicLink](research/dealers/comiclink.md) | Historical private replays and later complete form and selector captures are recorded. | Both methods are implemented with 25 shared grades and independent CGC and CBCS. Exchange applies the scoped CBCS price fallback. #069 scoped owner acceptance passed. |
 | [ComicConnect](research/dealers/comicconnect.md) | Priority grading validation T08A–T08H complete. Title-free and CGC searches observed. | Equal bounds returned empty. Upper bound below 10.0 appears exclusive. High-grade catalog anomalies and the 10.0 exception require a dealer warning. The exact All replay showed matching samples, and the owner retained All after the Comics comparison. Category omission, foreign coverage and broader filtering remain unverified. |
 | [Heritage Auctions](research/dealers/heritage-auctions.md) | December 5 owner priority validation complete for Current Auctions. Exact HA-07 replay passed. | Current bid is scoped USD. Group-average grades, keyword approximation and featured-content caveats apply. Fixed-price deferred. |
 | [Shortboxed](research/dealers/shortboxed.md) | Owner verified manual marketplace search and scoped combined filtering at `/shop`. | Private shop navigation confirmed. Search criteria do not carry over. The tested Google fallback had limited practical use. |
@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next engineering milestone is ComicLink under separate authorization.** ComicConnect passed scoped acceptance. The seven implemented dealers have 525 permanent grade planning cases. Physical iPhone verification, release browser testing and offline/PWA checks remain open. [Batch 3 plan](IMPLEMENTATION_PLAN.md) · [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
+**ComicLink passed scoped owner acceptance.** Both methods are available. The combined ComicLink commit is pending and #069A follows it. Batch 3 remains open and Batch 4 has not started. The regression suite covers 600 complete dealer-grade cases. Physical iPhone verification, release browser testing and offline/PWA checks remain open. [Batch 3 plan](IMPLEMENTATION_PLAN.md) · [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 

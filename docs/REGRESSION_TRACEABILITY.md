@@ -58,7 +58,7 @@ Prompt #058B reviewed the active roster's existing artifacts. Use the documented
 | ComicConnect advanced | Both 77-option selectors contain all 25 shared grades. The suite independently checks the captured bindings and distinguishes documented values from terminal limitations. [Option extract](research/dealers/comicconnect-options.tsv) |
 | Worldwide Comics advanced | The saved Condition selector has 26 options with serialized threshold lists. Capture and evidence are specific to that selector. Exact and custom ranges, maximum-only behavior and ambiguous traditional raw labels require separate treatment. [Option extract](research/dealers/worldwide-comics-options.tsv) · [Dealer findings](research/dealers/worldwide-comics.md) |
 | MyComicShop advanced | Complete Firefox capture gives 33 options per bound, including all 25 shared grades. Both bounds are checked independently. [Selector capture](research/dealers/mycomicshop-options.json) |
-| ComicLink Exchange and Auction | Condition and ConditionTo are documented with scoped examples. Complete per-channel option lists and special nonnumeric behavior still need reconciliation. [Dealer findings](research/dealers/comiclink.md) |
+| ComicLink Exchange and Auction | All four independently captured selectors map the full 25 shared values plus blank. CL-native-vocabulary checks 75 inputs and 150 route-level mappings. [Dealer findings](research/dealers/comiclink.md) |
 | Heritage Current Auctions | Recorded grade facet encodings and combined bounds do not supply an exhaustive native vocabulary. Review facet and compound-range values, including group-average behavior, before expanding. [Dealer findings](research/dealers/heritage-auctions.md) |
 | WTC and HipComic | Captured facet values are route- or inventory-specific snapshots. Record omissions, alternate labels and any unrecorded grades before translating a range into a discrete set. [WTC findings](research/dealers/wtc-comics.md) · [HipComic findings](research/dealers/hipcomic.md) |
 | Shortboxed web marketplace | Manual grade UI was observed. A criteria-preserving public search URL and submitted grade vocabulary remain unestablished. Keep navigation and manual filtering separate. [Marketplace findings](research/dealers/shortboxed.md) |
@@ -99,3 +99,11 @@ Five fixtures link current serialization to captured form and historical observa
 ### #067A owner replay coverage
 
 CC-067A links the exact All fixture to owner-assisted fresh replay and the three matching-listing dispositions. Nearby title, issue, grader, range, edition and price requests and superseded evidence retain incomplete verification. CC-067B records the Comics-only parameter comparison and supports a title-only related-series and reprint notice. The browser suite checks the rendered notice and matching-listing label and keeps evidence identifiers internal. Both scenarios preserve the difference between deterministic assertions and sampled owner evidence. [Owner observations](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)
+
+### #068A ComicLink evidence reconciliation
+
+The four captured selectors are linked to CL-native-vocabulary. The complete advanced fixtures preserve the recorded or deterministically reconstructed forms while the older CL-09A and CL-09B URLs remain historical. Basic route observations stay planned for research. Failed simplified submissions and the failed dual independent flags inform negative regression expectations. CL-N18 supports a CBCS sample but leaves the price disposition incomplete. CL-N19–22 inform the scoped Exchange fallback. [Owner test log](research/dealers/comiclink.md#068a-owner-captures-and-observations)
+
+### #069 ComicLink scoped acceptance evidence
+
+Six separate owner replay records trace to the exact URL and scope regression. It checks the pinned generated URLs, method acceptance, lack of runtime evidence promotion, and the Exchange CBCS omitted-price case. The browser suite independently checks clipboard equality, disclosures and method isolation. [Owner replay outcomes](TESTING.md#069-comiclink-scoped-owner-acceptance)

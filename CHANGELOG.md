@@ -1,5 +1,21 @@
 # Changelog
 
+## December 9, 2026 · ComicLink scoped owner acceptance (#069)
+
+- Recorded all six owner private-browser replay passes for the current Exchange and Auctions profiles.
+- Made both methods available and preserved historical evidence and documented limitations. Production remains `notReady`.
+
+## December 8, 2026 · ComicLink implementation closeout (#068A)
+
+- Completed the 25-grade vocabulary on both methods and implemented independent CGC, independent CBCS and grouped certification.
+- Adopted the complete captured form profiles and added a scoped Exchange CBCS price fallback and upcoming-auction disclosure.
+- Preserved historical URLs and scoped all new owner observations. Both methods remain candidates for #069 acceptance.
+
+## December 8, 2026 · ComicLink Exchange and Auctions (#068)
+
+- Added two complementary native links with independent price meanings, disclosures and destination checks.
+- Added local coverage for verified parameter mappings and missing grade vocabulary. Implementation remains in progress pending selector capture and grouped-holder policy review.
+
 ## December 8, 2026 · ComicConnect scoped owner acceptance (#067A)
 
 - Recorded the private Firefox replay and category comparison. Retained the native All default and existing grade policy.

@@ -65,7 +65,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "All seven mobile cards copy their own exact URLs and reset cleanly"
+        "All eight mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -391,6 +391,180 @@
         "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
       ]
     },
+    "comiclink": {
+      "cl-a01-exchange": [
+        "ComicLink owner replay records retain exact application URLs and criterion scope"
+      ],
+      "cl-a02-exchange": [
+        "ComicLink owner replay records retain exact application URLs and criterion scope"
+      ],
+      "cl-a03-exchange": [
+        "ComicLink owner replay records retain exact application URLs and criterion scope"
+      ],
+      "cl-a04-exchange": [
+        "ComicLink owner replay records retain exact application URLs and criterion scope"
+      ],
+      "cl-a01-auction": [
+        "ComicLink owner replay records retain exact application URLs and criterion scope"
+      ],
+      "cl-a04-auction": [
+        "ComicLink owner replay records retain exact application URLs and criterion scope"
+      ],
+      "exchange-holder": [
+        "ComicLink preserves the exact holder pair, meaningful criteria and distinct routes"
+      ],
+      "exchange-grade-exact": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-grade-range": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-grade-minimum": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-grade-maximum": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-high-99": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-high-range": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-high-100": [
+        "ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence",
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "exchange-price-06a": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "exchange-price-06b": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "exchange-price-06c": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "exchange-price-06d": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "exchange-price-06e": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-price-08b": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-price-08c": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-price-08d": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-price-08e": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-price-08f": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "exchange-pending": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-link": [
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "exchange-replay": [
+        "fixture-comiclink-exchange",
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "auction-replay": [
+        "fixture-comiclink-auction",
+        "ComicLink preserves historical replays and keeps price evidence and defaults channel-specific"
+      ],
+      "cl-n04": [
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n05": [
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n06": [
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n07": [
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n08": [
+        "fixture-cl-n08",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n09": [
+        "fixture-cl-n09",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n10": [
+        "fixture-cl-n10",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n11": [
+        "ComicLink preserves the exact holder pair, meaningful criteria and distinct routes"
+      ],
+      "cl-n12": [
+        "ComicLink preserves the exact holder pair, meaningful criteria and distinct routes"
+      ],
+      "cl-n13": [
+        "fixture-cl-n13",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n14": [
+        "fixture-cl-n14",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n15": [
+        "fixture-cl-n15",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n16": [
+        "ComicLink preserves the exact holder pair, meaningful criteria and distinct routes"
+      ],
+      "cl-n17": [
+        "fixture-cl-n17",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n18": [
+        "fixture-cl-n18",
+        "ComicLink scopes new advanced evidence and retains complete successful form profiles"
+      ],
+      "cl-n19": [
+        "ComicLink withholds only Exchange independent CBCS prices when both grade bounds are sent"
+      ],
+      "cl-n20": [
+        "ComicLink withholds only Exchange independent CBCS prices when both grade bounds are sent"
+      ],
+      "cl-n21": [
+        "ComicLink withholds only Exchange independent CBCS prices when both grade bounds are sent"
+      ],
+      "cl-n22": [
+        "ComicLink withholds only Exchange independent CBCS prices when both grade bounds are sent"
+      ]
+    },
     "comicconnect": {
       "boundary-tests": [
         "fixture-cc-translated-98",
@@ -496,7 +670,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All seven mobile cards copy their own exact URLs and reset cleanly"
+        "All eight mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -508,7 +682,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "All seven mobile cards copy their own exact URLs and reset cleanly"
+        "All eight mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -548,7 +722,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All seven mobile cards copy their own exact URLs and reset cleanly"
+        "All eight mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -954,11 +1128,41 @@
       "source": "docs/research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison"
     },
     {
+      "id": "CL-native-vocabulary",
+      "category": "grading",
+      "aliases": [
+        "owner-exchange-grade-selectors",
+        "owner-auction-grade-selectors"
+      ],
+      "tests": [
+        "ComicLink min verifies all shared grades against both captured selectors per channel",
+        "ComicLink max verifies all shared grades against both captured selectors per channel",
+        "ComicLink exact verifies all shared grades against both captured selectors per channel"
+      ],
+      "coverage": "full",
+      "component": "comiclink",
+      "before": "planned",
+      "source": "docs/TESTING.md#068a-comiclink-implementation-closeout"
+    },
+    {
+      "id": "CL-local-integration",
+      "category": "browser",
+      "tests": [
+        "ComicLink preserves the exact holder pair, meaningful criteria and distinct routes",
+        "ComicLink isolates unsafe or broken method configuration and keeps diagnostics private",
+        "ComicLink card labels, discloses and copies both native methods at desktop and mobile widths"
+      ],
+      "coverage": "full",
+      "component": "comiclink",
+      "before": "planned",
+      "source": "docs/research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation"
+    },
+    {
       "id": "CC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly seven dealer adapters appear in approved order",
-        "All seven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly eight dealer adapters appear in approved order",
+        "All eight mobile cards copy their own exact URLs and reset cleanly",
         "ComicConnect plans captured individual holders and rejects unsupported-only grading",
         "ComicConnect unsupported price and edition criteria preserve meaningful bounds",
         "ComicConnect unsafe configuration is logged privately and leaves six other dealers intact",
@@ -988,8 +1192,8 @@
       "id": "MCS-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly seven dealer adapters appear in approved order",
-        "All seven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly eight dealer adapters appear in approved order",
+        "All eight mobile cards copy their own exact URLs and reset cleanly",
         "MyComicShop preserves exact decimal minimum and discloses unenforced upper prices",
         "MyComicShop invalid configuration is logged privately and other dealers remain intact",
         "MyComicShop sixth card copies the single combined Open URL and excludes internal research"
@@ -1020,8 +1224,8 @@
       "id": "SWC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly seven dealer adapters appear in approved order",
-        "All seven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly eight dealer adapters appear in approved order",
+        "All eight mobile cards copy their own exact URLs and reset cleanly",
         "Superworld plans separate native grader links without mapping Other to CGG",
         "Superworld discloses unsupported price bounds and declines unsupported-only searches",
         "Superworld configuration isolation and structured diagnostics preserve other dealers",
@@ -1087,8 +1291,8 @@
       "id": "QC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly seven dealer adapters appear in approved order",
-        "All seven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly eight dealer adapters appear in approved order",
+        "All eight mobile cards copy their own exact URLs and reset cleanly",
         "QualityComix preserves company OR and discloses broader certified fallback",
         "QualityComix declines unsupported-only searches and preserves applicable criteria",
         "QualityComix configuration failures stay isolated and diagnostics stay private",
@@ -1193,6 +1397,7 @@
     }
   ],
   "retainedPlans": {
+    "comiclink": ["fallback", "homepage-discovery", "public-forms", "exchange-redirect", "auction-channels", "sale-currency", "exchange-basic", "exchange-combined", "cl-n01", "cl-n02", "cl-n03", "owner-exchange-navigation", "owner-basic-form"],
     "comicconnect": ["translation", "fallback", "basic-form"],
     "mycomicshop": ["fallback", "homepage-discovery", "grade-boundaries", "year-filter"],
     "superworld-comics": ["fallback", "homepage-discovery"],

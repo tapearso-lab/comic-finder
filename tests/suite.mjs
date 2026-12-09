@@ -344,7 +344,7 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
-const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect'];
+const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
 const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
@@ -359,7 +359,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly seven dealer adapters appear in approved order', () => {
+await test('Exactly eight dealer adapters appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -580,7 +580,11 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
     assert(root.textContent.includes('CGC or PSA'), 'Request summary omitted CGC or PSA');
     assert(root.textContent.includes('Unsupported grading companies on this method: PSA.'), 'Missing PSA disclosure');
     assert(root.textContent.includes('This search includes CGC only.'), 'Missing CGC-only disclosure');
-    assert(!root.textContent.includes('Raw comics may appear.'), 'Unexpected raw fallback warning');
+    const cards = [...root.querySelectorAll('article')];
+    assert(cards.slice(0, 7).every(card => !card.textContent.includes('Raw comics may appear.')),
+      'Unexpected raw fallback warning on a previously accepted dealer');
+    assert(!cards[7].textContent.includes('Raw comics may appear.'));
+    assert(cards[7].textContent.includes('Grading company: CGC'));
     const url = root.querySelector('a').href;
     equal(url, scopeFixtures.at(-1)[2]);
     let copied;
@@ -592,13 +596,13 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
   });
 }, true);
 
-await test('All seven mobile cards copy their own exact URLs and reset cleanly', async () => {
+await test('All eight mobile cards copy their own exact URLs and reset cleanly', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'Batman');
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -745,9 +749,10 @@ for (const fixture of fixtures) {
     for (const expected of fixture.expected) {
       const card = model.dealers.find(item => item.dealerId === expected.dealer);
       equal(card.status, expected.status ?? 'generated');
-      equal(card.links.length, expected.url || expected.parameters ? 1 : 0);
-      if (!card.links.length) continue;
-      const [item] = card.links;
+      const links = expected.dealer === 'comiclink' ? card.links.filter(link => link.methodId === expected.method) : card.links;
+      equal(links.length, expected.url || expected.parameters ? 1 : 0);
+      if (!links.length) continue;
+      const [item] = links;
       equal(item.methodId, expected.method ?? 'advanced');
       if (expected.url) equal(item.url, expected.url);
       if (expected.parameters) {
@@ -757,7 +762,7 @@ for (const fixture of fixtures) {
           equal(params.getAll(key), Array.isArray(expectedValue) ? expectedValue : [expectedValue]);
         }
       }
-      equal(item.url, second.dealers.find(card => card.dealerId === expected.dealer).links[0].url);
+      equal(item.url, second.dealers.find(card => card.dealerId === expected.dealer).links.find(link => link.methodId === item.methodId).url);
       for (const [key, values] of Object.entries({
         disclosureCodes: expected.codes, applied: expected.applied, incomplete: expected.incomplete,
         observed: expected.observed, unenforced: expected.unenforced, approximate: expected.approximate,
@@ -930,7 +935,7 @@ await test('Bad dealer configuration warns once and expected unsupported criteri
   const diagnostics = createLogger({ sink: () => {} });
   const input = criteria({ title: 'Batman', certification: 'certified', companies: ['PSA'] });
   const output = generateSearch(input, data, { diagnostics });
-  equal(output.dealers.map(card => card.status), ['unavailable', 'generated', 'generated', 'generated', 'generated', 'generated', 'generated']);
+  equal(output.dealers.map(card => card.status), ['unavailable', ...Array(order.length - 1).fill('generated')]);
   equal(diagnostics.entries().map(item => [item.code, item.dealerId]), [
     ['adapter.configuration', 'reeces-rare-comics'],
   ]);
@@ -1157,7 +1162,7 @@ await test('High Grade config and unsafe result failures are private and isolate
     diagnostics.clear();
     const registry = new Map(order.map((id, index) => [id, {
       run: index === 2 ? run : () => reference.dealers[index],
-      host: new URL(reference.dealers[index].links[0].url).host,
+      methodHosts: Object.fromEntries(reference.dealers[index].links.map(link => [link.methodId, new URL(link.url).host])),
     }]));
     const model = generateSearch(input, directory, { diagnostics, registry });
     equal(model.dealers.filter((_, index) => index !== 2), reference.dealers.filter((_, index) => index !== 2));
@@ -1937,6 +1942,266 @@ await test('ComicConnect seventh card copies exact translated links and excludes
     assert(!container.textContent.includes(replay.evidenceId));
   });
 }, true);
+
+const comicLinkCard = (input, data = directory) => result(input, data).dealers.find(card => card.dealerId === 'comiclink');
+const clFields = ['Condition', 'ConditionTo'];
+const clPair = { certification: 'certified', companies: ['CGC', 'CBCS'] };
+
+const clCaptures = JSON.parse(await readText('../docs/research/dealers/comiclink-options.json'));
+
+for (const mode of ['min', 'max', 'exact']) {
+  await test(`ComicLink ${mode} verifies all shared grades against both captured selectors per channel`, () => {
+    for (const capture of clCaptures) {
+      equal(capture.selectors.map(selector => selector.field), clFields);
+      for (const { options } of capture.selectors) {
+        equal(options.length, 26);
+        equal(options[0].value, '');
+        assert(options.every(option => !option.default && !option.disabled && option.group === null));
+      }
+    }
+    for (const [grade] of grades) {
+      const card = comicLinkCard({ gradeMode: mode, [mode === 'max' ? 'gradeMax' : 'gradeMin']: grade });
+      equal(card.links.map(link => link.methodId), ['exchange', 'auction']);
+      for (const [index, link] of card.links.entries()) {
+        const capture = clCaptures[index];
+        equal(capture.method, link.methodId);
+        equal(capture.host, new URL(link.url).origin);
+        const [minimum, maximum] = capture.selectors.map(selector =>
+          selector.options.find(option => option.value && Number(option.value) === Number(grade)).value);
+        equal(gradeBounds(link, clFields), [[mode === 'max' ? '' : minimum], [mode === 'min' ? '' : maximum]]);
+        assert(link.incomplete.some(note => note.startsWith('Grade:')));
+        equal(link.unenforced.some(note => note.includes('no documented mapping')), false);
+      }
+    }
+  });
+}
+
+await test('ComicLink preserves historical replays and keeps price evidence and defaults channel-specific', async () => {
+  const report = await readText('../docs/research/dealers/comiclink.md');
+  for (const [method, id] of [['exchange', 'CL-09A'], ['auction', 'CL-09B']]) {
+    const fixture = fixtures.find(item => item.id === `fixture-comiclink-${method}`);
+    const [exchange, auction] = comicLinkCard(fixture.criteria).links;
+    const historical = report.match(new RegExp(`\\[${id}\\]\\((https[^)]+)\\)`))[1];
+    const link = method === 'exchange' ? exchange : auction;
+    equal(fixture.historicalObservedUrl, historical);
+    equal(fixture.previousGeneratedUrl, method === 'exchange' ? historical.replace('&ExcludeSP=y', '') : historical);
+    assert(link.url !== historical);
+    for (const generated of [exchange, auction]) {
+      equal(generated.evidenceIds, []);
+      equal(generated.observed, []);
+      assert(generated.incomplete.some(note => note.includes('price')));
+    }
+  }
+  for (const prices of [{ priceMin: '0' }, { priceMax: '1.75' }, { priceMin: '0.01', priceMax: '3.50' },
+    { priceMin: '10', priceMax: '10' }]) {
+    const [exchange, auction] = comicLinkCard(prices).links;
+    for (const link of [exchange, auction]) {
+      const url = new URL(link.url);
+      equal([url.searchParams.get('PRICEF'), url.searchParams.get('PRICET')], [prices.priceMin ?? '', prices.priceMax ?? '']);
+      equal(link.observed, []);
+      assert(link.incomplete.some(note => note.includes('price')));
+    }
+    assert(exchange.disclosureCodes.includes('comiclink-asking-price'));
+    assert(auction.disclosureCodes.includes('comiclink-current-bid'));
+  }
+  for (const prices of [{ priceMin: '-1' }, { priceMin: '10', priceMax: '9' }]) {
+    assert(!normalizeCriteria(prices).criteria);
+  }
+});
+
+await test('ComicLink keeps direct bounds and scopes nonnumeric leakage to the Exchange evidence', () => {
+  for (const [min, max, nativeMin, nativeMax] of [
+    ['3.0', '5.0', '03.0', '05.0'], ['9.9', '10.0', '09.9', '10.0'], ['0.5', '10.0', '00.5', '10.0'],
+    ['9.9', '9.9', '09.9', '09.9'], ['10.0', '10.0', '10.0', '10.0'],
+  ]) {
+    const [exchange, auction] = comicLinkCard({ ...clPair, gradeMode: 'range', gradeMin: min, gradeMax: max }).links;
+    equal(gradeBounds(exchange, clFields), [[nativeMin], [nativeMax]]);
+    equal(gradeBounds(auction, clFields), [[nativeMin], [nativeMax]]);
+    equal(exchange.disclosureCodes.includes('comiclink-pg-leakage'), min === '9.9' && max === '10.0');
+    assert(!auction.disclosureCodes.includes('comiclink-pg-leakage'));
+  }
+  const [exchange, auction] = comicLinkCard({ ...clPair, title: 'batman', gradeMode: 'max', gradeMax: '3.0' }).links;
+  assert(exchange.disclosureCodes.includes('comiclink-ng-leakage'));
+  assert(!auction.disclosureCodes.includes('comiclink-ng-leakage'));
+  assert(!comicLinkCard({ ...clPair, title: 'Batman', issue: '1', gradeMode: 'max', gradeMax: '3.0' })
+    .links[0].disclosureCodes.includes('comiclink-ng-leakage'));
+  assert(!normalizeCriteria({ gradeMode: 'min', gradeMin: 'PG' }).criteria);
+  assert(!normalizeCriteria({ gradeMode: 'range', gradeMin: '10.0', gradeMax: '9.9' }).criteria);
+  assert(!normalizeCriteria({ gradeMode: 'min', gradeMin: 'NG' }).criteria);
+});
+
+await test('ComicLink preserves the exact holder pair, meaningful criteria and distinct routes', () => {
+  for (const [companies, expected] of [
+    [['CGC', 'CBCS'], 'CGC_CBCS'], [['CGC', 'CBCS', 'PSA'], 'CGC_CBCS'], [['CGC'], 'CGC'],
+    [['CBCS'], 'CBCS'], [['CGC', 'PSA'], 'CGC'], [['CBCS', 'PGX'], 'CBCS'], [['PGX'], null], [[], 'CGC_CBCS'],
+  ]) {
+    const input = { certification: 'certified', companies };
+    equal(comicLinkCard(input).links.length, expected ? 2 : 0);
+    for (const grades of [{}, { gradeMode: 'exact', gradeMin: '9.8' },
+      { gradeMode: 'min', gradeMin: '0.5' }, { gradeMode: 'max', gradeMax: '1.8' },
+      { gradeMode: 'range', gradeMin: '1.5', gradeMax: '10.0' }]) {
+      const card = comicLinkCard({ ...input, ...grades, title: 'Batman & Robin', issue: '#007', includeForeign: false });
+      equal(card.links.map(link => link.label), ['Exchange', 'Auctions']);
+      for (const link of card.links) {
+        const params = new URL(link.url).searchParams;
+        equal([params.get('TITLE'), params.get('ISSUE')], ['Batman & Robin', '007']);
+        equal([...params].filter(([key]) => ['CGC', 'CBCS', 'CGC_CBCS'].includes(key)),
+          expected ? [[expected, 'YES']] : []);
+        assert(link.unenforced.some(note => note.includes('Foreign-edition')));
+        equal(link.unenforced.includes('Raw comics may appear.'), !expected);
+        equal(link.unenforced.some(note => note.includes('Comprehensive any-certified')), !companies.length);
+      }
+      equal(card.companyCoverage.omitted, companies.filter(company => !['CGC', 'CBCS'].includes(company)));
+    }
+  }
+  equal(comicLinkCard({ certification: 'raw' }).links, []);
+  equal(comicLinkCard({ issue: '1–4' }).links, []);
+  for (const link of comicLinkCard({ title: 'Batman', certification: 'raw', gradeMode: 'exact', gradeMin: '5.0' }).links) {
+    assert(!['CGC_CBCS', 'CGC', 'CBCS'].some(key => new URL(link.url).searchParams.has(key)));
+    assert(link.unenforced.some(note => note.includes('Raw-only')));
+  }
+});
+
+await test('ComicLink withholds only Exchange independent CBCS prices when both grade bounds are sent', () => {
+  const range = { gradeMode: 'range', gradeMin: '3.0', gradeMax: '5.0' };
+  const exact = { gradeMode: 'exact', gradeMin: '4.0' };
+  const minimum = { gradeMode: 'min', gradeMin: '3.0' };
+  const maximum = { gradeMode: 'max', gradeMax: '5.0' };
+  for (const [companies, grade, prices, omit] of [
+    [['CBCS'], range, { priceMin: '2000' }, true], [['CBCS'], range, { priceMax: '2500' }, true],
+    [['CBCS'], range, { priceMin: '2000', priceMax: '2500' }, true], [['CBCS'], exact, { priceMax: '2500' }, true],
+    [['CBCS', 'PSA'], range, { priceMax: '2500' }, true], [['CBCS'], {}, { priceMax: '2500' }, false],
+    [['CBCS'], minimum, { priceMin: '2000' }, false], [['CBCS'], maximum, { priceMax: '2500' }, false],
+    [['CGC'], range, { priceMin: '2000', priceMax: '2500' }, false],
+    [['CGC', 'CBCS'], range, { priceMin: '2000', priceMax: '2500' }, false],
+    [[], range, { priceMax: '2500' }, false], [['CBCS'], range, {}, false],
+  ]) {
+    const [exchange, auction] = comicLinkCard({ title: 'batman', certification: 'certified', companies, ...grade, ...prices }).links;
+    const [exParams, auParams] = [exchange, auction].map(link => new URL(link.url).searchParams);
+    equal(gradeBounds(exchange, clFields), gradeBounds(auction, clFields));
+    equal([exParams.get('PRICEF'), exParams.get('PRICET')], omit ? ['', ''] : [prices.priceMin ?? '', prices.priceMax ?? '']);
+    equal([auParams.get('PRICEF'), auParams.get('PRICET')], [prices.priceMin ?? '', prices.priceMax ?? '']);
+    equal(exchange.disclosureCodes.includes('comiclink-cbcs-bounded-price'), omit);
+    equal(auction.disclosureCodes.includes('comiclink-cbcs-bounded-price'), false);
+    if (omit) {
+      equal(exParams.get('CBCS'), 'YES');
+      equal(exParams.get('CGC_CBCS'), null);
+      assert(!exchange.disclosureCodes.includes('comiclink-asking-price'));
+      assert(![...exchange.incomplete, ...exchange.observed, ...exchange.applied].some(note => note.includes('price')));
+      equal(exchange.unenforced.filter(note => note.includes('price')).length, Object.keys(prices).length);
+    }
+  }
+});
+
+await test('ComicLink scopes new advanced evidence and retains complete successful form profiles', () => {
+  for (const fixture of fixtures.filter(item => item.id.startsWith('fixture-cl-n'))) {
+    const { method } = fixture.expected[0];
+    const link = comicLinkCard(fixture.criteria).links.find(item => item.methodId === method);
+    const params = new URL(link.url).searchParams;
+    for (const [key, value] of Object.entries({
+      all: 'y', TITLEOPT: 'ALL', issue_year_from: '', issue_year_to: '', DESCRIPTIONOPT: 'ALL',
+      CATEGORIES: '-1', WCATEGORIES: '-1', SORT: 'CATEG', _where_auctions: 'y', x: '30', y: '10',
+    })) equal(params.getAll(key), [value]);
+    equal(params.get('_where_forsale'), method === 'exchange' ? 'y' : null);
+    equal(params.has('ExcludeSP'), false);
+    const sampled = ['cl-n09', 'cl-n10', 'cl-n14', 'cl-n17', 'cl-n18'].includes(fixture.evidenceId);
+    equal(link.evidenceIds, sampled ? [fixture.evidenceId] : []);
+    assert(!link.observed.some(note => note.includes('price')));
+    if (fixture.evidenceId === 'cl-n18') {
+      assert(link.observed.includes('Grading company: CBCS'));
+      assert(link.incomplete.includes('Maximum price: $500'));
+    }
+  }
+  const [exchange, auction] = comicLinkCard({ title: 'Batman', certification: 'certified', companies: ['CGC'] }).links;
+  for (const link of [exchange, auction]) {
+    equal(link.observed, []);
+    equal(link.evidenceIds, []);
+    assert(!['CGC_CBCS', 'CBCS'].some(key => new URL(link.url).searchParams.has(key)));
+  }
+});
+
+await test('ComicLink isolates unsafe or broken method configuration and keeps diagnostics private', () => {
+  const input = criteria({ title: 'Synthetic private ComicLink title' });
+  const reference = generateSearch(input, directory);
+  for (const [index, endpoint] of [[0, 'https://www.comiclink.com/search_adv.asp'], [1, 'https://user@www.comiclink.com/search_adv.asp']]) {
+    const data = structuredClone(directory);
+    data.dealers.find(item => item.id === 'comiclink').methods[index].endpoint = endpoint;
+    const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+    const failed = generateSearch(input, data, { diagnostics });
+    equal(failed.dealers.slice(0, 7), reference.dealers.slice(0, 7));
+    equal(failed.dealers[7].links.map(link => link.methodId), [index === 0 ? 'auction' : 'exchange']);
+    assert(diagnostics.entries().some(event => event.code === 'adapter.configuration' && event.dealerId === 'comiclink'));
+    assert(!JSON.stringify(diagnostics.entries()).includes(input.title));
+    assert(!JSON.stringify(diagnostics.entries()).includes('https://'));
+  }
+});
+
+await test('ComicLink card labels, discloses and copies both native methods at desktop and mobile widths', async () => {
+  for (const width of [390, 1024]) {
+    await withLocalApp(width, async ({ doc, form, update, window }) => {
+      update('title', 'Batman');
+      update('priceMax', '800');
+      form.requestSubmit();
+      const card = doc.querySelectorAll('#results article')[7];
+      equal(card.querySelector('h3').textContent, 'ComicLink');
+      equal([...card.querySelectorAll('section > h4:first-child')].map(heading => heading.textContent), ['Exchange', 'Auctions']);
+      const links = [...card.querySelectorAll('a')];
+      equal(links.map(link => new URL(link.href).hostname), ['clinkexchange.com', 'www.comiclink.com']);
+      const writes = [];
+      Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+      for (const button of card.querySelectorAll('button')) button.click();
+      await Promise.resolve();
+      equal(writes, links.map(link => link.href));
+      const [exchange, auction] = card.querySelectorAll('section');
+      assert(exchange.textContent.includes('asking prices') && !exchange.textContent.includes('current bids'));
+      assert(auction.textContent.includes('current bids') && !auction.textContent.includes('asking prices'));
+      assert(auction.textContent.includes('Upcoming lots may have no current bid'));
+      assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+      const model = result({ title: 'Batman' });
+      model.dealers[7].links[0].evidenceIds.push('SYNTHETIC PRIVATE COMICLINK');
+      model.dealers[7].links[0].disclosureCodes.push('SYNTHETIC PRIVATE COMICLINK');
+      const container = doc.createElement('div');
+      renderResults(container, model);
+      assert(!container.textContent.includes('SYNTHETIC PRIVATE COMICLINK'));
+    });
+  }
+}, true);
+
+await test('ComicLink owner replay records retain exact application URLs and criterion scope', async () => {
+  const dealer = directory.dealers.find(record => record.id === 'comiclink');
+  const report = await readText('../docs/research/dealers/comiclink.md');
+  const acceptedCases = {
+    exchange: ['01', '02', '03', '04'],
+    auction: ['01', '04'],
+  };
+  equal(dealer.lifecycle.acceptance.status, 'passed');
+  equal(dealer.lifecycle.production.status, 'notReady');
+  for (const [methodId, cases] of Object.entries(acceptedCases)) {
+    const method = dealer.methods.find(item => item.id === methodId);
+    equal([method.status, method.acceptance.status], ['available', 'passed']);
+    for (const caseId of cases) {
+      const evidence = dealer.evidence[`cl-a${caseId}-${methodId}`];
+      equal([evidence.kind, evidence.coverage, evidence.scope.methodId, evidence.scope.applicability],
+        ['browser', 'scopedConfirmation', methodId, 'exactTestCase']);
+      const { generatedUrl, gradingCompanies, ...input } = evidence.scope.inputs;
+      const link = comicLinkCard({ ...input, companies: gradingCompanies }).links
+        .find(item => item.methodId === methodId);
+      equal(link.url, generatedUrl);
+      assert(report.includes(`[Application-generated URL](${generatedUrl})`));
+      equal([link.applied, link.observed, link.evidenceIds], [[], [], []]);
+      if (caseId === '02') {
+        const params = new URL(link.url).searchParams;
+        equal([params.get('PRICEF'), params.get('PRICET')], ['', '']);
+        equal(link.unenforced.filter(note => note.includes('price')), [
+          'Minimum price: $2000 was omitted.',
+          'Maximum price: $2500 was omitted.',
+        ]);
+      }
+    }
+  }
+  equal(Object.keys(dealer.evidence).filter(id => id.startsWith('cl-a0')).sort(),
+    Object.entries(acceptedCases).flatMap(([method, cases]) => cases.map(id => `cl-a${id}-${method}`)).sort());
+});
 
 if (!browser && process.argv.includes('--list-tests')) console.log(JSON.stringify([...testIds]));
 const summary = `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;

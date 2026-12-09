@@ -69,3 +69,15 @@ The owner resolved the 9.9 policy in #066A and the local advanced adapter is imp
 ### #067A ComicConnect owner closeout
 
 Passed scoped owner acceptance on December 8, 2026. The advanced method is available and production remains `notReady`. The owner approved native All and accepted the existing terminal-grade limitations. The related-series notice reflects the observed reprint. Positive replay evidence applies to the exact All request. [Acceptance scope](TESTING.md#comicconnect-owner-review) · [Owner observations](research/dealers/comicconnect.md#067a-owner-replay-and-category-comparison)
+
+### #068 ComicLink implementation gate
+
+Exchange and Auctions are separate candidate methods. Both complete grade selector captures and owner policy for wider grouped-holder searches remain open. Acceptance is reserved for #069 after implementation completion. [Implementation evidence](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
+
+### #068A ComicLink implementation closeout
+
+The four selector captures and independent advanced certification research resolved the #068 implementation gate. Both candidate methods are implemented with scoped Exchange CBCS price handling. The owner observations are research evidence. #069 remains the separate acceptance gate for the current application links. [Local validation](TESTING.md#068a-comiclink-implementation-closeout)
+
+### #069 ComicLink owner acceptance
+
+All six designated replays passed on December 9, 2026. Exchange and Auctions are available and production stays `notReady`. The owner replays cover independent CGC and unrestricted certification on both routes, along with the Exchange CBCS price fallback and the grouped exact-grade and price case. The two remaining Auction links were validated locally. [Scoped owner acceptance](TESTING.md#069-comiclink-scoped-owner-acceptance)

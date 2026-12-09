@@ -131,3 +131,11 @@ The #055 recommendation was Option A. The owner passed #056 Test 7 under Option 
 ### #066A ComicConnect terminal policy resolution
 
 The owner approved the [9.9 ceiling translation](DECISIONS.md#066a-comicconnect-99-upper-boundary). The 10.00 ceiling preserves a bounded discovery attempt with explicit approximation. The previously proposed withholding branch is superseded. The #067A replay and comparison support the [owner decision to retain All](DECISIONS.md#067a-comicconnect-category-default).
+
+### #068 ComicLink method selection
+
+Use dealer-local planning for complementary Exchange and Auctions routes. Preserve R02 ranking for alternative routes and use only the approved exact grouped CGC/CBCS policy until the owner resolves broader requests for one member of the pair. Any-certified requires independent coverage under IR-003. Exchange omits the optional sale-pending flag to preserve broad discovery. Auctions retains its recorded replay flag with unverified effect. [Architecture](ARCHITECTURE.md#complementary-comiclink-inventory-channels) · [Research and capture](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
+
+### #068A ComicLink complete native profiles
+
+The new complete form submissions supersede the provisional #068 runtime profiles. Keep the older private replay URLs as historical evidence. The two current profiles share the four captured numeric vocabularies, each with independently documented provenance. [Owner-approved company and price policy](DECISIONS.md#068a-comiclink-certification-and-exchange-price-compatibility)

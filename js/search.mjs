@@ -5,6 +5,7 @@ import { qualityComix } from './qualitycomix.mjs';
 import { reeces } from './reeces.mjs';
 import { myComicShop } from './mycomicshop.mjs';
 import { comicConnect } from './comicconnect.mjs';
+import { comicLink, comicLinkHosts } from './comiclink.mjs';
 import { superworld } from './superworld.mjs';
 
 const adapters = new Map([
@@ -15,6 +16,7 @@ const adapters = new Map([
   ['superworld-comics', { run: superworld, host: 'www.superworldcomics.com' }],
   ['mycomicshop', { run: myComicShop, host: 'www.mycomicshop.com' }],
   ['comicconnect', { run: comicConnect, host: 'www.comicconnect.com' }],
+  ['comiclink', { run: comicLink, methodHosts: comicLinkHosts }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;
@@ -110,7 +112,7 @@ export function generateSearch(criteria, directory, { diagnostics = logger, regi
     companyCount: criteria.companies.length,
   } });
   const results = [];
-  for (const [id, { run, host }] of registry) {
+  for (const [id, { run, host, methodHosts }] of registry) {
     const dealer = directory.dealers.find(record => record.id === id);
     if (!dealer?.enabled) continue;
     const scope = { dealerId: id, searchId };
@@ -119,7 +121,7 @@ export function generateSearch(criteria, directory, { diagnostics = logger, regi
       if (!validResult(result, id)) {
         throw new Error('Invalid dealer result.');
       }
-      if (result.links.every(link => safeDestination(link?.url, host))) {
+      if (result.links.every(link => safeDestination(link.url, methodHosts ? methodHosts[link.methodId] : host))) {
         diagnostics.emit('adapter.planned', { ...scope, context: {
           linkCount: result.links.length,
           omittedCompanyCount: result.companyCoverage?.omitted.length,

@@ -106,3 +106,7 @@ Directory loading, search coordination, adapter configuration and clipboard fall
 ### High Grade advanced adapter
 
 High Grade reuses the approved planner’s separate-link representation and the existing dealer card renderer. The adapter keeps the dealer’s single grader value per URL, retains the unrestricted values recorded in submitted URLs and checks the bindings and endpoint before serialization. Both grade selectors use the same 25 documented shared mappings. Only reviewed exact or control-specific outgoing values affect criterion confidence. The diagnostic planner event adds bounded link and omitted-company counts without URLs or entered values. [Dealer implementation](research/dealers/high-grade-comics.md#058-local-implementation)
+
+### Complementary ComicLink inventory channels
+
+The ComicLink adapter plans Exchange and Auctions separately and returns both meaningful links under one dealer. The routes expose distinct inventory and price meanings. R02 ranking continues to apply to alternative methods for the same inventory and retains existing behavior for previously accepted dealers. The runtime registry checks each of ComicLink’s method IDs against its own allowlisted HTTPS host. The adapter validates the corresponding endpoint and method configuration before emitting each link, so a misconfigured route can be skipped independently. Existing result, evidence and metadata shapes support this behavior. [ComicLink implementation and scope](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)

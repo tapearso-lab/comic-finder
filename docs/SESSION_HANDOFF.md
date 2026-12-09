@@ -278,3 +278,35 @@ On December 8, 2026, the owner accepted the advanced method and retained native 
 The command line passed 271 checks with 16 browser-only skips. Chrome passed 287 checks at both deployment paths, with zero failures or skips. All 525 grade planning cases, 260 prior evidence records, four archives and six prior acceptance records were preserved. Traceability resolves 316 scenarios, 186 referenced tests and 82 shared fixtures. Startup totals 478,459 uncompressed bytes, leaving 21,541 bytes of headroom. [Payload](PERFORMANCE.md#067a-comicconnect-acceptance-payload)
 
 There are 13 active dealers, seven implemented and accepted, six committed and zero production-ready. ComicConnect is available and remains `notReady`. All #066–#067A changes remain unstaged and uncommitted on `main` at `aefe05e`, matching local `origin/main`. Batch 3 remains open. ComicLink requires separate authorization, with the #069A payload checkpoint after its acceptance.
+
+## #068 ComicLink Exchange and Auctions
+
+Began clean on `main` at `1f9aa80`, matching local `origin/main`, with ComicConnect accepted and committed. Both ComicLink candidate native GET routes are wired under one card. Exchange omits the optional pending exclusion and uses asking prices. Auctions retains its observed pending flag with unknown effect and uses active-lot current bids. The local adapter isolates methods and keeps R02 ranking for alternative routes unchanged. [Implementation and historical evidence](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
+
+ComicLink remains `inProgress`, acceptance `notRun` and production `notReady`. The four complete selectors are missing. Exchange documents five shared values per bound and Auctions one. Await the read-only Firefox captures and the owner's decision on admitting the other member of the CGC/CBCS group when only one is requested. Any-certified remains unenforced under current policy. [Capture procedure](research/dealers/comiclink.md#read-only-firefox-selector-capture)
+
+Validation passed 280 command-line tests with 17 browser-only skips and 297 Chrome tests at each deployment path with zero failures. All 525 existing complete grade cases and 75 new input cases with 150 route-level checks passed, including explicit unmapped cases. Traceability resolves 317 scenarios, 196 referenced tests and 84 fixtures. All 262 prior evidence records, four archives and seven prior acceptances were preserved. Startup totals 487,655 bytes with 12,345 bytes of headroom.
+
+Seven dealers remain implemented, accepted and committed. ComicLink is the eighth local adapter and remains one of six implementations awaiting completion. Batch 3 is open, zero dealers are production-ready, and #069 and the #069A interim checkpoint remain pending. All #068 changes are unstaged and uncommitted.
+
+## #068A ComicLink implementation closeout
+
+The checkout remained on `main` at `1f9aa80`, matching local `origin/main`. The #068 work remains alongside the uncommitted #068A closeout. Both ComicLink methods are implemented with complete 25-grade vocabularies and separate CGC and CBCS flags. The owner approved the grouped flag for any-certified with the coverage limit disclosed. The complete form profiles supersede #068 serialization and preserve the historical replay fixtures. Exchange independent CBCS keeps both requested grade bounds and omits prices when both bounds are sent. Equal grades follow the same policy as a precaution. Upcoming auction inventory may lack a current bid. [Owner observations](research/dealers/comiclink.md#068a-owner-captures-and-observations)
+
+Validation passed 290 command-line tests with 17 browser-only skips and 307 Chrome tests at both deployment paths with zero failures. The suite exercises 600 complete grade cases, including 75 ComicLink inputs with 150 method checks. Traceability resolves 342 scenarios, 206 referenced tests and 92 fixtures. All 262 prior evidence records and four archived dealers were preserved. The 26 additions bring the evidence total to 288. All seven prior acceptance records remain intact.
+
+Eight of 13 active dealers are implemented, seven accepted and committed, five awaiting implementation and none production-ready. ComicLink’s methods remain `candidate`, acceptance `notRun`, production `notReady`. Await separate #069 authorization. Startup totals 520,004 bytes, 20,004 over the provisional threshold. Keep #069A immediately after acceptance. Batch 3 remains open.
+
+## #069 ComicLink owner replay checkpoint
+
+On December 8, 2026, `main` remained at `1f9aa80`, matching local `origin/main`. The #068–#068A implementation remains unstaged and uncommitted. The complete suite passed 290 command-line checks with 17 browser-only skips and 307 Chrome checks at each deployment path, with zero failures. A separate temporary browser check generated all eight owner-case links from the local UI and verified parameters, visible disclosures and Copy URL equality. No dealer destination was opened.
+
+The four cases and six owner replays are recorded in the [owner replay checklist](TESTING.md#069-comiclink-owner-replay-checklist). Await observations and explicit acceptance authorization. Implementation remains `implemented`, both native methods remain `candidate`, acceptance remains `notRun`, and production remains `notReady`. Startup remains 520,004 bytes. Keep #069A immediately after ComicLink acceptance.
+
+## #069 ComicLink owner acceptance closeout
+
+The owner reported all six Firefox private-browsing replays passed with matching results on December 9, 2026. Six exact-case evidence records distinguish the owner replays from the eight links checked locally. Both native methods are available and acceptance passed. Discovery remains completed, behavior priorityComplete, implementation implemented and production notReady. Previous acceptance and historical replay scopes remain intact. [Owner acceptance](TESTING.md#069-comiclink-scoped-owner-acceptance)
+
+Validation passed 291 command-line tests with 17 browser-only skips and 308 Chrome tests at each deployment path with zero failures. A new regression checks the exact generated URLs and scoped records. All 600 grade cases, 288 pre-closeout evidence records, four archives and seven prior acceptances were preserved. Traceability resolves 348 scenarios, 207 referenced tests and 92 fixtures. The evidence total is 294.
+
+There are 13 active dealers, eight implemented and accepted, seven committed, five awaiting implementation and none production-ready. Batch 3 remains open and Batch 4 has not started. All #068–#069 work remains unstaged and uncommitted on `main` at `1f9aa80`, matching local `origin/main`. Startup totals 530,783 bytes, 30,783 over the provisional target. Await owner review and commit confirmation before #069A. [Payload checkpoint](PERFORMANCE.md#069-comiclink-owner-acceptance-payload)

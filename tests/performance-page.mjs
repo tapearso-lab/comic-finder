@@ -10,6 +10,7 @@ import { highGradeComics } from '../js/high-grade-comics.mjs';
 import { qualityComix } from '../js/qualitycomix.mjs';
 import { myComicShop } from '../js/mycomicshop.mjs';
 import { comicConnect } from '../js/comicconnect.mjs';
+import { comicLink, comicLinkHosts } from '../js/comiclink.mjs';
 import { superworld } from '../js/superworld.mjs';
 
 const scenarios = {
@@ -36,6 +37,7 @@ const adapterEntries = [
   ['superworld-comics', superworld, 'www.superworldcomics.com'],
   ['mycomicshop', myComicShop, 'www.mycomicshop.com'],
   ['comicconnect', comicConnect, 'www.comicconnect.com'],
+  ['comiclink', comicLink, comicLinkHosts],
 ];
 const form = document.querySelector('#search');
 const results = document.querySelector('#result-content');
@@ -86,7 +88,9 @@ export function measure(samples = 40) {
     warmupForm();
     const metrics = { normalize: [], plan: [], disclosures: [], render: [], submit: [] };
     const adapterSamples = Object.fromEntries(adapterEntries.map(([id]) => [id, []]));
-    const registry = new Map(adapterEntries.map(([id, run, host]) => [id, { host, run: (...args) => {
+    const registry = new Map(adapterEntries.map(([id, run, destination]) => [id, {
+      ...(typeof destination === 'string' ? { host: destination } : { methodHosts: destination }),
+      run: (...args) => {
       let result;
       adapterSamples[id].push(elapsed(() => { result = run(...args); }));
       return result;
@@ -136,9 +140,9 @@ export function scale(samples = 40, scenario = 'partial') {
   for (const count of [4, 6, 11, 13, 25, 50, 100]) {
     const registry = new Map();
     const dealers = Array.from({ length: count }, (_, index) => {
-      const [source, run, host] = adapterEntries[index % adapterEntries.length];
+      const [source, run, destination] = adapterEntries[index % adapterEntries.length];
       const id = `synthetic-${index + 1}`;
-      registry.set(id, { run, host });
+      registry.set(id, { run, ...(typeof destination === 'string' ? { host: destination } : { methodHosts: destination }) });
       return { ...directory.dealers.find(dealer => dealer.id === source), id, displayName: `Synthetic dealer ${index + 1}` };
     });
     const modelFor = () => generateSearch(criteria, { dealers }, { registry, diagnostics: silent });

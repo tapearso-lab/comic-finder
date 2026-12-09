@@ -1,0 +1,764 @@
+[
+  {
+    "method": "exchange",
+    "host": "https://clinkexchange.com",
+    "browser": "Firefox",
+    "selectors": [
+      {
+        "field": "Condition",
+        "options": [
+          {
+            "label": "Any Condition",
+            "value": "",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "10.0 Mint",
+            "value": "10.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.9 Mint",
+            "value": "09.9",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.8 Near Mint/Mint",
+            "value": "09.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.6 Near Mint +",
+            "value": "09.6",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.4 Near Mint",
+            "value": "09.4",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.2 Near Mint -",
+            "value": "09.2",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.0 Very Fine/Near Mint",
+            "value": "09.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.5 Very Fine +",
+            "value": "08.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.0 Very Fine",
+            "value": "08.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.5 Very Fine -",
+            "value": "07.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.0 Fine/Very Fine",
+            "value": "07.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.5 Fine +",
+            "value": "06.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.0 Fine",
+            "value": "06.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.5 Fine -",
+            "value": "05.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.0 Very Good/Fine",
+            "value": "05.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.5 Very Good +",
+            "value": "04.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.0 Very Good",
+            "value": "04.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.5 Very Good -",
+            "value": "03.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.0 Good/Very Good",
+            "value": "03.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.5 Good +",
+            "value": "02.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.0 Good",
+            "value": "02.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.8 Good -",
+            "value": "01.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.5 Fair/Good",
+            "value": "01.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.0 Fair",
+            "value": "01.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": ".5 Poor",
+            "value": "00.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          }
+        ]
+      },
+      {
+        "field": "ConditionTo",
+        "options": [
+          {
+            "label": "Any Condition",
+            "value": "",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "10.0 Mint",
+            "value": "10.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.9 Mint",
+            "value": "09.9",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.8 Near Mint/Mint",
+            "value": "09.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.6 Near Mint +",
+            "value": "09.6",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.4 Near Mint",
+            "value": "09.4",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.2 Near Mint -",
+            "value": "09.2",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.0 Very Fine/Near Mint",
+            "value": "09.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.5 Very Fine +",
+            "value": "08.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.0 Very Fine",
+            "value": "08.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.5 Very Fine -",
+            "value": "07.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.0 Fine/Very Fine",
+            "value": "07.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.5 Fine +",
+            "value": "06.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.0 Fine",
+            "value": "06.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.5 Fine -",
+            "value": "05.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.0 Very Good/Fine",
+            "value": "05.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.5 Very Good +",
+            "value": "04.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.0 Very Good",
+            "value": "04.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.5 Very Good -",
+            "value": "03.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.0 Good/Very Good",
+            "value": "03.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.5 Good +",
+            "value": "02.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.0 Good",
+            "value": "02.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.8 Good -",
+            "value": "01.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.5 Fair/Good",
+            "value": "01.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.0 Fair",
+            "value": "01.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": ".5 Poor",
+            "value": "00.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "auction",
+    "host": "https://www.comiclink.com",
+    "browser": "Firefox",
+    "selectors": [
+      {
+        "field": "Condition",
+        "options": [
+          {
+            "label": "Any Condition",
+            "value": "",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "10.0 Mint",
+            "value": "10.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.9 Mint",
+            "value": "09.9",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.8 Near Mint/Mint",
+            "value": "09.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.6 Near Mint +",
+            "value": "09.6",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.4 Near Mint",
+            "value": "09.4",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.2 Near Mint -",
+            "value": "09.2",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.0 Very Fine/Near Mint",
+            "value": "09.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.5 Very Fine +",
+            "value": "08.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.0 Very Fine",
+            "value": "08.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.5 Very Fine -",
+            "value": "07.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.0 Fine/Very Fine",
+            "value": "07.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.5 Fine +",
+            "value": "06.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.0 Fine",
+            "value": "06.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.5 Fine -",
+            "value": "05.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.0 Very Good/Fine",
+            "value": "05.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.5 Very Good +",
+            "value": "04.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.0 Very Good",
+            "value": "04.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.5 Very Good -",
+            "value": "03.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.0 Good/Very Good",
+            "value": "03.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.5 Good +",
+            "value": "02.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.0 Good",
+            "value": "02.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.8 Good -",
+            "value": "01.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.5 Fair/Good",
+            "value": "01.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.0 Fair",
+            "value": "01.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": ".5 Poor",
+            "value": "00.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          }
+        ]
+      },
+      {
+        "field": "ConditionTo",
+        "options": [
+          {
+            "label": "Any Condition",
+            "value": "",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "10.0 Mint",
+            "value": "10.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.9 Mint",
+            "value": "09.9",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.8 Near Mint/Mint",
+            "value": "09.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.6 Near Mint +",
+            "value": "09.6",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.4 Near Mint",
+            "value": "09.4",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.2 Near Mint -",
+            "value": "09.2",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "9.0 Very Fine/Near Mint",
+            "value": "09.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.5 Very Fine +",
+            "value": "08.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "8.0 Very Fine",
+            "value": "08.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.5 Very Fine -",
+            "value": "07.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "7.0 Fine/Very Fine",
+            "value": "07.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.5 Fine +",
+            "value": "06.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "6.0 Fine",
+            "value": "06.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.5 Fine -",
+            "value": "05.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "5.0 Very Good/Fine",
+            "value": "05.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.5 Very Good +",
+            "value": "04.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "4.0 Very Good",
+            "value": "04.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.5 Very Good -",
+            "value": "03.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "3.0 Good/Very Good",
+            "value": "03.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.5 Good +",
+            "value": "02.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "2.0 Good",
+            "value": "02.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.8 Good -",
+            "value": "01.8",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.5 Fair/Good",
+            "value": "01.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": "1.0 Fair",
+            "value": "01.0",
+            "default": false,
+            "disabled": false,
+            "group": null
+          },
+          {
+            "label": ".5 Poor",
+            "value": "00.5",
+            "default": false,
+            "disabled": false,
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+]

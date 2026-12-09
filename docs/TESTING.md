@@ -384,3 +384,46 @@ Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-cl
 
 - Implementation revision `sha256:cdbd86da498e7bea2c9cd711d939a24869646f72c972def241a0a79d1b6551f1`
 - Metadata revision `sha256:80af26e8cf0d7d0174fa0cd0cffe17fd7eb7246270a84ba16e6b73c4e568f73a`
+
+## #068 ComicLink local validation
+
+The new matrix checks all 25 shared grades in three modes against both channels, with explicit unmapped expectations. It exercises 75 requests and 150 method checks. Of those, 18 method/mode checks have documented native mappings (15 Exchange, three Auctions). These tests do not substitute for the required selector capture. Two historical replay fixtures preserve the exact Auctions URL and compare Exchange against the observed URL with only its optional pending exclusion removed. The suite checks scoped evidence, method-local failure isolation, both clipboard actions at 390 and 1024 px, independent price semantics and preservation of the previously accepted dealers. [Evidence and capture](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
+
+## #068A ComicLink implementation closeout
+
+CL-native-vocabulary checks 75 dealer-grade cases across minimum, maximum and exact modes. Each of the 150 method-level checks compares both transmitted bounds with the four owner captures. The project now has 600 complete dealer-grade planning cases. Known Exchange NG and PG warnings remain scoped to their historical request shapes.
+
+The suite preserves CL-09A and CL-09B as exact historical URLs and verifies eight complete current form fixtures. It checks exact company representations, title-free and raw behavior, any-certified limitations, both-channel disclosures, and the Exchange CBCS price fallback with equal and unequal bounds. CL-N18 supports a positive CBCS sample, with the price criterion still sent and incompletely verified. No basic search evidence or historical private replay is applied to the current advanced URLs. The complete profiles are candidates for separate #069 acceptance. [Owner observations](research/dealers/comiclink.md#068a-owner-captures-and-observations)
+
+## #069 ComicLink owner replay checklist
+
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [Comic Finder](http://127.0.0.1:8000/). Use **Batman** and leave **Include foreign editions** selected in each case. Submit each request and inspect both links under ComicLink. Use **Copy URL** for the six designated replays in Firefox private browsing.
+
+| Case | App inputs | Expected native criteria for both methods | Owner replays |
+| --- | --- | --- | --- |
+| CL-A01 | Certified only, CGC only, Grade range 3.0–5.0. Issue and prices blank. | `CGC=YES`, `Condition=03.0`, `ConditionTo=05.0`, blank prices. | Exchange and Auctions |
+| CL-A02 | Certified only, CBCS only, Grade range 3.0–5.0, $2,000–$2,500. Issue blank. | `CBCS=YES`, `Condition=03.0`, `ConditionTo=05.0`. Exchange leaves both prices blank and discloses each as unenforced. Auctions sends `PRICEF=2000&PRICET=2500` with bid and upcoming-lot disclosures. | Exchange only |
+| CL-A03 | Issue 6, Certified only, CGC and CBCS, Exact grade 5.0, maximum $3,800. Minimum blank. | `ISSUE=6`, `CGC_CBCS=YES`, equal native bounds `05.0`, `PRICEF=&PRICET=3800`. Exchange identifies asking price and Auctions identifies active-lot current bids. | Exchange only |
+| CL-A04 | Certification Any, Grade range 3.0–5.0. Issue and prices blank. | All three certification keys omitted. Native `03.0`–`05.0` bounds and blank prices. The raw grade interval limitation remains applicable. | Exchange and Auctions |
+
+All eight UI-generated links were inspected locally and matched their own Copy URL output. Both methods use the complete #068A form profiles. Record successful execution, a normal zero-result response or a website error, and any useful sample observations. Historical listings and counts are optional references. Owner observations and explicit authorization are required before acceptance closeout.
+
+## #069 ComicLink scoped owner acceptance
+
+On December 9, 2026, the owner reported six passes with matching results in Firefox private browsing. The local #069 checks covered eight UI-generated destinations and Copy URL equality. The six owner results below are scoped to their requests.
+
+| Replay | Owner result |
+| --- | --- |
+| CL-A01 Exchange | Pass, matching results |
+| CL-A01 Auctions | Pass, matching results |
+| CL-A02 Exchange | Pass, matching results with both prices omitted |
+| CL-A03 Exchange | Pass, matching results with grouped certification, issue 6, exact 5.0 and maximum price requested |
+| CL-A04 Exchange | Pass, matching results |
+| CL-A04 Auctions | Pass, matching results |
+
+No counts, individual listing details or screenshots were supplied. Both advanced methods are available with scoped acceptance. The Auctions CBCS price and grouped price links were checked locally. They were outside the owner replay sample. [Exchange evidence](research/dealers/comiclink.md#069-exchange-owner-replays) · [Auctions evidence](research/dealers/comiclink.md#069-auction-owner-replays)
+
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at `1f9aa80`. The metadata hash includes the six new evidence records before method availability and acceptance updates.
+
+- Implementation revision `sha256:404e73363c8a88070fc80a0e8c4c5f4391a61b6f99e821123834e6d789ce7863`
+- Metadata revision `sha256:e4ca28cf74dcaa4882522295ca0a68a703775c8a2692547fddb6717a8bbf3f33`

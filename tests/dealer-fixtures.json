@@ -2578,5 +2578,228 @@
     ],
     "evidenceId": "owner-dec08-all-replay",
     "source": "CC-067A"
+  },
+  {
+    "id": "fixture-comiclink-exchange",
+    "criteria": {
+      "title": "batman",
+      "issue": "6",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "5.0",
+      "priceMin": "3800",
+      "priceMax": "3800"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "exchange",
+        "url": "https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=6&Condition=05.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=3800&PRICET=3800&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y",
+        "codes": [
+          "comiclink-asking-price"
+        ]
+      }
+    ],
+    "evidenceId": "exchange-replay",
+    "historicalObservedUrl": "https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=6&Condition=05.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=3800&PRICET=3800&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&ExcludeSP=y&x=43&y=14&where_forsale=y",
+    "previousGeneratedUrl": "https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=6&Condition=05.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=3800&PRICET=3800&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&x=43&y=14&where_forsale=y"
+  },
+  {
+    "id": "fixture-comiclink-auction",
+    "criteria": {
+      "title": "batman",
+      "issue": "423",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.6",
+      "priceMin": "662",
+      "priceMax": "800"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "auction",
+        "url": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=423&Condition=09.6&ConditionTo=09.6&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=662&PRICET=800&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y",
+        "codes": [
+          "comiclink-current-bid"
+        ]
+      }
+    ],
+    "evidenceId": "auction-replay",
+    "historicalObservedUrl": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=423&Condition=09.6&ConditionTo=09.6&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=662&PRICET=800&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&ExcludeSP=y&x=43&y=14&where_auctions=y",
+    "previousGeneratedUrl": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=423&Condition=09.6&ConditionTo=09.6&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=662&PRICET=800&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&ExcludeSP=y&x=43&y=14&where_auctions=y"
+  },
+  {
+    "id": "fixture-cl-n08",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "3.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "exchange",
+        "url": "https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y"
+      }
+    ],
+    "evidenceId": "cl-n08"
+  },
+  {
+    "id": "fixture-cl-n09",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "3.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "exchange",
+        "url": "https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y"
+      }
+    ],
+    "evidenceId": "cl-n09"
+  },
+  {
+    "id": "fixture-cl-n10",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "3.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "exchange",
+        "url": "https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y"
+      }
+    ],
+    "evidenceId": "cl-n10"
+  },
+  {
+    "id": "fixture-cl-n13",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "3.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "auction",
+        "url": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y"
+      }
+    ],
+    "evidenceId": "cl-n13"
+  },
+  {
+    "id": "fixture-cl-n14",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "3.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "auction",
+        "url": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y"
+      }
+    ],
+    "evidenceId": "cl-n14"
+  },
+  {
+    "id": "fixture-cl-n15",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "3.0",
+      "gradeMax": "5.0"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "auction",
+        "url": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y"
+      }
+    ],
+    "evidenceId": "cl-n15"
+  },
+  {
+    "id": "fixture-cl-n17",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "auction",
+        "url": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=&ConditionTo=&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y"
+      }
+    ],
+    "evidenceId": "cl-n17"
+  },
+  {
+    "id": "fixture-cl-n18",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ],
+      "priceMax": "500"
+    },
+    "expected": [
+      {
+        "dealer": "comiclink",
+        "method": "auction",
+        "url": "https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=&ConditionTo=&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=500&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y"
+      }
+    ],
+    "evidenceId": "cl-n18"
   }
 ]

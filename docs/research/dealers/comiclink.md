@@ -147,3 +147,112 @@ Use separate native GET candidates for exchange and auction. Direct mappings pre
 The combined CGC/CBCS mode has a proposed scalar lookup token for that exact pair. Existing schema cannot safely express arbitrary grading-company OR or express an active-bid price ceiling as a purchase-price promise. A future adapter must emit the combined flag only for a reviewed compatible request. The metadata separately records advertised price semantics and warnings by method. If future method selection needs structured comparison of price meanings or channel status, propose a narrow contract extension for owner review before implementing. Exchange grade and pending-filter evidence does not transfer to the auction route.
 
 Defer exact-series and volume matching, individual and broader grader coverage, strict raw-only, broader grade mappings and nonnumeric exclusions, untested price combinations and status effects, foreign editions, parameter omission and optional CL-10. No production integration or automated access is approved.
+
+## #068 local Exchange and Auctions implementation
+
+The December 5 counts, price observations, submitted URLs and separate private replays above were reconciled against the behavioral test record. CL-04 and CL-05 report both tab counts from the Exchange workflow. They do not supply the full native auction grade vocabulary or independently confirm those filters on the Auctions GET. No new dealer requests were made.
+
+CL-local-integration returns the complementary inventory channels in Exchange, Auctions order under one dealer. Exchange uses the historical bare hostname `clinkexchange.com`; Auctions uses `www.comiclink.com`. Both use `/search_adv.asp` and retain the documented order, blanks, sort, submit coordinates, `_where_forsale=y` and channel flags. Exchange omits the historical optional `ExcludeSP=y` for broad discovery. Auctions retains that flag from the observed GET, with unknown effect. Exchange pending listings may appear, and auction results can include pending lots. Upcoming, closed, duplicate and otherwise unavailable inventory remain outside confirmed coverage.
+
+| Channel | Native grade coverage on each bound | Documented values | Unrestricted |
+| --- | --- | --- | --- |
+| Exchange | 5 of 25 | `03.0`, `05.0`, `07.5`, `09.9`, `10.0` | Blank |
+| Auctions | 1 of 25 | `09.6` | Blank |
+
+The captured result URLs establish both bounds for those values. Both advanced forms still need full independent option captures, including defaults, disabled states, descriptive and nonstandard grades and any NG, PG or other nonnumeric entries. Direct inclusive numeric translation retains identical equal bounds. An unknown bound stays blank and receives an explicit disclosure. NG leakage is disclosed for the historical Exchange Batman maximum 3.0 request and PG leakage for the title-free 9.9–10.0 request with the CGC/CBCS pair. Known nonnumeric records retain their labels. Native numeric filters cannot guarantee the shared raw overlap rule.
+
+Exchange price bounds represent asking price and Auctions bounds represent current bids for active lots. Normalized decimals are sent unchanged, with incomplete verification. Exact CL-09B bounds get matching-listing status only in the documented request. The generated Exchange equivalent differs from CL-09A by the omitted optional pending flag and retains incomplete verification. The documented premium and possible rebate remain historical terms evidence above. The app gives a general total-cost caveat for price searches.
+
+Both methods use the exact combined CGC/CBCS pair, including when additional requested companies must be disclosed as omitted. Single-company requests, partial requests containing only one company of the pair, and Any company leave the combined filter off under the existing exact-group and independent any-certified policy. Meaningful remaining criteria still generate links. Raw-only and foreign-edition exclusion are unenforced. A single numeric issue is sent separately, with a title and issue caveat. Implementation remains in progress pending the capture and the owner decision on broader grouped matching.
+
+### Read-only Firefox selector capture
+
+On the Exchange and Auctions sites, open the ordinary **Advanced Search: Comic Books** form from each channel as available. In Firefox on macOS, open the Web Console with **Option–Command–K**. Run the same snippet once per channel and provide both outputs labeled Exchange and Auctions. It reads the page only and does not submit a search. If both channels lead to the same form URL, report that and include the output from both entry paths if practical. If a form is unavailable in ordinary browsing, report that instead.
+
+```js
+(() => {
+  const selectors = [...document.querySelectorAll('select')].filter(
+    select => ['Condition', 'ConditionTo'].includes(select.name)
+  );
+  return JSON.stringify({
+    page: location.origin + location.pathname,
+    selectors: selectors.map(select => ({
+      name: select.name,
+      action: select.form?.action,
+      method: select.form?.method,
+      disabled: select.matches(':disabled'),
+      options: [...select.options].map(option => ({
+        label: option.label,
+        value: option.value,
+        defaultSelected: option.defaultSelected,
+        selected: option.selected,
+        disabled: option.disabled || Boolean(option.closest('optgroup[disabled]'))
+      }))
+    }))
+  }, null, 2);
+})()
+```
+
+## #068A owner captures and observations
+
+The owner research was recorded on December 8, 2026. The owner independently captured both advanced selectors on both channels in Firefox. The [four-selector artifact](comiclink-options.json) preserves the supplied option order, labels, submitted values, default flags, disabled flags and option groups. All four contain 26 enabled options. The blank Any Condition value is preserved. All HTML default flags are false, and runtime selection was not recorded. NG and PG have no captured numeric values.
+
+### Additional public search surfaces
+
+- Browse Exchange By offered [CGC and CBCS](https://clinkexchange.com/CGC.asp?Graded=), [CGC only](https://clinkexchange.com/CGC.asp?Graded=CGC) and [CBCS only](https://clinkexchange.com/CGC.asp?Graded=CBCS). The CGC page displayed 16,767 listings on 336 pages and exposed price and date controls. Compatibility with grade ranges and titles remains unverified.
+- The [basic GET form](https://clinkexchange.com/search_new.asp) uses `top_search_text`, `top_search_where` and `top_search_cgc`. The location options are `0_A` Single Comics (Auction), `0_E` Single Comics (Exchange), `1_A` Original Art (Auction), `1_E` Original Art (Exchange), `3_A` Comic Book Lots (Auction), `3_E` Comic Book Lots (Exchange), `2_A` Other Items (Auction) and `2_E` Other Items (Exchange). The captured selection was `0_A`. The certification choices were `CGC, CBCS`, `CGC` and `CBCS`, all initially unchecked. These surfaces remain research only.
+
+### Owner test log
+
+CL-N01–03 show the supplied input and redirect URLs. CL-N08 and CL-N13 are verbatim form submissions. Other advanced links are deterministic reconstructions from the corresponding complete form submission and the reported substitutions. CL-N04–07 were incomplete experimental URLs, including a grouped control. Their exact settings and failure causes were not supplied. No fresh application replay was reported.
+
+- **CL-N01** · Basic CGC search. Counts 463 Exchange / 242 Auctions; visible sample matched CGC. [Input](https://clinkexchange.com/search_new.asp?top_search_text=Batman&top_search_where=0_E&top_search_cgc=CGC) · [Final URL](https://clinkexchange.com/search.asp?where=sell&title=Batman&ItemType=CB&CGC=YES)
+- **CL-N02** · Basic CBCS search. Counts 47 Exchange / 8 Auctions; visible sample matched CBCS. [Input](https://clinkexchange.com/search_new.asp?top_search_text=Batman&top_search_where=0_E&top_search_cgc=CBCS) · [Final URL](https://clinkexchange.com/search.asp?where=sell&title=Batman&ItemType=CB&CBCS=YES)
+- **CL-N03** · Basic combined search returned 510 Exchange / 250 Auctions, the sum of the individual counts. [Input](https://clinkexchange.com/search_new.asp?top_search_text=Batman&top_search_where=0_E&top_search_cgc=CGC%2C+CBCS) · [Final URL](https://clinkexchange.com/search.asp?where=sell&title=Batman&ItemType=CB&CGC=YES&CBCS=YES)
+- **CL-N04** · Simplified advanced experiment failed. Exact URL and individual configuration were not supplied.
+- **CL-N05** · Simplified advanced experiment failed. Exact URL and individual configuration were not supplied.
+- **CL-N06** · Simplified advanced experiment failed. Exact URL and individual configuration were not supplied.
+- **CL-N07** · Simplified advanced experiment failed. Exact URL and individual configuration were not supplied.
+- **CL-N08** · Native combined control. 29 Exchange / 11 Auctions; owner reported results matched native search. [Captured URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N09** · Independent CGC. 33 Exchange / 11 Auctions; owner reported only CGC. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N10** · Independent CBCS. One Exchange result, Batman #17 CBCS 4.0 at a $2,400 ask; auction count unreported. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N11** · Both independent flags together failed. Cause unknown. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N12** · Omitted certification returned both raw and certified books. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N13** · Combined control returned 11 Auction results including Batman #67 CGC 3.0. A lot in an upcoming auction beginning January 8, 2027 had no current bid. [Captured URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- **CL-N14** · Independent CGC returned only CGC according to owner. No count supplied. [Reconstructed URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- **CL-N15** · Independent CBCS executed with zero matching items. [Reconstructed URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- **CL-N16** · Unrestricted result appeared the same as CL-N14 in this comparison. [Reconstructed URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- **CL-N17** · Title retained, both grade and price bounds blank. Eight results, all CBCS. [Reconstructed URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=&ConditionTo=&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- **CL-N18** · With a $500 maximum, six results, all CBCS. Bid amounts were not inspected. [Reconstructed URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=&ConditionTo=&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=500&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- **CL-N19** · Owner reported failure for bounded grades with independent CBCS and prices. Failure mechanism and whether this was a zero-result response are unknown. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=2000&PRICET=2500&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N20** · Owner reported failure for bounded grades with independent CBCS and prices. Failure mechanism and whether this was a zero-result response are unknown. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=2500&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N21** · Owner reported failure for bounded grades with independent CBCS and prices. Failure mechanism and whether this was a zero-result response are unknown. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=2000&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- **CL-N22** · Owner reported failure for bounded grades with independent CBCS and prices. Failure mechanism and whether this was a zero-result response are unknown. [Reconstructed URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=2000&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+
+CL-N09 and CL-N10 total 34 Exchange matches versus 29 grouped in CL-N08. The reason is unknown and the group is not established as an exhaustive union. The CL-N18 count change supports a price effect with no inspected bid compliance. CL-N19–22 leave the failure mechanism, unbounded CBCS price compatibility and CGC-only Exchange price compatibility unresolved.
+
+### Application route and compatibility reconciliation
+
+Both current profiles preserve the recorded hosts, paths, `all=y`, original field capitalization, blank controls, sort and final channel flags. Compared with #068, both add blank `issue_year_from` and `issue_year_to`, add `_where_auctions=y`, and use submit coordinates `x=30&y=10`. Exchange retains `_where_forsale=y`; Auctions omits it and omits the historical `ExcludeSP=y`. Exchange continues to omit pending exclusion. Historical CL-09A and CL-09B remain exact historical fixtures. Changed application URLs do not inherit those replay dispositions.
+
+Both methods send one certified parameter: independent CGC, independent CBCS or the native pair. The owner approved the pair for explicit any-certified with a coverage limitation. For Exchange independent CBCS and both numeric grade bounds, requested prices are left blank with separate unenforced dispositions. This includes exact grade as a policy precaution. The observed failures used unequal 3.0–5.0 bounds. This policy does not affect the Auctions profile or Exchange CGC, grouped, unrestricted, or one-sided grade queries.
+
+Only the exact scoped advanced certification samples support matching-listing status. Numeric vocabulary and direct inclusive URL encoding are complete. Broader grade and price filtering, upcoming auction price semantics, foreign-edition coverage, and strict raw-only filtering remain unverified. The existing scoped Exchange NG and PG cautions remain in force.
+
+## #069 owner acceptance replays
+
+On December 9, 2026, the owner reported that all six designated application-generated links passed the Firefox private-browsing replay with matching results. No unexpected results, zero-result responses or website errors were reported. The owner supplied no counts, individual listing details or screenshots. The links below were regenerated locally from the verified #069 application inputs. They document the accepted URL contract; the owner reported outcomes by case and method. [Replay checklist](../../TESTING.md#069-comiclink-owner-replay-checklist)
+
+### #069 Exchange owner replays
+
+- CL-A01 Exchange · Pass, matching results. [Application-generated URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=Batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- CL-A02 Exchange · Pass, matching results. Exchange sent CBCS and both grades and omitted both requested prices. The replay does not establish price filtering. [Application-generated URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=Batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- CL-A03 Exchange · Pass, matching results. Grouped certification, issue 6, exact 5.0 and a maximum asking price of $3,800 were sent. [Application-generated URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=Batman&TITLEOPT=ALL&ISSUE=6&Condition=05.0&ConditionTo=05.0&CGC_CBCS=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=3800&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+- CL-A04 Exchange · Pass, matching results. [Application-generated URL](https://clinkexchange.com/search_adv.asp?all=y&TITLE=Batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_forsale=y&_where_auctions=y&x=30&y=10&where_forsale=y)
+
+### #069 Auction owner replays
+
+- CL-A01 Auctions · Pass, matching results. [Application-generated URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=Batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CGC=YES&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+- CL-A04 Auctions · Pass, matching results. [Application-generated URL](https://www.comiclink.com/search_adv.asp?all=y&TITLE=Batman&TITLEOPT=ALL&ISSUE=&Condition=03.0&ConditionTo=05.0&CensusRank=&SearchPageQuality=&Pedigree=&publisher=&PRICEF=&PRICET=&issue_year_from=&issue_year_to=&DESCRIPTION=&DESCRIPTIONOPT=ALL&SearchRemarks=&SearchCGC=&EXCLUDE=&CATEGORIES=-1&WCATEGORIES=-1&SORT=CATEG&_where_auctions=y&x=30&y=10&where_auctions=y)
+
+The six reports apply to the tested configurations. The #069 local checks covered all eight generated links and Copy URL equality, including the two Auctions cases outside the owner replay sample. Historic CL-09A and CL-09B retain their original profiles and scopes. The current owner reports do not expand runtime criterion dispositions or resolve the documented inventory, price, certification, grade or edition limitations.
