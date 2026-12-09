@@ -1,5 +1,20 @@
 # Changelog
 
+## December 8, 2026 · MyComicShop acceptance and Batch 2 closeout (#065)
+
+- Recorded scoped owner acceptance of MyComicShop’s advanced GET and closed Batch 2 implementation and acceptance.
+- Preserved the historical replay scopes, recorded acceptance payload and documented the Batch 2 engineering comparison. The full performance checkpoint follows the combined commit.
+
+## December 8, 2026 · MyComicShop native vocabulary completion (#064A)
+
+- Preserved the complete Firefox discovery capture and mapped all 25 shared numeric grades independently on both bounds.
+- Used the captured CBCS, CGC option for a single native combined link and disclosed that same coverage limit on any-certified requests. MyComicShop awaits scoped owner acceptance.
+
+## December 8, 2026 · MyComicShop local candidate (#064)
+
+- Added the sixth local adapter with combined keyword searches, documented grade bounds, native grader selection and a USD advertised minimum. Preserved exact default ordering and repeated blank keys.
+- Added deterministic historical URL comparisons and 13 documented grade cases. Full vocabulary capture and owner acceptance remain pending.
+
 ## December 8, 2026 · Superworld Comics scoped acceptance (#063)
 
 - Recorded scoped owner acceptance of the custom GET and all 25 grade mappings. The owner waived the optional local UI demonstration based on automated coverage.

@@ -344,7 +344,7 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
-const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics'];
+const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
 const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
@@ -359,7 +359,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly five implemented dealers appear in approved order', () => {
+await test('Exactly six dealer adapters appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -592,13 +592,13 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
   });
 }, true);
 
-await test('All five mobile cards copy their own exact URLs and reset cleanly', async () => {
+await test('All six mobile cards copy their own exact URLs and reset cleanly', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'Batman');
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -930,7 +930,7 @@ await test('Bad dealer configuration warns once and expected unsupported criteri
   const diagnostics = createLogger({ sink: () => {} });
   const input = criteria({ title: 'Batman', certification: 'certified', companies: ['PSA'] });
   const output = generateSearch(input, data, { diagnostics });
-  equal(output.dealers.map(card => card.status), ['unavailable', 'generated', 'generated', 'generated', 'generated']);
+  equal(output.dealers.map(card => card.status), ['unavailable', 'generated', 'generated', 'generated', 'generated', 'generated']);
   equal(diagnostics.entries().map(item => [item.code, item.dealerId]), [
     ['adapter.configuration', 'reeces-rare-comics'],
   ]);
@@ -1443,7 +1443,7 @@ await test('Superworld configuration isolation and structured diagnostics preser
     const data = structuredClone(directory);
     change(data.dealers.find(item => item.id === order[4]).methods[0]);
     const failed = generateSearch(input, data, { diagnostics });
-    equal(failed.dealers.slice(0, 4), reference.dealers.slice(0, 4));
+    equal(failed.dealers.filter((_, index) => index !== 4), reference.dealers.filter((_, index) => index !== 4));
     equal(failed.dealers[4].links, []);
     const events = diagnostics.entries();
     equal(events.filter(event => event.code === 'adapter.configuration').map(event => event.dealerId), [order[4]]);
@@ -1479,6 +1479,194 @@ await test('Superworld fifth card copies separate exact Open URLs and excludes i
     const container = doc.createElement('div');
     renderResults(container, model);
     assert(!container.textContent.includes(marker));
+  });
+}, true);
+
+const myComicShopCard = input => result(input).dealers.find(card => card.dealerId === order[5]);
+const mcsSelectors = JSON.parse(await readText('../docs/research/dealers/mycomicshop-options.json'));
+const mcsBounds = ['mingr', 'maxgr'];
+const mcsGrades = mcsBounds.map(field => new Map(mcsSelectors.find(item => item.field === field).options
+  .filter(option => !option.disabled && /^\d/.test(option.label))
+  .map(option => [normalizeGrade(option.label.split(' ')[0]), option.value])));
+
+for (const [mode, min, max, suffix] of [
+  ['min', true, false, ' or higher'], ['max', false, true, ' or lower'], ['exact', true, true, ''],
+]) {
+  await test(`MyComicShop documented ${mode} URLs for all shared grades`, () => {
+    equal(mcsGrades.map(mapping => mapping.size), [25, 25]);
+    for (const [grade] of grades) {
+      const [item] = myComicShopCard({ title: 'Fixture Series', gradeMode: mode, gradeMin: grade, gradeMax: grade }).links;
+      equal(gradeBounds(item, mcsBounds), [[min ? mcsGrades[0].get(grade) : ''], [max ? mcsGrades[1].get(grade) : '']]);
+      assert(item.incomplete.includes(`Grade: ${grade}${suffix}`));
+      assert(!item.unenforced.some(note => /documented.*mappings?/i.test(note)));
+    }
+  });
+}
+
+await test('MyComicShop preserves full grade ranges and distinguishes title-free grade evidence', () => {
+  for (const [lower, upper, expected] of [
+    ['0.5', '10.0', ['5', '100']], ['8.0', '9.6', ['80', '96']], ['8.0', '8.5', ['80', '85']],
+    ['9.9', '10.0', ['99', '100']], ['8.0', '9.8', ['80', '98']],
+  ]) {
+    const [item] = myComicShopCard({ certification: 'certified', companies: ['CGC'], gradeMode: 'range',
+      gradeMin: lower, gradeMax: upper }).links;
+    equal(gradeBounds(item, mcsBounds), expected.map(value => [value]));
+    equal(new URL(item.url).searchParams.get('q'), '');
+    equal([item.observed, item.applied, item.evidenceIds], [[], [], []]);
+  }
+  for (const [grade, id] of [['9.6', '96'], ['9.8', '98'], ['9.9', '99'], ['10.0', '100']]) {
+    const [link] = myComicShopCard({ certification: 'certified', companies: ['CGC'],
+      gradeMode: 'exact', gradeMin: grade }).links;
+    const params = new URL(link.url).searchParams;
+    equal([params.get('q'), params.get('mingr'), params.get('maxgr')], ['', id, id]);
+    assert(link.incomplete.includes(`Grade: ${grade}`));
+  }
+  const [unrestricted] = myComicShopCard({ title: 'Batman' }).links;
+  equal(gradeBounds(unrestricted, mcsBounds), [[''], ['']]);
+  equal(new URL(unrestricted.url).searchParams.getAll('tpg'), ['']);
+});
+
+await test('MyComicShop preserves exact historical defaults and MCS-17 year distinction', async () => {
+  const research = await readText('../docs/research/dealers/mycomicshop.md');
+  const historicalUrls = new Map([...research.matchAll(/\[([^\]]+)\]\((https:\/\/www\.mycomicshop\.com\/search\?[^)]+)\)/g)]
+    .map(([, label, url]) => [label, url]));
+  for (const [id, label] of [['min-80', 'Minimum-grade GET'], ['06', 'Maximum-grade GET'], ['13', 'Minimum-price GET'], ['17-scope', 'exact combined GET URL']]) {
+    const fixture = fixtures.find(item => item.id === `fixture-mcs-${id}`);
+    const [link] = myComicShopCard(fixture.criteria).links;
+    const original = new URL(historicalUrls.get(label));
+    if (id === '17-scope') {
+      equal([original.searchParams.get('minyr'), original.searchParams.get('maxyr')], ['1974', '1974']);
+      original.searchParams.set('minyr', '');
+      original.searchParams.set('maxyr', '');
+      equal([link.applied, link.observed, link.evidenceIds], [[], [], []]);
+    }
+    equal(link.url, original.href);
+  }
+  const fixture = fixtures.find(item => item.id === 'fixture-mcs-13');
+  const [changed] = myComicShopCard({ ...fixture.criteria, title: 'Amazing Spider-Man' }).links;
+  equal([changed.applied, changed.evidenceIds], [[], []]);
+  assert(changed.incomplete.includes('Minimum advertised price: $2250'));
+});
+
+await test('MyComicShop encodes combined keywords without adding edition or year restrictions', () => {
+  const [item] = myComicShopCard({ title: "A + B's ⚡ & issue=2", issue: '#007', includeForeign: false }).links;
+  equal(item.url, 'https://www.mycomicshop.com/search?isadvanced=1&q=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2+007&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=');
+  equal(item.approximate.length, 2);
+  assert(item.unenforced.some(note => note.includes('Foreign-edition exclusion')));
+  assert(operationalNotes(item).some(note => note.includes('Reprints and variants')));
+});
+
+await test('MyComicShop uses the native pair and preserves individual and omitted graders', () => {
+  const native = mcsSelectors.find(item => item.field === 'tpg').options;
+  equal(native.filter(option => !option.disabled).map(({ label, value }) => [label, value]),
+    [['Any', ''], ['CBCS, CGC', 'all'], ['CBCS', 'CBCS'], ['CGC', 'CGC']]);
+  for (const [companies, value, supported, omitted] of [
+    [['CGC'], 'CGC', ['CGC'], []],
+    [['CBCS'], 'CBCS', ['CBCS'], []],
+    [['CGC', 'CBCS'], 'all', ['CGC', 'CBCS'], []],
+    [['CBCS', 'CGC', 'PSA', 'PGX', 'Other'], 'all', ['CBCS', 'CGC'], ['PSA', 'PGX', 'Other']],
+    [['CBCS', 'PSA'], 'CBCS', ['CBCS'], ['PSA']],
+  ]) {
+    const card = myComicShopCard({ title: 'Batman', issue: '73', certification: 'certified',
+      companies, gradeMode: 'exact', gradeMin: '9.6', priceMin: '41' });
+    equal(card.links.length, 1);
+    equal(card.companyCoverage.supported, supported);
+    equal(card.companyCoverage.omitted, omitted);
+    const [link] = card.links;
+    const params = new URL(link.url).searchParams;
+    equal(params.getAll('tpg'), [value]);
+    equal([params.get('q'), params.get('mingr'), params.get('maxgr'), params.get('minprc')],
+      ['Batman 73', '96', '96', '41']);
+    assert(link.incomplete.includes(`Grading company: ${supported.join(' or ')}`));
+    equal(link.disclosureCodes.includes('partial-companies'), omitted.length > 0);
+    assert(!link.disclosureCodes.includes('separate-grader-links'));
+    if (omitted.length) assert(link.unenforced.some(note => note.includes(omitted.join(', '))));
+    equal([link.applied, link.observed, link.evidenceIds], [[], [], []]);
+  }
+  const [any] = myComicShopCard({ certification: 'certified' }).links;
+  equal(new URL(any.url).searchParams.getAll('tpg'), ['all']);
+  assert(any.incomplete.includes('Third-party graded: CGC or CBCS'));
+  assert(operationalNotes(any).some(note => note.includes('CGC and CBCS only')));
+  const [broader] = myComicShopCard({ title: 'Batman', certification: 'certified', companies: ['PSA'] }).links;
+  equal(new URL(broader.url).searchParams.get('tpg'), '');
+  assert(broader.unenforced.some(note => note.includes('Raw comics may appear')));
+  equal(myComicShopCard({ certification: 'certified', companies: ['PSA'] }).links, []);
+});
+
+await test('MyComicShop preserves exact decimal minimum and discloses unenforced upper prices', () => {
+  for (const [min, max] of [['0', null], ['41.275', null], ['45.25', '50'], ['45.25', '45.25']]) {
+    const [link] = myComicShopCard({ priceMin: min, priceMax: max }).links;
+    const params = new URL(link.url).searchParams;
+    equal(params.get('minprc'), min);
+    equal(params.get('q'), '');
+    assert(![...params.keys()].some(key => key.includes('maxprc')));
+    assert(link.incomplete.includes(`Minimum advertised price: $${min}`));
+    equal(link.unenforced.some(note => note.includes(`Maximum price $${max}`)), Boolean(max));
+    assert(operationalNotes(link).some(note => note.includes('auctions or consignment')));
+  }
+  const [withTitle] = myComicShopCard({ title: 'Batman', priceMax: '50' }).links;
+  assert(withTitle.unenforced.some(note => note.includes('Maximum price $50')));
+  assert(!withTitle.disclosureCodes.includes('mycomicshop-price-basis'));
+  for (const request of [{ priceMax: '50' }, { certification: 'raw' }]) {
+    const card = myComicShopCard(request);
+    equal([card.status, card.links.length], ['unavailable', 0]);
+    assert(!card.unenforced.some(note => note.includes('may appear')));
+  }
+  const [raw] = myComicShopCard({ title: 'Batman', certification: 'raw', gradeMode: 'min', gradeMin: '8.0' }).links;
+  equal(new URL(raw.url).searchParams.get('tpg'), '');
+  assert(raw.unenforced.includes('Certified comics may appear.'));
+  assert(raw.unenforced.some(note => note.includes('Raw grade intervals')));
+});
+
+await test('MyComicShop invalid configuration is logged privately and other dealers remain intact', () => {
+  const input = criteria({ title: 'Synthetic private title', certification: 'certified', companies: ['CGC', 'PGX'] });
+  const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+  const reference = generateSearch(input, directory, { diagnostics });
+  const planned = diagnostics.entries().find(event => event.dealerId === order[5]);
+  equal([planned.code, planned.context], ['adapter.planned', { linkCount: 1, omittedCompanyCount: 1 }]);
+  for (const change of [
+    method => { method.endpoint = 'https://example.test/search'; },
+    method => { method.fixedQuery.isadvanced.value = '0'; },
+    method => { method.valueMaps.grades['9.6'] = '95'; },
+    method => { method.valueMaps.graders.CGC = 'all'; },
+  ]) {
+    diagnostics.clear();
+    const data = structuredClone(directory);
+    change(data.dealers.find(item => item.id === order[5]).methods[0]);
+    const failed = generateSearch(input, data, { diagnostics });
+    equal(failed.dealers.slice(0, 5), reference.dealers.slice(0, 5));
+    equal(failed.dealers[5].links, []);
+    const events = diagnostics.entries();
+    equal(events.filter(event => event.code === 'adapter.configuration').map(event => event.dealerId), [order[5]]);
+    assert(!JSON.stringify(events).includes('Synthetic private title'));
+  }
+});
+
+await test('MyComicShop sixth card copies the single combined Open URL and excludes internal research', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    update('title', 'Batman');
+    update('certification', 'certified');
+    for (const company of ['CGC', 'CBCS', 'PGX']) doc.querySelector(`[name="company"][value="${company}"]`).click();
+    form.requestSubmit();
+    const card = doc.querySelectorAll('#results article')[5];
+    equal(card.querySelector('h3').textContent, 'MyComicShop');
+    const links = [...card.querySelectorAll('a')];
+    equal(links.map(a => new URL(a.href).searchParams.get('tpg')), ['all']);
+    const writes = [];
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+    for (const button of card.querySelectorAll('button')) button.click();
+    await Promise.resolve();
+    equal(writes, links.map(link => link.href));
+    assert(card.textContent.includes('Reprints and variants') && card.textContent.includes('PGX'));
+
+    const model = result({ title: 'amazing spider-man', issue: '129', priceMin: '2250' });
+    const [link] = model.dealers[5].links;
+    const marker = 'SYNTHETIC PRIVATE MYCOMICSHOP RESEARCH';
+    link.evidenceIds.push(marker);
+    link.disclosureCodes.push(marker);
+    const container = doc.createElement('div');
+    renderResults(container, model);
+    assert(!/SYNTHETIC PRIVATE|minimum-price|MCS-13/.test(container.textContent));
   });
 }, true);
 

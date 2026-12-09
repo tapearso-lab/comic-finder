@@ -20,10 +20,12 @@
           "lastDate": "2026-12-02"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-08",
+          "reference": "docs/TESTING.md#mycomicshop-owner-review"
         },
         "production": {
           "status": "notReady"
@@ -33,7 +35,7 @@
         {
           "id": "advanced",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://www.mycomicshop.com/search",
           "adapterId": "mycomicshop-advanced",
           "bindings": [
@@ -88,12 +90,32 @@
             "graders": {
               "CGC": "CGC",
               "CBCS": "CBCS",
-              "certified": "all"
+              "CGC+CBCS": "all"
             },
             "grades": {
+              "0.5": "5",
+              "1.0": "10",
+              "1.5": "15",
+              "1.8": "18",
+              "2.0": "20",
+              "2.5": "25",
+              "3.0": "30",
+              "3.5": "35",
+              "4.0": "40",
+              "4.5": "45",
+              "5.0": "50",
+              "5.5": "55",
+              "6.0": "60",
+              "6.5": "65",
+              "7.0": "70",
+              "7.5": "75",
               "8.0": "80",
               "8.5": "85",
+              "9.0": "90",
+              "9.2": "92",
+              "9.4": "94",
               "9.6": "96",
+              "9.8": "98",
               "9.9": "99",
               "10.0": "100"
             }
@@ -158,9 +180,10 @@
               "support": "partial",
               "validation": "observed",
               "evidenceIds": [
-                "certified-selection"
+                "certified-selection",
+                "firefox-selectors"
               ],
-              "note": "CGC and CBCS observed with tpg=all. Other companies remain unverified."
+              "note": "The captured CBCS, CGC option limits coverage to those two companies."
             },
             "gradeMinimum": {
               "support": "native",
@@ -168,7 +191,8 @@
               "evidenceIds": [
                 "grade-boundaries",
                 "combined-replay",
-                "grade-minimum-80"
+                "grade-minimum-80",
+                "firefox-selectors"
               ],
               "note": "Inclusive minimum confirmed for the exact historical Amazing Spider-Man #129 query with the 8.0 boundary."
             },
@@ -178,7 +202,8 @@
               "evidenceIds": [
                 "grade-boundaries",
                 "combined-replay",
-                "grade-maximum-80"
+                "grade-maximum-80",
+                "firefox-selectors"
               ],
               "note": "Inclusive maximum confirmed for the exact historical Amazing Spider-Man #129 query with the 8.0 boundary."
             },
@@ -188,7 +213,8 @@
               "evidenceIds": [
                 "grade-boundaries",
                 "range-99-100",
-                "combined-originals"
+                "combined-originals",
+                "firefox-selectors"
               ]
             },
             "gradeExact": {
@@ -197,7 +223,8 @@
               "evidenceIds": [
                 "grade-boundaries",
                 "exact-99",
-                "exact-100"
+                "exact-100",
+                "firefox-selectors"
               ]
             },
             "priceMinimum": {
@@ -234,11 +261,12 @@
               ]
             },
             "gradingCompaniesOr": {
-              "support": "unknown",
-              "validation": "unverified",
+              "support": "native",
+              "validation": "observed",
               "evidenceIds": [
-                "form-review"
-              ]
+                "firefox-selectors"
+              ],
+              "note": "Native combined scope is CGC and CBCS. Exhaustive matching remains unverified."
             },
             "foreignEditionInclude": {
               "support": "unknown",
@@ -256,7 +284,14 @@
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-08",
+            "implementationRevision": "sha256:c39e6ad392dee5dce7d6dbac4d9b7d5a9f567f14923ca018a479b8b88b5d59d4",
+            "metadataRevision": "sha256:6f0ed82aabe23e28e10487a2222e6aec4db2ed52f729f017627febbc5d552b96",
+            "references": [
+              "docs/TESTING.md#mycomicshop-owner-review",
+              "docs/research/dealers/mycomicshop.md#064a-firefox-selector-capture"
+            ]
           },
           "limitations": [
             {
@@ -316,9 +351,10 @@
                 "anyCertified"
               ],
               "trigger": "requested",
-              "warning": "Coverage of the third-party graded option has been observed for CGC and CBCS. Broader company coverage is unverified.",
+              "warning": "The available certified-company filter covers CGC and CBCS only.",
               "evidenceIds": [
-                "certified-selection"
+                "certified-selection",
+                "firefox-selectors"
               ]
             },
             {
@@ -327,9 +363,9 @@
                 "gradingCompaniesOr"
               ],
               "trigger": "unenforced",
-              "warning": "MyComicShop has no verified way to apply this multi-company selection.",
+              "warning": "The native selector covers CGC and CBCS individually or as a pair. Other requested grading companies are omitted.",
               "evidenceIds": [
-                "form-review"
+                "firefox-selectors"
               ]
             },
             {
@@ -375,6 +411,16 @@
         }
       ],
       "evidence": {
+        "firefox-selectors": {
+          "kind": "discovery",
+          "date": "2026-12-08",
+          "source": "docs/research/dealers/mycomicshop.md#064a-firefox-selector-capture",
+          "scope": {
+            "methodId": "advanced",
+            "conditions": "Owner-assisted read-only Firefox capture of mingr, maxgr and tpg. No search submitted."
+          },
+          "finding": "Both bounds expose all 25 shared numeric grades, seven descriptive aliases and a blank unrestricted value. The scalar grader option all is labeled CBCS, CGC."
+        },
         "fallback": {
           "kind": "discovery",
           "date": "2026-11-29",

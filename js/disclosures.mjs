@@ -14,6 +14,12 @@ const messages = new Map([
   ['qualitycomix-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
   ['superworld-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
   ['superworld-submit-default', 'The search keeps the dealer’s standard submit setting. Behavior without it is unverified.'],
+  ['mycomicshop-advanced-default', 'This link keeps the dealer’s documented advanced-search fields. Behavior with those fields omitted is unverified.'],
+  ['mycomicshop-broadening', 'The dealer may broaden keyword results to related titles or other issues. Reprints and variants may appear. Check the issue and edition.'],
+  ['mycomicshop-grade-stock', 'The dealer documents that grade bounds exclude out-of-stock items. Check each listing for its purchase options.'],
+  ['mycomicshop-price-basis', 'The minimum applies to advertised USD prices. Results may include auctions or consignment. Eligible consignment premiums, shipping, taxes and other charges can affect final cost.'],
+  ['mycomicshop-certified-coverage', 'The available certified-company filter covers CGC and CBCS only.'],
+  ['mycomicshop-foreign-coverage', 'Foreign-edition coverage is unverified at this dealer.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

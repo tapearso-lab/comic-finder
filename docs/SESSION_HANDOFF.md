@@ -2,11 +2,11 @@
 
 **Last updated:** December 8, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 2, Superworld accepted in scope
+**Current phase:** Phase 1, Batch 2 implementation and scoped acceptance complete
 
-**Last completed Codex prompt:** #063 — Superworld Comics Acceptance and Closeout
+**Last completed Codex prompt:** #065 — MyComicShop Acceptance and Batch 2 Closeout
 
-**Next action:** Await owner review of the uncommitted #062–#063 work. MyComicShop is next under separate implementation authorization.
+**Next action:** Await owner review and the combined MyComicShop commit. #065A full performance comparison follows that commit. ComicConnect requires separate authorization.
 
 ## Most recent working session
 
@@ -216,3 +216,27 @@ The owner approved scoped acceptance and waived the optional local UI demonstrat
 The complete local suite passed 241 command-line tests with 14 browser-only skips and 255 Chrome tests per deployment path, with zero failures. It retained all 375 grade cases, 309 traceability scenarios, 154 referenced tests, 72 shared fixtures, 259 historical evidence records and four archives. Both acceptance revision hashes were verified. The acceptance metadata raised the startup payload by 465 bytes to 453,669. The next full performance checkpoint remains Batch 2 closeout. [Performance record](PERFORMANCE.md#062-superworld-payload-checkpoint)
 
 There are five implemented and accepted dealers, four committed, and zero production-ready. `main` remains at `b713c76`, matching local `origin/main`. #062–#063 remain unstaged and uncommitted. Await owner review and separate implementation authorization for MyComicShop. Release browser, physical iPhone and offline/PWA verification remain open.
+
+## #064 MyComicShop implementation
+
+The checkout began clean on `main` at `af4836a`, matching local `origin/main`, with Superworld implemented and accepted in the committed baseline. The baseline matched 241 command-line tests, 14 browser-only skips and 255 browser tests per path. Prior adapters, dealer records, 259 historical evidence records and four archives were preserved.
+
+MyComicShop is the sixth locally registered adapter. Its lifecycle remains `inProgress`, acceptance `notRun` and production `notReady`. Current evidence supports four minimum, five maximum and four exact grade mappings. Native vocabulary gaps require the single Firefox capture of both grade controls and the grader selector. No new inventory search or replay is required for the implemented scope. MCS-06 reproduces exactly. The current MCS-17 analogue leaves both publication years blank and preserves the remaining parameter order and values. [Owner action](TESTING.md#mycomicshop-owner-review)
+
+The suite passed 254 command-line checks with 15 browser-only skips and 269 browser checks at each path with zero failures. Traceability resolves 311 scenarios, 168 referenced tests and 76 shared fixtures. The startup payload is 463,195 bytes. #064 is unstaged and uncommitted. Await owner review and capture. Batch 2 remains open and ComicConnect requires separate authorization.
+
+## #064A native vocabulary completion
+
+The checkout remained on `main` at `af4836a`, matching local `origin/main`, with #064 unstaged and uncommitted. The owner’s December 8 read-only Firefox capture closes the vocabulary gap. Both grade selectors contain 33 options, and all 25 shared grades now map on both bounds. The captured CBCS, CGC label establishes `tpg=all` for one combined link, including partial requests with both supported graders. An explicitly any-certified request discloses the same two-company limit. The method stays a candidate, acceptance stays `notRun`, and production stays `notReady`. [Discovery capture](research/dealers/mycomicshop.md#064a-firefox-selector-capture)
+
+Final validation passed 254 command-line tests with 15 browser-only skips and 269 Chrome tests at each path, with zero failures. The suite now covers 450 permanent grade mapping cases. Traceability resolves 311 scenarios, 168 referenced tests and 76 fixtures. It preserves all 259 prior historical records and four archives, with one added discovery record. Startup totals 464,047 bytes uncompressed, leaving 35,953 bytes against the provisional budget.
+
+There are six implemented, five accepted, five committed and zero production-ready dealers. #064–#064A remain unstaged and uncommitted. No additional capture or live replay is needed for scoped review. Await separate #065 acceptance. Batch 2, its full performance checkpoint, and ComicConnect implementation remain outside this closeout.
+
+## #065 MyComicShop acceptance and Batch 2 closeout
+
+The owner accepted the documented MyComicShop advanced GET in scope using the #064/#064A implementation, historical results, Firefox capture and automated coverage. No additional owner-assisted capture, search, replay or demonstration was required. The method is available with acceptance passed and production notReady. Batch 2 implementation and acceptance are complete, while Batch 3 remains unstarted. [Acceptance](TESTING.md#mycomicshop-owner-review) · [Batch 2 comparison](IMPLEMENTATION_PLAN.md#065-batch-2-closeout)
+
+Final validation passed 254 command-line tests with 15 browser-only skips and 269 Chrome tests at each deployment path with zero failures. All 450 grade cases, 311 traceability scenarios, 168 referenced tests, 76 fixtures, 260 evidence records and four archives were preserved. Existing acceptance records were checked against their committed records and documented hashes. MyComicShop’s two new acceptance hashes were verified against the reviewed implementation and pre-acceptance dealer object.
+
+The checkout remains on `main` at `af4836a`, matching local `origin/main`. #064–#065 remain unstaged and uncommitted. There are six implemented, six accepted, five committed and zero production-ready dealers, with seven implementations remaining. The 464,584-byte startup payload leaves 35,416 bytes of headroom. Await owner review and the combined MyComicShop commit before #065A. ComicConnect requires separate implementation authorization. [Performance checkpoint](PERFORMANCE.md#065-batch-2-acceptance-payload)

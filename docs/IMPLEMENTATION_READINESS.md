@@ -56,3 +56,5 @@ The #055 reconciliation records scoped Dale Roberts samples and local correction
 Batch 1 closed with [High Grade scoped acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance) and [exhaustive grade URL coverage](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit). QualityComix implementation was authorized in #060. Its [scoped acceptance](TESTING.md#qualitycomix-owner-acceptance) closed in #061.
 
 Superworld’s custom method was implemented in #062 and passed [scoped owner acceptance](TESTING.md#superworld-comics-owner-review) in #063. The historical prefix/range replay remains distinct from the implemented substring and single-issue path.
+
+MyComicShop’s #064 advanced adapter runs locally. The #064A selector capture completes implementation. The method is available with [scoped owner acceptance](TESTING.md#mycomicshop-owner-review) from #065. The fixture reproduces MCS-06 and preserves MCS-17 with its historical 1974 restriction in the research record.

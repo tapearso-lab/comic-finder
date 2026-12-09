@@ -65,7 +65,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "All five mobile cards copy their own exact URLs and reset cleanly"
+        "All six mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -344,6 +344,52 @@
         "fixture-swc-24-scope",
         "Superworld SWC-24 replay stays distinct from the current substring route"
       ]
+    },
+    "mycomicshop": {
+      "form-review": [
+        "MyComicShop documented min URLs for all shared grades",
+        "MyComicShop documented max URLs for all shared grades",
+        "MyComicShop documented exact URLs for all shared grades"
+      ],
+      "keyword-broadening": [
+        "MyComicShop encodes combined keywords without adding edition or year restrictions"
+      ],
+      "maximum-replay": [
+        "fixture-mcs-06",
+        "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
+      ],
+      "exact-99": [
+        "MyComicShop preserves full grade ranges and distinguishes title-free grade evidence"
+      ],
+      "range-99-100": [
+        "MyComicShop preserves full grade ranges and distinguishes title-free grade evidence"
+      ],
+      "exact-100": [
+        "MyComicShop preserves full grade ranges and distinguishes title-free grade evidence"
+      ],
+      "minimum-price": [
+        "fixture-mcs-13",
+        "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
+      ],
+      "combined-replay": [
+        "fixture-mcs-17-scope",
+        "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
+      ],
+      "certified-selection": [
+        "MyComicShop uses the native pair and preserves individual and omitted graders"
+      ],
+      "grade-minimum-80": [
+        "fixture-mcs-min-80",
+        "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
+      ],
+      "grade-maximum-80": [
+        "fixture-mcs-06",
+        "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
+      ],
+      "combined-originals": [
+        "fixture-mcs-17-scope",
+        "MyComicShop preserves exact historical defaults and MCS-17 year distinction"
+      ]
     }
   },
   "scenarios": [
@@ -435,7 +481,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All five mobile cards copy their own exact URLs and reset cleanly"
+        "All six mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -447,7 +493,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "All five mobile cards copy their own exact URLs and reset cleanly"
+        "All six mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -487,7 +533,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All five mobile cards copy their own exact URLs and reset cleanly"
+        "All six mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -836,6 +882,36 @@
       "coverage": "planned"
     },
     {
+      "id": "MCS-grade-vocabulary",
+      "category": "grading",
+      "tests": [
+        "MyComicShop documented min URLs for all shared grades",
+        "MyComicShop documented max URLs for all shared grades",
+        "MyComicShop documented exact URLs for all shared grades",
+        "MyComicShop preserves full grade ranges and distinguishes title-free grade evidence"
+      ],
+      "coverage": "full",
+      "aliases": ["firefox-selectors"],
+      "component": "mycomicshop",
+      "before": "planned",
+      "source": "docs/research/dealers/mycomicshop.md#064-local-implementation"
+    },
+    {
+      "id": "MCS-local-integration",
+      "category": "browser",
+      "tests": [
+        "Exactly six dealer adapters appear in approved order",
+        "All six mobile cards copy their own exact URLs and reset cleanly",
+        "MyComicShop preserves exact decimal minimum and discloses unenforced upper prices",
+        "MyComicShop invalid configuration is logged privately and other dealers remain intact",
+        "MyComicShop sixth card copies the single combined Open URL and excludes internal research"
+      ],
+      "coverage": "full",
+      "component": "mycomicshop",
+      "before": "planned",
+      "source": "docs/research/dealers/mycomicshop.md#064-local-implementation"
+    },
+    {
       "id": "SWC-form-vocabulary",
       "category": "grading",
       "aliases": [
@@ -856,8 +932,8 @@
       "id": "SWC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly five implemented dealers appear in approved order",
-        "All five mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly six dealer adapters appear in approved order",
+        "All six mobile cards copy their own exact URLs and reset cleanly",
         "Superworld plans separate native grader links without mapping Other to CGG",
         "Superworld discloses unsupported price bounds and declines unsupported-only searches",
         "Superworld configuration isolation and structured diagnostics preserve other dealers",
@@ -923,8 +999,8 @@
       "id": "QC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly five implemented dealers appear in approved order",
-        "All five mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly six dealer adapters appear in approved order",
+        "All six mobile cards copy their own exact URLs and reset cleanly",
         "QualityComix preserves company OR and discloses broader certified fallback",
         "QualityComix declines unsupported-only searches and preserves applicable criteria",
         "QualityComix configuration failures stay isolated and diagnostics stay private",
@@ -1029,6 +1105,7 @@
     }
   ],
   "retainedPlans": {
+    "mycomicshop": ["fallback", "homepage-discovery", "grade-boundaries", "year-filter"],
     "superworld-comics": ["fallback", "homepage-discovery"],
     "qualitycomix": ["fallback", "basic-form"],
     "high-grade-comics": [
@@ -1042,6 +1119,7 @@
   "baselinePlanned": [
     "high-grade-comics",
     "qualitycomix",
-    "superworld-comics"
+    "superworld-comics",
+    "mycomicshop"
   ]
 }

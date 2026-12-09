@@ -162,3 +162,13 @@ Record a performance run at the four-dealer baseline, at completion of Batches 2
 The five-dealer startup payload is **453,204 bytes** uncompressed, including a **376,905-byte** dealer directory. This is **7,214 bytes** above the #060A four-dealer baseline, leaving **46,796 bytes** against the provisional 500,000-byte target. The added adapter and registry entry use the existing graph. The benchmark recognizes the fifth adapter for the next checkpoint. No full timing benchmark was required at this individual integration. The next mandatory run is Batch 2 closeout. [Checkpoint methodology](#checkpoints)
 
 At #063 acceptance, the method and dealer acceptance records added **465 bytes** to the directory. It now totals **377,370 bytes**, with **453,669 bytes** in total uncompressed startup assets. That is **7,679 bytes** above the four-dealer baseline and leaves **46,331 bytes** against the 500,000-byte target. The owner approved retaining the architecture. The next full run remains Batch 2 closeout.
+
+## #064 MyComicShop payload checkpoint
+
+The six-adapter startup payload is **463,195 bytes** uncompressed. Dealer data contributes **377,563 bytes** and other required assets contribute **85,632 bytes**. This is **17,205 bytes** above the four-dealer baseline and **9,526 bytes** above the accepted five-dealer checkpoint, leaving **36,805 bytes** against the 500,000-byte provisional budget. The benchmark includes the sixth adapter. The full Batch 2 performance checkpoint remains due at closeout.
+
+At #064A vocabulary completion, uncompressed startup is **464,047 bytes**. Dealer data is **378,794 bytes** and other startup assets total **85,253 bytes**. This adds **852 bytes** since #064 and **18,057 bytes** since the four-dealer baseline, leaving **35,953 bytes** under the provisional target. The saved discovery capture is outside startup. The next full benchmark remains due after Batch 2 acceptance.
+
+## #065 Batch 2 acceptance payload
+
+Acceptance metadata adds **537 bytes** over #064A. Startup is **464,584 bytes** uncompressed, including **379,331 bytes** of dealer data and **85,253 bytes** of other assets. The committed Batch 1 closeout tree at `568e106` totals **435,260 bytes** over the same startup asset set definition. Batch 2 growth is **29,324 bytes**. Current headroom is **35,416 bytes** against 500,000. Run the mandatory full comparison in #065A after the combined MyComicShop commit. Payload composition and repeated work remain potential evaluation topics. Runtime metadata separation, generated configuration, lookup indexing, lazy loading, caching and test-runner changes require their own authorization.

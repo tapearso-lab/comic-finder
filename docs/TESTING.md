@@ -358,3 +358,16 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 
 - Implementation revision `sha256:33fcf940d0047e374d84db39f1c67440d23a615fd0f96b00c70fa15d8aef144f`
 - Metadata revision `sha256:dd94db5f640bab401f48b8f00baa59998f6ff0e6f3d384179c6ccde7f317ca1c`
+
+## MyComicShop owner review
+
+On December 8, 2026, the owner approved scoped acceptance of the #064 and #064A advanced GET. The review used the implementation report, existing behavioral evidence, the read-only Firefox selector capture, and local automation. The owner required no further capture, inventory search, private replay, or optional local UI demonstration. The method is `available` with acceptance `passed`. Production remains `notReady`.
+
+The accepted scope covers combined title and issue keywords, title-free search, all 25 grade mappings in minimum, maximum, exact and range modes, blank unrestricted values, and research preservation of native aliases. It includes independent CGC and CBCS selections and their single combined link, partial-company disclosures, any-certified coverage limited to CGC and CBCS, raw-only and maximum-price no-link behavior, and preserved decimal minimum representation. Search broadening, raw interval overlap, foreign editions, and auction or consignment costs retain their disclosed limits. The repeated blank `TVGroupID` keys, Open/Copy equality, structured logging, dealer failure isolation and six-dealer order are covered by automation.
+
+MCS-06 and MCS-13 retain their exact historical URL scopes. MCS-17 remains evidence for the historical 1974 bounds, and the current blank-year query inherits no behavioral confirmation from it. The Firefox capture establishes native values and the pair label. It records false HTML default flags with runtime selection unspecified. Decimal enforcement, maximum price, broader matching and other inventory behavior retain their documented limitations. No new live dealer evidence was recorded. [MyComicShop evidence](research/dealers/mycomicshop.md#064a-firefox-selector-capture)
+
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `af4836a`, hashing the reviewed dealer object before adding the acceptance fields and switching availability.
+
+- Implementation revision `sha256:c39e6ad392dee5dce7d6dbac4d9b7d5a9f567f14923ca018a479b8b88b5d59d4`
+- Metadata revision `sha256:6f0ed82aabe23e28e10487a2222e6aec4db2ed52f729f017627febbc5d552b96`

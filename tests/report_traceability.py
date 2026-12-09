@@ -131,11 +131,12 @@ def main():
     index = read('tests/traceability.json')
     assert index['version'] == 1
     dealers = {item['id']: item for item in read('data/dealers.json')['dealers']}
-    implemented = {key for key, dealer in dealers.items() if dealer['lifecycle']['implementation']['status'] == 'implemented'}
-    assert set(index['implemented']) == implemented
+    active_adapters = {key for key, dealer in dealers.items()
+                       if dealer['lifecycle']['implementation']['status'] in {'inProgress', 'implemented'}}
+    assert set(index['implemented']) == active_adapters
     fixtures = fixture_ids(index['scenarios'], dealers)
     assert fixtures <= tests
-    rows = list(inventory(index, dealers, implemented))
+    rows = list(inventory(index, dealers, active_adapters))
     ids = set()
     reverse = defaultdict(list)
     for row in rows:
@@ -154,7 +155,9 @@ def main():
             assert row['id'] in source or row['id'] in {'physical-iphone', 'clipboard-manual-fallback'}, key
         for test in row['tests']:
             reverse[test].append('/'.join(key))
-        row['implementation'] = ('implemented' if row['component'] in implemented | {'shared'} else 'planned')
+        row['implementation'] = (dealers[row['component']]['lifecycle']['implementation']['status']
+                                 if row['component'] in active_adapters else
+                                 'implemented' if row['component'] == 'shared' else 'planned')
         row['eligibility'] = row['coverage'] not in {'manual', 'insufficient'}
         row.setdefault('beforeLocal', 'complete' if row['before'] == 'full' or row['id'] == 'T8A'
                        else 'partial' if row['before'] == 'partial' else 'n/a')
@@ -166,7 +169,7 @@ def main():
     summary(rows, 'component')
     summary(rows, 'category')
     grouped = [
-        {**row, 'portfolio': row['component'] if row['component'] in implemented | {'shared'} else 'unimplemented'}
+        {**row, 'portfolio': row['component'] if row['component'] in active_adapters | {'shared'} else 'unimplemented'}
         for row in rows
     ]
     summary(grouped, 'portfolio')

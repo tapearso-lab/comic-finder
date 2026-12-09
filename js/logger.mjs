@@ -12,7 +12,7 @@ const events = new Map([
   ['adapter.invalid-url', ['ERROR', 'adapter', 'Dealer adapter produced an unsafe destination.']],
   ['clipboard.unavailable', ['WARN', 'clipboard', 'Clipboard unavailable. Manual copying offered.']],
 ]);
-const dealerIds = new Set(['reeces-rare-comics', 'dale-roberts-comics', 'high-grade-comics', 'qualitycomix', 'superworld-comics']);
+const dealerIds = new Set(['reeces-rare-comics', 'dale-roberts-comics', 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop']);
 const contextFields = new Map([
   ['hasTitle', value => typeof value === 'boolean'],
   ['hasIssue', value => typeof value === 'boolean'],

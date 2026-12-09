@@ -77,3 +77,23 @@ Batch 1 adapter implementation and scoped acceptance are complete. #059 records 
 #060A establishes the [performance baseline and checkpoint workflow](PERFORMANCE.md#checkpoints). Measure again when Batches 2, 3 and 4 close, at Phase 1 release readiness and after material architecture changes. Keep timing separate from functional acceptance. Superworld is the next dealer under separate implementation authorization.
 
 #062 integrates Superworld Comics as the second Batch 2 dealer. Its local candidate ships Title Contains and numeric single issues, all 25 native grade values and separate supported grader links. #063 records [scoped owner acceptance](TESTING.md#superworld-comics-owner-review). MyComicShop is next under separate authorization. The next full [performance checkpoint](PERFORMANCE.md#checkpoints) remains Batch 2 closeout.
+
+#064 integrates the documented MyComicShop advanced GET as the sixth local dealer. #064A completes both grade vocabularies and reconciles the native CGC/CBCS pair. [Scoped owner acceptance](TESTING.md#mycomicshop-owner-review) closed in #065. The full performance checkpoint follows the combined commit. ComicConnect requires separate authorization.
+
+## #065 Batch 2 closeout
+
+QualityComix, Superworld and MyComicShop are implemented and accepted in scope, with available native methods, complete shared grade mappings and permanent URL regressions. Each remains `notReady`. Batch 1 status is preserved. MyComicShop acceptance is recorded locally and awaits the owner’s combined commit. ComicConnect is first in Batch 3 under separate authorization.
+
+| Metric | Batch 1 closeout | Batch 2 closeout |
+| --- | ---: | ---: |
+| Implemented and accepted dealers | 3 | 6 |
+| Command line passed / browser-only skips | 203 / 11 | 254 / 15 |
+| Browser passes per deployment path | 214 | 269 |
+| Permanent grade mapping cases | 225 | 450 |
+| Traceability scenarios | 296 | 311 |
+| Referenced tests | 112 | 168 |
+| Shared fixtures | 50 | 76 |
+| Historical evidence records | 257 | 260 |
+| Uncompressed startup bytes | 435,260 | 464,584 |
+
+Batch 1 used the High Grade selector capture, the previously documented Reece’s and Dale owner retests and prior replay evidence. Batch 2’s additional owner work was QualityComix’s focused pending comparison and MyComicShop’s single read-only selector capture. Superworld reused historical SWC-24 and local checks. All Batch 2 integrations reused the coordinator, company planner, disclosure catalog, logger, shared grade matrix and deterministic fixture workflow. QualityComix’s optional pending field, Superworld’s prefix-versus-contains scope and MyComicShop’s ordered repeated blanks and scalar pair setting required dealer-local handling. Complete selector capture early and isolated tests for defaults and replay scope can reduce rework. The six-dealer directory remains the main payload component. Physical iPhone, release browser and offline/PWA verification remain open. [Performance checkpoint](PERFORMANCE.md#065-batch-2-acceptance-payload)

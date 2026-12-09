@@ -1,0 +1,507 @@
+[
+  {
+    "field": "mingr",
+    "options": [
+      {
+        "label": "No minimum grade",
+        "value": "",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Poor",
+        "value": "5",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Fair",
+        "value": "10",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Good",
+        "value": "20",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Very good",
+        "value": "40",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Fine",
+        "value": "60",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Very fine",
+        "value": "80",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Near mint",
+        "value": "94",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "0.5 PR",
+        "value": "5",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "1.0 FR",
+        "value": "10",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "1.5 FR/GD",
+        "value": "15",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "1.8 GD-",
+        "value": "18",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "2.0 GD",
+        "value": "20",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "2.5 GD+",
+        "value": "25",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "3.0 GD/VG",
+        "value": "30",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "3.5 VG-",
+        "value": "35",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "4.0 VG",
+        "value": "40",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "4.5 VG+",
+        "value": "45",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "5.0 VG/FN",
+        "value": "50",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "5.5 FN-",
+        "value": "55",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "6.0 FN",
+        "value": "60",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "6.5 FN+",
+        "value": "65",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "7.0 FN/VF",
+        "value": "70",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "7.5 VF-",
+        "value": "75",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "8.0 VF",
+        "value": "80",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "8.5 VF+",
+        "value": "85",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.0 VF/NM",
+        "value": "90",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.2 NM-",
+        "value": "92",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.4 NM",
+        "value": "94",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.6 NM+",
+        "value": "96",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.8 NM/M",
+        "value": "98",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.9 M",
+        "value": "99",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "10.0 GM",
+        "value": "100",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      }
+    ]
+  },
+  {
+    "field": "maxgr",
+    "options": [
+      {
+        "label": "No maximum grade",
+        "value": "",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Near mint",
+        "value": "94",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Very fine",
+        "value": "80",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Fine",
+        "value": "60",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Very good",
+        "value": "40",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Good",
+        "value": "20",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Fair",
+        "value": "10",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "Poor",
+        "value": "5",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "10.0 GM",
+        "value": "100",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.9 M",
+        "value": "99",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.8 NM/M",
+        "value": "98",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.6 NM+",
+        "value": "96",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.4 NM",
+        "value": "94",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.2 NM-",
+        "value": "92",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "9.0 VF/NM",
+        "value": "90",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "8.5 VF+",
+        "value": "85",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "8.0 VF",
+        "value": "80",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "7.5 VF-",
+        "value": "75",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "7.0 FN/VF",
+        "value": "70",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "6.5 FN+",
+        "value": "65",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "6.0 FN",
+        "value": "60",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "5.5 FN-",
+        "value": "55",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "5.0 VG/FN",
+        "value": "50",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "4.5 VG+",
+        "value": "45",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "4.0 VG",
+        "value": "40",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "3.5 VG-",
+        "value": "35",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "3.0 GD/VG",
+        "value": "30",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "2.5 GD+",
+        "value": "25",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "2.0 GD",
+        "value": "20",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "1.8 GD-",
+        "value": "18",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "1.5 FR/GD",
+        "value": "15",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "1.0 FR",
+        "value": "10",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "0.5 PR",
+        "value": "5",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      }
+    ]
+  },
+  {
+    "field": "tpg",
+    "options": [
+      {
+        "label": "Any",
+        "value": "",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "CBCS, CGC",
+        "value": "all",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "CBCS",
+        "value": "CBCS",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      },
+      {
+        "label": "CGC",
+        "value": "CGC",
+        "defaultSelected": false,
+        "disabled": false,
+        "optgroup": null
+      }
+    ]
+  }
+]

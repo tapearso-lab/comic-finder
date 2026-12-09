@@ -41,3 +41,5 @@ High Grade’s Bob’s Book Finder advanced adapter passed [scoped owner accepta
 QualityComix’s advanced adapter maps all 25 grades on both controls, uses separate CGC/CBCS links and leaves pending unset. Historical observations keep their original scope. [Implementation and limits](dealers/qualitycomix.md#060-local-implementation)
 
 Superworld’s custom GET passed [scoped owner acceptance](../TESTING.md#superworld-comics-owner-review). It uses Title Contains and single numeric issues, with all shared grade mappings and labeled separate links for supported companies. SWC-24 verifies its exact historical prefix/range request. [Implementation scope](dealers/superworld-comics.md#062-local-implementation)
+
+MyComicShop’s local candidate maps all 25 shared grades on both bounds after #064A. The native combined selector covers CGC and CBCS, and the advanced GET retains both year bounds blank. The advanced method is available with scoped #065 owner acceptance. [Capture](dealers/mycomicshop.md#064a-firefox-selector-capture)

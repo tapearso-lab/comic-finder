@@ -2347,5 +2347,104 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-mcs-min-80",
+    "evidenceId": "grade-minimum-80",
+    "criteria": {
+      "title": "amazing spider-man",
+      "issue": "129",
+      "gradeMode": "min",
+      "gradeMin": "8.0"
+    },
+    "expected": [
+      {
+        "dealer": "mycomicshop",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=80&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "approximate": [
+          "Title:",
+          "Issue:"
+        ],
+        "observed": [
+          "Grade: 8.0 or higher"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-mcs-06",
+    "evidenceId": "maximum-replay",
+    "criteria": {
+      "title": "amazing spider-man",
+      "issue": "129",
+      "gradeMode": "max",
+      "gradeMax": "8.0"
+    },
+    "expected": [
+      {
+        "dealer": "mycomicshop",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=80&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "approximate": [
+          "Title:",
+          "Issue:"
+        ],
+        "observed": [
+          "Grade: 8.0 or lower"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-mcs-13",
+    "evidenceId": "minimum-price",
+    "criteria": {
+      "title": "amazing spider-man",
+      "issue": "129",
+      "priceMin": "2250"
+    },
+    "expected": [
+      {
+        "dealer": "mycomicshop",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=2250&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "approximate": [
+          "Title:",
+          "Issue:"
+        ],
+        "applied": [
+          "Minimum advertised price: $2250"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-mcs-17-scope",
+    "evidenceId": "combined-replay",
+    "criteria": {
+      "title": "amazing spider-man",
+      "issue": "129",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "8.0",
+      "gradeMax": "9.6",
+      "priceMin": "2725"
+    },
+    "expected": [
+      {
+        "dealer": "mycomicshop",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=2725&tpg=CGC&ss=&ssq=&mingr=80&maxgr=96&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "approximate": [
+          "Title:",
+          "Issue:"
+        ],
+        "incomplete": [
+          "Grade: 8.0–9.6",
+          "Minimum advertised price: $2725",
+          "Grading company: CGC"
+        ]
+      }
+    ]
   }
 ]

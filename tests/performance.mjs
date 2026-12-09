@@ -14,7 +14,7 @@ const resources = new Map([
   ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
   ['data/dealers.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
   ...['app', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
-    'high-grade-comics', 'qualitycomix', 'superworld'].map(name => [`js/${name}.mjs`, 'text/javascript']),
+    'high-grade-comics', 'qualitycomix', 'superworld', 'mycomicshop'].map(name => [`js/${name}.mjs`, 'text/javascript']),
 ]);
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;

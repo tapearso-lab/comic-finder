@@ -57,3 +57,7 @@ The #061 owner comparison closed the pending omission gate. The owner accepted t
 ### #062 Superworld owner review
 
 The owner accepted Superworld’s custom GET in #063 and waived the optional local UI demonstration based on automated coverage. SWC-24 retains its exact historical replay scope. Production release checks remain open. [Acceptance](TESTING.md#superworld-comics-owner-review)
+
+### #064A MyComicShop owner review
+
+The Firefox capture closed the grade vocabulary gate and clarified the native CGC/CBCS pair. #065 records scoped owner acceptance based on the existing implementation, capture, historical evidence and regressions. No further owner-assisted testing was required. [Acceptance](TESTING.md#mycomicshop-owner-review)
