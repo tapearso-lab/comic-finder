@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 2, QualityComix accepted in scope
 
-**Last completed Codex prompt:** #061 — QualityComix Acceptance and Closeout
+**Last completed Codex prompt:** #060A — Performance Baseline and Scalability Governance
 
-**Next action:** Await owner review of #060–#061. The performance baseline is the next engineering activity. Superworld Comics is the next dealer implementation.
+**Next action:** Await owner review of #060A. Superworld Comics is the next dealer implementation under separate authorization.
 
 ## Most recent working session
 
@@ -192,3 +192,11 @@ QualityComix passed scoped owner acceptance after the Firefox private-browser co
 The suite passed 217 command-line tests with 13 browser-only skips and 230 Chrome tests at each deployment path, with zero failures. It retains all 300 grade mapping cases. Traceability resolves 304 scenarios, 129 referenced tests and 56 shared fixtures. All 257 historical evidence records and four archives match HEAD, with two new owner evidence records. There are four implemented, four accepted, three committed and zero production-ready dealers.
 
 The checkout is on `main` at `568e106`, matching local `origin/main`. #060–#061 remain unstaged and uncommitted. Await owner review. The performance baseline is next in engineering and Superworld Comics is the next dealer. Upcoming Inventory Discovery remains a future proposal. Physical iPhone, release browser and offline/PWA verification remain open.
+
+## #060A performance baseline
+
+The checkout began clean on `main` at `84d236e`, matching local `origin/main`, with four implemented, accepted and committed dealers and zero production-ready. QualityComix #060–#061 was already committed. The new test-only Chrome benchmark measures current and synthetic workloads without opening dealer destinations. Production files were unchanged.
+
+The startup payload is 445,990 bytes uncompressed. At 4× CPU in the 390 px viewport, the four-dealer disclosure-heavy search had 4.30 ms submit p95, and the synthetic 13-dealer planning plus detached render p95 was 2.90 ms. No startup long tasks were reported. The 1,000-search probe retained stable node and listener counts, and the diagnostics buffer retained 100 events. Physical iPhone and hosted release measurements are still required. [Performance record](PERFORMANCE.md)
+
+Functional validation passed 217 command-line checks with 13 browser-only skips and 230 Chrome checks at both deployments, with zero failures. It preserved 259 evidence records and four archives and resolved 304 traceable scenarios. #060A changes remain unstaged and uncommitted. No optimization or subsequent dealer implementation was authorized in this session.

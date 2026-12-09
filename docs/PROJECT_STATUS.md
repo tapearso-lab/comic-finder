@@ -69,7 +69,7 @@ Initial discovery is recorded for all 17 original dealers. All 13 active dealers
 
 ## Outstanding tasks and next milestone
 
-**Next engineering activity: Performance baseline (#060A).** Superworld Comics is the next dealer implementation. The first four dealers each have 75 permanent grade URL cases. Physical iPhone verification, release browser testing and offline/PWA checks remain open. [QualityComix acceptance](TESTING.md#qualitycomix-owner-acceptance) · [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
+**Next dealer milestone: Superworld Comics under separate authorization.** #060A recorded the four-dealer performance baseline and established [batch and release checkpoints](PERFORMANCE.md#checkpoints). The first four dealers each have 75 permanent grade URL cases. Physical iPhone verification, release browser testing and offline/PWA checks remain open. [QualityComix acceptance](TESTING.md#qualitycomix-owner-acceptance) · [Release checks](TESTING.md#browser-and-deployment-acceptance-after-implementation)
 
 Review the canonical grade vocabulary, traditional raw mappings, ambiguous grades, company and label normalization, and dealer-specific boundaries. Reconcile price and currency semantics, auction versus fixed price, availability defaults, foreign editions, native method selection, manual navigation, unsupported-criteria disclosures and external keyword conventions. Review settings schema and versioning, service worker and offline behavior, method-specific acceptance and authorized API feasibility. Preserve unresolved decisions for owner review before implementation.
 

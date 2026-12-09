@@ -24,6 +24,7 @@
 | [Architecture](docs/ARCHITECTURE.md) | Technical architecture. |
 | [Decisions](docs/DECISIONS.md) | Decision history. |
 | [Testing](docs/TESTING.md) | Testing and acceptance criteria. |
+| [Performance](docs/PERFORMANCE.md) | Performance baseline, workload and checkpoint methodology. |
 | [Project status](docs/PROJECT_STATUS.md) | Current project state. |
 | [Session handoff](docs/SESSION_HANDOFF.md) | Session continuity. |
 | AGENTS.md | Development governance. |
@@ -45,3 +46,7 @@ Justify owner checks with live, physical-device or materially changed behavior. 
 Before implementing a native grade filter, inventory the minimum and maximum selectors or their equivalent facet controls separately. Record route, form, exact labels and submitted values, defaults, disabled options and whether the capture is complete for the observed interface. Distinguish behaviorally verified values, documented values with incomplete verification, confirmed unsupported values and unknown values. Preserve nonnumeric options as research evidence. Use scoped behavior checks and deterministic mapping tests rather than requiring a positive inventory example for every documented option. [Vocabulary backlog](docs/REGRESSION_TRACEABILITY.md#native-grade-vocabulary-backlog)
 
 Apply the [Phase 1 native grade coverage decision](docs/DECISIONS.md#058b-phase-1-native-grade-coverage) to each new dealer implementation. Cover all 25 shared grades wherever native support permits. Document and disclose genuine limits and any unresolved vocabulary gaps. Use only documented values. Treat empty inventory independently of native support and add automated URL-generation assertions for every supported mapping in each applicable mode.
+
+## Performance checkpoints
+
+Measure at the current baseline, completion of Batches 2, 3 and 4, Phase 1 release readiness, and after material architecture changes. Use the [performance procedure](docs/PERFORMANCE.md#scope-and-reproduction), record comparable conditions and treat timing deviations as investigation warnings. Keep production behavior and dealer access separate from the benchmark, and run the full applicable functional suite before acceptance. Preserve physical iPhone performance verification for release.

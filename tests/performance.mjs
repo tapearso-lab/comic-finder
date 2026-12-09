@@ -1,0 +1,197 @@
+// Local-only Chromium benchmark. Requires a Node runtime with native fetch and WebSocket.
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { existsSync } from 'node:fs';
+import { readFile, stat, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const chrome = process.env.CHROME_BINARY ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const root = new URL('../', import.meta.url);
+const resources = new Map([
+  ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
+  ['data/dealers.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
+  ...['app', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
+    'high-grade-comics', 'qualitycomix'].map(name => [`js/${name}.mjs`, 'text/javascript']),
+]);
+const server = createServer(async (request, response) => {
+  const pathname = new URL(request.url, 'http://localhost').pathname;
+  const name = pathname === '/' ? 'index.html' : pathname.slice(1);
+  const type = resources.get(name);
+  if (!type) {
+    response.writeHead(404).end();
+    return;
+  }
+  try {
+    const file = new URL(name, root);
+    const modified = (await stat(file)).mtime.toUTCString();
+    const headers = { 'Content-Type': type, 'Last-Modified': modified };
+    if (request.headers['if-modified-since'] === modified) response.writeHead(304, headers).end();
+    else response.writeHead(200, headers).end(await readFile(file));
+  } catch {
+    response.writeHead(500).end();
+  }
+});
+
+async function connect(url) {
+  const socket = new WebSocket(url);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener('open', resolve, { once: true });
+    socket.addEventListener('error', reject, { once: true });
+  });
+  let sequence = 0;
+  const pending = new Map();
+  socket.addEventListener('message', event => {
+    const message = JSON.parse(event.data);
+    const request = pending.get(message.id);
+    if (!request) return;
+    pending.delete(message.id);
+    clearTimeout(request.timer);
+    if (message.error) request.reject(new Error(message.error.message));
+    else request.resolve(message.result);
+  });
+  const call = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++sequence;
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error(`DevTools timed out: ${method}`));
+    }, 30000);
+    pending.set(id, { timer, resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  return { call, close: () => socket.close() };
+}
+
+function observeStartup() {
+  const supported = PerformanceObserver.supportedEntryTypes;
+  const perf = globalThis.__comicFinderStartup = {
+    ready: null, lcp: null, longTasks: supported.includes('longtask') ? [] : null,
+  };
+  if (supported.includes('largest-contentful-paint')) {
+    new PerformanceObserver(list => {
+      perf.lcp = list.getEntries().at(-1)?.startTime ?? perf.lcp;
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  }
+  if (perf.longTasks) {
+    new PerformanceObserver(list => perf.longTasks.push(...list.getEntries().map(entry => entry.duration)))
+      .observe({ type: 'longtask', buffered: true });
+  }
+  const ready = new MutationObserver(() => {
+    const controls = document.querySelector('#controls');
+    if (controls && !controls.disabled) {
+      perf.ready = performance.now();
+      ready.disconnect();
+    }
+  });
+  ready.observe(document, { subtree: true, attributes: true, attributeFilter: ['disabled'] });
+}
+
+async function poll(run) {
+  for (let attempt = 0; attempt < 150; attempt++) {
+    const value = await run();
+    if (value) return value;
+    await delay(40);
+  }
+  throw Error('Timed out waiting for Chromium or app readiness');
+}
+
+async function measureSession(viewport, cpuRate, workloads) {
+  const profile = await mkdtemp(join(tmpdir(), 'comic-finder-perf-'));
+  const args = [
+    '--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-proxy-server',
+    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+    `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank',
+  ];
+  const child = spawn(chrome, args, { stdio: 'ignore' });
+  const exited = once(child, 'exit');
+  let devtools;
+  try {
+    const [port] = (await poll(async () => {
+      if (child.exitCode !== null) throw Error('Chromium exited before DevTools became available');
+      return readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => null);
+    })).split('\n');
+    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+    devtools = await connect(targets.find(target => target.type === 'page').webSocketDebuggerUrl);
+    const { call } = devtools;
+    const evaluate = async expression => {
+      const { result, exceptionDetails } = await call('Runtime.evaluate', {
+        expression, awaitPromise: true, returnByValue: true,
+      });
+      if (exceptionDetails) throw Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+      return result.value;
+    };
+    const startup = search => poll(() => evaluate(`(() => {
+      const sample = globalThis.__comicFinderStartup;
+      if (location.search !== ${JSON.stringify(search)} || !sample?.ready || document.readyState !== 'complete' || performance.now() < sample.ready + 180) return null;
+      const nav = performance.getEntriesByType('navigation')[0];
+      const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.json'));
+      if (!metadata) throw Error('Missing startup metadata timing');
+      return { dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,
+        longTasks: sample.longTasks, metadataDuration: metadata.duration, metadataEnd: metadata.responseEnd,
+        metadataTransfer: metadata.transferSize,
+        initProxy: metadata.startTime,
+        resources: performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname) };
+    })()`));
+    await call('Page.enable');
+    await call('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: false });
+    if (cpuRate !== 1) await call('Emulation.setCPUThrottlingRate', { rate: cpuRate });
+    await call('Page.addScriptToEvaluateOnNewDocument', { source: `(${observeStartup})()` });
+    await call('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
+    const cold = await startup('');
+    // Use the same profile, origin and tab. The query string avoids racing the old document.
+    await call('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/?warm` });
+    const warm = await startup('?warm');
+    const outcome = { cold, warm, browser: await call('Browser.getVersion') };
+    if (workloads) {
+      await evaluate(`import('/tests/performance-page.mjs').then(module => { globalThis.__bench = module; })`);
+      outcome.workloads = await evaluate('__bench.measure()');
+      outcome.visibleFrame = await evaluate('__bench.visibleFrame()');
+      outcome.memory = [];
+      for (const count of [0, 100, 900]) {
+        const repeated = await evaluate(`__bench.repeat(${count}, ${count === 0})`);
+        await call('HeapProfiler.collectGarbage');
+        outcome.memory.push({ count, ...repeated, heap: await call('Runtime.getHeapUsage'),
+          dom: await call('Memory.getDOMCounters') });
+      }
+      outcome.diagnostics = await evaluate('__bench.diagnosticRing()');
+      outcome.scale = await evaluate('__bench.scale()');
+    }
+    return outcome;
+  } finally {
+    devtools?.close();
+    if (child.exitCode === null) {
+      child.kill();
+      await exited;
+    }
+    await rm(profile, { recursive: true, force: true, maxRetries: 5 });
+  }
+}
+
+if (!existsSync(chrome)) throw Error('Set CHROME_BINARY to an installed Chrome or Chromium executable');
+if (typeof WebSocket !== 'function') throw Error('Use Node 22+ or the bundled VS Code Node runtime');
+const samples = Number(process.argv[2] ?? 5);
+if (!Number.isInteger(samples) || samples < 1) throw Error('Enter a positive startup sample count');
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+try {
+  const files = Object.fromEntries(await Promise.all([...resources.keys()].filter(name => !name.startsWith('tests/'))
+    .map(async name => [name, (await stat(new URL(name, root))).size])));
+  const output = { files, profiles: {} };
+  for (const [label, viewport, cpuRate] of [
+    ['desktop', { width: 1024, height: 768 }, 1],
+    ['mobileViewport', { width: 390, height: 844 }, 1],
+    ['mobileCpu4x', { width: 390, height: 844 }, 4],
+  ]) {
+    const runs = [];
+    for (let i = 0; i < samples; i++) {
+      process.stderr.write(`${label} startup pair ${i + 1}/${samples}\n`);
+      runs.push(await measureSession(viewport, cpuRate, i === samples - 1));
+    }
+    output.profiles[label] = { viewport, cpuRate, runs };
+  }
+  process.stdout.write(JSON.stringify(output, null, 2) + '\n');
+} finally {
+  server.close();
+}

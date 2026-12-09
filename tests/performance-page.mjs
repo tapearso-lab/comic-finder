@@ -1,0 +1,182 @@
+// Browser-side workloads imported only by the local benchmark.
+import { normalizeCriteria } from '../js/criteria.mjs';
+import { generateSearch, validateDirectory } from '../js/search.mjs';
+import { renderResults } from '../js/view.mjs';
+import { operationalNotes } from '../js/disclosures.mjs';
+import { createLogger, logger } from '../js/logger.mjs';
+import { reeces } from '../js/reeces.mjs';
+import { daleRoberts } from '../js/dale-roberts.mjs';
+import { highGradeComics } from '../js/high-grade-comics.mjs';
+import { qualityComix } from '../js/qualitycomix.mjs';
+
+const scenarios = {
+  title: { title: 'Batman' },
+  issue: { title: 'Batman', issue: '73' },
+  exact: { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.9' },
+  raw: { title: 'Batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0' },
+  companies: { title: 'Batman', certification: 'certified', companies: ['CGC', 'CBCS', 'PGX'] },
+  combined: { title: 'Batman', issue: '73', gradeMode: 'range', gradeMin: '4.5', gradeMax: '5.5',
+    priceMin: '50', priceMax: '150', certification: 'certified', companies: ['CGC'] },
+  partial: { title: 'Batman', issue: '73,74', certification: 'certified', companies: ['CGC', 'CBCS', 'Other'],
+    gradeMode: 'range', gradeMin: '0.5', gradeMax: '10.0', includeForeign: false, priceMax: '150' },
+  unsupported: { includeForeign: false },
+};
+const adapterEntries = [
+  ['reeces-rare-comics', reeces, 'reececomics.com'],
+  ['dale-roberts-comics', daleRoberts, 'www.dalerobertscomics.com'],
+  ['high-grade-comics', highGradeComics, 'www.highgradecomics.com'],
+  ['qualitycomix', qualityComix, 'www.qualitycomix.com'],
+];
+const form = document.querySelector('#search');
+const results = document.querySelector('#result-content');
+const benchmarkContainer = document.createElement('div');
+const silent = createLogger({ level: 'OFF' });
+const before = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.json')).length;
+const raw = await (await fetch(new URL('../data/dealers.json', import.meta.url))).text();
+const directory = validateDirectory(JSON.parse(raw));
+
+function stats(values) {
+  const ordered = [...values].sort((a, b) => a - b);
+  const at = p => ordered[Math.ceil(ordered.length * p) - 1];
+  return { n: values.length, p50: at(.5), p95: at(.95), max: ordered.at(-1) };
+}
+
+function elapsed(run) {
+  const start = performance.now();
+  run();
+  return performance.now() - start;
+}
+
+function prepare(input) {
+  form.reset();
+  for (const [key, value] of Object.entries(input)) {
+    if (key === 'companies') {
+      for (const choice of form.querySelectorAll('[name=company]')) choice.checked = value.includes(choice.value);
+      form.elements.anyCompany.checked = !value.length;
+    } else if (key === 'includeForeign') {
+      form.elements.foreign.checked = value;
+    } else {
+      form.elements[key].value = value;
+    }
+  }
+  form.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+export function measure(samples = 40) {
+  const parse = [], validation = [];
+  for (let i = 0; i < samples; i++) {
+    let parsed;
+    parse.push(elapsed(() => { parsed = JSON.parse(raw); }));
+    validation.push(elapsed(() => validateDirectory(parsed)));
+  }
+
+  const search = {};
+  for (const [name, input] of Object.entries(scenarios)) {
+    prepare(input);
+    warmupForm();
+    const metrics = { normalize: [], plan: [], disclosures: [], render: [], submit: [] };
+    const adapterSamples = Object.fromEntries(adapterEntries.map(([id]) => [id, []]));
+    const registry = new Map(adapterEntries.map(([id, run, host]) => [id, { host, run: (...args) => {
+      let result;
+      adapterSamples[id].push(elapsed(() => { result = run(...args); }));
+      return result;
+    } }]));
+    for (let i = 0; i < samples; i++) {
+      let criteria, model;
+      metrics.normalize.push(elapsed(() => {
+        const data = new FormData(form);
+        criteria = normalizeCriteria({
+          ...Object.fromEntries(data), companies: data.getAll('company'), includeForeign: data.has('foreign'),
+        }).criteria;
+      }));
+      metrics.plan.push(elapsed(() => { model = generateSearch(criteria, directory, { registry, diagnostics: silent }); }));
+      metrics.disclosures.push(elapsed(() => {
+        for (const card of model.dealers) for (const link of card.links) operationalNotes(link);
+      }));
+      metrics.render.push(elapsed(() => renderResults(benchmarkContainer, model)));
+      metrics.submit.push(elapsed(() => form.requestSubmit()));
+    }
+    search[name] = { ...summarize(metrics), adapters: summarize(adapterSamples),
+      cards: results.querySelectorAll('article').length, links: results.querySelectorAll('a').length };
+  }
+  benchmarkContainer.replaceChildren();
+  return { parse: stats(parse), validation: stats(validation), search, startupDirectoryRequests: before };
+}
+
+function warmupForm() {
+  for (let i = 0; i < 5; i++) form.requestSubmit();
+}
+function summarize(metrics) {
+  return Object.fromEntries(Object.entries(metrics).map(([key, values]) => [key, stats(values)]));
+}
+
+export function scale(samples = 40) {
+  const { criteria } = normalizeCriteria(scenarios.partial);
+  const scale = {};
+  for (const count of [4, 6, 11, 13, 25, 50, 100]) {
+    const registry = new Map();
+    const dealers = Array.from({ length: count }, (_, index) => {
+      const [source, run, host] = adapterEntries[index % adapterEntries.length];
+      const id = `synthetic-${index + 1}`;
+      registry.set(id, { run, host });
+      return { ...directory.dealers.find(dealer => dealer.id === source), id, displayName: `Synthetic dealer ${index + 1}` };
+    });
+    const modelFor = () => generateSearch(criteria, { dealers }, { registry, diagnostics: silent });
+    for (let i = 0; i < 5; i++) renderResults(benchmarkContainer, modelFor());
+    const metrics = { plan: [], render: [], planAndRender: [] };
+    for (let i = 0; i < samples; i++) {
+      let model;
+      const start = performance.now();
+      metrics.plan.push(elapsed(() => { model = modelFor(); }));
+      metrics.render.push(elapsed(() => renderResults(benchmarkContainer, model)));
+      metrics.planAndRender.push(performance.now() - start);
+    }
+    scale[count] = { ...summarize(metrics), links: benchmarkContainer.querySelectorAll('a').length };
+  }
+  benchmarkContainer.replaceChildren();
+  return scale;
+}
+
+export async function visibleFrame(samples = 10) {
+  const timings = {};
+  for (const [name, input] of Object.entries(scenarios)) {
+    prepare(input);
+    const values = [];
+    for (let i = 0; i < samples; i++) {
+      await new Promise(resolve => requestAnimationFrame(() => resolve()));
+      const start = performance.now();
+      form.requestSubmit();
+      // Two callbacks bracket a rendering opportunity. They do not guarantee compositor presentation.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      values.push(performance.now() - start);
+    }
+    timings[name] = stats(values);
+  }
+  return timings;
+}
+
+export function repeat(count, setup = false) {
+  if (setup) {
+    prepare(scenarios.partial);
+    warmupForm();
+  }
+  const timings = [];
+  const resources = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.json')).length;
+  for (let i = 0; i < count; i++) timings.push(elapsed(() => form.requestSubmit()));
+  return {
+    submit: count ? stats(timings) : null,
+    resultElements: results.querySelectorAll('*').length,
+    cards: results.querySelectorAll('article').length,
+    copyButtons: results.querySelectorAll('button').length,
+    directoryRequestsDuringBatch: performance.getEntriesByType('resource')
+      .filter(entry => entry.name.endsWith('/data/dealers.json')).length - resources,
+    productionLogEvents: logger.entries().length,
+  };
+}
+
+export function diagnosticRing(count = 1000) {
+  const { criteria } = normalizeCriteria(scenarios.partial);
+  const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+  for (let i = 0; i < count; i++) generateSearch(criteria, directory, { diagnostics });
+  return { searches: count, retained: diagnostics.entries().length };
+}

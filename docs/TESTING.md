@@ -341,3 +341,7 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 - Metadata revision `sha256:457497e9865b4d7918cedcfdad20c70c2b76c9f2121c83db9cdaf9c83155415e`
 
 The advanced method is `available` with scoped passing acceptance. Production remains `notReady`. Physical iPhone verification and application-wide browser and offline/PWA checks remain open.
+
+## Performance checkpoints and regression levels
+
+Use the separate [performance benchmark](PERFORMANCE.md) at the current baseline, Batch 2, Batch 3 and Batch 4 completion, Phase 1 release readiness, and after material architecture changes. Record p50 and p95 with the browser and workload conditions. Investigate provisional target crossings without adding timing assertions to the functional suite. Run the complete applicable regression workflow before dealer acceptance. Smoke and targeted checks provide development feedback. Measure physical iPhone performance at release. Use `python3 tests/run_browser.py --timings` for optional browser suite wall times.

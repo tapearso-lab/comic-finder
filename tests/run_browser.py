@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 from threading import Thread
+from time import perf_counter
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -39,6 +40,7 @@ def run(chrome, server, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--timings', action='store_true', help='Print elapsed seconds per browser deployment path')
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     options = parser.parse_args()
     mac = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
@@ -58,7 +60,10 @@ def main():
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
+                    started = perf_counter()
                     passed = run(chrome, server, path)
+                    if options.timings:
+                        print(f'{path} elapsed {perf_counter() - started:.3f} s', flush=True)
                     for request in server.missing_favicons:
                         print(f'{path} unexpected favicon HTTP 404: {request}', flush=True)
                     success = passed and not server.missing_favicons and success
