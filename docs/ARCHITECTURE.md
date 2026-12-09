@@ -110,3 +110,7 @@ High Grade reuses the approved planner’s separate-link representation and the 
 ### Complementary ComicLink inventory channels
 
 The ComicLink adapter plans Exchange and Auctions separately and returns both meaningful links under one dealer. The routes expose distinct inventory and price meanings. R02 ranking continues to apply to alternative methods for the same inventory and retains existing behavior for previously accepted dealers. The runtime registry checks each of ComicLink’s method IDs against its own allowlisted HTTPS host. The adapter validates the corresponding endpoint and method configuration before emitting each link, so a misconfigured route can be skipped independently. Existing result, evidence and metadata shapes support this behavior. [ComicLink implementation and scope](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
+
+### Generated runtime directory
+
+The static shell loads a single generated directory pinned by SHA-256 integrity in its HTML. The runtime schema is separately versioned from the authoritative source. Startup validates the pinned directory before enabling search, and dealer adapters retain method-specific launch validation and isolation. Engineering and research use the authoritative directory directly. [Implemented runtime contract](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)

@@ -377,3 +377,95 @@ The isolated comparison parsed both forms and deep-compared complete models, inc
 No model differences were observed in the paired corpus. Representation changes are limited to omitted non-runtime fields in this experiment. The test runner still loaded authoritative records separately for research and fixture checks. This comparison does not establish behavior of missing or stale generated artifacts, cross-version caches, partial deployment, or a future offline shell. Require release-level browser and physical iPhone testing for those conditions when applicable.
 
 The committed baseline passed 291 command-line tests with 17 skips and 308 Chrome tests per path with zero failures. The isolated projected experiment passed the same suite counts. Baseline browser regressions took 1.008 s at root and 1.125 s nested, with 3.00 s wall time for the two-path workflow. Command-line suite, repository validation and traceability took 0.26, 0.63 and 0.29 s respectively in separate runs. All 294 prior evidence records, four archived dealers and eight dealer acceptances were preserved. The traceability results remained 348 scenarios, 207 referenced tests and 92 fixtures.
+
+## #069B generated runtime directory
+
+The repository began clean on `main` at `bc209b9ec6385a4234144711c2616c41d7b4f415`, matching local `origin/main`. It contains the committed #069A assessment and logging roadmap after ComicLink acceptance at `9f455f6`. The eight accepted dealer records and all 294 authoritative evidence records remain unchanged.
+
+### Measured payload
+
+| Checkpoint | Directory bytes | Other startup assets | Total |
+| --- | ---: | ---: | ---: |
+| #069A authoritative startup | 425,590 | 105,193 | 530,783 |
+| #069A temporary projection | 72,741 | 105,193 | 177,934 |
+| #069B implemented projection | 72,944 | 106,096 | 179,040 |
+
+The implemented startup saves 351,743 bytes (66.27%) against the full baseline. It is 20,960 bytes below the current-scope 200,000-byte target and 320,960 below the unchanged provisional budget. The 1,106-byte difference from the experiment is the version and fingerprint envelope, shell integrity pin, compatibility/integrity loader and recovery text. Startup no longer fetches the full authoritative directory. No startup asset is lazy-loaded. The app has no manifest, service worker or offline cache.
+
+The same Mac15,12 / Apple M3, 8 GB, macOS 15.6.1 and Chrome 158.0.8127.109 environment as #069A ran both loopback paths with no network shaping, desktop 1024×768 and mobile 390×844 at 1× and 4× CPU. Five cold/warm pairs per path/profile, 40 warmed search samples and ten frame-proxy samples use the same prior methodology. The isolated metadata validation probe now includes the runtime contract; browser integrity runs in the measured fetch/startup path. Timings below are milliseconds. Physical iPhone, hosted startup and offline cache acceptance remain separate.
+### Startup and workload measurements
+
+| Path | Profile | Cache | Ready p50/p95 | Directory fetch p50/p95 | LCP p50/p95 |
+| --- | --- | --- | --- | --- | --- |
+| Root | Desktop | cold | 30.00 / 37.30 | 4.50 / 7.10 | 36.00 / 40.00 |
+| Root | Desktop | warm | 13.40 / 14.50 | 0.80 / 1.00 | 20.00 / 28.00 |
+| Root | Mobile 1× | cold | 28.40 / 34.10 | 3.40 / 3.50 | 36.00 / 36.00 |
+| Root | Mobile 1× | warm | 13.20 / 15.30 | 0.70 / 0.90 | 16.00 / 24.00 |
+| Root | Mobile 4× | cold | 70.30 / 110.50 | 0.90 / 2.30 | 64.00 / 92.00 |
+| Root | Mobile 4× | warm | 26.10 / 27.60 | 0.50 / 0.50 | 24.00 / 32.00 |
+| Nested | Desktop | cold | 28.10 / 38.30 | 1.40 / 4.00 | 36.00 / 48.00 |
+| Nested | Desktop | warm | 13.20 / 18.60 | 0.80 / 1.00 | 24.00 / 32.00 |
+| Nested | Mobile 1× | cold | 37.30 / 39.20 | 2.00 / 2.80 | 32.00 / 36.00 |
+| Nested | Mobile 1× | warm | 12.90 / 14.90 | 0.80 / 0.90 | 16.00 / 20.00 |
+| Nested | Mobile 4× | cold | 69.90 / 107.30 | 0.70 / 1.00 | 64.00 / 108.00 |
+| Nested | Mobile 4× | warm | 26.90 / 29.40 | 0.50 / 1.50 | 28.00 / 32.00 |
+
+| Path | Profile | Parse p50/p95 | Validate p50/p95 | Partial plan p50/p95 | Detached render p50/p95 | Partial submit p50/p95 | Frame p50/p95 | Partial links | Multi-company submit p50/p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Root | Desktop | 0.30 / 0.40 | 0.00 / 0.10 | 0.30 / 0.50 | 0.10 / 0.20 | 2.10 / 2.90 | 33.20 / 34.00 | 13 | 1.70 / 2.40 |
+| Root | Mobile 1× | 0.30 / 0.50 | 0.00 / 0.10 | 0.30 / 0.40 | 0.10 / 0.20 | 2.20 / 2.40 | 33.40 / 34.20 | 13 | 1.70 / 2.30 |
+| Root | Mobile 4× | 0.50 / 0.90 | 0.00 / 0.50 | 1.30 / 1.70 | 0.50 / 1.00 | 9.10 / 11.10 | 33.60 / 34.40 | 13 | 7.30 / 8.90 |
+| Nested | Desktop | 0.20 / 0.30 | 0.00 / 0.10 | 0.30 / 0.40 | 0.10 / 0.20 | 2.10 / 2.40 | 33.30 / 50.00 | 13 | 1.70 / 2.10 |
+| Nested | Mobile 1× | 0.20 / 0.30 | 0.00 / 0.10 | 0.30 / 0.40 | 0.10 / 0.20 | 2.20 / 2.80 | 33.30 / 34.00 | 13 | 1.80 / 2.30 |
+| Nested | Mobile 4× | 0.50 / 1.10 | 0.00 / 0.40 | 1.20 / 1.70 | 0.60 / 1.00 | 9.00 / 11.60 | 33.30 / 33.90 | 13 | 7.40 / 8.90 |
+
+| 4× path | #069A cold ready | #069B cold ready | #069A partial submit | #069B partial submit | #069A 100-dealer combined | #069B 100-dealer combined |
+| --- | --- | --- | --- | --- | --- | --- |
+| Root | 69.10 / 74.20 | 70.30 / 110.50 | 9.30 / 12.30 | 9.10 / 11.10 | 20.00 / 23.30 | 19.90 / 23.00 |
+| Nested | 69.70 / 73.50 | 69.90 / 107.30 | 9.00 / 11.90 | 9.00 / 11.60 | 20.10 / 23.70 | 19.80 / 24.20 |
+
+Resource Timing showed 19 cold requests and 18 warm requests including navigation. The warm resource inventory did not repeat the favicon entry. Directory transfer entries were 73,244 bytes cold and zero warm on loopback. No startup or attached frame-probe long tasks were observed. The 4× cold-ready median stayed near 70 ms, but the p95 rose at both paths. With five samples it reflects one high sample per path. The root outlier spent 94.3 ms before the metadata fetch started and 0.9 ms in the fetch. The nested outlier began its fetch at 56.4 ms and spent 1.0 ms fetching, leaving its later delay unisolated. These results support retaining the payload change and rechecking cold tails at the next checkpoint.
+
+### Repeated-search stability
+
+| Path | Profile | Post-GC heap KiB (0→100→1000) | Nodes/listeners (0→100→1000) | First 100 submit | Next 900 submit | DEBUG retained |
+| --- | --- | --- | --- | --- | --- | --- |
+| Root | Desktop | 1969.5 → 1984.7 → 1996.1 | 1968/19 → 1968/19 → 1968/19 | 2.20 / 3.40 | 2.00 / 2.50 | 100 |
+| Root | Mobile 1× | 1970.8 → 1985.9 → 1996.9 | 1968/19 → 1968/19 → 1968/19 | 2.20 / 3.10 | 2.20 / 2.90 | 100 |
+| Root | Mobile 4× | 1969.4 → 1984.5 → 1995.5 | 1968/19 → 1968/19 → 1968/19 | 9.10 / 13.60 | 8.90 / 10.90 | 100 |
+| Nested | Desktop | 1969.3 → 1984.5 → 1995.9 | 1968/19 → 1968/19 → 1968/19 | 2.10 / 3.10 | 2.10 / 2.70 | 100 |
+| Nested | Mobile 1× | 1969.4 → 1984.6 → 1995.7 | 1968/19 → 1968/19 → 1968/19 | 2.20 / 3.30 | 2.10 / 2.70 | 100 |
+| Nested | Mobile 4× | 1969.7 → 1984.9 → 1992.1 | 1968/19 → 1968/19 → 1968/19 | 9.10 / 13.40 | 8.90 / 10.90 | 100 |
+
+The 1,000-submission test performed no directory refetches. Result contents were replaced on each submit. The reset stress ended with no result elements. Post-GC heap changes are scoped to the repeated workload and can include warm state.
+
+### Startup inventory
+
+| Resource | Bytes |
+| --- | --- |
+| `index.html` | 3,345 |
+| `styles.css` | 3,071 |
+| `favicon.svg` | 258 |
+| `data/dealers.runtime.json` | 72,944 |
+| `js/app.mjs` | 5,046 |
+| `js/runtime-directory.mjs` | 405 |
+| `js/criteria.mjs` | 4,975 |
+| `js/disclosures.mjs` | 5,743 |
+| `js/logger.mjs` | 3,547 |
+| `js/search.mjs` | 7,328 |
+| `js/view.mjs` | 4,087 |
+| `js/reeces.mjs` | 8,909 |
+| `js/dale-roberts.mjs` | 9,913 |
+| `js/high-grade-comics.mjs` | 10,116 |
+| `js/qualitycomix.mjs` | 7,460 |
+| `js/superworld.mjs` | 6,792 |
+| `js/mycomicshop.mjs` | 7,923 |
+| `js/comicconnect.mjs` | 8,287 |
+| `js/comiclink.mjs` | 8,891 |
+| Total | 179,040 |
+
+### Validation and generator cost
+
+In 100 warmed runs against a temporary checkout-shaped directory, generation including writes measured 2.16 / 2.66 ms and the read-only check measured 1.97 / 2.16 ms (p50/p95). Standalone check wall time including Node launch was 0.04 s. Full command-line regressions took 0.34 s, authoritative validation 0.63 s, and the two-path Chrome workflow 3.74 s including server overhead. Chrome root and nested path times were 1.428 and 1.308 s.
+
+Command line passed 296 with 18 browser-only skips. Chrome passed 312 per path with zero failures. The suite compared 1,199 complete models on the command line and 1,210 per browser path, including 40 additional mixed filter inputs. These counts include repeat requests and are distinct from 600 dealer-grade planning cases and the 150 ComicLink method checks. Tests cover the exact artifact and shell pin, generator determinism, missing and corrupted files, source and generator version differences, malformed source and evidence, contract incompatibility, startup failure and recovery, both mounts and continued no-authoritative-fetch behavior. All 294 evidence records, four archives and eight prior acceptances were preserved.

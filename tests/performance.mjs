@@ -14,8 +14,8 @@ const mount = process.argv[3] ?? '/';
 if (!['/', '/comic-finder/'].includes(mount)) throw Error('Use / or /comic-finder/ for the deployment path');
 const resources = new Map([
   ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
-  ['data/dealers.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
-  ...['app', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
+  ['data/dealers.runtime.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
+  ...['app', 'runtime-directory', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
     'high-grade-comics', 'qualitycomix', 'superworld', 'mycomicshop', 'comicconnect', 'comiclink'].map(name => [`js/${name}.mjs`, 'text/javascript']),
 ]);
 const server = createServer(async (request, response) => {
@@ -131,7 +131,7 @@ async function measureSession(viewport, cpuRate, workloads) {
       const sample = globalThis.__comicFinderStartup;
       if (location.search !== ${JSON.stringify(search)} || !sample?.ready || document.readyState !== 'complete' || performance.now() < sample.ready + 180) return null;
       const nav = performance.getEntriesByType('navigation')[0];
-      const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.json'));
+      const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.runtime.json'));
       if (!metadata) throw Error('Missing startup metadata timing');
       return { dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,
         longTasks: sample.taskEntries?.map(task => task.duration) ?? null, metadataDuration: metadata.duration, metadataEnd: metadata.responseEnd,

@@ -1,3 +1,4 @@
+import { validateRuntimeContract } from './runtime-directory.mjs';
 import { highGradeComics } from './high-grade-comics.mjs';
 import { daleRoberts } from './dale-roberts.mjs';
 import { logger } from './logger.mjs';
@@ -49,10 +50,13 @@ export function validateDirectory(data) {
   return data;
 }
 
-export async function loadDirectory() {
-  const response = await fetch(new URL('../data/dealers.json', import.meta.url));
+export async function loadDirectory(integrity) {
+  if (typeof integrity !== 'string' || !/^sha256-[A-Za-z0-9+/]{43}=$/.test(integrity)) {
+    throw new Error('Missing or invalid runtime directory integrity pin.');
+  }
+  const response = await fetch(new URL('../data/dealers.runtime.json', import.meta.url), { integrity });
   if (!response.ok) throw new Error('Could not load the dealer directory.');
-  return validateDirectory(await response.json());
+  return validateDirectory(validateRuntimeContract(await response.json()));
 }
 
 // Representations supplied by adapters are restricted to documented, reviewed choices.

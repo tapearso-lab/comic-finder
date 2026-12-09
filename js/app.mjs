@@ -118,7 +118,7 @@ form.addEventListener('submit', event => {
 
 syncControls();
 try {
-  directory = await loadDirectory();
+  directory = await loadDirectory(document.querySelector('meta[name="dealer-runtime-integrity"]')?.content);
   logger.emit('metadata.ready');
   controls.disabled = false;
   logger.emit('app.ready');
@@ -126,6 +126,6 @@ try {
 } catch {
   logger.emit('metadata.failed');
   status.textContent = '';
-  error.textContent = 'The dealer directory could not be loaded or is invalid. Start Comic Finder from the local server and reload.';
+  error.textContent = 'Dealer configuration could not be loaded or does not match this app version. Check your connection or local server, then reload this page.';
   error.hidden = false;
 }

@@ -1,3 +1,4 @@
+import { validateRuntimeContract } from '../js/runtime-directory.mjs';
 // Browser-side workloads imported only by the local benchmark.
 import { normalizeCriteria } from '../js/criteria.mjs';
 import { generateSearch, validateDirectory } from '../js/search.mjs';
@@ -43,9 +44,9 @@ const form = document.querySelector('#search');
 const results = document.querySelector('#result-content');
 const benchmarkContainer = document.createElement('div');
 const silent = createLogger({ level: 'OFF' });
-const before = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.json')).length;
-const raw = await (await fetch(new URL('../data/dealers.json', import.meta.url))).text();
-const directory = validateDirectory(JSON.parse(raw));
+const before = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.runtime.json')).length;
+const raw = await (await fetch(new URL('../data/dealers.runtime.json', import.meta.url))).text();
+const directory = validateDirectory(validateRuntimeContract(JSON.parse(raw)));
 
 function stats(values) {
   const ordered = [...values].sort((a, b) => a - b);
@@ -79,7 +80,7 @@ export function measure(samples = 40) {
   for (let i = 0; i < samples; i++) {
     let parsed;
     parse.push(elapsed(() => { parsed = JSON.parse(raw); }));
-    validation.push(elapsed(() => validateDirectory(parsed)));
+    validation.push(elapsed(() => validateDirectory(validateRuntimeContract(parsed))));
   }
 
   const search = {};
@@ -191,7 +192,7 @@ export function repeat(count, setup = false) {
     warmupForm();
   }
   const timings = [];
-  const resources = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.json')).length;
+  const resources = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.runtime.json')).length;
   for (let i = 0; i < count; i++) timings.push(elapsed(() => form.requestSubmit()));
   return {
     submit: count ? stats(timings) : null,
@@ -199,7 +200,7 @@ export function repeat(count, setup = false) {
     cards: results.querySelectorAll('article').length,
     copyButtons: results.querySelectorAll('button').length,
     directoryRequestsDuringBatch: performance.getEntriesByType('resource')
-      .filter(entry => entry.name.endsWith('/data/dealers.json')).length - resources,
+      .filter(entry => entry.name.endsWith('/data/dealers.runtime.json')).length - resources,
     productionLogEvents: logger.entries().length,
   };
 }

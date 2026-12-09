@@ -583,6 +583,22 @@
   },
   "scenarios": [
     {
+      "id": "RM-runtime",
+      "category": "browser",
+      "tests": [
+        "Generated directory freshness and deterministic generation",
+        "Runtime schema rejects incompatible contract envelopes",
+        "Runtime generator rejects invalid source and planning evidence",
+        "Runtime parity extends to cross-dealer mixed filters and title-free planning",
+        "Runtime projection preserves dealer and method isolation and URL safeguards",
+        "Runtime startup uses only the pinned projection and recovers after reload"
+      ],
+      "coverage": "full",
+      "component": "shared",
+      "before": "planned",
+      "source": "docs/REGRESSION_TRACEABILITY.md#069b-runtime-metadata-equivalence"
+    },
+    {
       "id": "T1",
       "component": "shared",
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",

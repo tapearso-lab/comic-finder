@@ -50,3 +50,7 @@ Apply the [Phase 1 native grade coverage decision](docs/DECISIONS.md#058b-phase-
 ## Performance checkpoints
 
 Measure at the current baseline, completion of Batches 2, 3 and 4, Phase 1 release readiness, and after material architecture changes. Use the [performance procedure](docs/PERFORMANCE.md#scope-and-reproduction), record comparable conditions and treat timing deviations as investigation warnings. Keep production behavior and dealer access separate from the benchmark, and run the full applicable functional suite before acceptance. Preserve physical iPhone performance verification for release.
+
+## Generated runtime dealer directory
+
+Update authoritative metadata, adapter behavior, evidence and limitations first. Run `node tools/generate-runtime-directory.mjs` to generate the directory and update the integrity pin in `index.html`. Never edit either generated value by hand. Run `node tools/generate-runtime-directory.mjs --check`, authoritative validation, planner parity and the full applicable suite at both paths. Report startup payload impact. After scoped owner acceptance, regenerate and revalidate again if authoritative metadata changed. Commit authoritative, generated and shell pin changes together only with owner authorization. Apply this sequence starting with Worldwide Comics. [Runtime contract and release checks](docs/RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)

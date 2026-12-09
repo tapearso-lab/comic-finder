@@ -1,18 +1,33 @@
+import { validateRuntimeContract } from '../js/runtime-directory.mjs';
 import { createLogger, logger } from '../js/logger.mjs';
 import { operationalNotes } from '../js/disclosures.mjs';
 import { grades, normalizeCriteria, normalizeGrade, overlapsGrade } from '../js/criteria.mjs';
-import { generateSearch, loadDirectory, planCompanyLinks, validateDirectory } from '../js/search.mjs';
+import { generateSearch as planSearch, planCompanyLinks, validateDirectory } from '../js/search.mjs';
 import { copyExact, renderResults } from '../js/view.mjs';
 
 const browser = typeof document !== 'undefined';
-const directory = browser ? await loadDirectory() : validateDirectory(JSON.parse(
-  await (await import('node:fs/promises')).readFile(new URL('../data/dealers.json', import.meta.url), 'utf8'),
-));
 const readText = async path => {
   const url = new URL(path, import.meta.url);
   return browser ? (await fetch(url)).text() :
     (await import('node:fs/promises')).readFile(url, 'utf8');
 };
+const directory = validateDirectory(JSON.parse(await readText('../data/dealers.json')));
+const runtimeDirectory = validateDirectory(validateRuntimeContract(JSON.parse(await readText('../data/dealers.runtime.json'))));
+const parityLogger = createLogger({ level: 'OFF' });
+let parityComparisons = 0;
+const parityQueries = new Set();
+function generateSearch(criteria, data, options) {
+  const model = planSearch(criteria, data, options);
+  if (data === directory && !options?.registry) {
+    const runtimeModel = planSearch(criteria, runtimeDirectory, { diagnostics: parityLogger });
+    equal(runtimeModel, model);
+    equal(runtimeModel.dealers.flatMap(dealer => dealer.links.map(operationalNotes)),
+      model.dealers.flatMap(dealer => dealer.links.map(operationalNotes)));
+    parityComparisons++;
+    parityQueries.add(JSON.stringify(criteria));
+  }
+  return model;
+}
 const fixtures = JSON.parse(await readText('./dealer-fixtures.json'));
 logger.setLevel('OFF');
 const testIds = new Set();
@@ -2203,14 +2218,185 @@ await test('ComicLink owner replay records retain exact application URLs and cri
     Object.entries(acceptedCases).flatMap(([method, cases]) => cases.map(id => `cl-a${id}-${method}`)).sort());
 });
 
+if (!browser) {
+  await test('Generated directory freshness and deterministic generation', async () => {
+    const { generate, run } = await import('../tools/generate-runtime-directory.mjs');
+    const { mkdtemp, mkdir, readFile, rm, writeFile, unlink } = await import('node:fs/promises');
+    const { tmpdir } = await import('node:os');
+    const { pathToFileURL } = await import('node:url');
+    const { createHash } = await import('node:crypto');
+    const source = await readText('../data/dealers.json');
+    const shell = await readText('../index.html');
+    const generateOnce = generate(source, shell);
+    equal(generate(source, shell), generateOnce);
+    equal(generateOnce.directory, await readText('../data/dealers.runtime.json'));
+    equal(generateOnce.shell, shell);
+    const fingerprint = text => createHash('sha256').update(text).digest('hex');
+    equal(runtimeDirectory.sourceFingerprint, fingerprint(source));
+    equal(runtimeDirectory.generatorFingerprint, fingerprint(await readText('../tools/generate-runtime-directory.mjs')));
+    run(['--check']);
+    const scratch = await mkdtemp(tmpdir() + '/comic-finder-generator-');
+    const root = pathToFileURL(scratch + '/');
+    const save = (path, value) => writeFile(new URL(path, root), value);
+    try {
+      await mkdir(new URL('data/', root));
+      await save('data/dealers.json', source);
+      await save('index.html', shell);
+      throws(() => run(['--check'], root));
+      run([], root);
+      run(['--check'], root);
+      await save('data/dealers.json', source + '\n');
+      throws(() => run(['--check'], root));
+      equal(await readFile(new URL('data/dealers.runtime.json', root), 'utf8'), generateOnce.directory);
+      await save('data/dealers.json', source);
+      for (const changes of [
+        { ...runtimeDirectory, generatorFingerprint: '0'.repeat(64) },
+        { ...runtimeDirectory, runtimeSchemaVersion: 2 },
+        { ...runtimeDirectory, dealers: [] },
+      ]) {
+        await save('data/dealers.runtime.json', JSON.stringify(changes));
+        throws(() => run(['--check'], root));
+      }
+      await save('data/dealers.runtime.json', '{invalid');
+      throws(() => run(['--check'], root));
+      await unlink(new URL('data/dealers.runtime.json', root));
+      throws(() => run(['--check'], root));
+      run([], root);
+      await save('index.html', shell.replace(/sha256-[A-Za-z0-9+/]+=+/, 'sha256-invalid'));
+      throws(() => run(['--check'], root));
+    } finally {
+      await rm(scratch, { recursive: true, force: true });
+    }
+  });
+
+}
+
+await test('Runtime schema rejects incompatible contract envelopes', () => {
+  for (const invalid of [null, { ...runtimeDirectory, runtimeSchemaVersion: 2 },
+    { ...runtimeDirectory, schemaVersion: 2 }, { ...runtimeDirectory, sourceFingerprint: 'invalid' },
+    { ...runtimeDirectory, generatorFingerprint: null }]) {
+    throws(() => validateRuntimeContract(invalid));
+  }
+});
+
+if (!browser) {
+  await test('Runtime generator rejects invalid source and planning evidence', async () => {
+    const { generate } = await import('../tools/generate-runtime-directory.mjs');
+    const shell = await readText('../index.html');
+    throws(() => generate('{invalid', shell));
+    for (const invalidate of [
+      data => { data.schemaVersion = 2; },
+      data => { delete data.dealers[0].id; },
+      data => { delete data.dealers.find(d => d.id === 'comiclink').methods[0].bindings; },
+      data => { data.dealers.find(d => d.id === 'comiclink').evidence['cl-a01-exchange'].scope.applicability = 'unknown'; },
+      data => { delete data.dealers.find(d => d.id === 'comiclink').evidence['exchange-replay'].scope.methodId; },
+    ]) {
+      const source = structuredClone(directory);
+      invalidate(source);
+      throws(() => generate(JSON.stringify(source), shell));
+    }
+  });
+}
+
+await test('Runtime parity extends to cross-dealer mixed filters and title-free planning', () => {
+  for (const { certification, companies } of [
+    { certification: 'raw' }, { certification: 'certified' },
+    { certification: 'certified', companies: ['CGC'] },
+    { certification: 'certified', companies: ['CBCS', 'PSA'] },
+    { certification: 'certified', companies: ['CGC', 'CBCS', 'PGX'] },
+  ]) {
+    for (const grade of [
+      { gradeMode: 'max', gradeMax: '9.9' },
+      { gradeMode: 'range', gradeMin: '3.0', gradeMax: '5.0' },
+      { gradeMode: 'exact', gradeMin: '10.0' },
+      { gradeMode: 'min', gradeMin: '0.5' },
+    ]) {
+      for (const title of ['', 'Batman & Robin']) {
+        generateSearch(criteria({
+          title, certification, companies, ...grade,
+          priceMin: '15.75', priceMax: '198.25', includeForeign: false,
+        }), directory);
+      }
+    }
+  }
+});
+
+await test('Runtime projection preserves dealer and method isolation and URL safeguards', () => {
+  const input = criteria({ title: 'Batman' });
+  for (const [dealerId, methodId, endpoint] of [
+    ['comiclink', 'exchange', 'https://www.comiclink.com/search_adv.asp'],
+    ['comicconnect', 'advanced', 'https://example.invalid/rejected'],
+  ]) {
+    const outcomes = [directory, runtimeDirectory].map(data => {
+      const modified = structuredClone(data);
+      modified.dealers.find(d => d.id === dealerId).methods.find(method => method.id === methodId).endpoint = endpoint;
+      const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
+      const model = planSearch(input, modified, { diagnostics });
+      const entries = diagnostics.entries().map(({ timestamp, ...event }) => event);
+      assert(!JSON.stringify(entries).includes('Batman'));
+      assert(!JSON.stringify(entries).includes(endpoint));
+      return [model, entries];
+    });
+    equal(outcomes[0], outcomes[1]);
+  }
+});
+
+await test('Runtime startup uses only the pinned projection and recovers after reload', async () => {
+  const source = await readText('../index.html');
+  const shellUrl = new URL('../', location.href);
+  const brokenResponses = [
+    { name: 'missing artifact', script: 'window.fetch = async () => new Response("", {status:404});' },
+    { name: 'network rejection', script: 'window.fetch = async () => {throw Error("synthetic private failure");};' },
+    { name: 'invalid JSON', script: 'window.fetch = async () => new Response("{invalid");' },
+    { name: 'unsupported contract', script: 'window.fetch = async () => new Response(JSON.stringify({runtimeSchemaVersion:2}));' },
+    { name: 'invalid record shape', script: 'window.fetch = async () => new Response(JSON.stringify({runtimeSchemaVersion:1,schemaVersion:1,sourceFingerprint:"0".repeat(64),generatorFingerprint:"0".repeat(64),dealers:[]}));' },
+    { name: 'mixed release', script: '', pin: 'sha256-' + 'A'.repeat(43) + '=' },
+  ];
+  for (const { name, script, pin } of brokenResponses) {
+    const frame = document.createElement('iframe');
+    frame.title = name;
+    const shell = pin ? source.replace(/sha256-[A-Za-z0-9+/]+=+/, pin) : source;
+    frame.srcdoc = shell.replace('<head>', `<head><base href="${shellUrl.href}"><script>${script}</script>`);
+    document.body.append(frame);
+    try {
+      await new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+      const doc = frame.contentDocument;
+      const alert = doc.querySelector('#error');
+      for (let attempt = 0; alert.hidden && attempt < 100; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 20));
+      }
+      assert(!alert.hidden && alert.textContent.includes('reload'), name);
+      assert(doc.querySelector('#controls').disabled, name);
+      doc.querySelector('#search').requestSubmit();
+      assert(!doc.querySelector('#results a'), name);
+      assert(!alert.textContent.includes('synthetic private failure'), name);
+    } finally {
+      frame.remove();
+    }
+  }
+  await withLocalApp(390, ({ doc, form, update, window }) => {
+    const resources = window.performance.getEntriesByType('resource').map(resource => new URL(resource.name).pathname);
+    equal(resources.filter(path => path.endsWith('/data/dealers.runtime.json')).length, 1);
+    assert(!resources.some(path => path.endsWith('/data/dealers.json')));
+    equal(form.elements.certification.value, 'any');
+    equal(form.elements.gradeMode.value, 'any');
+    assert(form.elements.foreign.checked);
+    update('title', 'Batman');
+    form.requestSubmit();
+    equal(doc.querySelectorAll('#results article').length, 8);
+  });
+}, true);
+
 if (!browser && process.argv.includes('--list-tests')) console.log(JSON.stringify([...testIds]));
 const summary = `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
+const paritySummary = `${parityComparisons} exact model comparisons, ${parityQueries.size} distinct inputs.`;
 if (browser) {
-  document.querySelector('#summary').textContent = summary;
+  document.querySelector('#summary').textContent = `${summary} ${paritySummary}`;
   document.querySelector('#detail').textContent = failures.join('\n');
   document.body.dataset.testStatus = failures.length ? 'failed' : 'passed';
 } else {
   console.log(summary);
+  console.log(paritySummary);
   for (const failure of failures) console.error(failure);
   if (failures.length) process.exitCode = 1;
 }

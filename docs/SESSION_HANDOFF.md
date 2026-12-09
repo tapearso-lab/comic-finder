@@ -318,3 +318,11 @@ The session began clean on `main` at `9f455f6`, matching local `origin/main`, wi
 The baseline command-line suite passed 291 with 17 browser-only skips and Chrome passed 308 at both deployment paths, with zero failures. The assessment also preserved all 294 evidence records, four archives and eight acceptances. Only assessment and governance documentation is pending commit.
 
 Persistent logging, search activity and diagnostics are now approved Phase 1 work after Batch 4 dealer implementation and before final integration, security, performance and release acceptance. Detailed storage, retention, opt-in, export and UI choices remain proposals for owner approval. [Roadmap](ROADMAP.md#remaining-phase-1-sequence) · [Privacy policy and proposals](DECISIONS.md#persistent-logging-and-search-history)
+
+## #069B generated runtime metadata closeout
+
+Began clean at `bc209b9` on `main`, matching local `origin/main`. The generated directory and shell integrity pin are in place. Source metadata, all 294 evidence records, four archives and eight acceptance records remain intact. Regenerate and check using `node tools/generate-runtime-directory.mjs` and `node tools/generate-runtime-directory.mjs --check`. The local suite enforces parity and freshness. Remote deployment has no enforced gate, and PWA cache implementation is deferred. [Runtime contract](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)
+
+The command line passed 296 tests with 18 browser-only skips and Chrome passed 312 at each mount, with zero failures. Exact model comparisons were 1,199 command line and 1,210 per Chrome path. Traceability resolves 349 scenarios, 213 tests and 92 fixtures. Startup is 179,040 bytes. The 4× median cold-ready time stayed near 70 ms, with slower p95 samples at both paths. The 1,000-submission probe showed no repeated metadata requests or node/listener growth. [Performance](PERFORMANCE.md#069b-generated-runtime-directory)
+
+#069B is unstaged and uncommitted. Await owner review and commit authorization. Worldwide Comics remains next under #070, with required regeneration and parity validation after implementation and acceptance. Persistent logging remains scheduled after Batch 4.

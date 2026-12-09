@@ -427,3 +427,7 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 
 - Implementation revision `sha256:404e73363c8a88070fc80a0e8c4c5f4391a61b6f99e821123834e6d789ce7863`
 - Metadata revision `sha256:e4ca28cf74dcaa4882522295ca0a68a703775c8a2692547fddb6717a8bbf3f33`
+
+## #069B runtime directory validation
+
+Run `node tools/generate-runtime-directory.mjs --check` before the full regression suite. The command-line suite also runs this freshness check and tests deterministic generation and corrupt or missing artifacts in temporary copies. The suite compares authoritative and runtime planning models, evidence IDs and resolved notes, with both browser mounts loading the actual generated artifact. Browser-only startup tests exercise HTTP failure, fetch rejection, malformed JSON, incompatible version, invalid record shape, real integrity mismatch, disabled results and recovery with the coherent local shell. Test harness requests for authoritative data are separate from application startup. [Contract and release procedure](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)

@@ -107,3 +107,7 @@ The four captured selectors are linked to CL-native-vocabulary. The complete adv
 ### #069 ComicLink scoped acceptance evidence
 
 Six separate owner replay records trace to the exact URL and scope regression. It checks the pinned generated URLs, method acceptance, lack of runtime evidence promotion, and the Exchange CBCS omitted-price case. The browser suite independently checks clipboard equality, disclosures and method isolation. [Owner replay outcomes](TESTING.md#069-comiclink-scoped-owner-acceptance)
+
+### #069B runtime metadata equivalence
+
+RM-runtime links artifact determinism, contract validation, isolated failure handling and both browser mounts to the generated directory contract. The existing dealer scenarios and historical fixtures also exercise authoritative-versus-runtime search model parity under the same inputs. [Runtime validation](TESTING.md#069b-runtime-directory-validation)

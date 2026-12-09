@@ -1,5 +1,10 @@
 # Changelog
 
+## December 9, 2026 · Generated runtime metadata (#069B)
+
+- Loads a deterministic compact directory with a shell integrity pin and a separate runtime contract.
+- Adds regeneration, freshness, parity and recovery regressions while retaining complete authoritative metadata.
+
 ## December 9, 2026 · Interim performance and scalability assessment (#069A)
 
 - Measured the committed eight-adapter application and evaluated an isolated runtime metadata projection. Recorded a proposed #069B design.
