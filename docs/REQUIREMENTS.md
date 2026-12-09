@@ -54,3 +54,13 @@ Validate the JSON schema, URLs and search templates before previewing the propos
 Treat application source, static assets and shared configuration as public. Keep credentials, personal want lists, collection data and private exports out of the repository. Store Phase 1 preferences and saved searches locally and keep user exports under user control. Review files and staged diffs before committing, even when ignore rules are in place.
 
 Respect dealer terms of service and access restrictions. Investigate search mechanisms individually for all dealers in the [active Phase 1 scope](DECISIONS.md#active-dealer-scope) before release. Document verified, unavailable and unsupported methods, including limits. Never bypass security or anti-bot protections.
+
+## Persistent local logging and search activity
+
+After Batch 4 dealer implementation and before final Phase 1 integration, security, performance and release acceptance, provide persistent local technical diagnostics and search history. Support configurable diagnostic severity, viewing and filtering, export, clearing, bounded retention and capacity management, and privacy controls. A logging or storage failure must leave search usable.
+
+Search history should record timestamps, title and issue, condition, grade mode and bounds, companies, price bounds, edition preference, selected or enabled dealers, generated methods and links, criterion dispositions, planning duration and relevant validation failures. Distinguish submission, successful planning, link generation, Open Search and Copy URL events. A link action establishes only the application action. Dealer results, purchases and post-navigation success remain outside Phase 1 visibility. Preserve enough structured criteria to support a future rerun feature.
+
+Use stable codes and component identifiers for startup and version, metadata, planning, adapters, fallbacks and limitations, URL validation, rendering, performance, settings and import/export, service workers and caches, offline behavior, storage, logging and unexpected errors. Preserve the existing diagnostic privacy boundary. Search activity may contain personal interests and requires explicit user controls.
+
+Acceptance must cover retention and capacity, event correctness, diagnostic privacy, URL sanitization, export, independent clearing, quota and database initialization failures, migrations, offline use, multiple tabs, browser restart, search overhead, physical iPhone compatibility, repeated-search memory and failure isolation. [Design proposals](DECISIONS.md#persistent-logging-and-search-history)

@@ -1,5 +1,10 @@
 # Changelog
 
+## December 9, 2026 · Interim performance and scalability assessment (#069A)
+
+- Measured the committed eight-adapter application and evaluated an isolated runtime metadata projection. Recorded a proposed #069B design.
+- Added the approved post-Batch 4 persistent logging and search activity milestone.
+
 ## December 9, 2026 · ComicLink scoped owner acceptance (#069)
 
 - Recorded all six owner private-browser replay passes for the current Exchange and Auctions profiles.

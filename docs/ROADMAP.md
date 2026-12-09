@@ -50,3 +50,18 @@ The #050 foundational contracts are approved. Next is the separately authorized 
 Proposed capability for optionally finding publicly previewable inventory and scarce issues before ordinary purchase availability where the dealer confirms that relationship. Phase 2 could classify active and preview-only records by dealer and aggregate them through authorized interfaces. Phase 3 could match want lists and notify users when availability changes. Phase 4 could evaluate provisional or inactive prices separately from ordinary asking prices and completed sales.
 
 Implementation requires separate owner authorization and dealer-specific access permission, terms and rate-limit review. Scope research to publicly exposed and authorized interfaces. Unpublished product pages, hidden images, undocumented endpoints and restricted systems are outside this proposal. [QualityComix comparison](research/dealers/qualitycomix.md#061-pending-inventory-comparison)
+
+### Remaining Phase 1 sequence
+
+1. #069A interim performance and scalability assessment.
+2. #069B runtime metadata optimization, subject to separate approval.
+3. #070–071 Worldwide Comics.
+4. #072–073 Heritage Auctions.
+5. #074–075 HipComic.
+6. #075A Batch 3 performance assessment.
+7. #076–079 WTC Comics and Shortboxed.
+8. Post-Batch 4 engineering milestone for persistent logging, search activity and diagnostics.
+9. Final Phase 1 integration, security, performance and release acceptance.
+10. Phase 1 production deployment.
+
+The owner approved the post-Batch 4 milestone without assigning its implementation prompt number. [Requirements](REQUIREMENTS.md#persistent-local-logging-and-search-activity) · [Privacy decision and design proposals](DECISIONS.md#persistent-logging-and-search-history)

@@ -200,3 +200,180 @@ The overage is recorded for the scheduled #069A assessment immediately after Com
 ## #069 ComicLink owner acceptance payload
 
 Uncompressed startup totals **530,783 bytes**, including **425,590 bytes** of dealer metadata and **105,193 bytes** of other assets. The six scoped replay records and acceptance metadata add **10,779 bytes** from #068A. Startup is **30,783 bytes** above the provisional 500,000-byte budget. #069A remains the immediate engineering checkpoint following the owner's combined ComicLink commit.
+
+## #069A interim performance and scalability assessment
+
+### Baseline and recommendation
+
+The December 9, 2026 assessment began with a clean `main` at `9f455f68a0a1459e7909520266f53005259119f8`, matching local `origin/main`. The commit is “Implement and accept ComicLink Exchange and Auctions search.” Both methods are available, acceptance passed and production is notReady. The directory has 13 active dealers, eight implemented, accepted and committed, five pending and zero production-ready, with four archives. Batches 1 and 2 are complete. Batch 3 remains open, with Worldwide Comics next in dealer sequence.
+
+Recommend the generated runtime projection under separate #069B authorization. Current payload exceeds the budget, whereas the eight-adapter search path remains comfortably inside the local timing thresholds. Do not move research data into search-time requests or begin optimizing the planner based on these timings. [Proposed generator, freshness and rollback design](RUNTIME_METADATA_PROJECTION_DESIGN.md)
+
+| Checkpoint | Uncompressed startup bytes |
+| --- | ---: |
+| #060A | 445,990 |
+| Batch 2 closeout and #065A | 464,584 |
+| ComicConnect acceptance | 478,459 |
+| #068 | 487,655 |
+| #068A | 520,004 |
+| #069 and #069A full baseline | 530,783 |
+
+The 425,590-byte directory is 80.18% of startup. Since #065A the directory grew 46,259 bytes, other assets 19,940 bytes, and total startup 66,199 bytes. Overage is 30,783 bytes. For a sensitivity estimate, another 10–25 KB per remaining integration produces roughly 581–656 KB by Phase 1 completion. The remaining dealers are already represented in the full directory and actual increments depend on adapter size, scope and evidence. This is a range for planning, based on observed integration increments, not a forecast.
+
+### Methodology
+
+Mac15,12, Apple M3, eight cores, 8 GB RAM, macOS 15.6.1 (24G90), headless Chrome 158.0.8127.109 and VS Code Node 24.22.3. Both static paths used loopback, external hostname resolution blocked, no network throttling, DPR 1, desktop 1024×768 and mobile viewport 390×844 at 1× and 4× CPU slowdown. The benchmark reports five cold/warm pairs per profile and path. Each cold run starts a fresh browser profile; warm uses the same tab and origin. Startup clock excludes Chrome launch. The last pair in each profile runs five search warmups, 40 synchronous samples per scenario and ten two-frame measurements. Cells use median / nearest-rank p95 in milliseconds. Startup p95 is the maximum in each five-sample group.
+
+Metadata Resource Timing measures the request. The separate parse and shape-validation samples use a test-only metadata fetch after startup. The metadata request start approximates initialization, and form enablement is readiness. Planner initialization is module evaluation and static registration embedded in this interval; it was not isolated. Search plan, note lookup, detached DOM and attached submit probes overlap. Detached timing excludes layout and paint. Two frames approximate a rendering opportunity. The scale experiment rotates eight real adapters, compared with four at #060A and six at #065A. Local simulation does not establish hosted or physical iPhone timing.
+
+### Startup by browser profile
+
+| Path | Profile | Cache | Init proxy | DCL | Ready | Metadata fetch | LCP | Long tasks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| / | Desktop | cold | 32.40 / 39.10 | 32.50 / 39.40 | 38.80 / 60.70 | 3.90 / 5.60 | 48.00 / 72.00 | 0 |
+| / | Desktop | warm | 6.60 / 9.40 | 6.70 / 9.60 | 14.10 / 16.70 | 0.90 / 1.40 | 20.00 / 28.00 | 0 |
+| / | Mobile 1× | cold | 25.70 / 32.10 | 25.70 / 32.10 | 29.30 / 37.60 | 3.10 / 4.20 | 36.00 / 36.00 | 0 |
+| / | Mobile 1× | warm | 7.60 / 9.30 | 7.80 / 9.50 | 15.40 / 18.00 | 1.10 / 1.30 | 20.00 / 28.00 | 0 |
+| / | Mobile 4× | cold | 57.60 / 62.50 | 57.70 / 62.80 | 69.10 / 74.20 | 1.70 / 3.30 | 64.00 / 76.00 | 0 |
+| / | Mobile 4× | warm | 16.10 / 17.80 | 17.00 / 18.50 | 29.60 / 32.70 | 0.70 / 1.30 | 28.00 / 32.00 | 0 |
+| /comic-finder/ | Desktop | cold | 24.30 / 31.20 | 24.40 / 31.30 | 28.60 / 38.50 | 2.60 / 5.80 | 36.00 / 44.00 | 0 |
+| /comic-finder/ | Desktop | warm | 6.40 / 9.40 | 6.50 / 9.50 | 12.00 / 17.20 | 1.10 / 1.30 | 20.00 / 20.00 | 0 |
+| /comic-finder/ | Mobile 1× | cold | 21.50 / 35.00 | 21.60 / 35.00 | 27.10 / 40.90 | 2.40 / 4.40 | 32.00 / 48.00 | 0 |
+| /comic-finder/ | Mobile 1× | warm | 7.20 / 10.10 | 7.30 / 10.30 | 14.90 / 18.60 | 1.00 / 1.50 | 16.00 / 28.00 | 0 |
+| /comic-finder/ | Mobile 4× | cold | 58.20 / 62.90 | 59.00 / 63.00 | 69.70 / 73.50 | 1.40 / 2.60 | 60.00 / 64.00 | 0 |
+| /comic-finder/ | Mobile 4× | warm | 16.40 / 17.60 | 16.50 / 17.60 | 30.10 / 31.40 | 0.60 / 0.60 | 24.00 / 24.00 | 0 |
+
+Exactly 18 requests including navigation across cold and warm samples, with one directory request per document. Cold directory transfer was 425,890 bytes in Resource Timing, warm transfer was zero. These figures describe loopback Chrome cache behavior.
+
+### Eight-adapter search and stability
+
+| Path | Profile | Parse | Shape validation | Partial plan | Notes lookup | Detached render | Attached submit | Frame proxy | Frame long tasks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| / | Desktop | 0.40 / 0.90 | 0.00 / 0.10 | 0.30 / 0.40 | 0.00 / 0.00 | 0.10 / 0.20 | 2.10 / 2.30 | 33.20 / 33.80 | 0 |
+| / | Mobile 1× | 0.60 / 1.10 | 0.00 / 0.10 | 0.30 / 0.40 | 0.00 / 0.00 | 0.10 / 0.20 | 2.20 / 3.10 | 33.30 / 33.90 | 0 |
+| / | Mobile 4× | 1.50 / 2.10 | 0.00 / 0.50 | 1.30 / 2.20 | 0.00 / 0.10 | 0.50 / 0.80 | 9.30 / 12.30 | 33.00 / 34.40 | 0 |
+| /comic-finder/ | Desktop | 0.60 / 1.10 | 0.00 / 0.10 | 0.30 / 0.40 | 0.00 / 0.00 | 0.10 / 0.20 | 2.10 / 2.20 | 33.20 / 34.00 | 0 |
+| /comic-finder/ | Mobile 1× | 0.70 / 1.10 | 0.00 / 0.10 | 0.30 / 0.50 | 0.00 / 0.00 | 0.10 / 0.20 | 2.20 / 2.50 | 33.20 / 34.10 | 0 |
+| /comic-finder/ | Mobile 4× | 1.60 / 2.00 | 0.00 / 0.30 | 1.20 / 1.90 | 0.00 / 0.00 | 0.60 / 0.90 | 9.00 / 11.90 | 33.30 / 34.10 | 0 |
+
+| 4× root workload | Cards / links | Dealer notes | Attached submit | Frame proxy |
+| --- | --- | --- | --- | --- |
+| title | 8 / 9 | 18 | 3.70 / 5.10 | 33.60 / 34.70 |
+| issue | 8 / 9 | 17 | 3.70 / 4.40 | 33.30 / 34.00 |
+| exact | 8 / 9 | 14 | 3.70 / 4.20 | 33.40 / 34.00 |
+| raw | 8 / 9 | 20 | 4.70 / 5.30 | 33.60 / 34.40 |
+| companies | 8 / 16 | 54 | 7.40 / 8.80 | 33.30 / 34.50 |
+| combined | 8 / 9 | 27 | 5.50 / 6.20 | 33.40 / 34.30 |
+| partial | 8 / 13 | 55 | 9.30 / 12.30 | 33.00 / 34.40 |
+| unsupported | 8 / 0 | 0 | 1.20 / 1.70 | 33.50 / 34.50 |
+| exact100 | 8 / 9 | 14 | 3.50 / 4.00 | 33.30 / 34.60 |
+| pair | 8 / 13 | 39 | 5.70 / 6.20 | 33.50 / 34.20 |
+| anyCertified | 8 / 5 | 11 | 2.90 / 3.30 | 33.10 / 34.20 |
+| rawOnly | 8 / 5 | 6 | 2.10 / 2.60 | 33.40 / 33.70 |
+
+| Path | Profile | Post-GC JS heap KiB at 0/100/1000 | DOM nodes / listeners, 0→1000 | First 100 submit | Next 900 submit | DEBUG retained |
+| --- | --- | --- | --- | --- | --- | --- |
+| / | Desktop | 2804.9 → 2820.5 → 2830.3 | 1964/19 → 1964/19 | 2.20 / 3.50 | 2.10 / 2.70 | 100 |
+| / | Mobile 1× | 2805.2 → 2819.7 → 2829.5 | 1964/19 → 1964/19 | 2.40 / 3.30 | 2.10 / 2.90 | 100 |
+| / | Mobile 4× | 2805.5 → 2820.1 → 2827.3 | 1964/19 → 1964/19 | 9.10 / 13.90 | 9.00 / 10.80 | 100 |
+| /comic-finder/ | Desktop | 2805.0 → 2819.6 → 2829.5 | 1964/19 → 1964/19 | 2.10 / 3.30 | 2.00 / 2.70 | 100 |
+| /comic-finder/ | Mobile 1× | 2805.1 → 2819.6 → 2829.6 | 1964/19 → 1964/19 | 2.30 / 3.20 | 2.10 / 2.80 | 100 |
+| /comic-finder/ | Mobile 4× | 2805.2 → 2819.7 → 2825.6 | 1964/19 → 1964/19 | 9.20 / 13.00 | 9.00 / 11.30 | 100 |
+
+Across the repetitions, metadata refetches were zero and current result element counts stayed steady at each checkpoint. Reset left zero result elements and 1,127 browser nodes / 6 listeners after forced GC. Default logging retained zero events for this successful workload. JS heap readings show bounded variation over this run; renderer-wide memory and longer mixed workloads remain unmeasured. Existing functional tests cover failure isolation.
+
+### Synthetic scale
+
+| Synthetic dealers | Links / notes / detached elements | Root plan | Root render | Root combined | Nested combined | Root title / multi-company combined p95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 13 | 21 / 88 / 605 | 1.60 / 2.10 | 0.80 / 1.30 | 2.50 / 3.10 | 2.50 / 3.70 | 1.90 / 3.20 |
+| 25 | 40 / 168 / 1148 | 3.40 / 3.80 | 1.60 / 2.10 | 5.10 / 6.10 | 5.00 / 5.90 | 3.60 / 5.70 |
+| 50 | 80 / 336 / 2295 | 6.70 / 7.40 | 3.00 / 3.40 | 9.60 / 12.00 | 9.70 / 11.70 | 6.70 / 15.80 |
+| 100 | 162 / 685 / 4648 | 13.70 / 16.40 | 6.20 / 8.70 | 20.00 / 23.30 | 20.10 / 23.70 | 14.70 / 22.30 |
+
+| Synthetic dealers | Formatted metadata bytes | Projected bytes | Formatted parse p50/p95 | Projected parse p50/p95 |
+| --- | --- | --- | --- | --- |
+| 8 | 292,122 | 65,948 | 0.38 / 0.95 | 0.13 / 0.29 |
+| 13 | 443,123 | 101,586 | 0.55 / 0.72 | 0.18 / 0.19 |
+| 25 | 907,998 | 205,023 | 1.09 / 1.27 | 0.38 / 0.40 |
+| 50 | 1,832,808 | 414,997 | 2.26 / 2.55 | 0.75 / 1.02 |
+| 100 | 3,637,052 | 822,342 | 4.41 / 4.86 | 1.47 / 1.57 |
+
+The realistic eight-adapter application is measured separately. Synthetic search rotates eight actual adapters, including dual-method ComicLink, through new IDs (40 warmed samples). The serialized metadata experiment independently clones the same eight records and measures 120 warmed unthrottled Node parses. The larger payload and detached elements are memory pressure proxies; per-scale retained heap and attached long tasks were not measured. Synthetic combined operation timings bound the measured synchronous work only, and the batch itself runs many operations in one task. The coordinator scans dealer IDs per adapter, so lookup is O(adapters × directory entries) on top of approximately linear adapter and DOM work. At 100 synthetic dealers the comparison term did not dominate. This does not forecast behavior of the five remaining real adapters.
+
+Root 4× cold ready p95 was 74.2 ms, versus 69.1 at #060A and 66.6 at #065A. Disclosure-heavy attached submit p95 was 12.3 ms versus 4.3 and 7.3, with 13 links versus six and nine. At synthetic 100, plan plus detached render p95 was 23.3 ms versus 20.2 and 18.3, with 162 links versus 150 in the earlier samples. Treat these as workload-growth comparisons. Largest measured startup LCP p95 was 76 ms. No startup or attached frame-probe long tasks were observed. The largest displayed 4× synthetic plan p95 was 16.4 ms. Existing budgets remain 50 ms planning, 100 ms rendering, 500,000 bytes, tasks under 50 ms, LCP under 2.5 seconds and no sustained memory growth. The payload budget is the only reported threshold crossing.
+
+### Startup resource inventory
+
+All resources below load at startup. For a future offline shell, cache the same coherent runtime assets. The favicon is visual and optional for search; styles are required for the intended UI. The other listed application assets participate in the shell, initialization or search experience. There is no service worker, web app manifest, remote image, font or lazy-loaded startup module. Research, archived records, captures, fixtures, benchmark files and validation scripts are engineering-only and are absent from the startup request graph.
+
+| Resource | Purpose | Bytes | Needed for planning or launch |
+| --- | --- | ---: | --- |
+| `index.html` | Form and shell | 3,242 | Yes |
+| `styles.css` | Layout and presentation | 3,071 | UI only |
+| `favicon.svg` | Browser tab icon | 258 | UI only |
+| `data/dealers.json` | Dealer directory, configuration and evidence | 425,590 | Yes |
+| `js/app.mjs` | App initialization and form dispatch | 4,944 | Yes |
+| `js/criteria.mjs` | Input normalization | 4,975 | Yes |
+| `js/disclosures.mjs` | Disclosure catalog | 5,743 | UI only |
+| `js/logger.mjs` | Runtime diagnostics | 3,547 | Required import; diagnostics only |
+| `js/search.mjs` | Directory validation, registry and planning | 7,035 | Yes |
+| `js/view.mjs` | Results and link actions | 4,087 | UI only |
+| `js/reeces.mjs` | Dealer adapter | 8,909 | Yes |
+| `js/dale-roberts.mjs` | Dealer adapter | 9,913 | Yes |
+| `js/high-grade-comics.mjs` | Dealer adapter | 10,116 | Yes |
+| `js/qualitycomix.mjs` | Dealer adapter | 7,460 | Yes |
+| `js/superworld.mjs` | Dealer adapter | 6,792 | Yes |
+| `js/mycomicshop.mjs` | Dealer adapter | 7,923 | Yes |
+| `js/comicconnect.mjs` | Dealer adapter | 8,287 | Yes |
+| `js/comiclink.mjs` | Dealer adapter | 8,891 | Yes |
+| Total | 18 unique resources | 530,783 | |
+
+### Field-level retention and dependency audit
+
+| Source fields | Runtime consumers and compact representation | Engineering use and risk |
+| --- | --- | --- |
+| Schema, dealer ID/name/enabled/order/homepage | Directory shape validation and registry eligibility. Keep stable identifiers, names, order, enabled flags and safe homepage fields. Future settings need stable IDs. | Import/export and deployment compatibility. Changing IDs can break references and preferences. |
+| Currency mode and code, optional currency parameter | Route-specific price eligibility. Keep reviewed currency and serialization data where used. | Research verifies price basis. Removing a currency guard could emit an incorrect filter. |
+| Method IDs, kind, status, ordering and adapter IDs | Validation and selection. Both ComicLink native methods remain independently eligible. Keep headers and used adapter IDs. Keep dormant headers in the first projection. | Acceptance and traceability track method identities. Selection changes can silently drop links. |
+| Endpoints, bindings, fixed values and purposes, value maps | Adapters validate and serialize exact fields, including intentional blanks and fixed purposes. Preserve for eligible native adapters. Separately keep the runtime registry's HTTPS and host policy. | Form captures, historical fixtures and safety review. Dropping a field can broaden queries or fail configuration guards. |
+| Capability objects and evidence IDs | Shape validation requires objects. Reece’s and Dale Roberts read capability evidence-ID lists. Retain those lists and any future actual planner predicates. Other current support/validation labels are audited metadata. | Preserve complete capability classifications in source. Missing lists can alter evidence IDs or observed/applied status. |
+| Evidence keys, kind, coverage, state and scope | Dale Roberts, High Grade, MyComicShop, ComicConnect and ComicLink use evidence predicates. ComicLink also reads route, company, title, issue and bounds. Preserve method, applicability, presence, state and consumed scope inputs. Superseded state can disqualify evidence. | Traceability, tests and acceptance use all original records. Removing all evidence or assuming historic records never drive scope would change behavior. |
+| Evidence narratives, conditions, source URLs, dates, counts, exact replay URLs, test refs | No direct use by current planning. The six recently accepted ComicLink observations do not expand runtime dispositions. The experiment removes nested generated replay URLs. | Keep authoritative for research, historical regression and audit. Operationally audited text must not be derived from raw research prose. |
+| Narrative limitations, labels, triggers and dealer notes | Operational messages use reviewed codes, catalog and adapter trigger logic. Current runtime does not execute metadata limitation records. | Keep source envelopes for audit and future integration. Recheck dependencies when moving a trigger or flag into metadata. |
+| Lifecycle, method acceptance and hashes | Shape checker requires objects. Method status gates native launch. Nested dates/revisions do not drive planner. Experiment preserves full lifecycle and method acceptance for compatibility. | Acceptance and audit need complete history. A future projected lifecycle must preserve meaningful states and provenance. |
+| Logging, settings and offline | No directory evidence narratives are logged. Current logger uses allowlisted structured facts, settings compatibility depends on stable identities, and offline has no independent metadata fetch path yet. | Engineering needs diagnostics privacy and deployment validation. An offline runtime must cache and validate the same coherent projected directory. |
+
+### Options and payload experiment
+
+| Option | Current uncompressed startup | Runtime / engineering complexity | Equivalence, deployment and offline | Maintenance and scale | Estimated effort |
+| --- | ---: | --- | --- | --- | --- |
+| A. Full formatted | 530,783 B | Low / low | Existing behavior; one file | Easiest to edit, carries all research growth | None |
+| B. Minified complete | 373,667 B | Low / low–medium | Same semantic JSON; deterministic generation and stale checks; coherent cache required | Formatting savings only; narratives and dormant records grow | Half to one day |
+| C. Generated projection | 177,934 B | Low / medium | Scoped fields require parity checks, release coupling and future coherent offline cache | Single source, startup growth tracks active runtime needs more closely | Two to four days |
+| D. Split or lazy load | Unmeasured; can subtract deferred bytes from C | Medium–high / high | Adds requests, partial failure, first-search work and asynchronous offline dependencies | Reconsider only if an isolated remaining hotspot warrants it | Several days plus offline validation |
+
+Minification saves 157,116 bytes (29.6% of total). Projection saves 352,849 bytes (66.5% of total). #065A measured 323,097 and 134,299 bytes for similar experiments on six adapters. The two-method launch model works with one projection. ComicConnect’s reviewed scoped replay and ComicLink’s advanced certification samples require retained evidence decisions, including structured ComicLink inputs, even though the six current acceptance URLs are research-only. The experiment deliberately keeps all implemented dealer evidence decision shapes and all method headers; it is a conservative first cut.
+
+Temporary Node measurements (400 samples after 50 warmups) isolated projection and serialization at 0.20 / 0.28 ms and JSON parse at 0.52 / 0.66 ms full, 0.41 / 0.55 ms minified, and 0.13 / 0.21 ms projected. Estimate applies to already-loaded in-memory text. Local gzip metadata estimates are 44,659 / 38,123 / 7,301 bytes for full, minified and projected; Brotli estimates are 30,950 / 29,297 / 5,927 bytes. These are local compression estimates for metadata only. The experiment did not measure Pages transfer or deploy generated assets.
+
+### Browser projection experiment
+
+| Path | Profile | Cold ready full | Cold ready projected | Warm ready full | Warm ready projected | Projected cold LCP | Parse full → projected | Plan full → projected | Detached render full → projected | Submit full → projected |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| / | Desktop | 38.80 / 60.70 | 35.80 / 60.00 | 14.10 / 16.70 | 8.30 / 11.60 | 52.00 / 76.00 | 0.40 / 0.90 → 0.10 / 0.20 | 0.30 / 0.40 → 0.30 / 0.40 | 0.10 / 0.20 → 0.10 / 0.20 | 2.10 / 2.30 → 2.20 / 2.70 |
+| / | Mobile 1× | 29.30 / 37.60 | 31.10 / 33.40 | 15.40 / 18.00 | 13.00 / 13.20 | 40.00 / 48.00 | 0.60 / 1.10 → 0.30 / 0.50 | 0.30 / 0.40 → 0.30 / 0.40 | 0.10 / 0.20 → 0.10 / 0.20 | 2.20 / 3.10 → 2.20 / 2.60 |
+| / | Mobile 4× | 69.10 / 74.20 | 67.40 / 78.30 | 29.60 / 32.70 | 26.30 / 27.00 | 64.00 / 68.00 | 1.50 / 2.10 → 0.50 / 0.90 | 1.30 / 2.20 → 1.20 / 1.50 | 0.50 / 0.80 → 0.50 / 1.10 | 9.30 / 12.30 → 9.30 / 11.10 |
+| /comic-finder/ | Desktop | 28.60 / 38.50 | 34.30 / 66.30 | 12.00 / 17.20 | 14.40 / 14.60 | 44.00 / 72.00 | 0.60 / 1.10 → 0.30 / 0.50 | 0.30 / 0.40 → 0.30 / 0.40 | 0.10 / 0.20 → 0.10 / 0.20 | 2.10 / 2.20 → 2.10 / 2.50 |
+| /comic-finder/ | Mobile 1× | 27.10 / 40.90 | 24.80 / 32.40 | 14.90 / 18.60 | 14.30 / 15.50 | 32.00 / 36.00 | 0.70 / 1.10 → 0.30 / 0.40 | 0.30 / 0.50 → 0.30 / 0.40 | 0.10 / 0.20 → 0.10 / 0.20 | 2.20 / 2.50 → 2.20 / 2.40 |
+| /comic-finder/ | Mobile 4× | 69.70 / 73.50 | 66.80 / 69.10 | 30.10 / 31.40 | 25.20 / 25.90 | 64.00 / 68.00 | 1.60 / 2.00 → 0.50 / 1.00 | 1.20 / 1.90 → 1.20 / 1.70 | 0.60 / 0.90 → 0.60 / 1.00 | 9.00 / 11.90 → 9.00 / 11.20 |
+
+The temporary app measured 177,934 uncompressed startup bytes at both paths, with the same 18-resource startup graph. Its unchanged loader read the projected file at the normal path inside the isolated copy. The experiment used three cold/warm pairs per profile and path, with p95 again the maximum, and the same 40-sample workload probes. Compare timing direction cautiously at these sample sizes. The projection substantially reduces parsing and bytes; interactive search stages chiefly reflect the same adapters and DOM work. The reproducible benefit is lower startup payload, particularly for cold loads outside loopback.
+
+### Equivalence and functional validation
+
+The isolated comparison parsed both forms and deep-compared complete models, including exact URLs, dealer/link order, criterion dispositions, evidence IDs and resolved operational note text. The command-line suite compared **1,191** models across **525** distinct baseline requests plus repetitions and modified configurations. Chrome compared **1,202** models over **526** distinct baseline requests per path. These totals include the 92 historical and current fixture inputs and 600 permanent dealer-grade cases, with the 150 ComicLink method assertions counted separately from the 75 ComicLink grade cases. They also cover title-free and no-link inputs, unsupported and partial company sets, price and edition restrictions, ComicConnect’s ceiling policy and both ComicLink routes and fallback. Malformed method configuration cases were compared. Tests that inject custom registries still exercised shared failure and unsafe-link guards, outside the paired-model count. The full browser suite drove the app using the projected directory, including visible disclosures and Copy URL equality.
+
+No model differences were observed in the paired corpus. Representation changes are limited to omitted non-runtime fields in this experiment. The test runner still loaded authoritative records separately for research and fixture checks. This comparison does not establish behavior of missing or stale generated artifacts, cross-version caches, partial deployment, or a future offline shell. Require release-level browser and physical iPhone testing for those conditions when applicable.
+
+The committed baseline passed 291 command-line tests with 17 skips and 308 Chrome tests per path with zero failures. The isolated projected experiment passed the same suite counts. Baseline browser regressions took 1.008 s at root and 1.125 s nested, with 3.00 s wall time for the two-path workflow. Command-line suite, repository validation and traceability took 0.26, 0.63 and 0.29 s respectively in separate runs. All 294 prior evidence records, four archived dealers and eight dealer acceptances were preserved. The traceability results remained 348 scenarios, 207 referenced tests and 92 fixtures.
