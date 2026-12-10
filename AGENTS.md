@@ -31,6 +31,12 @@
 
 Link to authoritative sources and avoid maintaining duplicate authoritative records. Keep the capability matrix consistent with the dealer directory and detailed evidence until automated generation is implemented.
 
+## Repository privacy and portability
+
+- Keep personal filesystem paths out of committed files. Prefer repository-relative links and paths. In scripts and tests, resolve paths from the repository or script location, and use the platform's temporary-directory API for scratch files.
+- Keep personal usernames, home-directory names, hostnames, and email addresses out of repository content unless explicitly authorized. Use generic placeholders in examples. Preserve documented public dealer contacts and legitimate third-party attribution.
+- Keep generated documentation and benchmark reports free of machine-specific personal information. Review new and modified files for inadvertent personal information, including encoded paths, before completing work. Run the privacy and portability checks in the [repository validation workflow](docs/TESTING.md#local-regression-workflow).
+
 ## Search disclosure boundary
 
 Keep research narratives, test IDs, replay history, dates and evidence references in the internal evidence channel. Adapters classify requested criteria and supply operational disclosure codes. Render Dealer notes only through the reviewed shared disclosure catalog. Keep criterion and unavailable-search messages explicitly user-facing. Never render raw metadata notes, evidence findings or mixed-purpose adapter strings. Add an isolation regression using synthetic internal evidence when extending this contract. [Architecture](docs/ARCHITECTURE.md#operational-disclosures-and-research-evidence)

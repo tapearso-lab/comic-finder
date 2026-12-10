@@ -12,7 +12,7 @@ node tests/performance.mjs > "$benchmark_report"
 printf '%s\n' "$benchmark_report"
 ```
 
-On the development Mac:
+On macOS with VS Code installed in the standard Applications folder:
 
 ```sh
 benchmark_report="$(mktemp)"

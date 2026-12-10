@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 3, Worldwide Comics implemented and accepted in scope
 
-**Last completed Codex prompt:** #071 — Worldwide Comics Acceptance Closeout
+**Last completed Codex prompt:** #071B — Repository Privacy and Documentation Portability
 
-**Next action:** Await owner review and commit authorization for #070–071. #072 Heritage Auctions requires separate authorization.
+**Next action:** Await owner review of #071B. #072 Heritage Auctions requires separate authorization.
 
 ## Most recent working session
 
@@ -350,3 +350,11 @@ Verified the #070–071 working tree on `main` at `0ddc87eaaf8f9cfdb20e0a1022eff
 Regenerated the runtime directory and shell integrity pin. The freshness and authoritative checks passed. All 294 prior evidence records, eight prior accepted dealers, and four archives were preserved. Three new evidence records bring the total to 297. The suite passed 307 command-line tests with 19 browser-only skips and 324 Chrome tests at both paths, with zero failures. Exact model comparisons totaled 1,310 on the command line and 1,324 per browser path. Traceability resolves 355 scenarios, 225 referenced tests, and 94 fixtures. The grade matrix remains at 675 cases and the ComicLink method matrix at 150. Startup totals 193,859 bytes. [Payload checkpoint](PERFORMANCE.md#071-worldwide-comics-acceptance-payload)
 
 There are 13 active, nine implemented and accepted, eight committed, four awaiting implementation, and zero production-ready dealers. Batches 1 and 2 are complete and Batch 3 remains open. #070–071 remains unstaged and uncommitted. Await owner review and commit authorization before #072. #075A and the post-Batch 4 persistent logging milestone remain scheduled.
+
+## #071B Repository privacy and documentation portability
+
+Began clean on `main` at `1b543d7388ec95ea7e4c2677676b0fe4a6ce893c`, matching local `origin/main`. The combined Worldwide Comics implementation and acceptance had been committed. The audit covered all 82 tracked files and 37 reachable commits. Removed the personal checkout path from the README and replaced fixed scratch output paths in two benchmark documents. Public dealer support contacts and synthetic URL safety fixtures remain intact. No credential or machine hostname was identified in the audited file contents. [Engineering policy](../AGENTS.md#repository-privacy-and-portability) · [Validation workflow](TESTING.md#local-regression-workflow)
+
+The personal path and username appear in 15 historical snapshots of one file and in one commit message. Generic fixed temporary paths appear in nine historical snapshots across two benchmark documents. Author and committer metadata each use the same single handle and consumer email across all 37 commits. Current file edits leave these historical records accessible. No history or Git identity changes were made. Any historical cleanup requires separate owner approval.
+
+The repository validator now reports path, hostname URL, and private-key marker findings by file, line, and category, including case and URL-encoded path variants. A synthetic smoke check verified detection and redacted diagnostics. The static, whitespace, freshness, and link checks passed. The full suite passed 307 command-line tests with 19 browser-only skips and 324 Chrome tests at both deployment paths, with no failures. Exact parity comparisons totaled 1,310 on the command line and 1,324 per browser path. Runtime and authoritative data, including 297 evidence records and nine accepted dealer records, remain identical to HEAD. The #071B edits are unstaged and uncommitted. Await owner review.

@@ -6,7 +6,7 @@ This repository currently contains project documentation and a version 1 [dealer
 
 ## Run locally
 
-From the repository root on the owner’s Mac:
+From the root of your local checkout:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -14,7 +14,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [Comic Finder locally](http://127.0.0.1:8000/). Stop the server with **Ctrl+C** in the terminal. Python 3 and a standard browser are enough. The app loads the version 1 directory and generates separate user-initiated links for Reece’s, Dale Roberts Comics, High Grade Comics, QualityComix, Superworld Comics, MyComicShop, ComicConnect, ComicLink Exchange and Auctions, and Worldwide Comics advanced search. There are no live inventory results in Comic Finder.
 
-Run the [deterministic browser tests](http://127.0.0.1:8000/tests/) with the same server. They do not contact dealer sites. Optional command-line checks with Node already installed use `node tests/suite.mjs`. On this Mac, VS Code’s bundled engine also runs them with `ELECTRON_RUN_AS_NODE=1 '/Applications/Visual Studio Code.app/Contents/MacOS/Code' tests/suite.mjs`; DOM tests require the browser page.
+Run the [deterministic browser tests](http://127.0.0.1:8000/tests/) with the same server. They do not contact dealer sites. Optional command-line checks with Node already installed use `node tests/suite.mjs`. On macOS, VS Code’s bundled engine also runs them with `ELECTRON_RUN_AS_NODE=1 '/Applications/Visual Studio Code.app/Contents/MacOS/Code' tests/suite.mjs`; DOM tests require the browser page.
 
 The root `index.html` and `styles.css` contain the interface. `js/app.mjs` connects the form to the criteria model, `js/search.mjs` loads metadata and coordinates adapters, `js/reeces.mjs` and `js/dale-roberts.mjs` translate dealer-specific criteria, and `js/view.mjs` renders links and handles exact copying. All paths are relative for eventual subdirectory hosting.
 

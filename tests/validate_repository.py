@@ -17,7 +17,31 @@ def url(v,endpoint=False):
  u=urlsplit(v)
  assert u.scheme in ('https','http') and u.hostname and u.username is None and u.password is None
  if endpoint:assert not (u.query or u.fragment)
-files=subprocess.check_output(['git','ls-files','-c','-o','--exclude-standard'],text=True).splitlines()
+files=subprocess.check_output(
+ ['git','ls-files','-z','-c','-o','--exclude-standard'],text=True
+).rstrip('\0').split('\0')
+privacy_patterns = {
+ 'personal home path': r'(?<![\w])/(?:users|home)/[\w.~-]+|/(?:private/)?var/root(?:/|\b)|[a-z]:[\\/]+(?:users|documents and settings)[\\/]+[\w.~-]+',
+ 'absolute checkout path': r'(?<![\w:/])/(?:[\w.-]+/)+comic-finder(?:/|\b)|[a-z]:[\\/]+(?:[\w.-]+[\\/]+)+comic-finder(?:[\\/]|\b)',
+ 'fixed temporary path': r'/(?:private/)?var/folders/[\w.-]+|/(?:private/)?tmp/[\w.-]+|[a-z]:[\\/]+(?:[\w.-]+[\\/]+)*temp[\\/]+[\w.-]+',
+ 'local hostname URL': r'\b(?:https?|ssh)://[\w.-]+\.(?:local|lan|home\.arpa)(?![\w.-])',
+ 'private key marker': r'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----',
+}
+privacy_checks = [(category, re.compile(pattern, re.I)) for category, pattern in privacy_patterns.items()]
+privacy_violations = []
+for file in files:
+ path = Path(file)
+ if not path.is_file() or path.is_symlink():
+  continue
+ for number, line in enumerate(path.read_bytes().decode('utf-8', errors='replace').splitlines(), 1):
+  decoded = unquote(unquote(line))
+  for category, pattern in privacy_checks:
+   if pattern.search(decoded):
+    privacy_violations.append(f'{file}:{number} ({category})')
+if privacy_violations:
+ sys.exit('Privacy and portability check failed:\n' + '\n'.join(privacy_violations))
+print('Passed: repository privacy and portability checks.')
+
 links=0
 def link(ref,src,base=Path('.')):
  global links
