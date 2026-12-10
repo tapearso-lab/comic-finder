@@ -1,5 +1,15 @@
 # Changelog
 
+## December 9, 2026 · Worldwide Comics scoped acceptance (#071)
+
+- Records three passing owner replays and makes the advanced method available. Preserves the accepted raw grade omission and existing search disclosures.
+- Regenerates the runtime directory and shell pin with the scoped acceptance evidence.
+
+## December 9, 2026 · Worldwide Comics candidate (#070)
+
+- Adds the advanced search with grouped certification, certified grade enumeration, USD asking-price bounds and a disclosed For Sale policy.
+- Preserves exact historical replay evidence and adds generated-runtime parity and local application coverage. Scoped owner acceptance remains pending #071.
+
 ## December 9, 2026 · Generated runtime metadata (#069B)
 
 - Loads a deterministic compact directory with a shell integrity pin and a separate runtime contract.

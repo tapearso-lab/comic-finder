@@ -165,3 +165,7 @@ Persistence is limited to the browser, profile and origin. Mac, Windows and iPho
 ## #069B approved runtime metadata decisions
 
 RM01–RM04 keep `data/dealers.json` authoritative, derive a deterministic compact directory, commit it with its source and prohibit manual edits. RM05–RM08 require freshness checks, an independent versioned runtime contract, complete authoritative evidence preservation and planning parity before the startup switch. RM09–RM10 require fail-closed recovery from unusable or detectably mixed runtime assets and preserve static root and nested mounts and future offline compatibility. RM11–RM12 target under 200,000 startup bytes at the eight-adapter scope while retaining the 500,000-byte provisional budget and the other performance budgets. RM13 prohibits new runtime dependencies, backends and paid services. RM14 makes regeneration and freshness mandatory for subsequent dealer metadata work. [Implemented contract and release safeguards](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)
+
+## #070 Worldwide Comics For Sale policy
+
+The owner approved default For Sale selection on the Worldwide Comics advanced candidate, with a dealer note stating the inventory scope. This applies to the Worldwide Comics method only, under the approved optional restriction policy. Availability remains subject to the listing. [Implementation and verification scope](research/dealers/worldwide-comics.md#070-advanced-adapter)

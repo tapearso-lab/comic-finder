@@ -2801,5 +2801,61 @@
       }
     ],
     "evidenceId": "cl-n18"
+  },
+  {
+    "id": "fixture-worldwide-combined",
+    "source": "WWC-070-combined",
+    "evidenceId": "combined-private-replay",
+    "historicalReplay": "https://www.wwcomics.com/comic_search_results.asp?txtsearchParamType=ANY&prodnameplural=batman&issue=38&cgc=CGC&grade=4.5&txtPriceStart=900&txtPriceEnd=900&prodStatus=For+Sale",
+    "criteria": {
+      "title": "batman",
+      "issue": "38",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "4.5",
+      "priceMin": "900",
+      "priceMax": "900"
+    },
+    "expected": [
+      {
+        "dealer": "worldwide-comics",
+        "url": "https://www.wwcomics.com/comic_search_results.asp?customSearch=1&sortOrder=Asc&era=&txtsearchParamMan=&pedigree=&txtsearchParamTxt=&txtsearchParamType=ALL&genre=&issue=38&btnSearch=Submit+Query&prodnameplural=batman&grade=4.5&cgc=CGC&prodStatus=For+Sale&txtPriceStart=900&txtPriceEnd=900&PAGE=1&PageSize=25&sortBy=0",
+        "approximate": [
+          "CGC"
+        ],
+        "incomplete": [
+          "Issue: 38",
+          "Grade: 4.5",
+          "Minimum asking price: $900",
+          "Maximum asking price: $900"
+        ],
+        "codes": [
+          "worldwide-for-sale",
+          "worldwide-price-scope"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-worldwide-title-free",
+    "source": "WWC-070-grade",
+    "criteria": {
+      "certification": "certified",
+      "gradeMode": "range",
+      "gradeMin": "9.9",
+      "gradeMax": "10.0"
+    },
+    "expected": [
+      {
+        "dealer": "worldwide-comics",
+        "url": "https://www.wwcomics.com/comic_search_results.asp?customSearch=1&sortOrder=Asc&era=&txtsearchParamMan=&pedigree=&txtsearchParamTxt=&txtsearchParamType=ALL&genre=&issue=&btnSearch=Submit+Query&prodnameplural=&grade=9.9%2C10.0&cgc=CGC&prodStatus=For+Sale&txtPriceStart=&txtPriceEnd=&PAGE=1&PageSize=25&sortBy=0",
+        "incomplete": [
+          "Grade: 9.9–10.0"
+        ]
+      }
+    ]
   }
 ]

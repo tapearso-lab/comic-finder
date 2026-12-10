@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 8, 2026 (US Central)
+**Last updated:** December 9, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 3, ComicConnect implemented and pending acceptance
+**Current phase:** Phase 1 Batch 3, Worldwide Comics implemented and accepted in scope
 
-**Last completed Codex prompt:** #066A — ComicConnect Terminal-Grade Policy and Implementation Closeout
+**Last completed Codex prompt:** #071 — Worldwide Comics Acceptance Closeout
 
-**Next action:** Await owner review and separate #067 acceptance. Category and replay remain scoped to that task.
+**Next action:** Await owner review and commit authorization for #070–071. #072 Heritage Auctions requires separate authorization.
 
 ## Most recent working session
 
@@ -326,3 +326,27 @@ Began clean at `bc209b9` on `main`, matching local `origin/main`. The generated 
 The command line passed 296 tests with 18 browser-only skips and Chrome passed 312 at each mount, with zero failures. Exact model comparisons were 1,199 command line and 1,210 per Chrome path. Traceability resolves 349 scenarios, 213 tests and 92 fixtures. Startup is 179,040 bytes. The 4× median cold-ready time stayed near 70 ms, with slower p95 samples at both paths. The 1,000-submission probe showed no repeated metadata requests or node/listener growth. [Performance](PERFORMANCE.md#069b-generated-runtime-directory)
 
 #069B is unstaged and uncommitted. Await owner review and commit authorization. Worldwide Comics remains next under #070, with required regeneration and parity validation after implementation and acceptance. Persistent logging remains scheduled after Batch 4.
+
+## #070 Worldwide Comics implementation
+
+Began clean on `main` at `0ddc87eaaf8f9cfdb20e0a1022efffc23159beb8`, matching local `origin/main`. The committed #069B artifact and shell pin passed freshness validation. The ninth adapter is implemented locally with candidate status, acceptance `notRun` and production `notReady`. It uses the full advanced profile, 25 documented certified grade tokens, scoped group and price dispositions, For Sale, and raw or unrestricted grade omission. WWC-08 remains exact historical evidence on its original route. No owner replays or live requests occurred. [Implementation scope](research/dealers/worldwide-comics.md#070-advanced-adapter)
+
+The regenerated directory and shell pin passed freshness. Validation passed 306 command-line tests with 19 browser-only skips and 323 Chrome tests at both deployment paths, with zero failures. Exact parity comparisons totaled 1,307 command line and 1,321 per browser path. Traceability resolves 352 scenarios, 224 tests, and 94 fixtures, and the permanent suite covers 675 dealer-grade planning cases plus the existing 150 ComicLink method checks. All 294 evidence records, four archives and eight prior acceptances remain intact. Startup totals 192,556 uncompressed bytes. [Payload and #075A requirements](PERFORMANCE.md#070-worldwide-comics-payload-checkpoint)
+
+The repository has nine implemented, eight accepted, eight committed and zero production-ready dealers, with four remaining implementations. #070 is unstaged and uncommitted on `main`. Await owner review and separate #071 acceptance using the three scoped replay cases. Heritage Auctions follows Worldwide Comics acceptance and commit. Batch 3 remains open. The post-Batch 4 diagnostics milestone and release checks remain pending. [Owner checklist](TESTING.md#071-worldwide-comics-owner-acceptance)
+
+## #071 Worldwide Comics acceptance preparation
+
+Verified `main`, `HEAD`, and local `origin/main` at `0ddc87eaaf8f9cfdb20e0a1022efffc23159beb8` with the #070 unstaged and untracked changes intact. All eight previously accepted dealer records match HEAD. No application, test, metadata, lifecycle, or generated artifact changes were needed. Worldwide Comics remains implemented with an advanced candidate, acceptance `notRun` and production `notReady`.
+
+The three acceptance cases passed local form submission, exact Open Search and intercepted Copy URL comparison, query safety, and visible disposition and disclosure checks at both deployment paths. No dealer destinations were opened. The URLs and observation instructions are recorded in [Testing](TESTING.md#071-locally-captured-replay-urls). The existing WWC-08 historical replay remains separate.
+
+The generated artifact and shell pin passed the read-only freshness check. Command-line validation passed 306 with 19 browser-only skips and 1,307 parity comparisons. Chrome passed 323 at each path with 1,321 comparisons per path and no failures. Traceability remains at 352 scenarios, 224 referenced tests, and 94 fixtures, with 294 authoritative evidence records, four archives, and eight prior acceptances preserved. Startup remains 192,556 bytes. Await the owner replay outcomes before recording acceptance. Working changes remain unstaged and uncommitted.
+
+## #071 Worldwide Comics acceptance closeout
+
+Verified the #070–071 working tree on `main` at `0ddc87eaaf8f9cfdb20e0a1022efffc23159beb8`, matching local `origin/main`. The owner reported matching results and passes for WWC-A01, WWC-A02, and WWC-A03 in Firefox private browsing on December 9, 2026. The owner explicitly accepted raw grade omission after a manual recheck. The advanced method is available with acceptance passed, and production remains `notReady`. #071A is unnecessary. [Owner acceptance and revision hashes](TESTING.md#071-worldwide-comics-scoped-owner-acceptance)
+
+Regenerated the runtime directory and shell integrity pin. The freshness and authoritative checks passed. All 294 prior evidence records, eight prior accepted dealers, and four archives were preserved. Three new evidence records bring the total to 297. The suite passed 307 command-line tests with 19 browser-only skips and 324 Chrome tests at both paths, with zero failures. Exact model comparisons totaled 1,310 on the command line and 1,324 per browser path. Traceability resolves 355 scenarios, 225 referenced tests, and 94 fixtures. The grade matrix remains at 675 cases and the ComicLink method matrix at 150. Startup totals 193,859 bytes. [Payload checkpoint](PERFORMANCE.md#071-worldwide-comics-acceptance-payload)
+
+There are 13 active, nine implemented and accepted, eight committed, four awaiting implementation, and zero production-ready dealers. Batches 1 and 2 are complete and Batch 3 remains open. #070–071 remains unstaged and uncommitted. Await owner review and commit authorization before #072. #075A and the post-Batch 4 persistent logging milestone remain scheduled.

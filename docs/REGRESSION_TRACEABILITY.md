@@ -111,3 +111,11 @@ Six separate owner replay records trace to the exact URL and scope regression. I
 ### #069B runtime metadata equivalence
 
 RM-runtime links artifact determinism, contract validation, isolated failure handling and both browser mounts to the generated directory contract. The existing dealer scenarios and historical fixtures also exercise authoritative-versus-runtime search model parity under the same inputs. [Runtime validation](TESTING.md#069b-runtime-directory-validation)
+
+### #070 Worldwide Comics
+
+Two shared fixtures pin the advanced combined and title-free paths. The combined fixture also preserves the exact WWC-08 historical replay independently. WWC-070-grade adds 75 certified planning assertions against the captured vocabulary and the WWC-05B terminal token. Separate cases test raw and unrestricted-condition omission, unsupported companies, precise price serialization, scoped incomplete dispositions, availability disclosures, clipboard equality and synthetic evidence isolation. The same inputs exercise exact authoritative-versus-runtime parity. [Route mapping and historical limits](research/dealers/worldwide-comics.md#070-advanced-adapter)
+
+### #071 Worldwide Comics scoped acceptance
+
+WWC-A01–A03 are three new exact-case owner observations on the advanced method. A shared regression verifies the application URLs against the captured strings, unchanged criterion disclosures, acceptance state, and projected evidence predicates. Raw grade omission remains explicitly unenforced. The existing local browser Copy URL checks and historical WWC-08 fixture retain their original scope. [Acceptance results](TESTING.md#071-worldwide-comics-scoped-owner-acceptance)

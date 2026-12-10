@@ -1,6 +1,68 @@
 {
   "version": 1,
   "implemented": {
+      "worldwide-comics": {
+        "wwc-a01": [
+          "WWC owner acceptance preserves exact advanced URLs and scoped dispositions"
+        ],
+        "wwc-a02": [
+          "WWC owner acceptance preserves exact advanced URLs and scoped dispositions"
+        ],
+        "wwc-a03": [
+          "WWC owner acceptance preserves exact advanced URLs and scoped dispositions"
+        ],
+        "issue-zero": [
+          "WWC title, issue zero, unsupported formats and safe encoding"
+        ],
+        "third-party-graded": [
+          "WWC grouped certification, raw, partial coverage and meaningful no-link"
+        ],
+        "raw-only": [
+          "WWC grouped certification, raw, partial coverage and meaningful no-link"
+        ],
+        "certified-exact": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "certified-range": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "raw-numeric-miss": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "raw-traditional-mixed": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "raw-traditional-set": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "raw-numeric-subset": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "advanced-numeric-minimum": [
+          "WWC grade ranges, raw overlap omission and nonnumeric validation"
+        ],
+        "title-free-99": [
+          "fixture-worldwide-title-free"
+        ],
+        "title-free-100-gap": [
+          "fixture-worldwide-title-free"
+        ],
+        "price-maximum": [
+          "WWC price profiles retain decimals and incomplete verification"
+        ],
+        "price-minimum": [
+          "WWC price profiles retain decimals and incomplete verification"
+        ],
+        "price-equal": [
+          "WWC price profiles retain decimals and incomplete verification"
+        ],
+        "for-sale": [
+          "fixture-worldwide-combined"
+        ],
+        "combined-private-replay": [
+          "WWC historical replay and runtime evidence remain scoped to their original routes"
+        ]
+      },
     "reeces-rare-comics": {
       "fresh-replay": [
         "Exact documented Action Comics #520 replay URL"
@@ -65,7 +127,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "All eight mobile cards copy their own exact URLs and reset cleanly"
+        "All nine mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -583,6 +645,48 @@
   },
   "scenarios": [
     {
+      "id": "WWC-070-combined",
+      "component": "worldwide-comics",
+      "source": "docs/research/dealers/worldwide-comics.md#070-advanced-adapter",
+      "category": "replay",
+      "tests": [
+        "fixture-worldwide-combined",
+        "WWC historical replay and runtime evidence remain scoped to their original routes",
+        "WWC app Open and Copy agree and keep synthetic research private"
+      ],
+      "before": "uncovered",
+      "coverage": "full"
+    },
+    {
+      "id": "WWC-070-grade",
+      "component": "worldwide-comics",
+      "source": "docs/research/dealers/worldwide-comics.md#070-advanced-adapter",
+      "category": "grading",
+      "tests": [
+        "fixture-worldwide-title-free",
+        "WWC grade ranges, raw overlap omission and nonnumeric validation",
+        "WWC-grade-vocabulary exact maps all 25 documented grades",
+        "WWC-grade-vocabulary min maps all 25 documented grades",
+        "WWC-grade-vocabulary max maps all 25 documented grades"
+      ],
+      "before": "uncovered",
+      "coverage": "full"
+    },
+    {
+      "id": "WWC-070-isolation",
+      "component": "worldwide-comics",
+      "source": "docs/research/dealers/worldwide-comics.md#070-advanced-adapter",
+      "category": "integration",
+      "tests": [
+        "Runtime projection preserves dealer and method isolation and URL safeguards",
+        "WWC title, issue zero, unsupported formats and safe encoding",
+        "WWC grouped certification, raw, partial coverage and meaningful no-link",
+        "WWC price profiles retain decimals and incomplete verification"
+      ],
+      "before": "uncovered",
+      "coverage": "full"
+    },
+    {
       "id": "RM-runtime",
       "category": "browser",
       "tests": [
@@ -686,7 +790,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All eight mobile cards copy their own exact URLs and reset cleanly"
+        "All nine mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -698,7 +802,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "All eight mobile cards copy their own exact URLs and reset cleanly"
+        "All nine mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -738,7 +842,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All eight mobile cards copy their own exact URLs and reset cleanly"
+        "All nine mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -1177,8 +1281,8 @@
       "id": "CC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eight dealer adapters appear in approved order",
-        "All eight mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly nine dealer adapters appear in approved order",
+        "All nine mobile cards copy their own exact URLs and reset cleanly",
         "ComicConnect plans captured individual holders and rejects unsupported-only grading",
         "ComicConnect unsupported price and edition criteria preserve meaningful bounds",
         "ComicConnect unsafe configuration is logged privately and leaves six other dealers intact",
@@ -1208,8 +1312,8 @@
       "id": "MCS-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eight dealer adapters appear in approved order",
-        "All eight mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly nine dealer adapters appear in approved order",
+        "All nine mobile cards copy their own exact URLs and reset cleanly",
         "MyComicShop preserves exact decimal minimum and discloses unenforced upper prices",
         "MyComicShop invalid configuration is logged privately and other dealers remain intact",
         "MyComicShop sixth card copies the single combined Open URL and excludes internal research"
@@ -1240,8 +1344,8 @@
       "id": "SWC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eight dealer adapters appear in approved order",
-        "All eight mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly nine dealer adapters appear in approved order",
+        "All nine mobile cards copy their own exact URLs and reset cleanly",
         "Superworld plans separate native grader links without mapping Other to CGG",
         "Superworld discloses unsupported price bounds and declines unsupported-only searches",
         "Superworld configuration isolation and structured diagnostics preserve other dealers",
@@ -1307,8 +1411,8 @@
       "id": "QC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eight dealer adapters appear in approved order",
-        "All eight mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly nine dealer adapters appear in approved order",
+        "All nine mobile cards copy their own exact URLs and reset cleanly",
         "QualityComix preserves company OR and discloses broader certified fallback",
         "QualityComix declines unsupported-only searches and preserves applicable criteria",
         "QualityComix configuration failures stay isolated and diagnostics stay private",
@@ -1413,6 +1517,7 @@
     }
   ],
   "retainedPlans": {
+    "worldwide-comics": ["search-access-follow-up"],
     "comiclink": ["fallback", "homepage-discovery", "public-forms", "exchange-redirect", "auction-channels", "sale-currency", "exchange-basic", "exchange-combined", "cl-n01", "cl-n02", "cl-n03", "owner-exchange-navigation", "owner-basic-form"],
     "comicconnect": ["translation", "fallback", "basic-form"],
     "mycomicshop": ["fallback", "homepage-discovery", "grade-boundaries", "year-filter"],
@@ -1427,6 +1532,7 @@
     ]
   },
   "baselinePlanned": [
+    "worldwide-comics",
     "high-grade-comics",
     "qualitycomix",
     "superworld-comics",

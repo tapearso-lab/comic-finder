@@ -359,7 +359,7 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
-const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink'];
+const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
 const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
@@ -374,7 +374,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly eight dealer adapters appear in approved order', () => {
+await test('Exactly nine dealer adapters appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -611,13 +611,13 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
   });
 }, true);
 
-await test('All eight mobile cards copy their own exact URLs and reset cleanly', async () => {
+await test('All nine mobile cards copy their own exact URLs and reset cleanly', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'Batman');
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink', 'Worldwide Comics']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -2321,11 +2321,206 @@ await test('Runtime parity extends to cross-dealer mixed filters and title-free 
   }
 });
 
+const worldwideCard = (input, data = directory) => result(input, data).dealers.find(card => card.dealerId === 'worldwide-comics');
+function worldwideLink(input) {
+  const card = worldwideCard(input);
+  equal(card.links.length, 1);
+  return card.links[0];
+}
+const worldwideParams = input => new URL(worldwideLink(input).url).searchParams;
+const worldwideFixture = fixtures.find(fixture => fixture.id === 'fixture-worldwide-combined');
+
+await test('WWC historical replay and runtime evidence remain scoped to their original routes', async () => {
+  const report = await readText('../docs/research/dealers/worldwide-comics.md');
+  equal(report.match(/\[WWC-08\]\((https:[^)]+)\)/)[1], worldwideFixture.historicalReplay);
+  const link = worldwideLink(worldwideFixture.criteria);
+  const historical = new URL(worldwideFixture.historicalReplay);
+  const advanced = new URL(link.url);
+  equal(advanced.origin + advanced.pathname, historical.origin + historical.pathname);
+  for (const [key, value] of historical.searchParams) {
+    equal(advanced.searchParams.get(key), key === 'txtsearchParamType' ? 'ALL' : value);
+  }
+  equal(link.observed ?? [], []);
+  equal(link.evidenceIds ?? [], []);
+  const source = directory.dealers.find(dealer => dealer.id === 'worldwide-comics');
+  const projected = runtimeDirectory.dealers.find(dealer => dealer.id === source.id);
+  for (const id of ['advanced-numeric-minimum', 'combined-private-replay', 'title-free-100-gap']) {
+    equal(projected.evidence[id].scope.inputs, source.evidence[id].scope.inputs);
+    equal(projected.evidence[id].scope.methodId, source.evidence[id].scope.methodId);
+    equal(projected.evidence[id].scope.applicability, source.evidence[id].scope.applicability);
+  }
+});
+
+await test('WWC owner acceptance preserves exact advanced URLs and scoped dispositions', async () => {
+  const id = 'worldwide-comics';
+  const dealer = directory.dealers.find(record => record.id === id);
+  const projected = runtimeDirectory.dealers.find(record => record.id === id);
+  const method = dealer.methods.find(item => item.id === 'advanced');
+  equal([dealer.lifecycle.acceptance.status, dealer.lifecycle.acceptance.date, dealer.lifecycle.production.status],
+    ['passed', '2026-12-09', 'notReady']);
+  equal([method.status, method.acceptance.status, method.acceptance.date], ['available', 'passed', '2026-12-09']);
+  equal(projected.methods.find(item => item.id === method.id).acceptance, method.acceptance);
+  const testing = await readText('../docs/TESTING.md');
+  for (const caseId of ['WWC-A01', 'WWC-A02', 'WWC-A03']) {
+    const key = caseId.toLowerCase();
+    const record = dealer.evidence[key];
+    equal([record.kind, record.coverage, record.scope.methodId, record.scope.applicability],
+      ['browser', 'scopedConfirmation', 'advanced', 'exactTestCase']);
+    const { generatedUrl, ...predicate } = record.scope.inputs;
+    equal(projected.evidence[key].scope.inputs, predicate);
+    const { gradingCompanies, ...input } = predicate;
+    const link = worldwideLink({ ...input, companies: gradingCompanies });
+    equal(link.url, generatedUrl);
+    assert(testing.includes(`**${caseId}**\n\n\`\`\`text\n${generatedUrl}\n`));
+    equal([link.applied, link.observed ?? [], link.evidenceIds ?? []], [[], [], []]);
+    assert(link.disclosureCodes.includes('worldwide-for-sale'));
+    if (caseId === 'WWC-A02') {
+      assert(link.unenforced.includes('Grade restriction is unenforced.'));
+      assert(link.disclosureCodes.includes('worldwide-raw') && link.disclosureCodes.includes('worldwide-raw-grade'));
+    }
+  }
+});
+
+await test('WWC title, issue zero, unsupported formats and safe encoding', () => {
+  const title = "Élan & Batman's #0?cgc=NOT_CGC";
+  for (const [issue, sent] of [['', ''], ['#0', '0'], ['38', '38'], ['1–4', ''], ['2A', ''], ['1,2', '']]) {
+    const link = worldwideLink({ title, issue, includeForeign: false });
+    const url = new URL(link.url);
+    equal(url.origin + url.pathname, 'https://www.wwcomics.com/comic_search_results.asp');
+    equal(url.searchParams.get('prodnameplural'), title);
+    equal(url.searchParams.get('issue'), sent);
+    equal(url.searchParams.has('cgc'), false);
+    equal(url.searchParams.get('prodStatus'), 'For Sale');
+    equal(link.unenforced.some(text => text.includes('single numeric issue')), Boolean(issue && !sent));
+    assert(link.unenforced.includes('Foreign editions may still appear.'));
+  }
+});
+
+await test('WWC grouped certification, raw, partial coverage and meaningful no-link', () => {
+  for (const [companies, supported, omitted] of [
+    [[], [], []], [['CGC'], ['CGC'], []], [['CBCS'], ['CBCS'], []],
+    [['CGC', 'CBCS'], ['CGC', 'CBCS'], []], [['PSA', 'CBCS'], ['CBCS'], ['PSA']],
+    [['Other', 'PGX'], [], ['Other', 'PGX']],
+  ]) {
+    const input = { title: 'Batman', certification: 'certified', companies };
+    const card = worldwideCard(input);
+    const [link] = card.links;
+    equal(card.companyCoverage.supported, supported);
+    equal(card.companyCoverage.omitted, omitted);
+    equal(new URL(link.url).searchParams.get('cgc'), !companies.length || supported.length ? 'CGC' : null);
+    equal(link.approximate.length, supported.length === 1 ? 1 : 0);
+    for (const company of omitted) assert(link.unenforced.some(text => text.includes(company)));
+  }
+  equal(worldwideParams({ certification: 'raw' }).get('cgc'), 'NOT_CGC');
+  equal(worldwideParams({ title: 'Batman' }).get('cgc'), null);
+  const noLink = worldwideCard({ certification: 'certified', companies: ['PSA'], gradeMode: 'exact', gradeMin: '9.9' });
+  equal(noLink.status, 'unavailable');
+  equal(noLink.links, []);
+  assert(noLink.unenforced.some(text => text.includes('PSA')));
+  equal(worldwideCard({ gradeMode: 'exact', gradeMin: '9.9' }).status, 'unavailable');
+});
+
+const wwcOptions = await readText('../docs/research/dealers/worldwide-comics-options.tsv');
+const capturedGrades = wwcOptions.match(/^advanced\tgrade\t(0\.5,[^\t]+)\t/m)[1].split(',');
+const worldwideGrades = [...capturedGrades, '10.0']; // WWC-05B documented this token independently of the selector.
+for (const mode of ['exact', 'min', 'max']) {
+  await test(`WWC-grade-vocabulary ${mode} maps all 25 documented grades`, () => {
+    equal(worldwideGrades, grades.map(([grade]) => grade).reverse());
+    for (const [index, grade] of worldwideGrades.entries()) {
+      const selected = mode === 'exact' ? [grade] :
+        mode === 'min' ? worldwideGrades.slice(index) : worldwideGrades.slice(0, index + 1);
+      const input = { certification: 'certified', companies: ['CGC'], gradeMode: mode,
+        [mode === 'max' ? 'gradeMax' : 'gradeMin']: grade };
+      equal(worldwideParams(input).get('grade'), selected.join(','));
+    }
+  });
+}
+
+await test('WWC grade ranges, raw overlap omission and nonnumeric validation', () => {
+  for (const [gradeMin, gradeMax, sent] of [['6.0', '7.0', '6.0,6.5,7.0'], ['9.9', '10.0', '9.9,10.0'], ['4.5', '4.5', '4.5']]) {
+    equal(worldwideParams({ certification: 'certified', gradeMode: 'range', gradeMin, gradeMax }).get('grade'), sent);
+  }
+  equal(worldwideParams({ certification: 'certified' }).get('grade'), '');
+  for (const certification of ['raw', 'any']) {
+    const link = worldwideLink({ title: 'Batman', certification, gradeMode: 'range', gradeMin: 'VF', gradeMax: 'VF/NM' });
+    equal(new URL(link.url).searchParams.get('grade'), '');
+    assert(link.unenforced.includes('Grade restriction is unenforced.'));
+    assert(link.disclosureCodes.includes('worldwide-raw-grade'));
+  }
+  for (const gradeMin of ['Ungraded', 'Incomplete', 'Coverless', '9.95']) {
+    assert(normalizeCriteria({ title: 'Batman', gradeMode: 'exact', gradeMin }).errors.gradeMin);
+  }
+});
+
+await test('WWC price profiles retain decimals and incomplete verification', () => {
+  for (const [priceMin, priceMax] of [['', ''], ['900', ''], ['', '900'], ['900', '900'], ['99.005', '900.50']]) {
+    const link = worldwideLink({ title: 'Batman', priceMin, priceMax });
+    const params = new URL(link.url).searchParams;
+    equal([params.get('txtPriceStart'), params.get('txtPriceEnd')], [priceMin, priceMax]);
+    equal(link.incomplete.filter(text => text.includes('asking price')).length, Number(Boolean(priceMin)) + Number(Boolean(priceMax)));
+    equal(link.disclosureCodes.includes('worldwide-price-scope'), Boolean(priceMin || priceMax));
+  }
+  for (const input of [{ priceMin: 'bad' }, { priceMax: '-1' }, { priceMin: '2', priceMax: '1' }]) {
+    assert(normalizeCriteria({ title: 'Batman', ...input }).errors);
+  }
+  equal(worldwideParams({ priceMax: '0' }).get('txtPriceEnd'), '0');
+});
+
+await test('WWC app Open and Copy agree and keep synthetic research private', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    const writes = [];
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
+    for (const input of [
+      worldwideFixture.criteria,
+      { title: 'Batman', certification: 'raw', gradeMode: 'range', gradeMin: '8.0', gradeMax: '9.0' },
+      { certification: 'certified', companies: ['CGC', 'CBCS'], gradeMode: 'exact', gradeMin: '9.9' },
+    ]) {
+      form.reset();
+      await Promise.resolve();
+      const { companies = [], ...fields } = input;
+      for (const [field, value] of Object.entries(fields)) update(field, value);
+      for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
+      form.requestSubmit();
+      const card = doc.querySelectorAll('#results article')[8];
+      equal(card.querySelector('h3').textContent, 'Worldwide Comics');
+      card.querySelector('button').click();
+      await Promise.resolve();
+      equal(writes.pop(), card.querySelector('a').href);
+      equal(card.querySelector('a').href, worldwideLink(input).url);
+      assert(card.textContent.includes('For Sale') && card.textContent.includes('visitor verification'));
+      if (input.certification === 'raw') assert(card.textContent.includes('traditionally graded raw comics'));
+    }
+    form.reset();
+    await Promise.resolve();
+    update('certification', 'certified');
+    form.querySelector('[name="company"][value="PSA"]').click();
+    update('gradeMode', 'exact');
+    update('gradeMin', '9.9');
+    form.requestSubmit();
+    const unavailable = doc.querySelectorAll('#results article')[8];
+    assert(unavailable.textContent.includes('PSA'));
+    assert(!unavailable.querySelector('a, button'));
+    assert(!unavailable.textContent.includes('For Sale'));
+    const data = structuredClone(directory);
+    const dealer = data.dealers.find(item => item.id === 'worldwide-comics');
+    dealer.notes = 'SYNTHETIC PRIVATE WORLDWIDE RESEARCH';
+    dealer.evidence['advanced-form'].finding = dealer.notes;
+    const model = result({ title: 'Batman' }, data);
+    const [link] = model.dealers.find(item => item.dealerId === dealer.id).links;
+    link.evidenceIds = [dealer.notes];
+    link.disclosureCodes.push(dealer.notes);
+    const container = doc.createElement('div');
+    renderResults(container, model);
+    assert(!container.textContent.includes(dealer.notes));
+  });
+}, true);
+
 await test('Runtime projection preserves dealer and method isolation and URL safeguards', () => {
   const input = criteria({ title: 'Batman' });
   for (const [dealerId, methodId, endpoint] of [
     ['comiclink', 'exchange', 'https://www.comiclink.com/search_adv.asp'],
     ['comicconnect', 'advanced', 'https://example.invalid/rejected'],
+    ['worldwide-comics', 'advanced', 'https://user@www.wwcomics.com/comic_search_results.asp'],
   ]) {
     const outcomes = [directory, runtimeDirectory].map(data => {
       const modified = structuredClone(data);
@@ -2383,7 +2578,7 @@ await test('Runtime startup uses only the pinned projection and recovers after r
     assert(form.elements.foreign.checked);
     update('title', 'Batman');
     form.requestSubmit();
-    equal(doc.querySelectorAll('#results article').length, 8);
+    equal(doc.querySelectorAll('#results article').length, 9);
   });
 }, true);
 

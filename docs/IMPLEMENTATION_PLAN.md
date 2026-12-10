@@ -101,3 +101,7 @@ Batch 1 used the High Grade selector capture, the previously documented Reece’
 #066 starts Batch 3 with the ComicConnect advanced adapter. Native vocabulary is complete. #066A implements the owner-approved 10.00 ceiling for a requested upper grade of 9.9. The owner accepted ComicConnect in #067A after the [scoped replay and comparison](TESTING.md#comicconnect-owner-review). ComicLink Exchange and Auctions are implemented under #068–#068A, with complete grade vocabulary and independently selectable CGC and CBCS. Both methods passed #069 scoped acceptance. #069A follows the owner’s combined ComicLink commit, and the mandatory full performance checkpoint remains Batch 3 closeout.
 
 #069B implements runtime generation and freshness validation. Starting with #070 Worldwide Comics, regenerate and validate the directory after both implementation and acceptance changes. [Contract and workflow](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)
+
+## #070 Worldwide Comics candidate
+
+Worldwide Comics is the ninth local dealer adapter. The advanced candidate preserves captured defaults and applies the owner-approved dealer-specific For Sale selection with disclosure. Existing sparse replay evidence stays on its original method. #071 recorded scoped owner acceptance of the advanced method and explicit acceptance of its raw grade limitation. Heritage Auctions follows the combined owner commit under #072. [Mapping](research/dealers/worldwide-comics.md#070-advanced-adapter) · [Owner cases](TESTING.md#071-worldwide-comics-owner-acceptance)

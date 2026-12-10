@@ -54,8 +54,8 @@ Implementation requires separate owner authorization and dealer-specific access 
 ### Remaining Phase 1 sequence
 
 1. #069A interim performance and scalability assessment.
-2. #069B generated runtime metadata, implemented and awaiting commit.
-3. #070–071 Worldwide Comics.
+2. #069B generated runtime metadata, complete and committed.
+3. #070–071 Worldwide Comics implemented and accepted in scope. Combined owner commit pending.
 4. #072–073 Heritage Auctions.
 5. #074–075 HipComic.
 6. #075A Batch 3 performance assessment.

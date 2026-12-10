@@ -139,3 +139,11 @@ Use dealer-local planning for complementary Exchange and Auctions routes. Preser
 ### #068A ComicLink complete native profiles
 
 The new complete form submissions supersede the provisional #068 runtime profiles. Keep the older private replay URLs as historical evidence. The two current profiles share the four captured numeric vocabularies, each with independently documented provenance. [Owner-approved company and price policy](DECISIONS.md#068a-comiclink-certification-and-exchange-price-compatibility)
+
+### #070 Worldwide Comics approach
+
+Use the complete advanced GET profile and the owner-approved For Sale default for this dealer. Preserve historically observed sparse profiles separately. Numeric grade enumeration applies when the grouped certified filter can be sent. Raw and unrestricted condition searches omit the native grade filter to preserve traditional raw discovery. [Detailed mapping](research/dealers/worldwide-comics.md#070-advanced-adapter)
+
+### #071 Worldwide Comics raw grade acceptance
+
+The owner manually rechecked raw grade behavior and accepted preserving traditionally graded inventory with a blank native grade and an explicit unenforced disposition. Retain the caveat about comics removed from graded holders. #071A is unnecessary. Possible local grade filtering stays deferred to Phase 2, conditional on authorized inventory retrieval. [Owner observation](research/dealers/worldwide-comics.md#071-owner-replays)

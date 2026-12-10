@@ -62,3 +62,5 @@ MyComicShop’s #064 advanced adapter runs locally. The #064A selector capture c
 ComicConnect’s #066 adapter runs locally with complete captured grade values and scoped native boundary translation. The owner approved the terminal 9.9 policy in #066A. The owner retained All after the scoped comparison and accepted the advanced method. Broader category behavior remains unverified. [Owner review](TESTING.md#comicconnect-owner-review)
 
 ComicLink implementation is complete. Both native routes passed #069 scoped acceptance and are available. [Owner captures and evidence](research/dealers/comiclink.md#068a-owner-captures-and-observations)
+
+Worldwide Comics passed scoped owner acceptance in #071. The advanced method is available and production remains notReady. The advanced GET uses the captured profile with explicit For Sale, while WWC-08 remains exact historical evidence on its original route. [Advanced mapping and limits](research/dealers/worldwide-comics.md#070-advanced-adapter)

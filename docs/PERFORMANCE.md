@@ -469,3 +469,24 @@ The 1,000-submission test performed no directory refetches. Result contents were
 In 100 warmed runs against a temporary checkout-shaped directory, generation including writes measured 2.16 / 2.66 ms and the read-only check measured 1.97 / 2.16 ms (p50/p95). Standalone check wall time including Node launch was 0.04 s. Full command-line regressions took 0.34 s, authoritative validation 0.63 s, and the two-path Chrome workflow 3.74 s including server overhead. Chrome root and nested path times were 1.428 and 1.308 s.
 
 Command line passed 296 with 18 browser-only skips. Chrome passed 312 per path with zero failures. The suite compared 1,199 complete models on the command line and 1,210 per browser path, including 40 additional mixed filter inputs. These counts include repeat requests and are distinct from 600 dealer-grade planning cases and the 150 ComicLink method checks. Tests cover the exact artifact and shell pin, generator determinism, missing and corrupted files, source and generator version differences, malformed source and evidence, contract incompatibility, startup failure and recovery, both mounts and continued no-authoritative-fetch behavior. All 294 evidence records, four archives and eight prior acceptances were preserved.
+
+## #070 Worldwide Comics payload checkpoint
+
+The nine-adapter startup graph adds the Worldwide Comics module and loads only the generated dealer directory. Uncompressed sizes were calculated from the actual startup files in the #069B inventory plus the new module. The authoritative file is listed separately.
+
+| Resource | #070 bytes |
+| --- | ---: |
+| Authoritative dealer metadata | 427,958 |
+| Generated runtime directory | 79,561 |
+| Other startup assets | 112,995 |
+| Total startup | 192,556 |
+| Change from #069B | +13,516 (+7.55%) |
+| Headroom against 500,000 bytes | 307,444 |
+
+The nine-adapter suite passed 306 command-line checks with 19 browser-only skips and 323 Chrome checks at each deployment path. It completed 1,307 exact model comparisons on the command line and 1,321 per browser path. Generation and the read-only freshness check passed, including the shell pin and both fingerprints. The existing eight implementations and their acceptance records were preserved. [Runtime checks](TESTING.md#069b-runtime-directory-validation)
+
+At #075A, collect at least 30 startup samples per configuration. Time integrity verification separately, compare against #069A and #069B, and repeat the search stability, payload and scalability assessments. Physical iPhone verification stays with release validation.
+
+## #071 Worldwide Comics acceptance payload
+
+Authoritative metadata is 433,286 bytes (+5,328). The generated runtime directory is 80,864 bytes (+1,303) and other startup assets total 112,995 bytes. Startup totals **193,859 bytes**, an increase of **1,303 bytes (+0.68%)** over #070, leaving **306,141 bytes** under the provisional 500,000-byte budget. Acceptance metadata accounts for the startup growth. #075A still requires at least 30 startup samples per configuration, separate integrity verification timing, comparison with #069A and #069B, and repeat-search stability, payload and scalability measurements. [#070 checkpoint](#070-worldwide-comics-payload-checkpoint)

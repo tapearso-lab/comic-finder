@@ -8,6 +8,7 @@ import { myComicShop } from './mycomicshop.mjs';
 import { comicConnect } from './comicconnect.mjs';
 import { comicLink, comicLinkHosts } from './comiclink.mjs';
 import { superworld } from './superworld.mjs';
+import { worldwideComics } from './worldwide-comics.mjs';
 
 const adapters = new Map([
   ['reeces-rare-comics', { run: reeces, host: 'reececomics.com' }],
@@ -18,6 +19,7 @@ const adapters = new Map([
   ['mycomicshop', { run: myComicShop, host: 'www.mycomicshop.com' }],
   ['comicconnect', { run: comicConnect, host: 'www.comicconnect.com' }],
   ['comiclink', { run: comicLink, methodHosts: comicLinkHosts }],
+  ['worldwide-comics', { run: worldwideComics, host: 'www.wwcomics.com' }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;

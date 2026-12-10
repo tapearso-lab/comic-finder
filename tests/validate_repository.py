@@ -152,7 +152,11 @@ assert {k:v for k,v in actual_fixed.items() if k != 'filtertype'} == {k:v for k,
 assert cc['methods'][0]['capabilities']==examples[0]['methods'][0]['capabilities']
 assert reece['evidence']['fresh-replay']['scope']['inputs']==dict(title='Action Comics',issue='520',gradingCompanies=[])
 assert reece['evidence']['hulk-replay']['coverage']=='observation'
-assert ww['homepageUrl']=='https://www.wwcomics.com/' and all(m['status']=='candidate' for m in ww['methods'])
+assert ww['homepageUrl']=='https://www.wwcomics.com/'
+assert ww['lifecycle']['acceptance']['status']=='passed'
+assert ww['lifecycle']['production']['status']=='notReady'
+assert {m['id'] for m in ww['methods'] if m['status']=='available'}=={'advanced'}
+assert all(m['status']=='candidate' for m in ww['methods'] if m['id']!='advanced')
 for file in subprocess.check_output(['git','ls-files','-o','--exclude-standard'],text=True).splitlines():
  b=Path(file).read_bytes();assert b.endswith(b'\n') and all(l==l.rstrip() for l in b.splitlines()),file
 print(f'Passed: {len(dealers)} live records, {len(archives)} archives, {len(examples)} examples, {sum(len(d["methods"]) for d in dealers)} live methods, {sum(len(d["evidence"]) for d in dealers)} live evidence records, {links} local references, untracked whitespace')

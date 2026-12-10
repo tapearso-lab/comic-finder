@@ -431,3 +431,56 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 ## #069B runtime directory validation
 
 Run `node tools/generate-runtime-directory.mjs --check` before the full regression suite. The command-line suite also runs this freshness check and tests deterministic generation and corrupt or missing artifacts in temporary copies. The suite compares authoritative and runtime planning models, evidence IDs and resolved notes, with both browser mounts loading the actual generated artifact. Browser-only startup tests exercise HTTP failure, fetch rejection, malformed JSON, incompatible version, invalid record shape, real integrity mismatch, disabled results and recovery with the coherent local shell. Test harness requests for authoritative data are separate from application startup. [Contract and release procedure](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)
+
+## #071 Worldwide Comics owner acceptance
+
+Use the local app to generate each Worldwide Comics link, select **Copy URL**, and paste it into a fresh Firefox private session. Complete any visitor verification manually. Record whether the query loads, which criteria the site retains, and a small sample of visible matching or out-of-scope results if present. Historical positives are comparison cases. If there are no current matches, record the visible settings and result state.
+
+| App request | Local checks completed | Owner observation requested |
+| --- | --- | --- |
+| WWC-A01 · `Batman`, issue `38`, Certified only with CGC, exact `4.5`, minimum and maximum `900` | Full advanced analogue of WWC-08, grouped holder approximation, equal USD bounds and explicit For Sale. | Check title, issue, holder, grade, price and For Sale settings. Inspect the advertised price and purchase status if matching listings appear. |
+| WWC-A02 · `Batman`, blank issue, Raw only, Range from `8.0 — VF` to `9.0 — VF/NM`, blank prices | Raw filter sent, grade blank, raw-grade omission, cracked-out warning and For Sale note. | Check the dealer received a raw search without a numeric restriction. Note whether traditionally graded raw listings appear. |
+| WWC-A03 · Blank title and issue, Certified only with CGC and CBCS, exact `9.9`, blank prices | Title-free grouped search sends one discrete grade and explicit For Sale. | Check the grade and holder controls. Record holder and grade for a small sample if listings appear. Either company can be absent from current inventory. |
+
+Permanent local tests cover both deployment paths, every exact/minimum/maximum grade token and the historical URL fixture. This owner check targets the materially new full-profile combinations. No exhaustive grade replay is required. If access prevents review, record it as an access outcome with inventory unknown. Acceptance is separate.
+
+### #071 locally captured replay URLs
+
+All three cases passed the application-level checks at both mounts with Include foreign editions checked. Open Search matched the intercepted Copy URL exactly. The checks covered the full URL profile, visible dispositions and dealer notes, HTTPS destination safety, and research-text isolation. The URLs below were captured locally. They use the advanced ALL profile. WWC-08 remains a separate historical ANY replay.
+
+**WWC-A01**
+
+```text
+https://www.wwcomics.com/comic_search_results.asp?customSearch=1&sortOrder=Asc&era=&txtsearchParamMan=&pedigree=&txtsearchParamTxt=&txtsearchParamType=ALL&genre=&issue=38&btnSearch=Submit+Query&prodnameplural=Batman&grade=4.5&cgc=CGC&prodStatus=For+Sale&txtPriceStart=900&txtPriceEnd=900&PAGE=1&PageSize=25&sortBy=0
+```
+
+**WWC-A02**
+
+```text
+https://www.wwcomics.com/comic_search_results.asp?customSearch=1&sortOrder=Asc&era=&txtsearchParamMan=&pedigree=&txtsearchParamTxt=&txtsearchParamType=ALL&genre=&issue=&btnSearch=Submit+Query&prodnameplural=Batman&grade=&cgc=NOT_CGC&prodStatus=For+Sale&txtPriceStart=&txtPriceEnd=&PAGE=1&PageSize=25&sortBy=0
+```
+
+**WWC-A03**
+
+```text
+https://www.wwcomics.com/comic_search_results.asp?customSearch=1&sortOrder=Asc&era=&txtsearchParamMan=&pedigree=&txtsearchParamTxt=&txtsearchParamType=ALL&genre=&issue=&btnSearch=Submit+Query&prodnameplural=&grade=9.9&cgc=CGC&prodStatus=For+Sale&txtPriceStart=&txtPriceEnd=&PAGE=1&PageSize=25&sortBy=0
+```
+
+Record matching results, zero results, visitor verification, website errors, and unexpected filtering separately. A zero-result response leaves filtering behavior unresolved. An access error leaves inventory unknown. Outside-range raw grades are compatible with the disclosed WWC-A02 omission. CBCS and the historical $900 listing may be absent from the current inventory.
+
+### #071 Worldwide Comics scoped owner acceptance
+
+On December 9, 2026, the owner completed all three Firefox private-browser replays and reported the following outcomes.
+
+| Replay | Owner result |
+| --- | --- |
+| WWC-A01 | PASS, matching results for Batman #38, grouped certification requested as CGC only, exact 4.5, equal $900 bounds and For Sale. |
+| WWC-A02 | PASS, matching results for Batman raw, with 8.0–9.0 retained as requested intent and the native grade field blank. The owner rechecked raw grade behavior and expressly accepted the omission and its disclosures. |
+| WWC-A03 | PASS, matching results for the title-free CGC/CBCS exact 9.9 and For Sale search. |
+
+The owner supplied pass classifications without counts, listing-level details, or screenshots. The [captured URLs](#071-locally-captured-replay-urls) remain exact. The structured observations refer to those three advanced requests. WWC-08 remains historical evidence for the sparse ANY profile. Existing criterion dispositions and operational notes remain in use. [Dealer observations](research/dealers/worldwide-comics.md#071-owner-replays)
+
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at `0ddc87e`. The implementation hash uses the shell as reviewed, before regenerating its pin. The metadata hash includes the three owner records and precedes the lifecycle and method availability updates.
+
+- Implementation revision `sha256:dcd03c7e47d44b0bce4fa60204ec45e4c36374d10df14917fbfcb945ae454607`
+- Metadata revision `sha256:2c97f2bd46a0f717bd78c181baef0721e563df0e7ff1d6ef7ea63ade32561a87`
