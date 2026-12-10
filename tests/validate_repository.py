@@ -62,7 +62,8 @@ for file in files:
   for ref in re.findall(r'\]\(([^ )\n]+)\)',p.read_text()):link(ref,p,p.parent)
 p=Path('data/dealers.json')
 live=load(p.read_text())
-seed=load(subprocess.check_output(['git','show','ff39ed8:data/dealers.json'],text=True))
+# Pin the reachable historical seed blob so the reference survives commit-history rewrites.
+seed=load(subprocess.check_output(['git','cat-file','blob','31492a5ea0ccabe8be625ae0fe6d37d6a3264a1e'],text=True))
 schema=Path('docs/research/DEALER_METADATA_SCHEMA.md')
 examples=[load(x) for x in re.findall(r'```json\n(.*?)\n```',schema.read_text(),re.S)]
 shape(live,'schemaVersion dealers');assert type(live['schemaVersion']) is int and live['schemaVersion']==1 and len(examples)==3

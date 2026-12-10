@@ -186,7 +186,7 @@ Run [locally](../README.md#run-locally). The following definitions were used for
 
 ## Reece scoped owner acceptance closeout
 
-The owner passed all 12 retests on December 6, 2026 and approved scoped acceptance of the Reece’s advanced method. This record binds acceptance to the inspected #052 working-tree revision based on `1489e6d`. The implementation identifier hashes the sorted SHA-256 manifest of `index.html`, `styles.css` and `js/*.mjs` (one line per file with hex hash, two spaces, relative path and LF). The metadata identifier hashes the retested Reece’s dealer object as UTF-8 JSON with sorted keys, compact separators and unescaped Unicode.
+The owner passed all 12 retests on December 6, 2026 and approved scoped acceptance of the Reece’s advanced method. This record binds acceptance to the inspected #052 working-tree revision based on `7d35b1c`. The implementation identifier hashes the sorted SHA-256 manifest of `index.html`, `styles.css` and `js/*.mjs` (one line per file with hex hash, two spaces, relative path and LF). The metadata identifier hashes the retested Reece’s dealer object as UTF-8 JSON with sorted keys, compact separators and unescaped Unicode.
 
 - Owner-retested implementation revision: `sha256:4fb1a0c04b2a6e094d12810a0ab60082491d5444934b95ee2d87bbc5d7f8636a`.
 - Owner-retested metadata revision: `sha256:768a21e78ed58dcaa32dbf2d89430451464694e1637a43f0a5471b96610410ee`.
@@ -259,7 +259,7 @@ Historical DRC-16 live replay need not be repeated for the disclosure-only chang
 
 ## Dale Roberts December 7 owner acceptance
 
-The owner passed nine of nine groups on December 7, 2026, including the expressly accepted T4A qualification. The acceptance binds to the inspected #055 working tree at `a9b4a08`. Hashes use the [Reece acceptance convention](#reece-scoped-owner-acceptance-closeout), with the retested Dale Roberts record for the metadata revision.
+The owner passed nine of nine groups on December 7, 2026, including the expressly accepted T4A qualification. The acceptance binds to the inspected #055 working tree at `feba611`. Hashes use the [Reece acceptance convention](#reece-scoped-owner-acceptance-closeout), with the retested Dale Roberts record for the metadata revision.
 
 - Implementation revision: `sha256:1d03c86fa10c2b9b0c4ee073d4c877605a41506276567c1f614cc168bfec4387`.
 - Metadata revision: `sha256:d610dbf4511ccaaf270cde1895740b36cada34ddc7aa38572f8e2a6e40f2d7d0`.
@@ -298,7 +298,7 @@ git diff --check
 
 Use the browser runner's --chrome argument or CHROME_BINARY for a nonstandard installation. On the development Mac, an installed VS Code executable with ELECTRON_RUN_AS_NODE=1 can replace Node. The browser runner uses temporary profiles, loopback-only servers, external host resolution blocked, and root and nested deployment paths. The suite exercises 390 px and 1024 px app frames. A missing browser or browser failure fails the runner. The command-line suite counts browser-only checks as skipped. Physical iPhone and applicable future offline/PWA verification stay separate.
 
-The static validator checks approved v1 records, examples, archives, known seed invariants, links, evidence and whitespace. Its privacy and portability check scans tracked and nonignored new files for personal home paths, absolute checkout paths, fixed temporary paths, local hostname URLs, and private-key markers. It checks case-insensitive and URL-encoded forms and reports only the file, line, and category. Review names, contact details, and other context-dependent information separately. Supplying a Git revision adds preservation checks. The traceability reporter consumes registered suite IDs and supports --details for reverse links and exceptions. These commands can be CI steps after CI approval. [Fixture and coverage conventions](REGRESSION_TRACEABILITY.md)
+The static validator checks approved v1 records, examples, archives, known seed invariants, links, evidence and whitespace. It reads the historical seed from a reachable Git blob so the unchanged seed remains available in fresh clones after history rewrites. Its privacy and portability check scans tracked and nonignored new files for personal home paths, absolute checkout paths, fixed temporary paths, local hostname URLs, and private-key markers. It checks case-insensitive and URL-encoded forms and reports only the file, line, and category. Review names, contact details, and other context-dependent information separately. Supplying a Git revision adds preservation checks. The traceability reporter consumes registered suite IDs and supports --details for reverse links and exceptions. These commands can be CI steps after CI approval. [Fixture and coverage conventions](REGRESSION_TRACEABILITY.md)
 
 Before implementation, derive fixtures from research and identify gaps. Before owner acceptance, run the full suite, verify diagnostics and disclosure separation, and justify every live or device check. Record the observation needed, existing evidence and whether a URL, screenshot or concise confirmation suffices. Reuse accepted shared behavior unless a material change affects it. At closeout preserve evidence, record qualifications, update lifecycle and traceability, and report commit readiness.
 
@@ -322,7 +322,7 @@ HGC-grade-vocabulary compares generated minimum, maximum and exact URLs for all 
 
 On December 8, 2026, the owner approved the #058 through #058B revisions subject to the final local regressions. The pass applies to Bob’s Book Finder’s advanced GET, all 25 numeric mappings in minimum, maximum and exact modes, and one-sided fallback when a requested bound cannot be mapped. It covers the documented title-prefix and numeric-issue limits, related-series and variant disclosures, separate links for supported grading companies, named omissions, and qualified PSA and any-certified behavior. The accepted price handling is limited to documented inclusive displayed USD bounds and includes the final-transaction-price caveat. Foreign-edition filtering remains unavailable. Centralized diagnostics, dealer failure isolation, disclosure separation and historical evidence preservation are included in the review.
 
-Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `1f585d4`. The metadata hash uses the reviewed High Grade dealer object before the #059 acceptance fields and advanced availability were recorded.
+Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `dfe47c5`. The metadata hash uses the reviewed High Grade dealer object before the #059 acceptance fields and advanced availability were recorded.
 
 - Implementation revision `sha256:0fc10a5fe379f871a0ae1cff8ce7971a699667321eaad0bdc65d51a46f2ed0f9`
 - Metadata revision `sha256:d044d0902ab36f6557e1ffea9e944a65a9fcdf0c24db34d346798ac78263a061`
@@ -335,7 +335,7 @@ On December 8, 2026, the owner accepted QualityComix’s advanced GET for ordina
 
 The accepted scope covers all 25 shared grade IDs in minimum, maximum and exact modes, bounded searches, title and paired numeric issue fields, meaningful title-free searches, raw and Certified controls, separate supported grader links and partial-company disclosures, documented USD bounds, and raw interval and foreign-edition limitations. It includes shared diagnostics, failure isolation and operational disclosures. Existing filtering limitations remain scoped. The deterministic fixture and browser test assert the exact Test A URL, unchanged unrestricted parameters, and Open/Copy equality. No further owner live checks are required for this scoped acceptance.
 
-Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `568e106`. The metadata revision includes #061’s evidence and precedes the acceptance and availability field updates.
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `796f838`. The metadata revision includes #061’s evidence and precedes the acceptance and availability field updates.
 
 - Implementation revision `sha256:138ff4d10aac20fc4193f2a52a3db31b69c92fad6761941885687a6b8e24c93c`
 - Metadata revision `sha256:457497e9865b4d7918cedcfdad20c70c2b76c9f2121c83db9cdaf9c83155415e`
@@ -354,7 +354,7 @@ The accepted route uses Title Contains, one numeric issue, meaningful title-free
 
 SWC-24 remains evidence for its exact historical prefix and issue-range URL. The current title stays approximate, and issue and other native criteria retain their existing incomplete-verification classifications. Positive matching remains unverified for PGX, CGG and 10.0 in the recorded probes. No additional live test or selector capture is required for this acceptance. Physical iPhone, release browser and offline/PWA verification remain open. [Research scope](research/dealers/superworld-comics.md#062-local-implementation)
 
-Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `b713c76`, hashing the reviewed dealer record before adding acceptance fields and switching availability.
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `eb034d4`, hashing the reviewed dealer record before adding acceptance fields and switching availability.
 
 - Implementation revision `sha256:33fcf940d0047e374d84db39f1c67440d23a615fd0f96b00c70fa15d8aef144f`
 - Metadata revision `sha256:dd94db5f640bab401f48b8f00baa59998f6ff0e6f3d384179c6ccde7f317ca1c`
@@ -367,7 +367,7 @@ The accepted scope covers combined title and issue keywords, title-free search, 
 
 MCS-06 and MCS-13 retain their exact historical URL scopes. MCS-17 remains evidence for the historical 1974 bounds, and the current blank-year query inherits no behavioral confirmation from it. The Firefox capture establishes native values and the pair label. It records false HTML default flags with runtime selection unspecified. Decimal enforcement, maximum price, broader matching and other inventory behavior retain their documented limitations. No new live dealer evidence was recorded. [MyComicShop evidence](research/dealers/mycomicshop.md#064a-firefox-selector-capture)
 
-Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `af4836a`, hashing the reviewed dealer object before adding the acceptance fields and switching availability.
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at Git baseline `10af5c4`, hashing the reviewed dealer object before adding the acceptance fields and switching availability.
 
 - Implementation revision `sha256:c39e6ad392dee5dce7d6dbac4d9b7d5a9f567f14923ca018a479b8b88b5d59d4`
 - Metadata revision `sha256:6f0ed82aabe23e28e10487a2222e6aec4db2ed52f729f017627febbc5d552b96`
@@ -380,7 +380,7 @@ The owner approved the native 10.00 ceiling for a requested upper 9.9. Tests cov
 
 The owner retained the native All default. The local suite checks the exact replay URL and observed labels for title, CGC and 9.0–9.8, preserves incomplete verification for neighboring requests, and checks the related-series notice and evidence isolation. The acceptance preserves the existing scope for all other criteria, alternate routes and prior historical probes. Production remains `notReady`.
 
-Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-closeout) at baseline `aefe05e`. The reviewed dealer record includes the two new evidence records and behavior date before availability and acceptance are recorded.
+Acceptance uses the [existing hash convention](#reece-scoped-owner-acceptance-closeout) at baseline `97e529a`. The reviewed dealer record includes the two new evidence records and behavior date before availability and acceptance are recorded.
 
 - Implementation revision `sha256:cdbd86da498e7bea2c9cd711d939a24869646f72c972def241a0a79d1b6551f1`
 - Metadata revision `sha256:80af26e8cf0d7d0174fa0cd0cffe17fd7eb7246270a84ba16e6b73c4e568f73a`
@@ -423,7 +423,7 @@ On December 9, 2026, the owner reported six passes with matching results in Fire
 
 No counts, individual listing details or screenshots were supplied. Both advanced methods are available with scoped acceptance. The Auctions CBCS price and grouped price links were checked locally. They were outside the owner replay sample. [Exchange evidence](research/dealers/comiclink.md#069-exchange-owner-replays) · [Auctions evidence](research/dealers/comiclink.md#069-auction-owner-replays)
 
-Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at `1f9aa80`. The metadata hash includes the six new evidence records before method availability and acceptance updates.
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at `c966c96`. The metadata hash includes the six new evidence records before method availability and acceptance updates.
 
 - Implementation revision `sha256:404e73363c8a88070fc80a0e8c4c5f4391a61b6f99e821123834e6d789ce7863`
 - Metadata revision `sha256:e4ca28cf74dcaa4882522295ca0a68a703775c8a2692547fddb6717a8bbf3f33`
@@ -480,7 +480,7 @@ On December 9, 2026, the owner completed all three Firefox private-browser repla
 
 The owner supplied pass classifications without counts, listing-level details, or screenshots. The [captured URLs](#071-locally-captured-replay-urls) remain exact. The structured observations refer to those three advanced requests. WWC-08 remains historical evidence for the sparse ANY profile. Existing criterion dispositions and operational notes remain in use. [Dealer observations](research/dealers/worldwide-comics.md#071-owner-replays)
 
-Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at `0ddc87e`. The implementation hash uses the shell as reviewed, before regenerating its pin. The metadata hash includes the three owner records and precedes the lifecycle and method availability updates.
+Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptance-closeout) at `e569d04`. The implementation hash uses the shell as reviewed, before regenerating its pin. The metadata hash includes the three owner records and precedes the lifecycle and method availability updates.
 
 - Implementation revision `sha256:dcd03c7e47d44b0bce4fa60204ec45e4c36374d10df14917fbfcb945ae454607`
 - Metadata revision `sha256:2c97f2bd46a0f717bd78c181baef0721e563df0e7ff1d6ef7ea63ade32561a87`

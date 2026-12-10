@@ -2,7 +2,7 @@
 
 ## Scope and reproduction
 
-Measured December 8, 2026 (US Central) from `main` at `84d236eabd905b3f7bc6083b25b7586c77f3a79a`, initially clean and matching the locally recorded `origin/main`. Four implemented and accepted dealers were committed. This run added uncommitted test tooling and documentation. Production files matched HEAD. The host was an Apple M3 Mac (Mac15,12, 8 cores, 8 GB RAM), macOS 15.6.1, with headless Chrome 158.0.8127.109. The command-line runtime was VS Code’s Node 24.22.3.
+Measured December 8, 2026 (US Central) from `main` at `587edd667096c2fcd457090d198270c2b49fe9b1`, initially clean and matching the locally recorded `origin/main`. Four implemented and accepted dealers were committed. This run added uncommitted test tooling and documentation. Production files matched HEAD. The host was an Apple M3 Mac (Mac15,12, 8 cores, 8 GB RAM), macOS 15.6.1, with headless Chrome 158.0.8127.109. The command-line runtime was VS Code’s Node 24.22.3.
 
 From the repository root, run the benchmark with an installed Chrome and a Node runtime with built-in fetch and WebSocket:
 
@@ -171,11 +171,11 @@ At #064A vocabulary completion, uncompressed startup is **464,047 bytes**. Deale
 
 ## #065 Batch 2 acceptance payload
 
-Acceptance metadata adds **537 bytes** over #064A. Startup is **464,584 bytes** uncompressed, including **379,331 bytes** of dealer data and **85,253 bytes** of other assets. The committed Batch 1 closeout tree at `568e106` totals **435,260 bytes** over the same startup asset set definition. Batch 2 growth is **29,324 bytes**. Current headroom is **35,416 bytes** against 500,000. Run the mandatory full comparison in #065A after the combined MyComicShop commit. Payload composition and repeated work remain potential evaluation topics. Runtime metadata separation, generated configuration, lookup indexing, lazy loading, caching and test-runner changes require their own authorization.
+Acceptance metadata adds **537 bytes** over #064A. Startup is **464,584 bytes** uncompressed, including **379,331 bytes** of dealer data and **85,253 bytes** of other assets. The committed Batch 1 closeout tree at `796f838` totals **435,260 bytes** over the same startup asset set definition. Batch 2 growth is **29,324 bytes**. Current headroom is **35,416 bytes** against 500,000. Run the mandatory full comparison in #065A after the combined MyComicShop commit. Payload composition and repeated work remain potential evaluation topics. Runtime metadata separation, generated configuration, lookup indexing, lazy loading, caching and test-runner changes require their own authorization.
 
 ## #065A measured Batch 2 checkpoint
 
-The committed six-dealer checkpoint at `e157b36` is documented in the [Batch 2 performance and architecture review](PERFORMANCE_REVIEW_BATCH_2.md). The payload remains 464,584 bytes. Local desktop and simulated mobile timings support proceeding to ComicConnect under separate authorization. Keep the 500,000-byte investigation threshold and review payload growth during Batch 3. The #060A baseline and all prior checkpoint records remain unchanged.
+The committed six-dealer checkpoint at `d3b6647` is documented in the [Batch 2 performance and architecture review](PERFORMANCE_REVIEW_BATCH_2.md). The payload remains 464,584 bytes. Local desktop and simulated mobile timings support proceeding to ComicConnect under separate authorization. Keep the 500,000-byte investigation threshold and review payload growth during Batch 3. The #060A baseline and all prior checkpoint records remain unchanged.
 
 ## #066 ComicConnect payload checkpoint
 
@@ -205,7 +205,7 @@ Uncompressed startup totals **530,783 bytes**, including **425,590 bytes** of de
 
 ### Baseline and recommendation
 
-The December 9, 2026 assessment began with a clean `main` at `9f455f68a0a1459e7909520266f53005259119f8`, matching local `origin/main`. The commit is “Implement and accept ComicLink Exchange and Auctions search.” Both methods are available, acceptance passed and production is notReady. The directory has 13 active dealers, eight implemented, accepted and committed, five pending and zero production-ready, with four archives. Batches 1 and 2 are complete. Batch 3 remains open, with Worldwide Comics next in dealer sequence.
+The December 9, 2026 assessment began with a clean `main` at `807abd079bf31da2d921dc9d2b02babfa2dad4ac`, matching local `origin/main`. The commit is “Implement and accept ComicLink Exchange and Auctions search.” Both methods are available, acceptance passed and production is notReady. The directory has 13 active dealers, eight implemented, accepted and committed, five pending and zero production-ready, with four archives. Batches 1 and 2 are complete. Batch 3 remains open, with Worldwide Comics next in dealer sequence.
 
 Recommend the generated runtime projection under separate #069B authorization. Current payload exceeds the budget, whereas the eight-adapter search path remains comfortably inside the local timing thresholds. Do not move research data into search-time requests or begin optimizing the planner based on these timings. [Proposed generator, freshness and rollback design](RUNTIME_METADATA_PROJECTION_DESIGN.md)
 
@@ -380,7 +380,7 @@ The committed baseline passed 291 command-line tests with 17 skips and 308 Chrom
 
 ## #069B generated runtime directory
 
-The repository began clean on `main` at `bc209b9ec6385a4234144711c2616c41d7b4f415`, matching local `origin/main`. It contains the committed #069A assessment and logging roadmap after ComicLink acceptance at `9f455f6`. The eight accepted dealer records and all 294 authoritative evidence records remain unchanged.
+The repository began clean on `main` at `51b569cee8a5e7d28e80021f401d2c10853eccae`, matching local `origin/main`. It contains the committed #069A assessment and logging roadmap after ComicLink acceptance at `807abd0`. The eight accepted dealer records and all 294 authoritative evidence records remain unchanged.
 
 ### Measured payload
 

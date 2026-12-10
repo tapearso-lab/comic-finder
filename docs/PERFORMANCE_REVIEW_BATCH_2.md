@@ -6,7 +6,7 @@
 
 ## Baseline and measurement conditions
 
-The review ran December 8, 2026 (US Central), from a clean `main` at `e157b3662a4ac07be517d54e70845522e087c14b`, matching local `origin/main`. That commit contains #064–#065. The baseline has 13 active dealers, four archives, six implemented, accepted and committed dealers, seven remaining implementations and zero production-ready dealers. Batch 1 and Batch 2 are complete. Batch 3 has not started.
+The review ran December 8, 2026 (US Central), from a clean `main` at `d3b66473dc6c82e3cda66e0f319adfb8171e297a`, matching local `origin/main`. That commit contains #064–#065. The baseline has 13 active dealers, four archives, six implemented, accepted and committed dealers, seven remaining implementations and zero production-ready dealers. Batch 1 and Batch 2 are complete. Batch 3 has not started.
 
 The local machine was the same Mac15,12, Apple M3 (8 cores, 8 GB RAM) and macOS 15.6.1 environment as #060A, using headless Chrome 158.0.8127.109 and VS Code’s bundled Node 24.22.3. The #060A JSON was available and matched the committed [baseline](PERFORMANCE.md). Comparisons use the same real-time metrics, DPR 1, local loopback with no network throttling, desktop 1024×768, and 390×844 at 1× and 4× Chrome CPU slowdown. Neither hosted nor physical iPhone performance was measured.
 
@@ -28,12 +28,12 @@ Metadata fetch time is a Resource Timing measure. Parsing and shape validation a
 
 | Checkpoint | Implemented | Dealer data | Other startup assets | Total | Headroom |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Batch 1 closeout at `568e106` | 3 | 374,269 | 60,991 | 435,260 | 64,740 |
-| #060A at `84d236e` | 4 | 376,871 | 69,119 | 445,990 | 54,010 |
-| #063 at `af4836a` | 5 | 377,370 | 76,299 | 453,669 | 46,331 |
+| Batch 1 closeout at `796f838` | 3 | 374,269 | 60,991 | 435,260 | 64,740 |
+| #060A at `587edd6` | 4 | 376,871 | 69,119 | 445,990 | 54,010 |
+| #063 at `10af5c4` | 5 | 377,370 | 76,299 | 453,669 | 46,331 |
 | #064 recorded | 6, incomplete | 377,563 | 85,632 | 463,195 | 36,805 |
 | #064A recorded | 6 | 378,794 | 85,253 | 464,047 | 35,953 |
-| #065 at `e157b36` and #065A | 6 | 379,331 | 85,253 | 464,584 | 35,416 |
+| #065 at `d3b6647` and #065A | 6 | 379,331 | 85,253 | 464,584 | 35,416 |
 
 The committed checkpoints were recomputed from Git blobs. Intermediate uncommitted states use the measurements recorded in PERFORMANCE.md. Relative to #060A, total growth is 18,594 bytes (4.17%). JavaScript accounts for 16,102 bytes (86.6% of growth), with 6,792 bytes for the Superworld adapter, 7,923 bytes for MyComicShop and 1,387 bytes of shared JavaScript growth. Directory growth is 2,460 bytes (13.2% of growth) and HTML/CSS/icon growth is 32 bytes (0.2%). The directory is 81.65% of the current total. The startup response graph is HTML, CSS, favicon, 12 static modules and the directory (16 requests including navigation). The modules and form data load unconditionally. No runtime dependency, fonts, remote images, bundler, service worker, auxiliary data or duplicate directory request was observed at startup. Fixtures, development utilities, dealer reports and archived data files remain outside the graph. A test-only second directory fetch supports the parse probe. Browser cache reuse in this loopback configuration does not establish GitHub Pages cache or compression behavior.
 

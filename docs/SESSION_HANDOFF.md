@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 3, Worldwide Comics implemented and accepted in scope
 
-**Last completed Codex prompt:** #071B — Repository Privacy and Documentation Portability
+**Last completed Codex prompt:** #071F — Historical Reference Repairs and Publication Readiness
 
-**Next action:** Await owner review of #071B. #072 Heritage Auctions requires separate authorization.
+**Next action:** Await owner review and separate authorization for the repair commit and any GitHub replacement.
 
 ## Most recent working session
 
@@ -90,7 +90,7 @@ Prompt #057 added 29 shared fixtures, two browser checks and seven diagnostic ch
 
 ## Git and uncommitted work
 
-Prompt #054 started clean on main at `a9b4a08`, matching local origin/main, with Reece’s committed. Dale Roberts code, targeted tests and documentation were unstaged at that milestone. The owner subsequently committed them in 957f3dd before #057.
+Prompt #054 started clean on main at `feba611`, matching local origin/main, with Reece’s committed. Dale Roberts code, targeted tests and documentation were unstaged at that milestone. The owner subsequently committed them in 0d61961 before #057.
 
 ## Stopping point and outstanding validation
 
@@ -111,7 +111,7 @@ Prompt #054 started clean on main at `a9b4a08`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. #058 began clean at 1f585d4 on main, aligned with local origin/main. The #057 engineering and #057A favicon milestones are committed.
+1. #058 began clean at dfe47c5 on main, aligned with local origin/main. The #057 engineering and #057A favicon milestones are committed.
 2. High Grade’s Bob’s Book Finder adapter is implemented and accepted in scope with all 25 shared numeric grades mapped in each mode. Production remains `notReady`. [Acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance)
 3. There are 13 active and four archived dealers, with three implemented, three accepted, two committed, zero production-ready and ten implementations remaining. Preserve the physical iPhone release gate, unverified PSA/CGC 9.9 inventory and deferred alternate methods.
 
@@ -163,7 +163,7 @@ The command-line suite passed 197 checks with 11 browser-only skips. Chrome pass
 
 The audit confirmed all 75 URL cases for each of Reece’s and Dale Roberts against saved options. At #058B, both had complete numeric mappings and representative standing checks. #059 adds exhaustive standing tests. No additional live grade searches are required by the audit. [Batch 1 audit](REGRESSION_TRACEABILITY.md#batch-1-grade-completeness-audit)
 
-The checkout remained on `main` at `1f585d4` with #058–#058B uncommitted.
+The checkout remained on `main` at `dfe47c5` with #058–#058B uncommitted.
 
 ## #059 closeout
 
@@ -173,15 +173,15 @@ Reece’s and Dale Roberts now share the evidence-driven grade URL checks with H
 
 The command-line suite passed 203 with 11 browser-only skips. Chrome passed 214 at each path with zero failures, zero skips and no favicon HTTP 404s. Traceability resolved 296 scenarios, 112 referenced tests and 50 shared fixtures. All 257 historical evidence records and four archived reports match HEAD. Browser validation used local fixtures and simulated layouts. Physical iPhone, Safari and Firefox release flows, offline/PWA checks and other application-wide release verification remain open.
 
-The #059 closeout ended at `1f585d4` with work unstaged. Before #060, the owner committed and synchronized Batch 1 at `568e106`.
+The #059 closeout ended at `dfe47c5` with work unstaged. Before #060, the owner committed and synchronized Batch 1 at `796f838`.
 
 ## #060 QualityComix implementation
 
-The session began clean on `main` at `568e106`, matching local `origin/main`. The committed baseline passed 203 command-line checks with 11 browser-only skips and 214 Chrome checks at each deployment path. All 257 historical evidence records and four archived reports were present. The baseline traceability inventory contained 296 scenarios, 112 referenced tests and 50 shared fixtures.
+The session began clean on `main` at `796f838`, matching local `origin/main`. The committed baseline passed 203 command-line checks with 11 browser-only skips and 214 Chrome checks at each deployment path. All 257 historical evidence records and four archived reports were present. The baseline traceability inventory contained 296 scenarios, 112 referenced tests and 50 shared fixtures.
 
 QualityComix is the fourth implemented dealer and the first in Batch 2. Its advanced method remains a candidate with acceptance `notRun` and production `notReady`. The saved selectors supply all 25 grade IDs for minimum, maximum and exact intent. The adapter omits pending, retains Include Restored and uses the existing result and disclosure flow. Prior dealer implementations and accepted records were preserved. [Implementation and evidence](research/dealers/qualitycomix.md#060-local-implementation)
 
-The suite passed 216 command-line checks with 12 browser-only skips and 228 Chrome checks at both deployment paths with zero failures. #060 adds 75 grade URL cases across three registered tests and five historical-scope fixtures. Traceability resolves 302 scenarios, 127 referenced tests and 55 shared fixtures. Metadata validation preserved all 257 evidence records and four archives against `568e106`. The working tree contains only unstaged #060 changes.
+The suite passed 216 command-line checks with 12 browser-only skips and 228 Chrome checks at both deployment paths with zero failures. #060 adds 75 grade URL cases across three registered tests and five historical-scope fixtures. Traceability resolves 302 scenarios, 127 referenced tests and 55 shared fixtures. Metadata validation preserved all 257 evidence records and four archives against `796f838`. The working tree contains only unstaged #060 changes.
 
 At #060, the pending omission comparison remained open. #061 records the comparison and subsequent acceptance. Physical iPhone verification remains a release gate. Superworld requires separate implementation authorization. [Owner check](TESTING.md#qualitycomix-owner-acceptance)
 
@@ -191,11 +191,11 @@ QualityComix passed scoped owner acceptance after the Firefox private-browser co
 
 The suite passed 217 command-line tests with 13 browser-only skips and 230 Chrome tests at each deployment path, with zero failures. It retains all 300 grade mapping cases. Traceability resolves 304 scenarios, 129 referenced tests and 56 shared fixtures. All 257 historical evidence records and four archives match HEAD, with two new owner evidence records. There are four implemented, four accepted, three committed and zero production-ready dealers.
 
-The checkout is on `main` at `568e106`, matching local `origin/main`. #060–#061 remain unstaged and uncommitted. Await owner review. The performance baseline is next in engineering and Superworld Comics is the next dealer. Upcoming Inventory Discovery remains a future proposal. Physical iPhone, release browser and offline/PWA verification remain open.
+The checkout is on `main` at `796f838`, matching local `origin/main`. #060–#061 remain unstaged and uncommitted. Await owner review. The performance baseline is next in engineering and Superworld Comics is the next dealer. Upcoming Inventory Discovery remains a future proposal. Physical iPhone, release browser and offline/PWA verification remain open.
 
 ## #060A performance baseline
 
-The checkout began clean on `main` at `84d236e`, matching local `origin/main`, with four implemented, accepted and committed dealers and zero production-ready. QualityComix #060–#061 was already committed. The new test-only Chrome benchmark measures current and synthetic workloads without opening dealer destinations. Production files were unchanged.
+The checkout began clean on `main` at `587edd6`, matching local `origin/main`, with four implemented, accepted and committed dealers and zero production-ready. QualityComix #060–#061 was already committed. The new test-only Chrome benchmark measures current and synthetic workloads without opening dealer destinations. Production files were unchanged.
 
 The startup payload is 445,990 bytes uncompressed. At 4× CPU in the 390 px viewport, the four-dealer disclosure-heavy search had 4.30 ms submit p95, and the synthetic 13-dealer planning plus detached render p95 was 2.90 ms. No startup long tasks were reported. The 1,000-search probe retained stable node and listener counts, and the diagnostics buffer retained 100 events. Physical iPhone and hosted release measurements are still required. [Performance record](PERFORMANCE.md)
 
@@ -203,7 +203,7 @@ Functional validation passed 217 command-line checks with 13 browser-only skips 
 
 ## #062 Superworld Comics implementation
 
-The checkout began clean on `main` at `b713c76`, matching local `origin/main`. QualityComix acceptance and #060A performance tooling were committed. The baseline passed 217 command-line checks with 13 browser-only skips and 230 browser checks per path. The Superworld custom GET uses the existing substring binding, single numeric issues, complete grade maps and separate supported grader links. Price bounds are disclosed and omitted. The exact SWC-24 prefix/range replay remains historical evidence. No new live dealer verification is required for the scoped owner review. [Owner review](TESTING.md#superworld-comics-owner-review)
+The checkout began clean on `main` at `eb034d4`, matching local `origin/main`. QualityComix acceptance and #060A performance tooling were committed. The baseline passed 217 command-line checks with 13 browser-only skips and 230 browser checks per path. The Superworld custom GET uses the existing substring binding, single numeric issues, complete grade maps and separate supported grader links. Price bounds are disclosed and omitted. The exact SWC-24 prefix/range replay remains historical evidence. No new live dealer verification is required for the scoped owner review. [Owner review](TESTING.md#superworld-comics-owner-review)
 
 The suite passed 241 command-line tests with 14 browser-only skips and 255 at each browser path, with zero failures. The matrix checks 375 grade mapping cases across five dealers. Traceability resolves 309 scenarios, 154 referenced tests and 72 shared fixtures. All 259 historical evidence records and four archives were preserved. The five-dealer startup payload is 453,204 bytes uncompressed. [Performance checkpoint](PERFORMANCE.md#062-superworld-payload-checkpoint)
 
@@ -215,11 +215,11 @@ The owner approved scoped acceptance and waived the optional local UI demonstrat
 
 The complete local suite passed 241 command-line tests with 14 browser-only skips and 255 Chrome tests per deployment path, with zero failures. It retained all 375 grade cases, 309 traceability scenarios, 154 referenced tests, 72 shared fixtures, 259 historical evidence records and four archives. Both acceptance revision hashes were verified. The acceptance metadata raised the startup payload by 465 bytes to 453,669. The next full performance checkpoint remains Batch 2 closeout. [Performance record](PERFORMANCE.md#062-superworld-payload-checkpoint)
 
-There are five implemented and accepted dealers, four committed, and zero production-ready. `main` remains at `b713c76`, matching local `origin/main`. #062–#063 remain unstaged and uncommitted. Await owner review and separate implementation authorization for MyComicShop. Release browser, physical iPhone and offline/PWA verification remain open.
+There are five implemented and accepted dealers, four committed, and zero production-ready. `main` remains at `eb034d4`, matching local `origin/main`. #062–#063 remain unstaged and uncommitted. Await owner review and separate implementation authorization for MyComicShop. Release browser, physical iPhone and offline/PWA verification remain open.
 
 ## #064 MyComicShop implementation
 
-The checkout began clean on `main` at `af4836a`, matching local `origin/main`, with Superworld implemented and accepted in the committed baseline. The baseline matched 241 command-line tests, 14 browser-only skips and 255 browser tests per path. Prior adapters, dealer records, 259 historical evidence records and four archives were preserved.
+The checkout began clean on `main` at `10af5c4`, matching local `origin/main`, with Superworld implemented and accepted in the committed baseline. The baseline matched 241 command-line tests, 14 browser-only skips and 255 browser tests per path. Prior adapters, dealer records, 259 historical evidence records and four archives were preserved.
 
 MyComicShop is the sixth locally registered adapter. Its lifecycle remains `inProgress`, acceptance `notRun` and production `notReady`. Current evidence supports four minimum, five maximum and four exact grade mappings. Native vocabulary gaps require the single Firefox capture of both grade controls and the grader selector. No new inventory search or replay is required for the implemented scope. MCS-06 reproduces exactly. The current MCS-17 analogue leaves both publication years blank and preserves the remaining parameter order and values. [Owner action](TESTING.md#mycomicshop-owner-review)
 
@@ -227,7 +227,7 @@ The suite passed 254 command-line checks with 15 browser-only skips and 269 brow
 
 ## #064A native vocabulary completion
 
-The checkout remained on `main` at `af4836a`, matching local `origin/main`, with #064 unstaged and uncommitted. The owner’s December 8 read-only Firefox capture closes the vocabulary gap. Both grade selectors contain 33 options, and all 25 shared grades now map on both bounds. The captured CBCS, CGC label establishes `tpg=all` for one combined link, including partial requests with both supported graders. An explicitly any-certified request discloses the same two-company limit. The method stays a candidate, acceptance stays `notRun`, and production stays `notReady`. [Discovery capture](research/dealers/mycomicshop.md#064a-firefox-selector-capture)
+The checkout remained on `main` at `10af5c4`, matching local `origin/main`, with #064 unstaged and uncommitted. The owner’s December 8 read-only Firefox capture closes the vocabulary gap. Both grade selectors contain 33 options, and all 25 shared grades now map on both bounds. The captured CBCS, CGC label establishes `tpg=all` for one combined link, including partial requests with both supported graders. An explicitly any-certified request discloses the same two-company limit. The method stays a candidate, acceptance stays `notRun`, and production stays `notReady`. [Discovery capture](research/dealers/mycomicshop.md#064a-firefox-selector-capture)
 
 Final validation passed 254 command-line tests with 15 browser-only skips and 269 Chrome tests at each path, with zero failures. The suite now covers 450 permanent grade mapping cases. Traceability resolves 311 scenarios, 168 referenced tests and 76 fixtures. It preserves all 259 prior historical records and four archives, with one added discovery record. Startup totals 464,047 bytes uncompressed, leaving 35,953 bytes against the provisional budget.
 
@@ -239,17 +239,17 @@ The owner accepted the documented MyComicShop advanced GET in scope using the #0
 
 Final validation passed 254 command-line tests with 15 browser-only skips and 269 Chrome tests at each deployment path with zero failures. All 450 grade cases, 311 traceability scenarios, 168 referenced tests, 76 fixtures, 260 evidence records and four archives were preserved. Existing acceptance records were checked against their committed records and documented hashes. MyComicShop’s two new acceptance hashes were verified against the reviewed implementation and pre-acceptance dealer object.
 
-The checkout remains on `main` at `af4836a`, matching local `origin/main`. #064–#065 remain unstaged and uncommitted. There are six implemented, six accepted, five committed and zero production-ready dealers, with seven implementations remaining. The 464,584-byte startup payload leaves 35,416 bytes of headroom. Await owner review and the combined MyComicShop commit before #065A. ComicConnect requires separate implementation authorization. [Performance checkpoint](PERFORMANCE.md#065-batch-2-acceptance-payload)
+The checkout remains on `main` at `10af5c4`, matching local `origin/main`. #064–#065 remain unstaged and uncommitted. There are six implemented, six accepted, five committed and zero production-ready dealers, with seven implementations remaining. The 464,584-byte startup payload leaves 35,416 bytes of headroom. Await owner review and the combined MyComicShop commit before #065A. ComicConnect requires separate implementation authorization. [Performance checkpoint](PERFORMANCE.md#065-batch-2-acceptance-payload)
 
 ## #065A Batch 2 performance review
 
-The session began clean on `main` at `e157b36`, matching local `origin/main`. MyComicShop and Batch 2 closeout were committed, bringing the project to six implemented, accepted and committed dealers. The benchmark used the same Mac and Chrome versions as #060A and measured both loopback deployment paths. Six-dealer partial submission p95 was 2.0 ms desktop and 7.3 ms at 4× CPU on root, with nine links. The 4× root synthetic 13- and 100-dealer planning plus detached rendering p95 was 2.5 and 18.3 ms. Startup remained 464,584 bytes. A read-only projection experiment remained outside application startup. [Review and decision](PERFORMANCE_REVIEW_BATCH_2.md)
+The session began clean on `main` at `d3b6647`, matching local `origin/main`. MyComicShop and Batch 2 closeout were committed, bringing the project to six implemented, accepted and committed dealers. The benchmark used the same Mac and Chrome versions as #060A and measured both loopback deployment paths. Six-dealer partial submission p95 was 2.0 ms desktop and 7.3 ms at 4× CPU on root, with nine links. The 4× root synthetic 13- and 100-dealer planning plus detached rendering p95 was 2.5 and 18.3 ms. Startup remained 464,584 bytes. A read-only projection experiment remained outside application startup. [Review and decision](PERFORMANCE_REVIEW_BATCH_2.md)
 
 Recommend A, proceeding to ComicConnect under separate authorization. Recheck payload after the first two Batch 3 implementations. No production changes or optimization were made. The full functional workflow passed 254 command-line checks with 15 browser-only skips and 269 Chrome checks at both deployment paths, with zero failures. All 260 evidence records, four archives and six acceptance records were preserved. Benchmark outputs remain local, and review documentation and test-only harness edits are unstaged and uncommitted.
 
 ## #066 ComicConnect implementation
 
-The checkout began clean on `main` at `aefe05e`, matching local `origin/main`, with Batch 2 and #065A committed. The local ComicConnect advanced GET is the seventh adapter. All 25 native values are documented per bound. It translates ordinary requested ceilings to the next shared captured value, withholds the unfaithful 9.9 ceiling, and discloses the minimum-only exact 10.0 fallback. Category defaults to captured All without a restriction. No new live evidence was collected. Lifecycle remains `inProgress`, acceptance `notRun`, production `notReady`. [Policy and evidence](research/dealers/comicconnect.md#066-native-adapter-and-vocabulary-audit)
+The checkout began clean on `main` at `97e529a`, matching local `origin/main`, with Batch 2 and #065A committed. The local ComicConnect advanced GET is the seventh adapter. All 25 native values are documented per bound. It translates ordinary requested ceilings to the next shared captured value, withholds the unfaithful 9.9 ceiling, and discloses the minimum-only exact 10.0 fallback. Category defaults to captured All without a restriction. No new live evidence was collected. Lifecycle remains `inProgress`, acceptance `notRun`, production `notReady`. [Policy and evidence](research/dealers/comicconnect.md#066-native-adapter-and-vocabulary-audit)
 
 Validation passed 267 command-line checks with 16 browser-only skips and 283 Chrome tests per deployment path, with zero failures. Traceability resolves 314 scenarios, 182 referenced tests and 81 shared fixtures. The suite exercises 525 grade cases, including withheld and partial ComicConnect cases. All 260 historical evidence records and four archives were preserved. Startup totals 473,843 bytes uncompressed. [Payload checkpoint](PERFORMANCE.md#066-comicconnect-payload-checkpoint)
 
@@ -257,13 +257,13 @@ There are six completed, accepted and committed dealers and one in-progress loca
 
 ## #066A ComicConnect implementation closeout
 
-The checkout remained on `main` at `aefe05e`, matching local `origin/main`, with #066 unstaged. The owner approved Option B. A requested 9.9 ceiling now sends native 10.00 with an approximate grade disposition. The tests distinguish request intent when the outgoing URL matches a genuine 10.0 ceiling query. Existing exact 10.0 fallback and minimum-only catalog cautions remain scoped. No new live behavioral evidence was added. [Decision](DECISIONS.md#066a-comicconnect-99-upper-boundary)
+The checkout remained on `main` at `97e529a`, matching local `origin/main`, with #066 unstaged. The owner approved Option B. A requested 9.9 ceiling now sends native 10.00 with an approximate grade disposition. The tests distinguish request intent when the outgoing URL matches a genuine 10.0 ceiling query. Existing exact 10.0 fallback and minimum-only catalog cautions remain scoped. No new live behavioral evidence was added. [Decision](DECISIONS.md#066a-comicconnect-99-upper-boundary)
 
 Validation passed 269 command-line tests with 16 browser-only skips and 285 Chrome tests per deployment path, with zero failures. The grade matrix remains at 525 planning cases. Traceability resolves 314 scenarios, 184 referenced tests and 81 shared fixtures. All 260 evidence records, four archives and six prior acceptance records were preserved. Startup totals 474,153 bytes. There are seven implemented dealers, six accepted, six committed and zero production-ready. #066–#066A remain unstaged and uncommitted. ComicConnect remains a candidate with acceptance notRun and production notReady pending #067.
 
 ## #067 ComicConnect owner review checkpoint
 
-On December 8, 2026, local validation reproduced the #066A baseline on `main` at `aefe05e`, matching local `origin/main`. The saved selectors show All as the blank default and list Comics, Foreign Books, Artwork and other non-comic categories separately. Historical Comics URLs were planned test configurations. The effect of All versus Comics on live inventory remains unknown.
+On December 8, 2026, local validation reproduced the #066A baseline on `main` at `97e529a`, matching local `origin/main`. The saved selectors show All as the blank default and list Comics, Foreign Books, Artwork and other non-comic categories separately. Historical Comics URLs were planned test configurations. The effect of All versus Comics on live inventory remains unknown.
 
 Await owner observations and explicit acceptance. Review the generated All link for Incredible Hulk, any issue, CGC, inclusive 9.0–9.8, Include foreign editions selected and prices blank. It sends native `9.00` / `9.90`. Compare with Comics in the same Firefox private session by changing only `filtertype=` to `filtertype=Comics`. Record loading, visible filters, counts if shown and a small listing sample. No terminal-grade replay is requested.
 
@@ -277,11 +277,11 @@ On December 8, 2026, the owner accepted the advanced method and retained native 
 
 The command line passed 271 checks with 16 browser-only skips. Chrome passed 287 checks at both deployment paths, with zero failures or skips. All 525 grade planning cases, 260 prior evidence records, four archives and six prior acceptance records were preserved. Traceability resolves 316 scenarios, 186 referenced tests and 82 shared fixtures. Startup totals 478,459 uncompressed bytes, leaving 21,541 bytes of headroom. [Payload](PERFORMANCE.md#067a-comicconnect-acceptance-payload)
 
-There are 13 active dealers, seven implemented and accepted, six committed and zero production-ready. ComicConnect is available and remains `notReady`. All #066–#067A changes remain unstaged and uncommitted on `main` at `aefe05e`, matching local `origin/main`. Batch 3 remains open. ComicLink requires separate authorization, with the #069A payload checkpoint after its acceptance.
+There are 13 active dealers, seven implemented and accepted, six committed and zero production-ready. ComicConnect is available and remains `notReady`. All #066–#067A changes remain unstaged and uncommitted on `main` at `97e529a`, matching local `origin/main`. Batch 3 remains open. ComicLink requires separate authorization, with the #069A payload checkpoint after its acceptance.
 
 ## #068 ComicLink Exchange and Auctions
 
-Began clean on `main` at `1f9aa80`, matching local `origin/main`, with ComicConnect accepted and committed. Both ComicLink candidate native GET routes are wired under one card. Exchange omits the optional pending exclusion and uses asking prices. Auctions retains its observed pending flag with unknown effect and uses active-lot current bids. The local adapter isolates methods and keeps R02 ranking for alternative routes unchanged. [Implementation and historical evidence](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
+Began clean on `main` at `c966c96`, matching local `origin/main`, with ComicConnect accepted and committed. Both ComicLink candidate native GET routes are wired under one card. Exchange omits the optional pending exclusion and uses asking prices. Auctions retains its observed pending flag with unknown effect and uses active-lot current bids. The local adapter isolates methods and keeps R02 ranking for alternative routes unchanged. [Implementation and historical evidence](research/dealers/comiclink.md#068-local-exchange-and-auctions-implementation)
 
 ComicLink remains `inProgress`, acceptance `notRun` and production `notReady`. The four complete selectors are missing. Exchange documents five shared values per bound and Auctions one. Await the read-only Firefox captures and the owner's decision on admitting the other member of the CGC/CBCS group when only one is requested. Any-certified remains unenforced under current policy. [Capture procedure](research/dealers/comiclink.md#read-only-firefox-selector-capture)
 
@@ -291,7 +291,7 @@ Seven dealers remain implemented, accepted and committed. ComicLink is the eight
 
 ## #068A ComicLink implementation closeout
 
-The checkout remained on `main` at `1f9aa80`, matching local `origin/main`. The #068 work remains alongside the uncommitted #068A closeout. Both ComicLink methods are implemented with complete 25-grade vocabularies and separate CGC and CBCS flags. The owner approved the grouped flag for any-certified with the coverage limit disclosed. The complete form profiles supersede #068 serialization and preserve the historical replay fixtures. Exchange independent CBCS keeps both requested grade bounds and omits prices when both bounds are sent. Equal grades follow the same policy as a precaution. Upcoming auction inventory may lack a current bid. [Owner observations](research/dealers/comiclink.md#068a-owner-captures-and-observations)
+The checkout remained on `main` at `c966c96`, matching local `origin/main`. The #068 work remains alongside the uncommitted #068A closeout. Both ComicLink methods are implemented with complete 25-grade vocabularies and separate CGC and CBCS flags. The owner approved the grouped flag for any-certified with the coverage limit disclosed. The complete form profiles supersede #068 serialization and preserve the historical replay fixtures. Exchange independent CBCS keeps both requested grade bounds and omits prices when both bounds are sent. Equal grades follow the same policy as a precaution. Upcoming auction inventory may lack a current bid. [Owner observations](research/dealers/comiclink.md#068a-owner-captures-and-observations)
 
 Validation passed 290 command-line tests with 17 browser-only skips and 307 Chrome tests at both deployment paths with zero failures. The suite exercises 600 complete grade cases, including 75 ComicLink inputs with 150 method checks. Traceability resolves 342 scenarios, 206 referenced tests and 92 fixtures. All 262 prior evidence records and four archived dealers were preserved. The 26 additions bring the evidence total to 288. All seven prior acceptance records remain intact.
 
@@ -299,7 +299,7 @@ Eight of 13 active dealers are implemented, seven accepted and committed, five a
 
 ## #069 ComicLink owner replay checkpoint
 
-On December 8, 2026, `main` remained at `1f9aa80`, matching local `origin/main`. The #068–#068A implementation remains unstaged and uncommitted. The complete suite passed 290 command-line checks with 17 browser-only skips and 307 Chrome checks at each deployment path, with zero failures. A separate temporary browser check generated all eight owner-case links from the local UI and verified parameters, visible disclosures and Copy URL equality. No dealer destination was opened.
+On December 8, 2026, `main` remained at `c966c96`, matching local `origin/main`. The #068–#068A implementation remains unstaged and uncommitted. The complete suite passed 290 command-line checks with 17 browser-only skips and 307 Chrome checks at each deployment path, with zero failures. A separate temporary browser check generated all eight owner-case links from the local UI and verified parameters, visible disclosures and Copy URL equality. No dealer destination was opened.
 
 The four cases and six owner replays are recorded in the [owner replay checklist](TESTING.md#069-comiclink-owner-replay-checklist). Await observations and explicit acceptance authorization. Implementation remains `implemented`, both native methods remain `candidate`, acceptance remains `notRun`, and production remains `notReady`. Startup remains 520,004 bytes. Keep #069A immediately after ComicLink acceptance.
 
@@ -309,11 +309,11 @@ The owner reported all six Firefox private-browsing replays passed with matching
 
 Validation passed 291 command-line tests with 17 browser-only skips and 308 Chrome tests at each deployment path with zero failures. A new regression checks the exact generated URLs and scoped records. All 600 grade cases, 288 pre-closeout evidence records, four archives and seven prior acceptances were preserved. Traceability resolves 348 scenarios, 207 referenced tests and 92 fixtures. The evidence total is 294.
 
-There are 13 active dealers, eight implemented and accepted, seven committed, five awaiting implementation and none production-ready. Batch 3 remains open and Batch 4 has not started. All #068–#069 work remains unstaged and uncommitted on `main` at `1f9aa80`, matching local `origin/main`. Startup totals 530,783 bytes, 30,783 over the provisional target. Await owner review and commit confirmation before #069A. [Payload checkpoint](PERFORMANCE.md#069-comiclink-owner-acceptance-payload)
+There are 13 active dealers, eight implemented and accepted, seven committed, five awaiting implementation and none production-ready. Batch 3 remains open and Batch 4 has not started. All #068–#069 work remains unstaged and uncommitted on `main` at `c966c96`, matching local `origin/main`. Startup totals 530,783 bytes, 30,783 over the provisional target. Await owner review and commit confirmation before #069A. [Payload checkpoint](PERFORMANCE.md#069-comiclink-owner-acceptance-payload)
 
 ## #069A interim performance and scalability assessment
 
-The session began clean on `main` at `9f455f6`, matching local `origin/main`, with eight implemented, accepted and committed dealers. Startup measured 530,783 bytes, 30,783 above the provisional budget. Full local measurements and the temporary minification and projection comparison are recorded in [Performance](PERFORMANCE.md#069a-interim-performance-and-scalability-assessment). The temporary projection measured 177,934 startup bytes and preserved the local model and browser regression behavior. Recommend #069B under separate owner approval. Worldwide Comics is next in dealer order. No production changes were made.
+The session began clean on `main` at `807abd0`, matching local `origin/main`, with eight implemented, accepted and committed dealers. Startup measured 530,783 bytes, 30,783 above the provisional budget. Full local measurements and the temporary minification and projection comparison are recorded in [Performance](PERFORMANCE.md#069a-interim-performance-and-scalability-assessment). The temporary projection measured 177,934 startup bytes and preserved the local model and browser regression behavior. Recommend #069B under separate owner approval. Worldwide Comics is next in dealer order. No production changes were made.
 
 The baseline command-line suite passed 291 with 17 browser-only skips and Chrome passed 308 at both deployment paths, with zero failures. The assessment also preserved all 294 evidence records, four archives and eight acceptances. Only assessment and governance documentation is pending commit.
 
@@ -321,7 +321,7 @@ Persistent logging, search activity and diagnostics are now approved Phase 1 wor
 
 ## #069B generated runtime metadata closeout
 
-Began clean at `bc209b9` on `main`, matching local `origin/main`. The generated directory and shell integrity pin are in place. Source metadata, all 294 evidence records, four archives and eight acceptance records remain intact. Regenerate and check using `node tools/generate-runtime-directory.mjs` and `node tools/generate-runtime-directory.mjs --check`. The local suite enforces parity and freshness. Remote deployment has no enforced gate, and PWA cache implementation is deferred. [Runtime contract](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)
+Began clean at `51b569c` on `main`, matching local `origin/main`. The generated directory and shell integrity pin are in place. Source metadata, all 294 evidence records, four archives and eight acceptance records remain intact. Regenerate and check using `node tools/generate-runtime-directory.mjs` and `node tools/generate-runtime-directory.mjs --check`. The local suite enforces parity and freshness. Remote deployment has no enforced gate, and PWA cache implementation is deferred. [Runtime contract](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract)
 
 The command line passed 296 tests with 18 browser-only skips and Chrome passed 312 at each mount, with zero failures. Exact model comparisons were 1,199 command line and 1,210 per Chrome path. Traceability resolves 349 scenarios, 213 tests and 92 fixtures. Startup is 179,040 bytes. The 4× median cold-ready time stayed near 70 ms, with slower p95 samples at both paths. The 1,000-submission probe showed no repeated metadata requests or node/listener growth. [Performance](PERFORMANCE.md#069b-generated-runtime-directory)
 
@@ -329,7 +329,7 @@ The command line passed 296 tests with 18 browser-only skips and Chrome passed 3
 
 ## #070 Worldwide Comics implementation
 
-Began clean on `main` at `0ddc87eaaf8f9cfdb20e0a1022efffc23159beb8`, matching local `origin/main`. The committed #069B artifact and shell pin passed freshness validation. The ninth adapter is implemented locally with candidate status, acceptance `notRun` and production `notReady`. It uses the full advanced profile, 25 documented certified grade tokens, scoped group and price dispositions, For Sale, and raw or unrestricted grade omission. WWC-08 remains exact historical evidence on its original route. No owner replays or live requests occurred. [Implementation scope](research/dealers/worldwide-comics.md#070-advanced-adapter)
+Began clean on `main` at `e569d04280593bb8f3c317ae16357695b25cd321`, matching local `origin/main`. The committed #069B artifact and shell pin passed freshness validation. The ninth adapter is implemented locally with candidate status, acceptance `notRun` and production `notReady`. It uses the full advanced profile, 25 documented certified grade tokens, scoped group and price dispositions, For Sale, and raw or unrestricted grade omission. WWC-08 remains exact historical evidence on its original route. No owner replays or live requests occurred. [Implementation scope](research/dealers/worldwide-comics.md#070-advanced-adapter)
 
 The regenerated directory and shell pin passed freshness. Validation passed 306 command-line tests with 19 browser-only skips and 323 Chrome tests at both deployment paths, with zero failures. Exact parity comparisons totaled 1,307 command line and 1,321 per browser path. Traceability resolves 352 scenarios, 224 tests, and 94 fixtures, and the permanent suite covers 675 dealer-grade planning cases plus the existing 150 ComicLink method checks. All 294 evidence records, four archives and eight prior acceptances remain intact. Startup totals 192,556 uncompressed bytes. [Payload and #075A requirements](PERFORMANCE.md#070-worldwide-comics-payload-checkpoint)
 
@@ -337,7 +337,7 @@ The repository has nine implemented, eight accepted, eight committed and zero pr
 
 ## #071 Worldwide Comics acceptance preparation
 
-Verified `main`, `HEAD`, and local `origin/main` at `0ddc87eaaf8f9cfdb20e0a1022efffc23159beb8` with the #070 unstaged and untracked changes intact. All eight previously accepted dealer records match HEAD. No application, test, metadata, lifecycle, or generated artifact changes were needed. Worldwide Comics remains implemented with an advanced candidate, acceptance `notRun` and production `notReady`.
+Verified `main`, `HEAD`, and local `origin/main` at `e569d04280593bb8f3c317ae16357695b25cd321` with the #070 unstaged and untracked changes intact. All eight previously accepted dealer records match HEAD. No application, test, metadata, lifecycle, or generated artifact changes were needed. Worldwide Comics remains implemented with an advanced candidate, acceptance `notRun` and production `notReady`.
 
 The three acceptance cases passed local form submission, exact Open Search and intercepted Copy URL comparison, query safety, and visible disposition and disclosure checks at both deployment paths. No dealer destinations were opened. The URLs and observation instructions are recorded in [Testing](TESTING.md#071-locally-captured-replay-urls). The existing WWC-08 historical replay remains separate.
 
@@ -345,7 +345,7 @@ The generated artifact and shell pin passed the read-only freshness check. Comma
 
 ## #071 Worldwide Comics acceptance closeout
 
-Verified the #070–071 working tree on `main` at `0ddc87eaaf8f9cfdb20e0a1022efffc23159beb8`, matching local `origin/main`. The owner reported matching results and passes for WWC-A01, WWC-A02, and WWC-A03 in Firefox private browsing on December 9, 2026. The owner explicitly accepted raw grade omission after a manual recheck. The advanced method is available with acceptance passed, and production remains `notReady`. #071A is unnecessary. [Owner acceptance and revision hashes](TESTING.md#071-worldwide-comics-scoped-owner-acceptance)
+Verified the #070–071 working tree on `main` at `e569d04280593bb8f3c317ae16357695b25cd321`, matching local `origin/main`. The owner reported matching results and passes for WWC-A01, WWC-A02, and WWC-A03 in Firefox private browsing on December 9, 2026. The owner explicitly accepted raw grade omission after a manual recheck. The advanced method is available with acceptance passed, and production remains `notReady`. #071A is unnecessary. [Owner acceptance and revision hashes](TESTING.md#071-worldwide-comics-scoped-owner-acceptance)
 
 Regenerated the runtime directory and shell integrity pin. The freshness and authoritative checks passed. All 294 prior evidence records, eight prior accepted dealers, and four archives were preserved. Three new evidence records bring the total to 297. The suite passed 307 command-line tests with 19 browser-only skips and 324 Chrome tests at both paths, with zero failures. Exact model comparisons totaled 1,310 on the command line and 1,324 per browser path. Traceability resolves 355 scenarios, 225 referenced tests, and 94 fixtures. The grade matrix remains at 675 cases and the ComicLink method matrix at 150. Startup totals 193,859 bytes. [Payload checkpoint](PERFORMANCE.md#071-worldwide-comics-acceptance-payload)
 
@@ -353,8 +353,16 @@ There are 13 active, nine implemented and accepted, eight committed, four awaiti
 
 ## #071B Repository privacy and documentation portability
 
-Began clean on `main` at `1b543d7388ec95ea7e4c2677676b0fe4a6ce893c`, matching local `origin/main`. The combined Worldwide Comics implementation and acceptance had been committed. The audit covered all 82 tracked files and 37 reachable commits. Removed the personal checkout path from the README and replaced fixed scratch output paths in two benchmark documents. Public dealer support contacts and synthetic URL safety fixtures remain intact. No credential or machine hostname was identified in the audited file contents. [Engineering policy](../AGENTS.md#repository-privacy-and-portability) · [Validation workflow](TESTING.md#local-regression-workflow)
+Began clean on `main` at `6850ca91f93cfa1bded9bb6daaf052e38d9d37e5`, matching local `origin/main`. The combined Worldwide Comics implementation and acceptance had been committed. The audit covered all 82 tracked files and 37 reachable commits. Removed the personal checkout path from the README and replaced fixed scratch output paths in two benchmark documents. Public dealer support contacts and synthetic URL safety fixtures remain intact. No credential or machine hostname was identified in the audited file contents. [Engineering policy](../AGENTS.md#repository-privacy-and-portability) · [Validation workflow](TESTING.md#local-regression-workflow)
 
 The personal path and username appear in 15 historical snapshots of one file and in one commit message. Generic fixed temporary paths appear in nine historical snapshots across two benchmark documents. Author and committer metadata each use the same single handle and consumer email across all 37 commits. Current file edits leave these historical records accessible. No history or Git identity changes were made. Any historical cleanup requires separate owner approval.
 
 The repository validator now reports path, hostname URL, and private-key marker findings by file, line, and category, including case and URL-encoded path variants. A synthetic smoke check verified detection and redacted diagnostics. The static, whitespace, freshness, and link checks passed. The full suite passed 307 command-line tests with 19 browser-only skips and 324 Chrome tests at both deployment paths, with no failures. Exact parity comparisons totaled 1,310 on the command line and 1,324 per browser path. Runtime and authoritative data, including 297 evidence records and nine accepted dealer records, remain identical to HEAD. The #071B edits are unstaged and uncommitted. Await owner review.
+
+## #071F Historical reference repair
+
+The isolated publication lineage has 35 rewritten main commits with the original tracked tree at the rewritten baseline. Historical commit references in this checkout identify the corresponding sanitized revisions. The original lineage and auxiliary tool history remain separate.
+
+The validator pins the unchanged historical dealer seed as a reachable Git blob. The blob identifier survives commit-history rewrites and fresh clones. The validator reads the same seed bytes for the existing checks. Documentation provenance references were updated to the corresponding sanitized commits. Content and acceptance revision hashes retain their original meaning.
+
+The publication clone has local, uncommitted reference repairs and no remote. The application, authoritative evidence and generated artifacts are unchanged. GitHub replacement and Heritage Auctions require separate authorization.
