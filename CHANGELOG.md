@@ -1,5 +1,9 @@
 # Changelog
 
+## December 10, 2026 · Shortboxed deferral and Batch 4 closeout (#078)
+
+- Archives Shortboxed because tested native URLs could not carry criteria. Preserves its research and closes Batch 4, incorporating #079. All 12 active dealers are accepted in scope.
+
 ## December 10, 2026 · WTC Comics scoped acceptance (#077)
 
 - Makes both WTC search routes available after scoped owner replays confirmed the approved In stock filter. Keeps inferred grade mappings disclosed and production readiness pending.

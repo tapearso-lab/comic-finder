@@ -2,7 +2,7 @@
 
 Comic Finder is a mobile-first comic book search portal in development. It targets iPhone first, with secondary support for Mac and Windows. Phase 1 will launch searches across selected dealers and marketplaces from one interface. Consolidated inventory is scheduled for Phase 2.
 
-This repository currently contains project documentation and a version 1 [dealer directory](data/dealers.json) for 13 active dealers. All 13 have completed priority behavioral research (100%). Four original candidates are archived or deferred, so all 17 have a recorded research or scope disposition. Reece’s advanced search passed [scoped owner acceptance](docs/TESTING.md#reece-scoped-owner-acceptance-closeout). The two acceptance defects are closed. Production readiness and deployment remain separate.
+The [version 1 dealer directory](data/dealers.json) contains 12 active dealers. All 12 are implemented and accepted in scope. Five original candidates are archived or deferred, including Shortboxed, so all 17 have a recorded disposition. Batch 4 is closed. Production readiness and deployment remain pending. [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
 
 ## Run locally
 

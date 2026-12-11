@@ -75,7 +75,7 @@ def inventory(index, dealers, implemented):
             if evidence_id in aliases:
                 continue
             tests = mapped.get(evidence_id, [])
-            status = 'partial' if tests else 'planned'
+            status = 'partial' if tests else 'manual' if dealer_id in index.get('deferred', {}) else 'planned'
             manual = 'Run only if new live evidence is required. Inventory and dealer enforcement remain external.'
             if dealer_id in implemented and not tests and evidence_id not in retained:
                 assert evidence_id in {'form', 'fallback', 'basic-form', 'homepage-discovery', 'advanced-form',
@@ -89,6 +89,8 @@ def inventory(index, dealers, implemented):
                 manual = 'Empty blank-keyword facet response is inconclusive. Preserve the catalog positive control.'
             if record['kind'] == 'discovery':
                 manual = 'Captured interface only. Derive local parameter fixtures after route selection and verify live only where needed.'
+            if dealer_id in index.get('deferred', {}):
+                manual = 'Archived Phase 1 evidence. Reconsider under the documented Phase 2 criteria.'
             yield {
                 'id': evidence_id, 'component': dealer_id, 'category': category(record),
                 'source': record['source'], 'evidenceIds': [evidence_id],
@@ -134,6 +136,14 @@ def main():
     active_adapters = {key for key, dealer in dealers.items()
                        if dealer['lifecycle']['implementation']['status'] in {'inProgress', 'implemented'}}
     assert set(index['implemented']) == active_adapters
+    deferred = {}
+    for dealer_id, reference in index.get('deferred', {}).items():
+        assert dealer_id not in dealers, dealer_id
+        content = verify_source(reference).split('## Archived directory record', 1)[1]
+        record = json.loads(content.split('```json', 1)[1].split('```', 1)[0])
+        assert record['id'] == dealer_id
+        deferred[dealer_id] = record
+    dealers.update(deferred)
     fixtures = fixture_ids(index['scenarios'], dealers)
     assert fixtures <= tests
     rows = list(inventory(index, dealers, active_adapters))
@@ -155,7 +165,8 @@ def main():
             assert row['id'] in source or row['id'] in {'physical-iphone', 'clipboard-manual-fallback'}, key
         for test in row['tests']:
             reverse[test].append('/'.join(key))
-        row['implementation'] = (dealers[row['component']]['lifecycle']['implementation']['status']
+        row['implementation'] = ('deferred' if row['component'] in deferred else
+                                 dealers[row['component']]['lifecycle']['implementation']['status']
                                  if row['component'] in active_adapters else
                                  'implemented' if row['component'] == 'shared' else 'planned')
         row['eligibility'] = row['coverage'] not in {'manual', 'insufficient'}
@@ -169,7 +180,8 @@ def main():
     summary(rows, 'component')
     summary(rows, 'category')
     grouped = [
-        {**row, 'portfolio': row['component'] if row['component'] in active_adapters | {'shared'} else 'unimplemented'}
+        {**row, 'portfolio': 'deferred' if row['component'] in deferred else
+         row['component'] if row['component'] in active_adapters | {'shared'} else 'unimplemented'}
         for row in rows
     ]
     summary(grouped, 'portfolio')

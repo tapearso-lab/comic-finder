@@ -177,3 +177,7 @@ On December 10, 2026 the owner approved `filter.v.availability=1` on both WTC ke
 ## #076B WTC grade vocabulary exception
 
 On December 10, 2026, the owner confirmed that ten shared grade labels were absent from current WTC selections and approved using inferred labels on both WTC routes. This dealer-specific exception supersedes the no-inference requirement for these ten values only. Keep the captured and inferred maps separate, disclose inferred values in outgoing links, and treat future discrepancies as mapping defects. Availability remains governed by #076A. [Full mapping and evidence](research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence)
+
+## #078 Shortboxed deferral and Batch 4 closeout
+
+On December 10, 2026, the owner deferred Shortboxed from Phase 1 because its native URLs could not reliably transfer search criteria. This supersedes the #044 scope decision. Manual navigation, external keyword fallback and undocumented API access are outside the approved integration. Reconsider in Phase 2 only with supported search links or explicit programmatic authorization and adequate inventory coverage. #078 incorporates the planned #079 closeout. All 12 remaining active dealers are accepted in scope. [Deferral and archived record](research/dealers/shortboxed.md#078-phase-1-deferral)

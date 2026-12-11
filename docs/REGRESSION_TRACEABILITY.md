@@ -122,3 +122,5 @@ Two shared fixtures pin the advanced combined and title-free paths. The combined
 WWC-A01–A03 are three new exact-case owner observations on the advanced method. A shared regression verifies the application URLs against the captured strings, unchanged criterion disclosures, acceptance state, and projected evidence predicates. Raw grade omission remains explicitly unenforced. The existing local browser Copy URL checks and historical WWC-08 fixture retain their original scope. [Acceptance results](TESTING.md#071-worldwide-comics-scoped-owner-acceptance)
 
 #073 adds exact Heritage HA-A01 and HA-A02 acceptance fixtures. The first preserves the inconclusive empty observation, and the second checks representative company and grade matching with incomplete bid exclusion validation. [Acceptance trace](TESTING.md#073-heritage-scoped-owner-acceptance)
+
+Shortboxed evidence and its manual comparison remain in the traceability report under the deferred portfolio. The report reads the archived snapshot while runtime planning uses only the 12 active dealers. [Archived record](research/dealers/shortboxed.md#archived-directory-record)

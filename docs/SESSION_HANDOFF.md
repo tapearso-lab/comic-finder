@@ -2,11 +2,11 @@
 
 **Last updated:** December 10, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 4, WTC Comics accepted in scope
+**Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
 
-**Last completed Codex prompt:** #077 — WTC Scoped Owner Acceptance
+**Last completed Codex prompt:** #078 — Shortboxed Deferral and Batch 4 Closeout
 
-**Next action:** Await owner review and separate #078 Shortboxed authorization.
+**Next action:** Await owner review and separate authorization for the post-Batch 4 recheck.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the uncommitted #076–#077 WTC Comics closeout. Both methods passed scoped owner acceptance. [Acceptance](TESTING.md#077-wtc-scoped-owner-acceptance)
-2. Begin Shortboxed only under separate #078 authorization. Batch 4 remains open until #079. Keep persistent logging deferred to its approved milestone.
-3. Preserve #075A diagnostics, the Batch 4 closeout measurement and the physical iPhone release gate.
+1. Review the uncommitted #078 closeout. Shortboxed is deferred and all 12 active dealers are accepted in scope. [Owner decision](DECISIONS.md#078-shortboxed-deferral-and-batch-4-closeout)
+2. Run the post-Batch 4 performance and initialization recheck under separate authorization. Preserve the four earlier incident records and the #078 recurrence.
+3. Keep persistent logging, PWA work, physical iPhone verification and release validation pending their respective milestones.
 
 ## Resume in ChatGPT
 
@@ -452,3 +452,11 @@ The owner confirmed all six observations from WTC-A02 and WTC-A03. Both candidat
 Validation passed 344 CLI checks with 22 browser-only skips and 1,832 exact model comparisons. The first root Chrome pass timed out during WTC Open and Copy initialization with metadata status 200 and controls still disabled. Nested passed. One unchanged sequential confirmation passed 364 checks with 1,847 comparisons per path. Traceability resolves 377 scenarios, 264 referenced tests and 109 fixtures. There are 313 evidence records, 12 scoped acceptances and four archives. Startup is 240,076 bytes. [Payload and diagnostic details](PERFORMANCE.md#077-wtc-scoped-acceptance-payload-checkpoint)
 
 All changes remain unstaged and uncommitted. Shortboxed is the last active dealer to implement. It is ready for separate #078 authorization and has not started. Batch 4 remains open until #079.
+
+## #078 Shortboxed deferral and Batch 4 closeout
+
+Started clean on sanitized `main` at `b168275`. Shortboxed is deferred because tested native URLs did not transfer criteria into a fresh browser session. Its complete record and all ten evidence entries are archived with Phase 2 reconsideration criteria. The active directory has 12 accepted dealers and the research archive has five deferred or removed dealers. The planned #079 closeout is incorporated into #078. [Owner decision](DECISIONS.md#078-shortboxed-deferral-and-batch-4-closeout) · [Archive](research/dealers/shortboxed.md#archived-directory-record)
+
+The CLI passed 344 checks with 22 browser-only skips and 1,832 exact comparisons. Initial root Chrome reproduced the WTC Open/Copy initialization timeout while nested passed. One unchanged sequential confirmation passed 364 tests and 1,847 exact comparisons at each deployment path. Traceability retains 377 scenarios, 264 referenced tests and 109 fixtures. All 12 accepted records are identical to HEAD, with 303 active evidence records and 10 moved to the archive. Startup totals 239,441 bytes. Preserve the four earlier timeout observations and this recurrence for the separately authorized Batch 4 recheck. [Payload and incidents](PERFORMANCE.md#078-batch-4-closeout-payload-and-pending-recheck)
+
+Changes are unstaged and uncommitted. Await owner review. Performance recheck, persistent logging, PWA work and release validation remain pending.

@@ -1,5 +1,8 @@
 {
   "version": 1,
+  "deferred": {
+    "shortboxed": "docs/research/dealers/shortboxed.md#archived-directory-record"
+  },
   "implemented": {
     "wtc-comics": {
       "acceptance-in-stock-keyword": [

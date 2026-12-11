@@ -67,8 +67,9 @@ seed=load(subprocess.check_output(['git','cat-file','blob','31492a5ea0ccabe8be62
 schema=Path('docs/research/DEALER_METADATA_SCHEMA.md')
 examples=[load(x) for x in re.findall(r'```json\n(.*?)\n```',schema.read_text(),re.S)]
 shape(live,'schemaVersion dealers');assert type(live['schemaVersion']) is int and live['schemaVersion']==1 and len(examples)==3
-seed=[d for d in seed if d['id'] not in {'gray-skull-hobbies','harley-yee-rare-comics','raremarq','ebay'}]
-dealers=live['dealers'];assert len(seed)==len(dealers)==len({d['id'] for d in dealers})==13
+archive_ids=('gray-skull-hobbies','harley-yee-rare-comics','raremarq','ebay','shortboxed')
+seed=[d for d in seed if d['id'] not in archive_ids]
+dealers=live['dealers'];assert len(seed)==len(dealers)==len({d['id'] for d in dealers})==12
 for old,new in zip(seed,dealers):
  for k in ('id','displayName','homepageUrl','enabled'):
   if k=='homepageUrl' and new['id']=='worldwide-comics':assert new[k]=='https://www.wwcomics.com/'
@@ -79,11 +80,11 @@ for old,new in zip(seed,dealers):
   assert old[k]==new.get(k) or (old[k]=='unknown' and k not in new)
  if new['id'] not in {'comicconnect','qualitycomix','reeces-rare-comics','dale-roberts-comics','superworld-comics','mycomicshop','high-grade-comics','worldwide-comics','comiclink','heritage-auctions','hipcomic','shortboxed','raremarq'}:assert new['notes'].startswith(old['notes'])
 assert set([d['id'] for d in dealers if d['currency']=={'mode':'fixed','code':'USD'}])=={'mycomicshop','comicconnect','qualitycomix','reeces-rare-comics','dale-roberts-comics','high-grade-comics','worldwide-comics','comiclink','heritage-auctions'}
-assert sum(d['currency']=={'mode':'unknown'} for d in dealers)==4
+assert sum(d['currency']=={'mode':'unknown'} for d in dealers)==3
 criteria='directReplay title issue titleFree rawOnly anyCertified gradingCompany gradingCompaniesOr certificationLabel gradeExact gradeMinimum gradeMaximum gradeRange gradeDescriptor priceMinimum priceMaximum priceRange foreignEditionInclude foreignEditionExclude restoration pending publisher year variant format keywords'
 inputs='keywords title issue publisher year variant format condition gradingCompanies gradingSelection certificationLabel gradeMin gradeMax gradeDescriptor priceMin priceMax includeForeignEditions'
 archives=[]
-for name in ('gray-skull-hobbies','harley-yee-rare-comics','raremarq','ebay'):
+for name in archive_ids:
  archive=Path(f'docs/research/dealers/{name}.md').read_text().split('## Archived directory record',1)[1]
  record=load(archive.split(chr(96)*3+"json",1)[1].split(chr(96)*3,1)[0])
  assert record['id']==name and name not in {d['id'] for d in dealers}
@@ -191,13 +192,16 @@ print(f'Passed: {len(dealers)} live records, {len(archives)} archives, {len(exam
 if len(sys.argv) > 1:
  revision = sys.argv[1]
  prior = load(subprocess.check_output(['git', 'show', f'{revision}:data/dealers.json'], text=True))
- current = {dealer['id']: dealer for dealer in dealers}
+ current = {dealer['id']: dealer for dealer in dealers+archives}
+ prior_ids = {dealer['id'] for dealer in prior['dealers']}
+ live_ids = {dealer['id'] for dealer in dealers}
  preserved = 0
  for dealer in prior['dealers']:
+  if dealer['id'] not in live_ids:assert current[dealer['id']] == dealer, dealer['id']
   for evidence_id, evidence in dealer['evidence'].items():
    assert current[dealer['id']]['evidence'][evidence_id] == evidence, (dealer['id'], evidence_id)
    preserved += 1
  for name in ('gray-skull-hobbies', 'harley-yee-rare-comics', 'raremarq', 'ebay'):
   path = f'docs/research/dealers/{name}.md'
   assert subprocess.check_output(['git', 'show', f'{revision}:{path}']) == Path(path).read_bytes(), path
- print(f'Preserved {preserved} prior live evidence records and four archived reports against {revision}.')
+ print(f'Preserved {preserved} prior live evidence records against {revision}, including any record moved to the archive. Prior archive reports are unchanged.')

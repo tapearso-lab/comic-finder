@@ -565,3 +565,7 @@ The owner confirmed WTC-A02 retained In stock and the other criteria and exclude
 Both native routes are available with acceptance passed. Production remains `notReady`. The implementation revision fingerprints the adapter bytes. The metadata revision fingerprints each accepted method configuration as compact UTF-8 JSON with sorted keys and the acceptance object excluded.
 
 Final #077 validation passed 344 CLI tests with 22 browser-only skips and 1,832 exact comparisons. The first Chrome root pass had one WTC Open and Copy initialization timeout. Nested passed. One unchanged sequential confirmation passed 364 tests and 1,847 comparisons per path. The timeout remains recorded for the Batch 4 review. [First-run diagnostics](PERFORMANCE.md#077-wtc-scoped-acceptance-payload-checkpoint)
+
+## #078 Shortboxed deferral regression
+
+The full CLI retained 344 passes, 22 browser-only skips and 1,832 exact model comparisons. The initial root Chrome run had a WTC Open/Copy initialization timeout and the nested path passed. One unchanged sequential confirmation passed 364 tests with 1,847 exact model comparisons per path. Archive validation reconciled the ten Shortboxed evidence records to their prior live values. The traceability report retains Shortboxed under its deferred portfolio. [Diagnostic record](PERFORMANCE.md#078-batch-4-closeout-payload-and-pending-recheck)

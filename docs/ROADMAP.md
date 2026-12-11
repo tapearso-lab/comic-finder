@@ -6,7 +6,7 @@ Launch native dealer searches and combined external keyword searches for individ
 
 ### Dealer metadata milestones
 
-Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. The MyComicShop, High Grade Comics and WTC Comics closeouts are committed. Prompt #032 removed Gray Skull Hobbies by owner decision. Harley Yee Rare Comics was subsequently deferred by owner decision. The active scope is 13 dealers, all with completed priority research (100%). Four original candidates are archived or deferred, accounting for all 17. ComicLink is committed and Heritage priority validation is complete for current auctions. HipComic priority validation is complete. Shortboxed priority research is complete for manual marketplace navigation. Raremarq was strategically deferred from Phase 1. Original comic artwork is a possible future product expansion pending owner approval. eBay was strategically deferred for future market research. Next is research consolidation and Phase 1 implementation readiness assessment. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
+Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. The MyComicShop, High Grade Comics and WTC Comics closeouts are committed. Prompt #032 removed Gray Skull Hobbies by owner decision. Harley Yee Rare Comics was subsequently deferred by owner decision. The active scope is 12 dealers, all with completed priority research and scoped acceptance. Five original candidates are archived or deferred, accounting for all 17. ComicLink is committed and Heritage priority validation is complete for current auctions. HipComic priority validation is complete. Shortboxed was deferred because the native URL did not reliably transfer criteria. Raremarq was strategically deferred from Phase 1. Original comic artwork is a possible future product expansion pending owner approval. eBay was strategically deferred for future market research. Batch 4 closed under #078, including the originally planned #079 closeout. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
 
 ## Phase 2 — Consolidated search results
 
@@ -59,9 +59,10 @@ Implementation requires separate owner authorization and dealer-specific access 
 4. #072–073 Heritage Auctions.
 5. #074–075 HipComic.
 6. #075A Batch 3 performance assessment.
-7. #076–079 WTC Comics and Shortboxed.
-8. Post-Batch 4 engineering milestone for persistent logging, search activity and diagnostics.
-9. Final Phase 1 integration, security, performance and release acceptance.
-10. Phase 1 production deployment.
+7. #076–078 WTC Comics accepted and Shortboxed deferred. #078 closes Batch 4 and incorporates #079.
+8. Post-Batch 4 performance and initialization recheck.
+9. Post-Batch 4 engineering milestone for persistent logging, search activity and diagnostics.
+10. Final Phase 1 integration, security, performance and release acceptance.
+11. Phase 1 production deployment.
 
 The owner approved the post-Batch 4 milestone without assigning its implementation prompt number. [Requirements](REQUIREMENTS.md#persistent-local-logging-and-search-activity) · [Privacy decision and design proposals](DECISIONS.md#persistent-logging-and-search-history)

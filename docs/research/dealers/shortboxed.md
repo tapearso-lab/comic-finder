@@ -111,3 +111,237 @@ This draft has not been sent.
 The owner retained Shortboxed in active scope. Recommend opening the verified `/shop` destination for manual filtering and disclosing that the app’s criteria do not transfer. External keyword search remains a candidate with limited demonstrated usefulness. A direct listing link is useful as a listing destination when known. It does not perform an inventory search. Keep the configured root homepage and the existing candidate methods. The `/shop` recommendation is research guidance for Phase 1 and carries no method acceptance or implementation approval.
 
 Priority behavioral research is complete for this scope. iPhone access, isolated filters, currency compatibility, raw range matching, foreign-edition coverage and supported search links remain open. Preserve the API findings above as research and the inquiry as an unsent draft. [Test reconciliation](../BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation)
+
+## #078 Phase 1 deferral
+
+The owner deferred Shortboxed from Phase 1 because native links did not reliably carry the requested search criteria into a fresh browser session. The tested base marketplace opened successfully without retaining the Batman filter. The scoped Google fallback had limited practical utility. The Phase 1 roster excludes Shortboxed under this decision. The historical recommendation above for manual navigation is superseded.
+
+Reconsider in Phase 2 if Shortboxed documents stable, replayable search links or explicitly authorizes a supported marketplace API or feed. Verify transfer of title, issue, certification, grade and price where supported, with a fresh-session replay and representative inventory. For programmatic retrieval, confirm marketplace inventory scope, access and credential handling, terms for display and monitoring, rate limits, fees and technical compatibility before deciding on integration. The draft inquiry remains unsent. [Owner decision](../../DECISIONS.md#078-shortboxed-deferral-and-batch-4-closeout)
+
+## Archived directory record
+
+Version 1 snapshot at #078 deferral. The historical enabled flag and lifecycle describe the former active record.
+
+```json
+{
+  "id": "shortboxed",
+  "displayName": "Shortboxed",
+  "homepageUrl": "https://www.shortboxed.com",
+  "enabled": true,
+  "currency": {
+    "mode": "unknown"
+  },
+  "lifecycle": {
+    "discovery": {
+      "status": "completed",
+      "firstDate": "2026-11-29"
+    },
+    "behavior": {
+      "status": "priorityComplete",
+      "lastDate": "2026-12-05"
+    },
+    "implementation": {
+      "status": "notStarted"
+    },
+    "acceptance": {
+      "status": "notRun"
+    },
+    "production": {
+      "status": "notReady"
+    }
+  },
+  "methods": [
+    {
+      "id": "site-search",
+      "kind": "externalKeyword",
+      "status": "candidate",
+      "capabilities": {
+        "keywords": {
+          "support": "approximate",
+          "validation": "observed",
+          "evidenceIds": [
+            "fallback"
+          ]
+        }
+      },
+      "acceptance": {
+        "status": "notRun"
+      },
+      "siteDomain": "www.shortboxed.com",
+      "limitations": [
+        {
+          "code": "external-utility",
+          "criteria": [
+            "keywords"
+          ],
+          "trigger": "approximate",
+          "warning": "The owner found the tested Google product-path Batman query of limited practical use. Indexed links may have unknown availability.",
+          "evidenceIds": [
+            "owner-external-utility"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "homepage",
+      "kind": "homepage",
+      "status": "candidate",
+      "capabilities": {},
+      "acceptance": {
+        "status": "notRun"
+      }
+    }
+  ],
+  "evidence": {
+    "fallback": {
+      "kind": "discovery",
+      "date": "2026-11-29",
+      "source": "docs/research/dealers/shortboxed.md",
+      "scope": {
+        "methodId": "site-search",
+        "conditions": "Discovery recorded a site restriction."
+      },
+      "finding": "Site-restricted search is a candidate. Provider query and index coverage remain untested."
+    },
+    "homepage-discovery": {
+      "kind": "discovery",
+      "date": "2026-11-29",
+      "source": "docs/research/dealers/shortboxed.md",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Initial public discovery and saved documentation review."
+      },
+      "finding": "Direct discovery returned HTTP 403. App browsing is documented. A public inventory search endpoint remains unresolved."
+    },
+    "public-web-shells": {
+      "kind": "discovery",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-public-discovery",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Public homepage and indexed product and auction references. Interactive browser host unavailable."
+      },
+      "finding": "Bare-domain homepage and sampled auction destination returned JavaScript shells. The configured www homepage and sampled product extract were unavailable. Working guest search and replay remain unverified."
+    },
+    "indexed-detail-paths": {
+      "kind": "discovery",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-public-discovery",
+      "scope": {
+        "methodId": "site-search",
+        "conditions": "Public search index references on the bare shortboxed.com host."
+      },
+      "finding": "Raw product and auction detail URLs were indexed. Current status, guest visibility and configured www site-scope coverage remain unverified."
+    },
+    "owner-shop-a": {
+      "kind": "browser",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-owner-browser-outcomes",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Owner opened /shop directly and searched Batman in the manual interface.",
+        "applicability": "exactTestCase"
+      },
+      "coverage": "scopedConfirmation",
+      "finding": "Relevant raw and certified listings appeared. Address stayed at /shop. Evidence concerns marketplace navigation and manual browsing only.",
+      "testRefs": [
+        {
+          "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+          "id": "SB-01A"
+        }
+      ]
+    },
+    "owner-shop-b": {
+      "kind": "browser",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-owner-browser-outcomes",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Owner inspected /shop manual filter controls.",
+        "applicability": "exactTestCase"
+      },
+      "coverage": "observation",
+      "finding": "Price and grade bounds, CGC/CBCS/RAW/PSA, FMV, year, era, labels and notes including International were visible. Individual enforcement unverified.",
+      "testRefs": [
+        {
+          "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+          "id": "SB-01B"
+        }
+      ]
+    },
+    "owner-shop-c": {
+      "kind": "browser",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-owner-browser-outcomes",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Owner manually combined Batman, CGC, grade 9.6–9.8 and price $50–$100 at /shop.",
+        "applicability": "exactTestCase"
+      },
+      "coverage": "scopedConfirmation",
+      "finding": "Results changed as expected and address remained /shop. No portable search URL, individual boundary validation or currency designation established.",
+      "testRefs": [
+        {
+          "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+          "id": "SB-01C"
+        }
+      ]
+    },
+    "owner-private-shop": {
+      "kind": "browser",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-priority-research-closeout",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Owner navigated directly to https://www.shortboxed.com/shop in a clean private session.",
+        "applicability": "exactTestCase"
+      },
+      "finding": "The full marketplace loaded and Batman criteria did not carry over. This establishes direct shop navigation only.",
+      "coverage": "scopedConfirmation",
+      "testRefs": [
+        {
+          "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+          "id": "SB-02"
+        }
+      ]
+    },
+    "owner-detail-url": {
+      "kind": "browser",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-priority-research-closeout",
+      "scope": {
+        "methodId": "homepage",
+        "conditions": "Owner opened the supplied Ms. Marvel #18 product URL with trailing equals.",
+        "applicability": "exactTestCase"
+      },
+      "finding": "Observed /product/{productId}. Guest visibility, commercial details and arbitrary identifier construction are unconfirmed.",
+      "coverage": "observation",
+      "testRefs": [
+        {
+          "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+          "id": "SB-03"
+        }
+      ]
+    },
+    "owner-external-utility": {
+      "kind": "browser",
+      "date": "2026-12-05",
+      "source": "docs/research/dealers/shortboxed.md#december-5-priority-research-closeout",
+      "scope": {
+        "methodId": "site-search",
+        "conditions": "Google query site:shortboxed.com/product/ followed by quoted Batman. The tested site scope differs from the configured www host restriction.",
+        "applicability": "exactTestCase"
+      },
+      "finding": "The owner found this query of limited practical value. Counts, listing status and broader provider usefulness remain unknown.",
+      "coverage": "observation",
+      "testRefs": [
+        {
+          "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#shortboxed-december-5-reconciliation",
+          "id": "SB-04"
+        }
+      ]
+    }
+  },
+  "notes": "Priority research complete. Owner retained Shortboxed in active scope. Direct /shop navigation worked privately, with criteria entered manually. No portable search or authorized inventory API established."
+}
+```

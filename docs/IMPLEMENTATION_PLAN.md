@@ -9,7 +9,7 @@ Sequence approved in #049. The foundational contracts were approved in #050. Imp
 | C · Batch 1, foundational | Reece’s Rare Comics, Dale Roberts Comics, then High Grade Comics. Deliver a Reece’s-first vertical slice and extend the shared search and warning contracts across all three. |
 | D · Batch 2, core expansion | QualityComix, Superworld Comics, then MyComicShop. Add internal grade IDs, raw/single-grader routes and combined keyword composition. Keep issue lists/ranges exploratory. |
 | D · Batch 3, specialized | ComicConnect, ComicLink, Worldwide Comics, Heritage Auctions, then HipComic. Review exclusive bounds and top-grade anomalies, method-specific auction prices, raw metadata defects and visitor verification, group-average grades, and discrete facets and currency gating. Retain Heritage’s current-auction scope. |
-| D · Batch 4, limited | WTC Comics, then Shortboxed. Review WTC’s aliases, holder misclassification, filter retention, market currency and catalog routing. Shortboxed is a manual marketplace navigation candidate with limited external search utility. |
+| D · Batch 4, limited | WTC Comics accepted in scope. Shortboxed deferred under #078. |
 | E · application experience | Finish dealer cards, Copy URL, saved searches, dealer management, import/export, responsive design and accessibility. |
 | F · PWA | Manifest, icons, scoped service worker, offline behavior and installation after stable shell/assets exist. |
 | G · acceptance and deployment | Check each released revision, run mobile and desktop acceptance, review public artifacts and Pages base path, and obtain explicit owner authorization before publishing. |
@@ -137,3 +137,7 @@ WTC starts Batch 4 as the twelfth adapter. Quoted titles use the Shopify search 
 ## #077 WTC scoped acceptance
 
 The WTC keyword and catalog methods passed the exact scoped owner replays with In stock. Both are available. Shortboxed follows under separate #078 authorization, and Batch 4 remains open through #079. [Acceptance](TESTING.md#077-wtc-scoped-owner-acceptance)
+
+## #078 Batch 4 closeout
+
+Shortboxed was deferred because its native URLs could not reliably transfer criteria. The original #079 closeout is incorporated here. All 12 active dealers are implemented and accepted in scope. The post-Batch 4 performance and stability recheck, persistent logging and release work remain pending. [Decision](DECISIONS.md#078-shortboxed-deferral-and-batch-4-closeout)
