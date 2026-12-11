@@ -49,6 +49,7 @@ const test = async (name, run, browserOnly = false) => {
     skipped++;
     return;
   }
+  if (startupProbe) document.body.dataset.activeTest = name;
   try {
     await run();
     passed++;
@@ -499,7 +500,7 @@ async function withLocalApp(width, run, label) {
     const win = frame.contentWindow;
     const metadata = win?.performance.getEntriesByType('resource')
       .find(entry => new URL(entry.name).pathname.endsWith('/data/dealers.runtime.json'));
-    return { width, frameLoaded, polls, parentMs: Math.round(performance.now() - started), readyState: doc?.readyState,
+    return { width, frameKey: win?.__cfCdpFrameKey, frameLoaded, polls, parentMs: Math.round(performance.now() - started), readyState: doc?.readyState,
       controlsDisabled: doc?.querySelector('#controls')?.disabled,
       metadataStatus: metadata?.responseStatus, metadataMs: metadata?.duration,
       metadataResponseEnd: metadata?.responseEnd, metadataTransfer: metadata?.transferSize,

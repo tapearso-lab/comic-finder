@@ -1,6 +1,6 @@
 # Session handoff
 
-**Last updated:** December 10, 2026 (US Central)
+**Last updated:** December 11, 2026 (US Central)
 
 **Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
 
@@ -111,8 +111,8 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the completed #079A post-Batch 4 performance and stability evidence. No production code or dealer records changed. [Engineering review](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation)
-2. Preserve the five historical initialization incidents and the additional #079A iframe and process observations for release validation. Any follow-up harness investigation needs separate authorization.
+1. Review the completed #079B browser-clock and retention evidence. No production code or dealer records changed. [Engineering review](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation)
+2. Preserve the seven prior incidents and use the bounded #079B release-validation protocol. Any follow-up harness investigation needs separate authorization.
 3. Keep persistent logging, PWA work, physical iPhone verification and release validation pending their respective milestones.
 
 ## Resume in ChatGPT
@@ -468,3 +468,11 @@ Began clean on sanitized `main` at `eb0ab5ede6810e8dc2e51fcd8cfad23ffa6e2b34`, m
 All 360 startup samples completed. At 4×, cold-ready p95 was 93.0 ms root and 80.1 ms nested. Worst attached submit p95 was 22.4 ms. The measured application budgets passed in local workloads. Stress bursts registered long tasks, and post-GC heap rose about 40–55 KiB over 2,000 submits with stable DOM and listener counts and no directory refetches. The payload remains 239,441 bytes at HEAD. Hosted and physical iPhone validation remain release gates. [Performance and reproduction](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation)
 
 The CLI passed 344 with 22 browser-only skips and 1,832 exact comparisons. Successful full Chrome cases passed 364 with 1,847 comparisons per path. Static, parity, runtime freshness, privacy, whitespace and traceability checks passed. Only test instrumentation, benchmark tooling and the performance, testing, project status and handoff documents are modified. No remediation, logging, PWA or deployment work began. Await owner review.
+
+## #079B Targeted browser reliability and resource retention
+
+Began clean on sanitized `main` at `aeaeb9c92568f21e1917fc25857afabd3fa70ebf`. All 24 matched CDP clock/path/pressure runs passed, with correlated WTC metadata completion and activation each time. All seven prior incidents remain unresolved at their recorded scopes. Two tooling mechanics were corrected or qualified during measurement: the CDP virtual budget initially began on the blank tab, and the immediate Long Task collector missed delayed entries. Neither establishes a historical cause. [Incident reconciliation and release protocol](PERFORMANCE.md#079b-targeted-browser-reliability-and-mixed-retention)
+
+Both retention arms completed 10,000 mixed submissions. The 5k–10k heap slopes were −2.0 and −1.0 KiB per 1,000 for paced and burst arms. Early paced DOM/listener elevations cleared, and no metadata refetches occurred. The short delayed-observer control recorded zero paced long tasks and four tasks of 193–207 ms across four synchronous batches. The original full-length Long Task counts remain inconclusive. Continue monitoring with the bounded release gate. [Retention and disposition](PERFORMANCE.md#mixed-workload-retention-findings)
+
+Standard Chrome passed 364 tests and 1,847 exact comparisons per path. CLI passed 344 checks with 22 browser-only skips and 1,832 comparisons. Static checks and traceability passed. Production files and all 12 accepted records match HEAD. Only diagnostic tooling, benchmark code and documentation are modified, unstaged and uncommitted. Await owner review.

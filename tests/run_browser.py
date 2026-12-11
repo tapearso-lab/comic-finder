@@ -61,6 +61,15 @@ def run(chrome, server, path, options):
     if query:
         url += '?' + urlencode(query)
     with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
+        if options.cdp_clock:
+            completed = subprocess.run([
+                options.node, str(Path(__file__).with_name('browser-cdp.mjs')),
+                chrome, profile, url, options.cdp_clock,
+            ], capture_output=True, text=True, timeout=30)
+            print(f'{path} CDP {completed.stdout.strip()}', flush=True)
+            if completed.stderr and completed.returncode:
+                print(completed.stderr, flush=True)
+            return completed.returncode == 0
         completed = subprocess.run([
             chrome, '--headless', '--disable-gpu', '--no-first-run',
             '--no-default-browser-check', '--disable-background-networking',
@@ -118,12 +127,16 @@ def main():
     parser.add_argument('--only-wtc', action='store_true', help='Execute only the WTC Open/Copy case')
     parser.add_argument('--cold-cache', action='store_true', help='Disable HTTP storage for this diagnostic run')
     parser.add_argument('--warm-wtc', action='store_true', help='Preload the app before the isolated WTC case')
+    parser.add_argument('--cdp-clock', choices=('real', 'virtual'), help='Run the full suite via CDP under the selected clock')
+    parser.add_argument('--node', default=os.environ.get('BROWSER_NODE') or shutil.which('node'))
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     options = parser.parse_args()
     if not 0 <= options.pressure_workers <= (os.cpu_count() or 1):
         parser.error('Pressure worker count must be between zero and the logical CPU count.')
     if options.warm_wtc and (not options.only_wtc or options.cold_cache):
         parser.error('Warm WTC requires an isolated case with caching enabled.')
+    if options.cdp_clock and (not options.node or options.only_wtc):
+        parser.error('CDP clock comparisons require Node and the full suite.')
     mac = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
     chrome = options.chrome or next(filter(None, map(shutil.which, (
         'chromium', 'chromium-browser', 'google-chrome',

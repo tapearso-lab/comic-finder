@@ -817,3 +817,78 @@ The repeated-search renderer held 2,252 nodes and 23 listeners at every checkpoi
 3. **Repeat the mixed-query retention and device checks before release.** Use heap snapshots around longer varied searches and resets if the post-GC slope increases. Verify hosted cold/warm startup and representative searches on a physical iPhone. No planner, integrity-path or rendering optimization is justified by the sampled operating budgets.
 
 The improvement in sampled cold tails is not evidence that the historical initialization issue is fixed. This review made no production behavior change and does not grant production readiness.
+
+## #079B targeted browser reliability and mixed retention
+
+Started from clean sanitized `main` at `aeaeb9c92568f21e1917fc25857afabd3fa70ebf`, matching local `origin/main`. All 12 accepted dealer records, the pinned shell and production files were held at this revision. This review does not repeat the #079A performance matrix.
+
+### Browser experiment
+
+Run the unchanged full suite through both clocks with the same diagnostic server, application overlays, lifecycle capture, and frame identifiers. Use three fixed repetitions in each of the eight cells (real/virtual × root/nested × zero/six pressure workers), for 24 path launches. Run root then nested sequentially with fresh profiles. In odd repetitions use real/normal, virtual/normal, virtual/pressure, real/pressure. In even repetitions use virtual/pressure, real/pressure, real/normal, virtual/normal. Six single-thread workers on the eight-logical-CPU host supply the pressure condition. Save each run's stdout and exit status before starting the next cell.
+
+```sh
+python3 tests/run_browser.py --cdp-clock real --node "$(command -v node)" --instrument-startup --diagnostics --timings
+python3 tests/run_browser.py --cdp-clock virtual --node "$(command -v node)" --instrument-startup --diagnostics --timings
+```
+
+Repeat with `--pressure-workers 6` for the pressure cells. Use Node with built-in fetch and WebSocket, or the bundled VS Code executable with `ELECTRON_RUN_AS_NODE=1`. The standard regression runner remains the original `--dump-dom` path when no CDP clock is selected. Both CDP modes share the same harness and 4,000 ms iframe deadline, the existing document/process ceilings, and the existing 10,000 ms budget in virtual mode. The CDP virtual clock is paused before navigation and starts its budget on the suite document. Commissioning caught an early budget-consumption defect on the blank tab, which was corrected before the fixed matrix. The commissioning observations are separate from the matrix and from the historical incidents.
+
+The probe connects before navigation and records frame-scoped local document, app module, search module and runtime metadata requests, headers, cache events and completion/failure events. It correlates parent frame keys from the ordinary iframe harness to anonymized CDP frame numbers and records the active test and normalized exception categories. The existing serve-time stage marks show where each instrumented iframe reached fetch, native body/JSON, validation and activation. Network completion alone does not establish that the pinned fetch promise resolved or that controls enabled. Host timestamps are elapsed wall time from Chrome spawn. In-page timestamps from virtual runs are virtual coordinates and are not used as real-clock latency measurements.
+
+### Retention experiment
+
+Run `node tests/performance.mjs --retention /` separately after browser pressure testing. This mode uses one independent fresh Chrome profile per arm with the same loopback server, 1024×768 desktop viewport and unthrottled CPU. It exercises 10,000 mixed submissions per arm using a fixed five-case rotation of title, title-free exact grade, raw, heavy multi-company priced, and partial-coverage searches. The setup warms the same mix. Both arms submit through the attached production form, resetting and entering the next criteria before each search.
+
+The paced arm waits on a 16 ms browser timer before each submission, allowing rendering opportunities between searches. This is synthetic pacing, faster than human use, and does not guarantee presentation. The burst arm runs each 250-submit batch synchronously as one browser call. Both completed arms use identical 250-submit measurement batches. After every 1,000 submissions, force GC and sample retained heap and backing storage, DOM counters, listeners, final result descendants, and directory request counts. Every checkpoint ends on the same partial-coverage case. Per-submit timing measures only `requestSubmit()`. Long Tasks describe the whole browser task including preparation or adjacent work. Timing arrays are accumulated outside the renderer between batches. The shorter #079A run used a single repeated query, so slope comparisons have different workloads.
+
+### Browser results and incident reconciliation
+
+The matched matrix ran on December 10, 2026 (US Central). All 24 launches completed the full suite. Each successful cell ran 364 checks and 1,847 exact model comparisons.
+
+| Clock | CPU pressure | Root passed / attempted | Nested passed / attempted |
+| --- | --- | ---: | ---: |
+| Real | None | 3 / 3 | 3 / 3 |
+| Real | Six workers | 3 / 3 | 3 / 3 |
+| Virtual | None | 3 / 3 | 3 / 3 |
+| Virtual | Six workers | 3 / 3 | 3 / 3 |
+
+There were zero pre-navigation, initialization or harness failures in the measured matrix. Each WTC case had its own correlated metadata request, response and completion events, followed by fetch resolution, JSON/validation and form activation marks. No uncaught exception was captured. Successful WTC activation marks ranged 8.4–57.8 ms on the real clock and 29.9–30.1 virtual ms on the virtual clock. These are warm suite iframe measurements, with the virtual marks used for ordering only. WTC passed 12/12 per clock. The design establishes comparability of the tested paths. Three repetitions per cell have limited power for rare failures.
+
+During commissioning, the first virtual CDP policy spent its budget on the blank tab before test navigation on both paths. Frame events confirmed the ordering. Pausing the blank tab and applying the unchanged 10,000 ms budget after navigation corrected this confirmed harness defect. It is separate from the seven earlier incidents and excluded from the matrix counts. The standard uninstrumented sequential command also passed both paths. Its first test-document request arrived 16.426 s after root launch and 4.439 s after nested launch. This is a browser-to-document interval. The suites completed in 20.194 and 8.318 s, within the existing process limit.
+
+| Prior incident | Evidence-based classification | #079B disposition |
+| --- | --- | --- |
+| #071E nested High Grade | Iframe readiness deadline. Startup stage unknown. | Unresolved. Case passed in both clocks. |
+| #071G root ComicConnect Copy URL | Iframe readiness deadline. Startup stage unknown. | Unresolved. Case passed in both clocks. |
+| #072 nested Heritage Open/Copy | Iframe readiness deadline. Startup stage unknown. | Unresolved. Case passed in both clocks. |
+| #077 root WTC Open/Copy | Loaded iframe, HTTP 200 resource entry, negative resource duration and disabled controls. Native fetch settlement unknown. | Unresolved. WTC request completion and activation both recorded in all #079B runs. |
+| #078 root WTC Open/Copy | Loaded iframe, no frame-local metadata timing entry, disabled controls. Server responses elsewhere in the suite do not identify this iframe. | Unresolved. The same WTC case passed in both clocks. |
+| #079A root QualityComix Open/Copy | Document loaded, 159 readiness polls, controls disabled and no frame metadata entry. An iframe load-listener miss does not explain this attempt. | Unresolved. QualityComix passed in all #079B runs. |
+| #079A nested under pressure | Process wall deadline before any Chrome request to the test server, despite a successful server readiness probe. | Pre-navigation browser or harness failure. Exact launch mechanism unresolved. No recurrence in the 12 pressured #079B launches. |
+
+### Retention commissioning observation
+
+The original frame-paced trial reported the 8,000-submission checkpoint and then hit the existing 30-second DevTools evaluation deadline before the next checkpoint. The benchmark did not produce a completed results document. That interruption is a tooling observation with no captured evidence of a production hang. On December 11 the retention-only run used smaller batches, timer pacing and durable checkpoint output. Timeout settings were unchanged. The browser comparison matrix was not repeated.
+
+### Mixed workload retention findings
+
+Both completed arms used Chrome 158.0.8127.109 and ran all 10,000 submissions. The individual submit timings below measure the synchronous production submit handler, excluding timer wait and input preparation. Total timed batches took 191.1 s paced and 7.76 s in bursts.
+
+| Arm | Individual submit p50 / p95 / max (ms) | Post-GC JS heap at 0 / 1k / 2k / 5k / 10k (KiB) | Heap slope 0–2k (KiB/1k) | Heap slope 5k–10k (KiB/1k) |
+| --- | ---: | ---: | ---: | ---: |
+| 16 ms timer-paced | 1.5 / 2.4 / 4.5 | 2,030.5 / 2,282.5 / 2,247.7 / 2,235.7 / 2,225.7 | +108.6 | −2.0 |
+| Synchronous bursts of 250 | 0.7 / 1.2 / 10.1 | 2,009.4 / 2,255.1 / 2,275.2 / 2,281.6 / 2,276.8 | +132.9 | −1.0 |
+
+The #079A root desktop single-query run grew about 40.0 KiB over 2,000 calls and about 9.4 KiB in its last 1,000. #079B used a different warmup and workload. Its larger early increase tapered instead of continuing. In paced runs, the 1k and 3k checkpoints had 3,977 DOM nodes, 48 listeners and elevated embedder heap. Counts returned to 2,252 nodes and 23 listeners at the intervening and later checkpoints. Burst counts stayed at 2,252 and 23 throughout. All checkpoints retained 505 result descendants and 17 Copy buttons for the common final query, with two total metadata resource entries (startup and benchmark setup) and no submission refetch. The temporary DOM/listener elevations and late heap slopes do not show cumulative retention over this window. They do not identify which browser objects survived the earlier forced collections.
+
+The first full-length observer collection ran too close to the measured callback. It returned zero entries even for synchronous stress windows above 50 ms. This is an observer-delivery limitation. A separate bounded `node tests/performance.mjs --retention-task-check /` run collects the buffered observer entries after a delay and intersects them with known batch windows. It exercises 1,000 submissions per arm without repeating the longer memory workload. Use the delayed collection for future full runs.
+
+The delayed-observer control recorded zero Long Tasks during 1,000 paced submits. It recorded one per synchronous batch, **4/4 burst batches**, with durations of 193–207 ms. The control's individual submit p50/p95/max were 1.5/2.4/3.0 ms paced and 0.7/1.2/3.1 ms in bursts. The long task belongs to the entire synchronous batch, rather than any one submit. The original 10,000-per-arm timings and retention counters remain usable. Its immediate observer counts are inconclusive.
+
+### Disposition and bounded release gate
+
+Continue monitoring application initialization and retained resources. These experiments do not justify production remediation. The tooling changes address two confirmed diagnostic defects: virtual-budget alignment during commissioning and delayed Long Task delivery. Neither explains the historical incidents.
+
+At release review, run one unchanged standard root/nested pair and one fixed CDP round of eight path/clock/pressure cells on the intended release revision. Record the outcome of every scheduled launch. Preserve the first frame-scoped trace and stop release sign-off if a failure occurs. Do not widen the matrix or tune timeouts to obtain a pass. Use the earliest proven stage to assign follow-up. A pre-document failure belongs to browser launch or harness investigation. A captured real-clock initialization failure with fetch, validation or activation evidence belongs to the corresponding application or browser integration stage. A virtual-only failure with real-time activation under the same conditions merits targeted harness review.
+
+Verify three hosted cold/warm pairs and representative searches on a physical iPhone before release. Repeat a single paired retention run after material changes to rendering or state lifetimes. If fixed-input DOM/listener counts fail to return or late post-GC heap trends upward over successive checkpoints, collect targeted heap snapshots before approving remediation. No historical cause was closed by #079B.

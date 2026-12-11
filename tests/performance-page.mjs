@@ -251,3 +251,34 @@ export function diagnosticRing(count = 1000) {
   for (let i = 0; i < count; i++) generateSearch(criteria, directory, { diagnostics });
   return { searches: count, retained: diagnostics.entries().length };
 }
+
+const retentionWorkload = [scenarios.title, scenarios.exact, scenarios.raw, scenarios.worstSupported, scenarios.partial];
+const metadataRequests = () => performance.getEntriesByType('resource')
+  .filter(entry => entry.name.endsWith('/data/dealers.runtime.json')).length;
+
+export function prepareRetention() {
+  for (let i = 0; i < 5; i++) {
+    for (const input of retentionWorkload) {
+      prepare(input);
+      form.requestSubmit();
+    }
+  }
+  return retentionCounts();
+}
+
+export function retentionCounts() {
+  return { metadataRequests: metadataRequests(), resultElements: results.querySelectorAll('*').length,
+    cards: results.querySelectorAll('article').length, copyButtons: results.querySelectorAll('button').length };
+}
+
+export async function repeatMixed(startIndex, count, paced) {
+  const start = performance.now();
+  const submitTimes = [];
+  for (let i = 0; i < count; i++) {
+    if (paced) await new Promise(resolve => setTimeout(resolve, 16));
+    prepare(retentionWorkload[(startIndex + i) % retentionWorkload.length]);
+    submitTimes.push(elapsed(() => form.requestSubmit()));
+  }
+  const end = performance.now();
+  return { submitTimes, start, end, elapsed: end - start };
+}

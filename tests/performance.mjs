@@ -7,6 +7,7 @@ import { readFile, stat, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { connect } from './chromium-cdp.mjs';
 
 const chrome = process.env.CHROME_BINARY ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const root = new URL('../', import.meta.url);
@@ -36,35 +37,6 @@ const server = createServer(async (request, response) => {
     response.writeHead(500).end();
   }
 });
-
-async function connect(url) {
-  const socket = new WebSocket(url);
-  await new Promise((resolve, reject) => {
-    socket.addEventListener('open', resolve, { once: true });
-    socket.addEventListener('error', reject, { once: true });
-  });
-  let sequence = 0;
-  const pending = new Map();
-  socket.addEventListener('message', event => {
-    const message = JSON.parse(event.data);
-    const request = pending.get(message.id);
-    if (!request) return;
-    pending.delete(message.id);
-    clearTimeout(request.timer);
-    if (message.error) request.reject(new Error(message.error.message));
-    else request.resolve(message.result);
-  });
-  const call = (method, params = {}) => new Promise((resolve, reject) => {
-    const id = ++sequence;
-    const timer = setTimeout(() => {
-      pending.delete(id);
-      reject(new Error(`DevTools timed out: ${method}`));
-    }, 30000);
-    pending.set(id, { timer, resolve, reject });
-    socket.send(JSON.stringify({ id, method, params }));
-  });
-  return { call, close: () => socket.close() };
-}
 
 function observeStartup() {
   const supported = PerformanceObserver.supportedEntryTypes;
@@ -109,6 +81,46 @@ async function poll(run) {
     await delay(40);
   }
   throw Error('Timed out waiting for Chromium or app readiness');
+}
+
+function summarize(values) {
+  const sorted = values.toSorted((a, b) => a - b);
+  return { count: sorted.length, p50: sorted[Math.ceil(sorted.length * .5) - 1],
+    p95: sorted[Math.ceil(sorted.length * .95) - 1], max: sorted.at(-1) };
+}
+
+async function measureRetention(evaluate, call, paced) {
+  const total = retentionTaskCheck ? 1000 : 10000;
+  const batchSize = 250;
+  const measurement = { paced, total, batchSize, checkpoints: [], batches: [] };
+  await evaluate('__bench.prepareRetention()');
+  const checkpoint = async count => {
+    await call('HeapProfiler.collectGarbage');
+    const sample = { count, ...await evaluate('__bench.retentionCounts()'),
+      heap: await call('Runtime.getHeapUsage'), dom: await call('Memory.getDOMCounters') };
+    measurement.checkpoints.push(sample);
+    process.stderr.write(`${paced ? 'paced' : 'burst'} checkpoint ${JSON.stringify(sample)}\n`);
+  };
+  await checkpoint(0);
+  const submitTimes = [];
+  for (let offset = 0; offset < total; offset += batchSize) {
+    const batch = await evaluate(`__bench.repeatMixed(${offset}, ${batchSize}, ${paced})`);
+    const count = offset + batchSize;
+    submitTimes.push(...batch.submitTimes);
+    measurement.batches.push({ count, submit: summarize(batch.submitTimes),
+      start: batch.start, end: batch.end, elapsed: batch.elapsed });
+    if (count % 1000 === 0) {
+      await checkpoint(count);
+    }
+  }
+  // The browser can deliver Long Task entries after the measured task and its next timer.
+  const tasks = await evaluate('new Promise(resolve => setTimeout(() => resolve(__comicFinderStartup.taskEntries), 180))');
+  for (const batch of measurement.batches) {
+    batch.longTasks = tasks?.filter(task => task.start < batch.end && task.start + task.duration > batch.start)
+      .map(task => task.duration) ?? null;
+  }
+  measurement.submit = summarize(submitTimes);
+  return measurement;
 }
 
 async function measureSession(viewport, cpuRate, workloads) {
@@ -166,6 +178,10 @@ async function measureSession(viewport, cpuRate, workloads) {
     const outcome = { cold, warm, launchMs, browser: await call('Browser.getVersion') };
     if (workloads) {
       await evaluate(`import(${JSON.stringify(mount + 'tests/performance-page.mjs')}).then(module => { globalThis.__bench = module; })`);
+      if (workloads === 'paced' || workloads === 'burst') {
+        outcome.retention = await measureRetention(evaluate, call, workloads === 'paced');
+        return outcome;
+      }
       outcome.workloads = await evaluate('__bench.measure()');
       outcome.integrity = await evaluate('__bench.integrity()');
       outcome.visibleFrame = await evaluate('__bench.visibleFrame()');
@@ -203,14 +219,22 @@ async function measureSession(viewport, cpuRate, workloads) {
 
 if (!existsSync(chrome)) throw Error('Set CHROME_BINARY to an installed Chrome or Chromium executable');
 if (typeof WebSocket !== 'function') throw Error('Use Node 22+ or the bundled VS Code Node runtime');
-const samples = Number(process.argv[2] ?? 5);
+const retentionTaskCheck = process.argv[2] === '--retention-task-check';
+const retentionMode = process.argv[2] === '--retention' || retentionTaskCheck;
+const samples = Number(retentionMode ? 1 : process.argv[2] ?? 5);
 if (!Number.isInteger(samples) || samples < 1) throw Error('Enter a positive startup sample count');
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 try {
   const files = Object.fromEntries(await Promise.all([...resources.keys()].filter(name => !name.startsWith('tests/'))
     .map(async name => [name, (await stat(new URL(name, root))).size])));
   const output = { mount, files, profiles: {} };
-  for (const [label, viewport, cpuRate] of [
+  if (retentionMode) {
+    output.retention = {};
+    for (const mode of ['paced', 'burst']) {
+      output.retention[mode] = await measureSession({ width: 1024, height: 768 }, 1, mode);
+    }
+  }
+  for (const [label, viewport, cpuRate] of retentionMode ? [] : [
     ['desktop', { width: 1024, height: 768 }, 1],
     ['mobileViewport', { width: 390, height: 844 }, 1],
     ['mobileCpu4x', { width: 390, height: 844 }, 4],
