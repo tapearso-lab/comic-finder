@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 9, 2026 (US Central)
+**Last updated:** December 10, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 3, Worldwide Comics implemented and accepted in scope
+**Current phase:** Phase 1 Batch 3, Heritage Current Auctions accepted in scope
 
-**Last completed Codex prompt:** #071F — Historical Reference Repairs and Publication Readiness
+**Last completed Codex prompt:** #073 — Heritage Auctions Acceptance and Closeout
 
-**Next action:** Await owner review and separate authorization for the repair commit and any GitHub replacement.
+**Next action:** Await owner review and commit authorization. #074 HipComic requires separate authorization.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. #058 began clean at dfe47c5 on main, aligned with local origin/main. The #057 engineering and #057A favicon milestones are committed.
-2. High Grade’s Bob’s Book Finder adapter is implemented and accepted in scope with all 25 shared numeric grades mapped in each mode. Production remains `notReady`. [Acceptance](TESTING.md#059-high-grade-comics-scoped-owner-acceptance)
-3. There are 13 active and four archived dealers, with three implemented, three accepted, two committed, zero production-ready and ten implementations remaining. Preserve the physical iPhone release gate, unverified PSA/CGC 9.9 inventory and deferred alternate methods.
+1. Review the uncommitted #072–#073 Heritage closeout. Current Auctions passed scoped owner acceptance. [Acceptance](TESTING.md#073-heritage-scoped-owner-acceptance)
+2. All 25 grade tokens are mapped. Keep decimal bid bounds withheld unless the owner separately approves approximate directional conversion. [Owner evidence](research/dealers/heritage-auctions.md#072b-owner-firefox-evidence)
+3. Keep Batch 3 open. HipComic follows Heritage acceptance under separate authorization. Keep #075A and physical iPhone release verification pending.
 
 ## Resume in ChatGPT
 
@@ -121,7 +121,7 @@ Provide this file and the project status, or open the repository through an avai
 
 ## Resume in Codex
 
-Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. All three Batch 1 slices are committed. Review the uncommitted #060 QualityComix implementation with the owner before any commit.
+Open the Comic Finder repository. Read the required documents, inspect current branch and diffs, and preserve existing edits. Use the approved specification and archived research for the next authorized task. Use the sanitized checkout and the latest milestone below to distinguish current working changes from historical checkpoints.
 
 ## Required reading
 
@@ -366,3 +366,37 @@ The isolated publication lineage has 35 rewritten main commits with the original
 The validator pins the unchanged historical dealer seed as a reachable Git blob. The blob identifier survives commit-history rewrites and fresh clones. The validator reads the same seed bytes for the existing checks. Documentation provenance references were updated to the corresponding sanitized commits. Content and acceptance revision hashes retain their original meaning.
 
 The publication clone has local, uncommitted reference repairs and no remote. The application, authoritative evidence and generated artifacts are unchanged. GitHub replacement and Heritage Auctions require separate authorization.
+
+## #071G publication and sanitized workspace
+
+#071B–#071F completed privacy remediation and historical reference repairs. #071G replaced GitHub main with the independently verified sanitized history of 36 commits and 546 reachable blobs. #071G-A passed both published Chrome deployment-path suites. #071G-B verified the active sanitized workspace. GitHub Desktop, VS Code and Codex use the sanitized checkout. Residual GitHub-managed historical exposure and private backup retention remain separate owner follow-up items. [Browser recovery](TESTING.md#071g-a-published-chrome-recovery) · [Timeout investigation](PERFORMANCE.md#075a-browser-initialization-investigation)
+
+## #072 Heritage Current Auctions implementation
+
+Began clean on sanitized `main` at `906d17c73528a9444c64aeffc587d9a096fbedd5`, matching local `origin/main`. Heritage is the tenth implemented adapter with method status `candidate`, acceptance `notRun` and production `notReady`. The adapter preserves the exact HA-07 combined URL, title keywords, scoped CGC and Uncertified, six numeric tokens and whole-dollar current bids. Nineteen grade tokens and decimal bids remain undocumented. No live dealer checks occurred. [Mapping and limits](research/dealers/heritage-auctions.md#072-current-auctions-candidate) · [#073 owner cases](TESTING.md#073-heritage-auctions-owner-cases)
+
+Final validation passed 314 command-line tests with 20 browser-only skips and 1,517 exact model comparisons. Chrome passed 332 tests at each deployment path with 1,532 comparisons per path. Traceability resolves 357 scenarios, 232 referenced tests and 96 fixtures. The previous 675 grade cases and 150 ComicLink method checks remain. Heritage adds 75 grade-mode checks over all shared grades, including nontransmission for undocumented values. All 297 evidence records, 9 prior accepted records and 4 archives are preserved. Startup totals 205,098 bytes. [Payload](PERFORMANCE.md#072-heritage-current-auctions-payload-checkpoint)
+
+The first Chrome run found an outdated nine-card assertion on both paths and a nested-path Heritage Open/Copy initialization timeout. The next run after the count correction initialized both paths and found a test setup error in the foreign-edition checkbox. Both deterministic assertions were corrected. The final sequential run passed at both paths with the existing timeout. The initialization timeout cause remains unconfirmed and joins #075A. The first sandboxed browser invocation could not bind loopback. The approved local Chrome runner subsequently ran with external host resolution blocked.
+
+The #072 working changes are unstaged and uncommitted. Await #073 authorization. Batch 3 remains open. HipComic, #075A, the post-Batch 4 diagnostics milestone and release validation remain pending.
+
+## #072A Heritage native capability investigation
+
+Reviewed the #072 working changes and local Heritage evidence. No complete control extract, range configuration, or saved public serializer was found. Six grade tokens and two grading-service values remain documented. The other tokens and services, the grade widget mechanism, native service combinations and decimal bid behavior await owner evidence. The owner procedure combines a single-page control capture with one decimal bid probe and makes any further high-grade check conditional. Application code, metadata and regression tests were untouched. [Capture and probe](research/dealers/heritage-auctions.md#072a-targeted-native-capability-capture)
+
+## #072B Heritage native capability completion
+
+Recorded six December 10 owner observations. The candidate now maps all 25 shared grades, preserves lot-average caveats, supports CBCS, CGC and PSA with native OR, and limits Any Certified to those three services. Positive whole-dollar bid bounds pass directly. Decimal bounds are withheld pending separate approval of approximate directional conversion. Zero bounds are omitted and disclosed, preserving a positive maximum where applicable. Method stays `candidate`, acceptance `notRun`, production `notReady`. No live dealer requests or additional decimal probes occurred. [Owner evidence](research/dealers/heritage-auctions.md#072b-owner-firefox-evidence) · [Integrated #073 check](TESTING.md#073-integrated-heritage-check-after-072b)
+
+Validation passed 318 command-line tests with 20 browser-only skips and 336 Chrome tests at each deployment path, with 1,499 and 1,514 exact comparisons respectively. Distinct inputs increased by 21 on each surface. The total comparisons decreased by 18 because the grade matrix no longer regenerates the model just to assert each previously-missing token’s disclosure. The suite still checks all 75 Heritage cases in addition to the 675 earlier grade cases and 150 ComicLink method checks. Traceability resolves 363 scenarios, 236 referenced tests and 98 fixtures. All nine accepted records, 297 old evidence records and four archived reports are preserved. The candidate introduces no new transient failure. [Payload](PERFORMANCE.md#072b-heritage-capability-payload-checkpoint)
+
+All changes remain unstaged and uncommitted on `main`. Await separate #073 authorization. The three earlier browser initialization observations remain with #075A.
+
+## #073 Heritage acceptance closeout
+
+Heritage Current Auctions passed scoped owner acceptance on December 10. HA-A01 is an inconclusive empty result. HA-A02 retained the maximum bid and showed a representative CBCS/PSA sample with grades at both endpoints. The title-free multi-company profile reproduces the owner URL. Decimal bid omission and the positive whole-dollar restriction remain approved. The implementation is complete, the method is `available`, acceptance is `passed`, and production is `notReady`. No dealer requests were made during the closeout. [Evidence](research/dealers/heritage-auctions.md#073-scoped-owner-acceptance) · [Acceptance](TESTING.md#073-heritage-scoped-owner-acceptance)
+
+The full suite passed 321 command-line tests with 20 browser-only skips and 339 Chrome checks at each deployment path, with 1,507 and 1,522 exact model comparisons respectively. Traceability resolves 365 scenarios, 239 referenced tests and 100 fixtures. There are 305 evidence records, four archives and ten scoped acceptances. Startup is 210,282 bytes. All nine previously accepted dealer records are unchanged. No new transient failure occurred. Preserve the three earlier initialization observations for #075A. [Payload](PERFORMANCE.md#073-heritage-scoped-acceptance-payload-checkpoint)
+
+The #072–#073 working changes are unstaged and uncommitted. Await owner review and commit authorization. HipComic is next under separately authorized #074. Batch 3 remains open and production readiness remains pending.

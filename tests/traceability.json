@@ -1,6 +1,92 @@
 {
   "version": 1,
   "implemented": {
+    "heritage-auctions": {
+      "owner-integrated-empty": [
+        "fixture-heritage-a01",
+        "HA owner acceptance preserves exact scopes and lifecycle"
+      ],
+      "owner-integrated-sample": [
+        "fixture-heritage-a02",
+        "HA owner acceptance preserves exact scopes and lifecycle"
+      ],
+      "native-controls": [
+        "HA documented grade tokens across all modes",
+        "HA current bid bounds and precision"
+      ],
+      "high-grade-range": [
+        "fixture-heritage-ha09",
+        "HA new exact scopes match owner URLs without broad attribution"
+      ],
+      "title-free-services": [
+        "HA supported grading services combine in native order"
+      ],
+      "service-or": [
+        "fixture-heritage-ha11",
+        "HA supported grading services combine in native order",
+        "HA new exact scopes match owner URLs without broad attribution"
+      ],
+      "psa-service": [
+        "HA supported grading services combine in native order"
+      ],
+      "positive-whole-bids": [
+        "HA current bid bounds and precision"
+      ],
+      "scope-controls": [
+        "HA title scope, encoding and holder coverage"
+      ],
+      "title-comparison": [
+        "HA title scope, encoding and holder coverage"
+      ],
+      "issue-keywords": [
+        "HA title scope, encoding and holder coverage"
+      ],
+      "cgc-facet": [
+        "HA title scope, encoding and holder coverage"
+      ],
+      "uncertified-facet": [
+        "fixture-heritage-raw"
+      ],
+      "grade-exact": [
+        "HA documented grade tokens across all modes"
+      ],
+      "grade-range": [
+        "HA documented grade tokens across all modes"
+      ],
+      "grade-min": [
+        "HA documented grade tokens across all modes"
+      ],
+      "grade-max": [
+        "HA documented grade tokens across all modes"
+      ],
+      "group-average": [
+        "fixture-heritage-raw"
+      ],
+      "title-free-99": [
+        "HA documented grade tokens across all modes"
+      ],
+      "title-free-range": [
+        "HA documented grade tokens across all modes"
+      ],
+      "title-free-100": [
+        "HA documented grade tokens across all modes"
+      ],
+      "bid-max": [
+        "HA current bid bounds and precision"
+      ],
+      "bid-min": [
+        "HA current bid bounds and precision"
+      ],
+      "bid-range": [
+        "HA current bid bounds and precision"
+      ],
+      "bid-equal": [
+        "fixture-heritage-ha07"
+      ],
+      "private-replay": [
+        "fixture-heritage-ha07"
+      ]
+    },
       "worldwide-comics": {
         "wwc-a01": [
           "WWC owner acceptance preserves exact advanced URLs and scoped dispositions"
@@ -127,7 +213,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "All nine mobile cards copy their own exact URLs and reset cleanly"
+        "All ten mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -645,6 +731,26 @@
   },
   "scenarios": [
     {
+      "id": "HA-072-app",
+      "component": "heritage-auctions",
+      "source": "docs/TESTING.md#073-heritage-auctions-owner-cases",
+      "category": "browser",
+      "tests": ["HA Open and Copy agree and keep synthetic research private"],
+      "before": "planned",
+      "coverage": "full",
+      "local": "complete"
+    },
+    {
+      "id": "HA-072-url-safety",
+      "component": "heritage-auctions",
+      "source": "docs/TESTING.md#073-heritage-auctions-owner-cases",
+      "category": "validation",
+      "tests": ["HA rejects an unsafe route and preserves the other dealer cards"],
+      "before": "planned",
+      "coverage": "full",
+      "local": "complete"
+    },
+    {
       "id": "WWC-070-combined",
       "component": "worldwide-comics",
       "source": "docs/research/dealers/worldwide-comics.md#070-advanced-adapter",
@@ -790,7 +896,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All nine mobile cards copy their own exact URLs and reset cleanly"
+        "All ten mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -802,7 +908,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "All nine mobile cards copy their own exact URLs and reset cleanly"
+        "All ten mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -842,7 +948,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All nine mobile cards copy their own exact URLs and reset cleanly"
+        "All ten mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -1281,8 +1387,8 @@
       "id": "CC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly nine dealer adapters appear in approved order",
-        "All nine mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly ten dealer adapters appear in approved order",
+        "All ten mobile cards copy their own exact URLs and reset cleanly",
         "ComicConnect plans captured individual holders and rejects unsupported-only grading",
         "ComicConnect unsupported price and edition criteria preserve meaningful bounds",
         "ComicConnect unsafe configuration is logged privately and leaves six other dealers intact",
@@ -1312,8 +1418,8 @@
       "id": "MCS-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly nine dealer adapters appear in approved order",
-        "All nine mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly ten dealer adapters appear in approved order",
+        "All ten mobile cards copy their own exact URLs and reset cleanly",
         "MyComicShop preserves exact decimal minimum and discloses unenforced upper prices",
         "MyComicShop invalid configuration is logged privately and other dealers remain intact",
         "MyComicShop sixth card copies the single combined Open URL and excludes internal research"
@@ -1344,8 +1450,8 @@
       "id": "SWC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly nine dealer adapters appear in approved order",
-        "All nine mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly ten dealer adapters appear in approved order",
+        "All ten mobile cards copy their own exact URLs and reset cleanly",
         "Superworld plans separate native grader links without mapping Other to CGG",
         "Superworld discloses unsupported price bounds and declines unsupported-only searches",
         "Superworld configuration isolation and structured diagnostics preserve other dealers",
@@ -1411,8 +1517,8 @@
       "id": "QC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly nine dealer adapters appear in approved order",
-        "All nine mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly ten dealer adapters appear in approved order",
+        "All ten mobile cards copy their own exact URLs and reset cleanly",
         "QualityComix preserves company OR and discloses broader certified fallback",
         "QualityComix declines unsupported-only searches and preserves applicable criteria",
         "QualityComix configuration failures stay isolated and diagnostics stay private",
@@ -1517,6 +1623,7 @@
     }
   ],
   "retainedPlans": {
+    "heritage-auctions": ["public-comic-market", "public-search-facets", "inventory-price-terms"],
     "worldwide-comics": ["search-access-follow-up"],
     "comiclink": ["fallback", "homepage-discovery", "public-forms", "exchange-redirect", "auction-channels", "sale-currency", "exchange-basic", "exchange-combined", "cl-n01", "cl-n02", "cl-n03", "owner-exchange-navigation", "owner-basic-form"],
     "comicconnect": ["translation", "fallback", "basic-form"],
@@ -1532,6 +1639,7 @@
     ]
   },
   "baselinePlanned": [
+    "heritage-auctions",
     "worldwide-comics",
     "high-grade-comics",
     "qualitycomix",

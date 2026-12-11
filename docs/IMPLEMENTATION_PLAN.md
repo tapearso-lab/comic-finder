@@ -105,3 +105,15 @@ Batch 1 used the High Grade selector capture, the previously documented Reece’
 ## #070 Worldwide Comics candidate
 
 Worldwide Comics is the ninth local dealer adapter. The advanced candidate preserves captured defaults and applies the owner-approved dealer-specific For Sale selection with disclosure. Existing sparse replay evidence stays on its original method. #071 recorded scoped owner acceptance of the advanced method and explicit acceptance of its raw grade limitation. Heritage Auctions follows the combined owner commit under #072. [Mapping](research/dealers/worldwide-comics.md#070-advanced-adapter) · [Owner cases](TESTING.md#071-worldwide-comics-owner-acceptance)
+
+## #072 Heritage Current Auctions candidate
+
+Heritage is the tenth adapter and targets Current Auctions only. The documented compound grade and USD current-bid encodings are implemented with explicit gaps for uncaptured grade values, grading services and decimal bids. Scoped owner acceptance is pending #073. [Native mapping](research/dealers/heritage-auctions.md#072-current-auctions-candidate) · [Owner cases](TESTING.md#073-heritage-auctions-owner-cases)
+
+## #072B Heritage native capability completion
+
+Owner observations establish the 0–100 Comic Grade domain, scoped PSA/CBCS OR, and positive whole-number Bid Range inputs. The candidate maps all 25 shared grades and three certified services plus Uncertified. Decimal bid bounds remain withheld pending a separate policy decision on directional conversion. [Owner evidence and mappings](research/dealers/heritage-auctions.md#072b-owner-firefox-evidence) · [Integrated #073 check](TESTING.md#073-integrated-heritage-check-after-072b)
+
+## #073 Heritage scoped acceptance
+
+Current Auctions passed scoped owner acceptance, with decimal amounts still explicitly withheld. Production readiness remains pending. HipComic follows under separate #074 authorization. [Acceptance](TESTING.md#073-heritage-scoped-owner-acceptance)

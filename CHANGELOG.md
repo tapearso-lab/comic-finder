@@ -1,5 +1,21 @@
 # Changelog
 
+## December 10, 2026 · Heritage Current Auctions scoped acceptance (#073)
+
+- Records two integrated owner replays, preserves the distinction between an empty result and a positive sample, and makes the method available. Retains the positive whole-dollar bid policy and regenerates the pinned runtime directory.
+
+## December 10, 2026 · Heritage native capability completion (#072B)
+
+- Maps all 25 shared grades and adds CBCS, PSA and native company combinations alongside CGC and Uncertified. Records the positive whole-dollar bid restriction and retains fractional-bound omission. Scoped owner acceptance awaits #073.
+
+## December 10, 2026 · Heritage Current Auctions candidate (#072)
+
+- Adds the scoped native auction GET, current-bid bounds, CGC and Uncertified filters, and documented compound-grade mappings. Adds exact replay, grade vocabulary gap, runtime parity and local UI coverage. Scoped acceptance awaits #073.
+
+## December 9, 2026 · Sanitized history publication (#071B–#071G-B)
+
+- Completes privacy remediation and historical reference repairs, replaces GitHub main with the independently verified sanitized lineage, and records the published Chrome regression recovery and fresh checkout verification.
+
 ## December 9, 2026 · Worldwide Comics scoped acceptance (#071)
 
 - Records three passing owner replays and makes the advanced method available. Preserves the accepted raw grade omission and existing search disclosures.

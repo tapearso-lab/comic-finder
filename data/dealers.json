@@ -3751,10 +3751,12 @@
           "lastDate": "2026-12-05"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-10",
+          "reference": "docs/TESTING.md#073-heritage-scoped-owner-acceptance"
         },
         "production": {
           "status": "notReady"
@@ -3764,7 +3766,7 @@
         {
           "id": "current-auctions",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://comics.ha.com/c/search/results.zx",
           "adapterId": "heritage-current-auctions",
           "bindings": [
@@ -3781,10 +3783,48 @@
           "valueMaps": {
             "grading-services": {
               "CGC": "1840",
+              "CBCS": "1819",
+              "PSA": "3556",
               "raw": "4156"
+            },
+            "numeric-grades": {
+              "0.5": "5",
+              "1.0": "10",
+              "1.5": "15",
+              "1.8": "18",
+              "2.0": "20",
+              "2.5": "25",
+              "3.0": "30",
+              "3.5": "35",
+              "4.0": "40",
+              "4.5": "45",
+              "5.0": "50",
+              "5.5": "55",
+              "6.0": "60",
+              "6.5": "65",
+              "7.0": "70",
+              "7.5": "75",
+              "8.0": "80",
+              "8.5": "85",
+              "9.0": "90",
+              "9.2": "92",
+              "9.4": "94",
+              "9.6": "96",
+              "9.8": "98",
+              "9.9": "99",
+              "10.0": "100"
+            },
+            "service-refinement": {
+              "si": "2",
+              "ic4": "Refine-GradingService-102615"
             }
           },
           "fixedQuery": {
+            "ic": {
+              "value": "KeywordSearch-A-071316",
+              "purpose": "unknownEffect",
+              "warning": "Captured on combined searches and title-free grade searches. Omission is unverified."
+            },
             "si": {
               "value": "1",
               "purpose": "unknownEffect",
@@ -3833,9 +3873,12 @@
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "cgc-facet"
+                "cgc-facet",
+                "title-free-services",
+                "service-or",
+                "psa-service"
               ],
-              "note": "CGC only within tested scope."
+              "note": "CGC, CBCS and PSA are documented. Individual result scopes differ."
             },
             "rawOnly": {
               "support": "partial",
@@ -3860,7 +3903,8 @@
               "evidenceIds": [
                 "grade-exact",
                 "title-free-99",
-                "title-free-100"
+                "title-free-100",
+                "native-controls"
               ],
               "note": "Positive exact 10.0 matching remains unverified."
             },
@@ -3868,7 +3912,8 @@
               "support": "native",
               "validation": "observed",
               "evidenceIds": [
-                "grade-min"
+                "grade-min",
+                "native-controls"
               ],
               "note": "Serializer behavior observed. Result-level minimum enforcement remains open."
             },
@@ -3876,7 +3921,8 @@
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "grade-max"
+                "grade-max",
+                "native-controls"
               ]
             },
             "gradeRange": {
@@ -3885,7 +3931,10 @@
               "evidenceIds": [
                 "grade-range",
                 "group-average",
-                "title-free-range"
+                "title-free-range",
+                "native-controls",
+                "high-grade-range",
+                "owner-integrated-sample"
               ],
               "note": "Numeric evidence is scoped. Uncertified group lots use averages."
             },
@@ -3894,7 +3943,8 @@
               "validation": "observed",
               "evidenceIds": [
                 "bid-min",
-                "bid-range"
+                "bid-range",
+                "positive-whole-bids"
               ],
               "note": "One-sided count evidence. Bounded current-bid inclusivity is separate."
             },
@@ -3903,7 +3953,9 @@
               "validation": "observed",
               "evidenceIds": [
                 "bid-max",
-                "bid-range"
+                "bid-range",
+                "positive-whole-bids",
+                "owner-integrated-sample"
               ],
               "note": "One-sided count evidence. Bounded current-bid inclusivity is separate."
             },
@@ -3912,7 +3964,8 @@
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "bid-range",
-                "bid-equal"
+                "bid-equal",
+                "positive-whole-bids"
               ],
               "note": "Displayed current bid, not acquisition cost. USD terms corroborate tested boundary values."
             },
@@ -3922,10 +3975,35 @@
               "evidenceIds": [
                 "private-replay"
               ]
+            },
+            "gradingCompaniesOr": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "service-or",
+                "owner-integrated-sample"
+              ],
+              "note": "PSA and CBCS have observed OR behavior. Other supported combinations use that syntax with incomplete validation."
+            },
+            "anyCertified": {
+              "support": "partial",
+              "validation": "observed",
+              "evidenceIds": [
+                "title-free-services",
+                "service-or"
+              ],
+              "note": "Sends CGC, CBCS and PSA only. The complete certified-company universe and this combination are unverified."
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-10",
+            "implementationRevision": "sha256:11a3172cae401daff58e5fbcd7c7707a07f0c8d234d62152e6a649b6caa3834f",
+            "metadataRevision": "sha256:8f99158334bd81c25b126c08fd19f6a4e8c16a311f6565d7cfbc5183211cdade",
+            "references": [
+              "docs/TESTING.md#073-heritage-scoped-owner-acceptance",
+              "docs/research/dealers/heritage-auctions.md#073-scoped-owner-acceptance"
+            ]
           },
           "limitations": [
             {
@@ -3992,9 +4070,12 @@
                 "anyCertified"
               ],
               "trigger": "unenforced",
-              "warning": "Only the tested CGC selection is confirmed. Additional companies and arbitrary company combinations remain unverified.",
+              "warning": "CGC, CBCS and PSA are supported. Any Certified covers these three services. Other services are not mapped.",
               "evidenceIds": [
-                "cgc-facet"
+                "cgc-facet",
+                "title-free-services",
+                "service-or",
+                "psa-service"
               ]
             },
             {
@@ -4030,6 +4111,19 @@
               "trigger": "unenforced",
               "warning": "Foreign-edition filtering is unverified. Foreign editions may still appear.",
               "evidenceIds": []
+            },
+            {
+              "code": "positive-whole-bid",
+              "criteria": [
+                "priceMinimum",
+                "priceMaximum",
+                "priceRange"
+              ],
+              "trigger": "unenforced",
+              "warning": "Heritage Bid Range requires positive whole numbers. Fractional amounts are withheld. A zero minimum is omitted, and a zero maximum cannot be transferred.",
+              "evidenceIds": [
+                "positive-whole-bids"
+              ]
             }
           ]
         },
@@ -4565,6 +4659,200 @@
             {
               "source": "docs/research/BEHAVIORAL_TEST_PLAN.md#heritage-auctions-december-5-test-reconciliation",
               "id": "HA-07"
+            }
+          ]
+        },
+        "native-controls": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Batman Titles only Current Auctions Comics.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman"
+            }
+          },
+          "finding": "Free-entry Comic Grade Range (0 - 100) From and To, free-entry Bid Range From and To, and Grading Service checkboxes. Scoped facet counts were CGC 19 and Uncertified 27.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+              "id": "HA-08"
+            }
+          ]
+        },
+        "high-grade-range": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner entered 96 and 98 into the Comic Grade fields.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradeMin": "9.6",
+              "gradeMax": "9.8",
+              "generatedUrl": "https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&dept=1938&dept_child=4385&comic_grade=%7E%7E96t98&mode=live&page=48%7E1&ic=KeywordSearch-A-071316"
+            }
+          },
+          "finding": "One available item, Absolute Batman #15 Kirkham Variant Cover A (CGC 9.8). Current Auctions, Comics, and Titles were retained. Positive 9.6 matching was not established.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+              "id": "HA-09"
+            }
+          ]
+        },
+        "title-free-services": {
+          "kind": "browser",
+          "coverage": "counts",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Title-free Current Auctions Comics baseline.",
+            "applicability": "conditionalCapability",
+            "inputs": {},
+            "reviewReference": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+            "appliesTo": "Service facets on the title-free Current Auctions Comics route."
+          },
+          "finding": "Visible service counts total 1,576: PSA 1, CGC 946, CBCS 7, Uncertified 622. PGX and other services were not visible in this inventory facet.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+              "id": "HA-10"
+            }
+          ]
+        },
+        "service-or": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Title-free PSA and CBCS selection.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CBCS",
+                "PSA"
+              ],
+              "generatedUrl": "https://comics.ha.com/c/search/results.zx?si=2&live_state=5318&dept=1938&dept_child=4385&service=1819%7E3556&mode=live&page=48%7E1&ic4=Refine-GradingService-102615"
+            }
+          },
+          "finding": "Eight available items match the summed facet counts. Four visible listings include one PSA 9.8 and CBCS 6.5, 3.0 and 3.0.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+              "id": "HA-11"
+            }
+          ]
+        },
+        "psa-service": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner removed CBCS from the PSA and CBCS selection.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "PSA"
+              ],
+              "generatedUrl": "https://comics.ha.com/c/search/results.zx?si=2&live_state=5318&dept=1938&dept_child=4385&service=3556&mode=live&page=48%7E1&ic4=RemoveFilter-071515"
+            }
+          },
+          "finding": "Only Wizard Magazine #1 remained. PSA is 3556 and the other value from the combined URL identifies CBCS as 1819.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+              "id": "HA-11A"
+            }
+          ]
+        },
+        "positive-whole-bids": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner entered a fractional minimum in the native Bid Range control.",
+            "applicability": "conditionalCapability",
+            "inputs": {},
+            "reviewReference": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+            "appliesTo": "Positive whole-number input restriction in the native Bid Range form."
+          },
+          "finding": "The UI rejected the entry and required positive whole numbers. Exact attempted amount, decimal URL enforcement and fractional auction bids remain unknown.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#072b-owner-firefox-evidence",
+              "id": "HA-12"
+            }
+          ]
+        },
+        "owner-integrated-empty": {
+          "kind": "browser",
+          "coverage": "inconclusive",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#073-scoped-owner-acceptance",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner manual Firefox observation of the exact public URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "batman",
+              "gradingCompanies": [
+                "CBCS",
+                "PSA"
+              ],
+              "gradeMin": "9.2",
+              "gradeMax": "9.8",
+              "priceMax": "1850",
+              "generatedUrl": "https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&curr_bid=%7E%7Et1850&dept=1938&dept_child=4385&comic_grade=%7E%7E92t98&service=1819%7E3556&mode=live&page=48%7E1&ic=KeywordSearch-A-071316"
+            }
+          },
+          "finding": "Owner reported no matching listings. Filter retention was not separately confirmed.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#073-scoped-owner-acceptance",
+              "id": "HA-A01"
+            }
+          ]
+        },
+        "owner-integrated-sample": {
+          "kind": "browser",
+          "coverage": "sample",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/heritage-auctions.md#073-scoped-owner-acceptance",
+          "scope": {
+            "methodId": "current-auctions",
+            "conditions": "Owner manual Firefox observation of the exact public URL.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "",
+              "gradingCompanies": [
+                "CBCS",
+                "PSA"
+              ],
+              "gradeMin": "3.0",
+              "gradeMax": "9.8",
+              "priceMax": "1850",
+              "generatedUrl": "https://comics.ha.com/c/search/results.zx?si=2&live_state=5318&curr_bid=%7E%7Et1850&dept=1938&dept_child=4385&comic_grade=%7E%7E30t98&service=1819%7E3556&mode=live&page=48%7E1&ic=KeywordSearch-A-071316"
+            }
+          },
+          "finding": "Eight available items. Current Auctions, All Comics and maximum bid 1850 were retained. Bid facet showed eight in the $100-or-less band. Four visible PSA and CBCS listings included both requested grade endpoints. The grade and service controls were not expanded.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/heritage-auctions.md#073-scoped-owner-acceptance",
+              "id": "HA-A02"
             }
           ]
         }

@@ -484,3 +484,34 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 
 - Implementation revision `sha256:dcd03c7e47d44b0bce4fa60204ec45e4c36374d10df14917fbfcb945ae454607`
 - Metadata revision `sha256:2c97f2bd46a0f717bd78c181baef0721e563df0e7ff1d6ef7ea63ade32561a87`
+
+## #071G-A published Chrome recovery
+
+The sanitized published baseline passed 324 Chrome checks at each deployment path on unchanged sequential runs. Two earlier observations remain open for #075A. #071E had a nested-path High Grade Comics initialization timeout. #071G had a root-path ComicConnect Copy URL and research-isolation initialization timeout. Both passed on unchanged sequential reruns. Their causes remain unconfirmed. [Performance investigation](PERFORMANCE.md#075a-browser-initialization-investigation)
+
+## #073 Heritage Auctions owner cases
+
+1. **Combined case.** Submit title `batman`, Certified only, CGC, exact 6.5, minimum and maximum USD 1850, with Include foreign editions enabled. The generated link equals the existing HA-07 replay. Expect Titles only keyword approximation, selected CGC and grade 6.5, and equal current-bid bounds. Current bids and inventory may change. Fees can increase total cost. A historic Batman listing or count is unnecessary. [Exact generated URL](https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&curr_bid=%7E%7E1850t1850&dept=1938&dept_child=4385&comic_grade=%7E%7E65t65&service=1840&mode=live&page=48%7E1&ic=KeywordSearch-A-071316)
+2. **Title-free raw case.** Leave title and issue blank, choose Raw only and grade range 4.0–6.0, leave price blank and clear Include foreign editions. Expect Current Auctions, Comics, Uncertified and the grade range reflected where the dealer shows applied filters. A group lot may use its average grade. Foreign editions may still appear. If results are empty, record the displayed filters and leave inventory and listing behavior unknown. [Exact generated URL](https://comics.ha.com/c/search/results.zx?si=1&live_state=5318&dept=1938&dept_child=4385&comic_grade=%7E%7E40t60&service=4156&mode=live&page=48%7E1&ic=KeywordSearch-A-071316)
+
+Reuse the combined historical replay if it suffices for scoped acceptance. Prioritize the title-free raw combination for any new live review. Record access barriers, reflected filters and a small listing sample if available. The deterministic suite checks generated links and clipboard behavior without contacting Heritage. A complete selector capture is separate evidence for wider grade support. [Mapping and evidence](research/dealers/heritage-auctions.md#072-current-auctions-candidate)
+
+Local regression HA-072-app checks the actual form, Open and Copy equality, raw group-grade and foreign-edition notices, and research isolation. HA-072-url-safety checks a malformed Heritage route without interrupting other cards.
+
+The final #072 local run passed 314 command-line tests with 20 browser-only skips and 332 Chrome tests per path. Exact model comparison counts were 1,517 command line and 1,532 per path. During the first Chrome run the nested-path Heritage Open/Copy check had one initialization timeout. Subsequent sequential runs initialized it with unchanged timeout settings. The cause remains unconfirmed. The deterministic card-count and checkbox test setup failures were corrected before the final run. [Investigation](PERFORMANCE.md#075a-browser-initialization-investigation)
+
+## #073 integrated Heritage check after #072B
+
+Use the existing owner observations for the native control, exact combined replay, representative grade range and PSA/CBCS OR. The [earlier owner cases](#073-heritage-auctions-owner-cases) remain available as reference. For a single additional integrated check, use local Comic Finder with title `batman`, Certified only, CBCS and PSA, grades 9.2–9.8 and maximum current bid USD 1850, leaving the issue and minimum bid blank and Include foreign editions enabled. Confirm Open and Copy agree. The candidate sends current comic auctions, keyword title matching, both native service IDs, the inclusive grade range and the bid ceiling. This specific combination has incomplete validation. Related listings may appear, bids may change, and additional fees can affect cost. If replaying the link, record the reflected filters and any visible matching samples. Empty results leave listing behavior unknown. [Exact generated integrated URL](https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&curr_bid=%7E%7Et1850&dept=1938&dept_child=4385&comic_grade=%7E%7E92t98&service=1819%7E3556&mode=live&page=48%7E1&ic=KeywordSearch-A-071316)
+
+The existing title-free CBCS and PSA URL has scoped matching evidence. It remains suitable for local Open and Copy comparison without repeating the dealer investigation. The suite also preserves the exact HA-09 high-grade range URL. [Exact generated title-free URL](https://comics.ha.com/c/search/results.zx?si=2&live_state=5318&dept=1938&dept_child=4385&service=1819%7E3556&mode=live&page=48%7E1&ic4=Refine-GradingService-102615) · [Owner evidence](research/dealers/heritage-auctions.md#072b-owner-firefox-evidence)
+
+## #073 Heritage scoped owner acceptance
+
+Owner Firefox review on December 10, 2026, produced two exact-case records. HA-A01 returned no matches and had no separately confirmed filter retention. HA-A02 retained Current Auctions and the $1,850 maximum. Four of eight available listings were visible, with both requested services and grade boundaries represented. Expanded grade and service controls and independent exclusion behavior were outside the screenshot. Earlier HA-07, HA-09, HA-11 and HA-11A complement these outcomes. [Owner URLs and detailed observations](research/dealers/heritage-auctions.md#073-scoped-owner-acceptance)
+
+The owner accepted Current Auctions in scope and approved retaining the positive whole-dollar bid restriction with explicit decimal omission. Directional conversion remains deferred. The current method is available, with acceptance passed and production `notReady`. Local fixtures require exact URL equality and preserve negative-result separation and the exact scope of the positive sample.
+
+The implementation revision fingerprints the adapter bytes. The metadata revision fingerprints the accepted method configuration serialized as compact UTF-8 JSON with sorted keys and the acceptance object excluded.
+
+The final local run passed 321 command-line tests with 20 browser-only skips and 339 Chrome tests at each deployment path. Exact plan comparisons totaled 1,507 on the command line and 1,522 per Chrome path. The three new regression tests are the two exact fixtures and a lifecycle and evidence-scope check. The browser suite also checks HA-A02 Open and Copy equality and rendered dispositions. Both paths used unchanged timeouts and reported no new failure.

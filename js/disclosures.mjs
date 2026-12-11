@@ -44,6 +44,11 @@ const messages = new Map([
   ['worldwide-raw', 'Raw results may include books removed from a graded holder.'],
   ['worldwide-raw-grade', 'The grade filter was omitted because it can exclude traditionally graded raw comics.'],
   ['worldwide-price-scope', 'Price filtering on this advanced search is incompletely verified. Check the advertised price on each listing.'],
+  ['heritage-current-auctions', 'This search targets current comic auctions. Featured content may include other categories or lots outside current auctions. Check each lot before bidding.'],
+  ['heritage-keywords', 'Related series, variants, reprints and group lots may match title and issue keywords. Check the listing for the actual series and issue.'],
+  ['heritage-group-grades', 'Heritage can filter group lots by average grade. Individual comics may fall outside the requested bounds.'],
+  ['heritage-certified-coverage', 'Any Certified searches cover CGC, CBCS and PSA. Other grading services are outside this search.'],
+  ['heritage-current-bid', 'USD filters apply to current bids. Bids can change, and buyer’s premiums, taxes and shipping may increase the total cost.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

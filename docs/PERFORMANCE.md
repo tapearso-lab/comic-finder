@@ -490,3 +490,21 @@ At #075A, collect at least 30 startup samples per configuration. Time integrity 
 ## #071 Worldwide Comics acceptance payload
 
 Authoritative metadata is 433,286 bytes (+5,328). The generated runtime directory is 80,864 bytes (+1,303) and other startup assets total 112,995 bytes. Startup totals **193,859 bytes**, an increase of **1,303 bytes (+0.68%)** over #070, leaving **306,141 bytes** under the provisional 500,000-byte budget. Acceptance metadata accounts for the startup growth. #075A still requires at least 30 startup samples per configuration, separate integrity verification timing, comparison with #069A and #069B, and repeat-search stability, payload and scalability measurements. [#070 checkpoint](#070-worldwide-comics-payload-checkpoint)
+
+## #075A browser initialization investigation
+
+Preserve three observed scopes while investigating the two pre-#072 timeouts and any recurrence during #072. #071E timed out initializing the nested-path High Grade Comics check. #071G timed out initializing the root-path ComicConnect Copy URL and research-isolation check. Both passed on unchanged sequential reruns. During #072 the nested-path Heritage Open/Copy check also timed out once. Subsequent sequential runs initialized it with unchanged timeout settings. The causes remain unconfirmed.
+
+Collect at least 30 startup samples per configuration. Record test-server readiness, browser launch and teardown, temporary-profile isolation, runtime metadata request and load, integrity verification timed separately, startup timing variability and resource contention. Instrument the harness and application boundaries separately so a test server, browser lifecycle or iframe timeout can be distinguished from fetch, integrity, parsing and application failures. Compare with #069A and #069B and repeat the payload, search stability and scalability checks. Preserve physical iPhone verification for release.
+
+## #072 Heritage Current Auctions payload checkpoint
+
+The startup graph is the existing pinned projection, shell and modules plus the Heritage adapter. Authoritative metadata totals 433,735 bytes (+449). The runtime directory totals 85,820 bytes (+4,956). Other startup assets total 119,278 bytes (+6,283). Total uncompressed startup is **205,098 bytes** (+11,239, 5.80%), leaving **294,902 bytes** under the provisional 500,000-byte threshold. This is an asset byte count. Timing and the full Batch 3 performance checkpoint remain scheduled for #075A.
+
+## #072B Heritage capability payload checkpoint
+
+Authoritative metadata totals 442,462 bytes (+8,727 from #072), the pinned runtime directory 87,145 bytes (+1,325), and other startup assets 121,261 bytes (+1,983). Total startup is **208,406 bytes** (+3,308, 1.61%), leaving **291,594 bytes** under the provisional 500,000-byte threshold. The three previously recorded initialization observations remain scheduled for #075A. This run had no initialization timeout or new transient failure.
+
+## #073 Heritage scoped acceptance payload checkpoint
+
+Authoritative metadata totals 445,844 bytes (+3,382 from #072B). The pinned runtime directory totals 88,088 bytes (+943) and other startup assets 122,194 bytes (+933). Total uncompressed startup is **210,282 bytes** (+1,876, 0.90%), leaving **289,718 bytes** under the 500,000-byte provisional budget. Both sequential Chrome paths completed without new transient failures. Preserve the three earlier initialization observations for #075A.

@@ -2857,5 +2857,165 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-heritage-ha07",
+    "evidenceId": "private-replay",
+    "criteria": {
+      "title": "batman",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "6.5",
+      "priceMin": "1850",
+      "priceMax": "1850"
+    },
+    "expected": [
+      {
+        "dealer": "heritage-auctions",
+        "method": "current-auctions",
+        "url": "https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&curr_bid=%7E%7E1850t1850&dept=1938&dept_child=4385&comic_grade=%7E%7E65t65&service=1840&mode=live&page=48%7E1&ic=KeywordSearch-A-071316",
+        "codes": [
+          "heritage-current-auctions",
+          "heritage-current-bid"
+        ],
+        "observed": [
+          "Grading company: CGC",
+          "Grade: 6.5",
+          "Minimum current bid: $1850",
+          "Maximum current bid: $1850"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-heritage-raw",
+    "evidenceId": "group-average",
+    "criteria": {
+      "certification": "raw",
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "6.0",
+      "includeForeign": false
+    },
+    "expected": [
+      {
+        "dealer": "heritage-auctions",
+        "method": "current-auctions",
+        "url": "https://comics.ha.com/c/search/results.zx?si=1&live_state=5318&dept=1938&dept_child=4385&comic_grade=%7E%7E40t60&service=4156&mode=live&page=48%7E1&ic=KeywordSearch-A-071316",
+        "codes": [
+          "heritage-group-grades"
+        ],
+        "incomplete": [
+          "Raw only"
+        ],
+        "approximate": [
+          "Grade: 4.0–6.0"
+        ],
+        "unenforced": [
+          "Foreign editions may still appear"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-heritage-ha09",
+    "evidenceId": "high-grade-range",
+    "criteria": {
+      "title": "batman",
+      "gradeMode": "range",
+      "gradeMin": "9.6",
+      "gradeMax": "9.8"
+    },
+    "expected": [
+      {
+        "dealer": "heritage-auctions",
+        "method": "current-auctions",
+        "url": "https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&dept=1938&dept_child=4385&comic_grade=%7E%7E96t98&mode=live&page=48%7E1&ic=KeywordSearch-A-071316",
+        "observed": [
+          "Grade 9.8 within the requested range"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-heritage-ha11",
+    "evidenceId": "service-or",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "PSA",
+        "CBCS"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "heritage-auctions",
+        "method": "current-auctions",
+        "url": "https://comics.ha.com/c/search/results.zx?si=2&live_state=5318&dept=1938&dept_child=4385&service=1819%7E3556&mode=live&page=48%7E1&ic4=Refine-GradingService-102615",
+        "observed": [
+          "Grading companies: CBCS or PSA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-heritage-a01",
+    "evidenceId": "owner-integrated-empty",
+    "criteria": {
+      "title": "batman",
+      "gradeMin": "9.2",
+      "certification": "certified",
+      "companies": [
+        "CBCS",
+        "PSA"
+      ],
+      "gradeMode": "range",
+      "gradeMax": "9.8",
+      "priceMax": "1850"
+    },
+    "expected": [
+      {
+        "dealer": "heritage-auctions",
+        "method": "current-auctions",
+        "url": "https://comics.ha.com/c/search/results.zx?term=batman&si=1&live_state=5318&curr_bid=%7E%7Et1850&dept=1938&dept_child=4385&comic_grade=%7E%7E92t98&service=1819%7E3556&mode=live&page=48%7E1&ic=KeywordSearch-A-071316",
+        "incomplete": [
+          "9.2–9.8",
+          "Maximum current bid: $1850",
+          "CBCS or PSA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-heritage-a02",
+    "evidenceId": "owner-integrated-sample",
+    "criteria": {
+      "gradeMin": "3.0",
+      "certification": "certified",
+      "companies": [
+        "CBCS",
+        "PSA"
+      ],
+      "gradeMode": "range",
+      "gradeMax": "9.8",
+      "priceMax": "1850"
+    },
+    "expected": [
+      {
+        "dealer": "heritage-auctions",
+        "method": "current-auctions",
+        "url": "https://comics.ha.com/c/search/results.zx?si=2&live_state=5318&curr_bid=%7E%7Et1850&dept=1938&dept_child=4385&comic_grade=%7E%7E30t98&service=1819%7E3556&mode=live&page=48%7E1&ic=KeywordSearch-A-071316",
+        "observed": [
+          "CBCS or PSA",
+          "Grades 3.0 and 9.8"
+        ],
+        "incomplete": [
+          "Maximum current bid: $1850"
+        ]
+      }
+    ]
   }
 ]
