@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
 
-**Last completed Codex prompt:** #079A — Post-Batch 4 Performance and Stability Investigation
+**Last completed Codex prompt:** #080A — Finalize Approved Logging and Security Design
 
-**Next action:** Await owner review and separate authorization for the next engineering milestone.
+**Next action:** Review the finalized design before separately authorizing #081.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the completed #079B browser-clock and retention evidence. No production code or dealer records changed. [Engineering review](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation)
+1. Review the #080A design and authorize implementation separately. [Implementation readiness](PERSISTENT_LOGGING_DESIGN.md#implementation-readiness)
 2. Preserve the seven prior incidents and use the bounded #079B release-validation protocol. Any follow-up harness investigation needs separate authorization.
-3. Keep persistent logging, PWA work, physical iPhone verification and release validation pending their respective milestones.
+3. Keep PWA work, physical iPhone verification and release validation pending their respective milestones.
 
 ## Resume in ChatGPT
 
@@ -476,3 +476,7 @@ Began clean on sanitized `main` at `aeaeb9c92568f21e1917fc25857afabd3fa70ebf`. A
 Both retention arms completed 10,000 mixed submissions. The 5k–10k heap slopes were −2.0 and −1.0 KiB per 1,000 for paced and burst arms. Early paced DOM/listener elevations cleared, and no metadata refetches occurred. The short delayed-observer control recorded zero paced long tasks and four tasks of 193–207 ms across four synchronous batches. The original full-length Long Task counts remain inconclusive. Continue monitoring with the bounded release gate. [Retention and disposition](PERFORMANCE.md#mixed-workload-retention-findings)
 
 Standard Chrome passed 364 tests and 1,847 exact comparisons per path. CLI passed 344 checks with 22 browser-only skips and 1,832 comparisons. Static checks and traceability passed. Production files and all 12 accepted records match HEAD. Only diagnostic tooling, benchmark code and documentation are modified, unstaged and uncommitted. Await owner review.
+
+## #080A Finalized logging and security design
+
+Verified sanitized `main` at `36a4b6bb72bb8c7b10bcc9e127ea0fa8cc4ef668` and carried forward the uncommitted #080 draft. The [final design](PERSISTENT_LOGGING_DESIGN.md) specifies password setup, continuous hybrid-encrypted writes while locked, separate Open/Copy action envelopes, 15-minute Activity inactivity locking, private-key rewrapping and approved rotation and capacity presets. The first durable capture begins after password setup. Native crypto and maximum capacity performance are implementation verification items. No design blocker is known. All 12 accepted records and the [bounded reliability gate](PERFORMANCE.md#disposition-and-bounded-release-gate) remain in effect. Stop for final design review before #081.

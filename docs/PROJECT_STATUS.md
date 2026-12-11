@@ -2,6 +2,10 @@
 
 **As of December 11, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
+## Current engineering milestone
+
+The #080A [persistent logging, security and activity design](PERSISTENT_LOGGING_DESIGN.md) incorporates the owner-approved security, locked capture, rotation, capacity and export policies. Final design review and separate #081 implementation authorization are pending. All 12 active dealers remain accepted in scope. Batch 4 is closed, #079C remediation is unwarranted and the [bounded release reliability protocol](PERFORMANCE.md#disposition-and-bounded-release-gate) remains in effect.
+
 ## Project objective and current development phase
 
 Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 has completed individual active dealer priority research and is entering consolidation.** The repository contains planning documents, research and a 12-record active version 1 dealer directory. Reece’s, Dale Roberts and High Grade Comics are implemented, accepted in scope and committed. QualityComix is implemented, accepted in scope and committed as the first Batch 2 dealer. Superworld Comics is implemented, accepted in scope and committed. MyComicShop is implemented, accepted in scope and committed. Batch 2 implementation and acceptance are complete. Batch 3 began with ComicConnect, whose advanced method passed [scoped owner acceptance](TESTING.md#comicconnect-owner-review).
