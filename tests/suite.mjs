@@ -359,7 +359,7 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
-const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic'];
+const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic', 'wtc-comics'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
 const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
@@ -374,7 +374,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly eleven dealer adapters appear in approved order', () => {
+await test('Exactly twelve dealer adapters appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -624,13 +624,13 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
   });
 }, true);
 
-await test('All eleven mobile cards copy their own exact URLs and reset cleanly', async () => {
+await test('All twelve mobile cards copy their own exact URLs and reset cleanly', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'Batman');
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink', 'Worldwide Comics', 'Heritage Auctions', 'HipComic']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink', 'Worldwide Comics', 'Heritage Auctions', 'HipComic', 'WTC Comics']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -2931,8 +2931,8 @@ await test('HC Open and Copy match the exact price route and isolate research no
     dealer.notes = marker;
     dealer.evidence['owner-private-replay'].finding = marker;
     const model = result(hipFixture.criteria, data);
-    model.dealers.at(-1).links[0].disclosureCodes.push(marker);
-    model.dealers.at(-1).links[0].evidenceIds.push(marker);
+    model.dealers.find(card => card.dealerId === 'hipcomic').links[0].disclosureCodes.push(marker);
+    model.dealers.find(card => card.dealerId === 'hipcomic').links[0].evidenceIds.push(marker);
     const container = doc.createElement('div');
     renderResults(container, model);
     assert(!container.textContent.includes(marker));
@@ -2947,8 +2947,201 @@ await test('HC unsafe configuration leaves other dealers independent', () => {
     const data = structuredClone(directory);
     data.dealers.find(item => item.id === 'hipcomic').methods[0].endpoint = endpoint;
     const model = result(input, data);
+    equal(model.dealers.find(card => card.dealerId === 'hipcomic').status, 'unavailable');
+    equal(model.dealers.filter(card => card.dealerId !== 'hipcomic'),
+      baseline.dealers.filter(card => card.dealerId !== 'hipcomic'));
+  }
+});
+
+const wtcCard = (input, data) => result(input, data).dealers.find(card => card.dealerId === 'wtc-comics');
+const wtcLink = input => wtcCard(input).links[0];
+const wtcParams = input => new URL(wtcLink(input).url).searchParams;
+const wtcReplay = fixtures.find(item => item.id === 'fixture-wtc-combined');
+const wtcGrade = 'filter.p.m.dpl.grade';
+const wtcGrader = 'filter.p.m.dpl.professional_grader';
+
+await test('WTC keyword route reproduces the exact historical replay', async () => {
+  const report = await readText('../docs/research/dealers/wtc-comics.md');
+  assert(report.includes(wtcReplay.historicalReplay));
+  const native = new URL(wtcReplay.historicalReplay);
+  equal(native.searchParams.get('filter.v.availability'), '1');
+  const link = wtcLink(wtcReplay.criteria);
+  equal(link.url, native.href);
+  assert(link.approximate.some(message => message.includes('Issue: 2')));
+  equal(link.observed, undefined);
+});
+
+await test('WTC routes encode phrases and apply the in-stock default', () => {
+  const link = wtcLink({ title: 'Absolute Batman', issue: '#2' });
+  equal(link.url, 'https://wtccomics.com/search?q=%22Absolute+Batman%22+%22%232%22&options%5Bprefix%5D=last&filter.v.availability=1');
+  const params = wtcParams({ title: 'A "B" & filter.v.availability=1', issue: '2' });
+  equal([...params.keys()], ['q', 'options[prefix]', 'filter.v.availability']);
+  equal(params.get('q'), '"A \\"B\\" & filter.v.availability=1" "#2"');
+  const catalog = wtcLink({ issue: '2', gradeMode: 'exact', gradeMin: '9.9' });
+  equal(catalog.methodId, 'catalog');
+  equal(catalog.url, 'https://wtccomics.com/collections/all?filter.v.availability=1&filter.p.m.dpl.grade=9.9+Mint');
+  assert(catalog.unenforced.some(message => message.includes('Issue-only')));
+  equal(wtcCard({ issue: '2' }).status, 'unavailable');
+  equal(wtcCard({ includeForeign: false }).status, 'unavailable');
+  assert(wtcLink({ title: 'Absolute Batman', includeForeign: false }).unenforced.some(message => message.includes('Foreign editions')));
+});
+
+await test('WTC audit all grades and both 8.0 aliases on both routes', async () => {
+  const report = await readText('../docs/research/dealers/wtc-comics.md');
+  const capture = report.split('The catalog displayed these inventory-dependent labels and counts.')[1]
+    .split('- Captain America')[0];
+  const gradeValues = [...capture.matchAll(/^\| (\d+(?:\.\d+)?[^|]*?) \| \d+ \|$/gm)].map(match => match[1]);
+  const inferred = Object.fromEntries([...report.matchAll(/^\| (\d+\.\d+) \| `([^`]+)` \| Inferred \|$/gm)]
+    .map(([, grade, label]) => [grade, label]));
+  const labels = number => gradeValues.filter(label => Number(label.split(' ', 1)[0]) === Number(number));
+  const scale = grades.map(([grade]) => grade);
+  equal(Object.keys(inferred).sort(), scale.filter(grade => !labels(grade).length).sort());
+  equal(Object.keys(inferred).length, 10);
+  const source = directory.dealers.find(dealer => dealer.id === 'wtc-comics');
+  for (const method of source.methods.filter(method => ['basic', 'catalog'].includes(method.id))) {
+    equal(method.valueMaps['inferred-grade-labels'], inferred);
+    equal(Object.values(method.valueMaps['grade-labels']).sort(), [...gradeValues].sort());
+  }
+  for (const title of ['', 'Captain America']) {
+    for (const [index, grade] of scale.entries()) {
+      for (const [gradeMode, bounds, requested] of [
+        ['exact', { gradeMin: grade }, [grade]], ['min', { gradeMin: grade }, scale.slice(0, index + 1)],
+        ['max', { gradeMax: grade }, scale.slice(index)],
+      ]) {
+        const link = wtcLink({ title, certification: 'certified', companies: ['CGC'], gradeMode, ...bounds });
+        const params = new URL(link.url).searchParams;
+        equal(params.getAll(wtcGrade), requested.flatMap(grade => inferred[grade] ?? labels(grade)));
+        equal(params.getAll('filter.v.availability'), ['1']);
+        equal(link.disclosureCodes.includes('wtc-inferred-grade'), requested.some(grade => Object.hasOwn(inferred, grade)));
+        equal(link.unenforced, []);
+        equal(link.observed, undefined);
+      }
+    }
+  }
+  equal(wtcParams({ gradeMode: 'exact', gradeMin: '8.0' }).getAll(wtcGrade), ['8.0', '8.0 Very Fine']);
+  equal(wtcParams({ gradeMode: 'range', gradeMin: '9.9', gradeMax: '10.0' }).getAll(wtcGrade), ['10 Gem Mint', '9.9 Mint']);
+  equal(wtcParams({ gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.5' }).getAll(wtcGrade), ['5.5 Fine-', '5.0 Very Good/Fine', '4.5 Very Good+', '4.0 Very Good']);
+  equal(wtcParams({ gradeMode: 'exact', gradeMin: '4.5' }).getAll(wtcGrade), ['4.5 Very Good+']);
+});
+
+await test('WTC company OR retains supported choices with scoped holder warnings', () => {
+  const input = { title: 'Batman', certification: 'certified', companies: ['PSA', 'PGX', 'CBCS', 'CGC', 'Other'] };
+  const tokens = ['Certified Guaranty Company (CGC)', 'Comic Book Certification Service (CBCS)',
+    'Professional Sports Authenticator (PSA)'];
+  for (const title of ['', 'Batman']) {
+    const link = wtcLink({ ...input, title });
+    equal(new URL(link.url).searchParams.getAll(wtcGrader), tokens);
+    assert(link.unenforced.some(message => message.includes('PGX, Other')));
+    assert(operationalNotes(link).some(message => message.includes('tags can be incorrect')));
+    equal(new URL(link.url).searchParams.getAll('filter.v.availability'), ['1']);
+    for (const [index, company] of ['CGC', 'CBCS', 'PSA'].entries()) {
+      equal(wtcParams({ title, certification: 'certified', companies: [company] }).getAll(wtcGrader), [tokens[index]]);
+    }
+  }
+  for (const search of [{ certification: 'raw' }, { certification: 'certified' },
+    { certification: 'certified', companies: ['PGX'] }]) {
+    equal(wtcCard(search).status, 'unavailable');
+    const link = wtcLink({ ...search, title: 'Batman' });
+    const params = new URL(link.url).searchParams;
+    equal(params.get('q'), '"Batman"');
+    equal(params.has(wtcGrader), false);
+    assert(link.unenforced.some(message => message.includes('filtering is unenforced')));
+  }
+});
+
+await test('WTC USD bounds and CAD market isolation', () => {
+  for (const title of ['', 'Batman']) {
+    for (const [priceMin, priceMax, min, max] of [
+      ['698', '', '698', null], ['', '500', title ? '' : null, '500'], ['698', '698', '698', '698'],
+      ['500', '698', '500', '698'], ['500.25', '698.50', '500.25', '698.50'],
+    ]) {
+      const link = wtcLink({ title, priceMin, priceMax });
+      const params = new URL(link.url).searchParams;
+      equal(params.get('filter.v.price.gte'), min);
+      equal(params.get('filter.v.price.lte'), max);
+      equal(params.getAll('filter.v.availability'), ['1']);
+      assert(operationalNotes(link).some(message => message.includes('United States / USD')));
+    }
+  }
+  const data = structuredClone(directory);
+  data.dealers.find(dealer => dealer.id === 'wtc-comics').currency = { mode: 'fixed', code: 'CAD' };
+  const [link] = wtcCard({ ...wtcReplay.criteria }, data).links;
+  const params = new URL(link.url).searchParams;
+  equal(params.getAll(wtcGrade), ['9.8 Near Mint/Mint']);
+  assert(!params.has('filter.v.price.gte') && !params.has('filter.v.price.lte'));
+  assert(link.unenforced.some(message => message.includes('United States / USD')));
+  assert(link.disclosureCodes.includes('wtc-market-switch'));
+  equal(wtcCard({ priceMax: '200' }, data).status, 'unavailable');
+  assert(normalizeCriteria({ priceMin: '200', priceMax: '175' }).errors.priceMax);
+});
+
+await test('WTC scoped acceptance preserves both exact replay URLs and lifecycle', () => {
+  const dealer = directory.dealers.find(item => item.id === 'wtc-comics');
+  equal([dealer.lifecycle.implementation.status, dealer.lifecycle.acceptance.status, dealer.lifecycle.production.status],
+    ['implemented', 'passed', 'notReady']);
+  for (const [methodId, evidenceId, fixtureId] of [
+    ['basic', 'acceptance-in-stock-keyword', 'fixture-wtc-combined'],
+    ['catalog', 'acceptance-in-stock-catalog', 'fixture-wtc-in-stock-catalog'],
+  ]) {
+    const method = dealer.methods.find(item => item.id === methodId);
+    equal([method.status, method.acceptance.status, method.acceptance.date], ['available', 'passed', '2026-12-10']);
+    const fixture = fixtures.find(item => item.id === fixtureId);
+    const link = wtcLink(fixture.criteria);
+    const evidence = dealer.evidence[evidenceId];
+    equal(link.url, evidence.scope.inputs.generatedUrl);
+    equal(link.url, fixture.expected[0].url);
+    equal(evidence.scope.applicability, 'exactTestCase');
+    equal(evidence.coverage, 'scopedConfirmation');
+    equal(new URL(link.url).searchParams.getAll('filter.v.availability'), ['1']);
+    assert(!link.disclosureCodes.includes('wtc-inferred-grade'));
+  }
+});
+
+await test('WTC Open and Copy agree and isolate internal evidence', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    let copied;
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
+    for (const fixture of [wtcReplay, ...fixtures.filter(item => ['fixture-wtc-aliases', 'fixture-wtc-inferred-range'].includes(item.id))]) {
+      form.reset();
+      await Promise.resolve();
+      const { companies = [], ...fields } = fixture.criteria;
+      for (const [field, value] of Object.entries(fields)) update(field, value);
+      for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
+      form.requestSubmit();
+      const card = doc.querySelectorAll('#results article')[11];
+      equal(card.querySelector('h3').textContent, 'WTC Comics');
+      card.querySelector('button').click();
+      await Promise.resolve();
+      equal(copied, card.querySelector('a').href);
+      equal(copied, fixture.expected[0].url);
+      assert(card.textContent.includes('Check the listing for current availability'));
+      equal(card.textContent.includes('uses inferred grade filter values'), fixture.id === 'fixture-wtc-inferred-range');
+    }
+    const data = structuredClone(directory);
+    const dealer = data.dealers.find(item => item.id === 'wtc-comics');
+    const marker = 'SYNTHETIC INTERNAL WTC RESEARCH';
+    dealer.notes = marker;
+    dealer.evidence['combined-replay'].finding = marker;
+    const model = result(wtcReplay.criteria, data);
+    const link = model.dealers.find(card => card.dealerId === dealer.id).links[0];
+    link.evidenceIds = [marker];
+    link.disclosureCodes.push(marker);
+    const container = doc.createElement('div');
+    renderResults(container, model);
+    assert(!container.textContent.includes(marker));
+  });
+}, true);
+
+await test('WTC invalid route leaves the other dealer cards independent', () => {
+  for (const [methodId, input, endpoint] of [
+    ['basic', { title: 'Batman' }, 'https://wtccomics.com.evil.invalid/search'],
+    ['catalog', { gradeMode: 'exact', gradeMin: '9.9' }, 'https://user@wtccomics.com/collections/all'],
+  ]) {
+    const data = structuredClone(directory);
+    data.dealers.find(item => item.id === 'wtc-comics').methods.find(method => method.id === methodId).endpoint = endpoint;
+    const model = result(input, data);
     equal(model.dealers.at(-1).status, 'unavailable');
-    equal(model.dealers.slice(0, -1), baseline.dealers.slice(0, -1));
+    equal(model.dealers.slice(0, -1), result(input).dealers.slice(0, -1));
   }
 });
 
@@ -2960,6 +3153,8 @@ await test('Runtime projection preserves dealer and method isolation and URL saf
     ['worldwide-comics', 'advanced', 'https://user@www.wwcomics.com/comic_search_results.asp'],
     ['heritage-auctions', 'current-auctions', 'https://comics.ha.com/c/search/results.zx?mode=archive'],
     ['hipcomic', 'marketplace-search', 'https://www.hipcomic.com/search?listing_type=auction'],
+    ['wtc-comics', 'basic', 'https://wtccomics.com/search?filter.v.availability=1'],
+    ['wtc-comics', 'catalog', 'https://user@wtccomics.com/collections/all'],
   ]) {
     const outcomes = [directory, runtimeDirectory].map(data => {
       const modified = structuredClone(data);

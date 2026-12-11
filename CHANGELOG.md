@@ -1,5 +1,17 @@
 # Changelog
 
+## December 10, 2026 · WTC Comics scoped acceptance (#077)
+
+- Makes both WTC search routes available after scoped owner replays confirmed the approved In stock filter. Keeps inferred grade mappings disclosed and production readiness pending.
+
+## December 10, 2026 · WTC grade vocabulary completion (#076B)
+
+- Adds ten owner-authorized inferred labels alongside 15 captured WTC grades. Preserves both 8.0 aliases and discloses unverified inferred filters.
+
+## December 10, 2026 · WTC Comics candidate (#076)
+
+- Adds native Shopify keyword and catalog filters, 15 documented grades including both 8.0 aliases, repeated grader selection, and USD price bounds. Leaves availability unset and owner acceptance pending #077.
+
 ## December 10, 2026 · HipComic scoped acceptance and Batch 3 closeout (#075)
 
 - Adds the owner-captured 10.0 and 1.5 grade slugs, records the combined CGC/CBCS replay, and makes marketplace search available. Closes Batch 3 implementation and acceptance with #075A pending.

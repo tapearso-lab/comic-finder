@@ -645,3 +645,25 @@ There is high confidence the captured slow startup outliers were predominantly p
 | 3 · Low optimization priority | Leave the planner and integrity path intact. Revisit the adapter-to-dealer lookup only if larger supported workloads approach the planning budget or profiling shows it dominates. | Low at current scale | Low to investigate |
 
 Batch 4 can proceed under separate authorization. The measured application and synthetic proxies have capacity, no regression was observed, and the prior timeout causes remain open diagnostic issues. This review did not begin #076 and does not change release readiness.
+
+## #076 WTC Comics candidate payload checkpoint
+
+Authoritative dealer metadata totals 453,239 bytes (+493 from #075A), the pinned runtime asset 99,158 bytes (+4,724), and other startup assets 137,727 bytes (+7,094). Total uncompressed startup is **236,885 bytes** (+11,818, 5.25%), leaving **263,115 bytes** under the provisional 500,000-byte budget. The benchmark asset allowlist and adapter workloads include WTC for the Batch 4 checkpoint. No full timing benchmark was initiated.
+
+Sequential Chrome with #075A diagnostics passed both paths under unchanged timeouts. Readiness returned HTTP 200 in 0.002 s at root and 0.003 s nested. Each path observed one HTTP 200 metadata response and no initialization failure. Suite wall times were 3.567 s and 2.124 s respectively. These are diagnostic suite timings rather than application startup measurements.
+
+## #076A WTC availability payload checkpoint
+
+Authoritative metadata is 453,506 bytes (+267) and generated runtime metadata is 99,164 bytes (+6 from #076). Total startup is **237,208 bytes** (+323), leaving **262,792 bytes** under the provisional 500,000-byte budget. Both diagnostic Chrome passes completed with unchanged timeouts and no initialization failures.
+
+## #076B WTC grade vocabulary payload checkpoint
+
+Authoritative metadata totals 458,811 bytes (+5,305 from #076A) and runtime metadata totals 100,269 bytes (+1,105). Total startup is **238,738 bytes** (+1,530), leaving **261,262 bytes** under the provisional 500,000-byte budget. Both sequential Chrome suites passed with unchanged timeouts and no initialization failure.
+
+## #077 WTC scoped acceptance payload checkpoint
+
+Authoritative metadata is 462,924 bytes (+4,113 from #076B) and runtime metadata is 101,607 bytes (+1,338). Total startup is **240,076 bytes** (+1,338), leaving **259,924 bytes** under the provisional 500,000-byte budget. Application modules are unchanged in #077.
+
+The first root-path Chrome suite reported one initialization timeout in WTC Open and Copy. The readiness probe and served metadata returned HTTP 200. At timeout the iframe load event had fired, the document was complete, the fieldset remained disabled, and the visible status was still “Loading dealer configuration…”. The diagnostic duration was negative (approximately −9.9 ms), so it cannot serve as an elapsed-time measurement. No application reload error was visible. Nested passed on that run. These observations narrow the failure state but do not establish whether the pending work was in fetch completion, integrity checking, parsing or browser scheduling. Preserve the event with the earlier initialization observations for the Batch 4 checkpoint.
+
+One unchanged sequential confirmation run passed 364 tests on each path, with no repeat of the timeout. Root completed in 2.771 seconds and nested in 2.139 seconds. This is an intermittent observation with its cause still open.

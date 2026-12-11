@@ -156,3 +156,72 @@ Priority research is complete. Defer comprehensive grade mapping, foreign editio
 ## #050 USD operating assumption
 
 The [owner-designated USD default](../../DECISIONS.md#approved-phase-1-foundational-contracts) supersedes a policy-level hold based solely on unknown default currency. The v1 mode and historical findings are unchanged. Native price support remains limited to the tested route and price basis. Withhold USD bounds in known incompatible markets and retain applicable session and market warnings.
+
+## #076 Shopify candidate
+
+WTC Comics, requested as We The Collectors, is the twelfth adapter. Title-bearing requests use `/search`, with quoted title and issue terms and the observed `options[prefix]=last`. The owner’s Absolute Batman example narrowed from ten hashtag results to four quoted results. Three of those four were other issues. Captain America also narrowed from 159 to 19, with phrase matches in titles or descriptions. This supports a scoped precision and recall tradeoff. The adapter labels title and issue as approximate. It keeps relevance sort on faceted keyword searches, following WTC-09C, and preserves the header profile for keyword-only searches. Title-free grade, company and price requests use `/collections/all`. An issue without a title supplies no verified keyword route. The app preserves independently supported facets in that case.
+
+### Native grade and company audit
+
+**Grade** is a discrete facet, submitted through repeated `filter.p.m.dpl.grade` keys. The same grade options define both sides of a range. No separately bound grade controls or disabled-choice capture is available. The captured catalog is inventory-dependent and the default omits the grade facet. The table above supplies **16 exact labels for 15 of the 25 shared grades**, including both 8.0 aliases. Role as a grade filter is separately observed on both routes, with the fullest vocabulary capture on the catalog. Exact positive observations are scoped to examples. The adapter tests every shared grade in exact, minimum and maximum modes on both routes.
+
+Ten grades lack a captured native label: 0.5, 1.0, 1.5, 1.8, 2.0, 2.5, 3.0, 3.5, 4.5 and 5.0. The unchipped zero-result probe for hypothesized 4.5 is inconclusive. A range containing missing values sends the documented labels and explicitly names the missing grades. An undocumented exact grade is omitted. The standalone High Grade label remains nonnumeric and does not represent raw-only inventory.
+
+CGC, CBCS and PSA use documented repeated professional-grader parameters. The catalog provides scoped OR evidence. Keyword combinations retain incomplete validation. The confirmed CGC item tagged CBCS shows why the card asks the user to inspect each holder. PGX and Other are omitted individually under the later IR-003 revision while supported selected companies are preserved. Any Certified remains unenforced because there is no independent certified-only filter. Raw-only remains unenforced because the raw keyword probe returned certified books. Discrete raw grades remain approximate.
+
+### USD and availability scope
+
+Both routes send native inclusive minimum, maximum and equal advertised-price bounds under the approved normal-US USD assumption. The v1 currency mode stays unknown. The keyword maximum-only route preserves the blank minimum in WTC-09C. The catalog omits an absent side. Price bounds are withheld when currency is known incompatible. Grade facets remain usable with a warning because direct CAD replay could retain them, while market switching dropped a grade chip and disabled or ignored price limits. No runtime market detection or conversion is added. Successful USD and CAD behavior remain scoped to the historical observations. Foreign-edition exclusion is unenforced.
+
+The adapter omits availability on both routes. Historical WTC-09C is preserved as an exact fixture. The candidate URL differs only by the omitted `filter.v.availability=1`, so it does not inherit the historical replay's matching-listing attribution. Available policy choices are retaining the native default, explicitly approving an in-stock dealer default, or separately approving a shared availability control that can request stock states where mapped. The #076 recommendation is to keep the native default for acceptance. It preserves the existing shared search behavior and avoids silently excluding sold inventory. A future explicit availability control would need its own scope and evidence for each value. [#077 owner checks](../../TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+## #076A owner-approved in-stock default
+
+The owner superseded the #076 omission decision for WTC only. The adapter now emits the previously observed `filter.v.availability=1` in both native routes. WTC-A02 exactly reproduces the historical WTC-09C keyword URL. WTC-A03 uses the scoped catalog grade, company and equal USD price combination with availability selected. The earlier in-stock inventory observations do not guarantee current availability. The app discloses the restriction and asks users to check the listing. The earlier grade, company, keyword, USD and market-warning policies remain applicable. No additional live verification was performed. [Owner decision](../../DECISIONS.md#076a-wtc-comics-in-stock-default) · [#077 checklist](../../TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+## #076B grade vocabulary exception and owner evidence
+
+- **WTC-A01:** None of the ten previously undocumented grades was selectable in the current inventory. Inventory-dependent facet absence leaves permanent support unknown.
+- **WTC-A02:** The quoted Absolute Batman #2 search retained CGC, 9.8 and a $200 maximum. Absolute Batman #2 at $181 and #1 at $116 were both sold out. This confirms a keyword issue false positive and explains the approved In stock default.
+- **WTC-A03:** The title-free catalog retained CGC, 9.9, 10.0 and equal $698 bounds. A CGC 10.0 Invincible #1 listing was visible.
+
+The A02 and A03 screenshots predate the restriction and do not establish its behavior. The owner explicitly approved inferred values for WTC only. The captured convention is a one-decimal numeric prefix for sub-10 grades, a space, and a full descriptor. The inferred labels use the shared grade descriptors and WTC’s captured capitalization, punctuation and slash style. For example, `5.5 Fine-` and `8.5 Very Fine+` establish suffix style, and `7.0 Fine/Very Fine` establishes slash style. The older hypothesized 4.5 result remains inconclusive because it showed neither a chip nor a match.
+
+| Shared grade | Submitted WTC value or aliases | Source |
+| --- | --- | --- |
+| 0.5 | `0.5 Poor` | Inferred |
+| 1.0 | `1.0 Fair` | Inferred |
+| 1.5 | `1.5 Fair/Good` | Inferred |
+| 1.8 | `1.8 Good-` | Inferred |
+| 2.0 | `2.0 Good` | Inferred |
+| 2.5 | `2.5 Good+` | Inferred |
+| 3.0 | `3.0 Good/Very Good` | Inferred |
+| 3.5 | `3.5 Very Good-` | Inferred |
+| 4.0 | `4.0 Very Good` | Captured |
+| 4.5 | `4.5 Very Good+` | Inferred |
+| 5.0 | `5.0 Very Good/Fine` | Inferred |
+| 5.5 | `5.5 Fine-` | Captured |
+| 6.0 | `6.0 Fine` | Captured |
+| 6.5 | `6.5 Fine+` | Captured |
+| 7.0 | `7.0 Fine/Very Fine` | Captured |
+| 7.5 | `7.5 Very Fine-` | Captured |
+| 8.0 | `8.0`, `8.0 Very Fine` | Captured |
+| 8.5 | `8.5 Very Fine+` | Captured |
+| 9.0 | `9.0 Very Fine/Near Mint` | Captured |
+| 9.2 | `9.2 Near Mint-` | Captured |
+| 9.4 | `9.4 Near Mint` | Captured |
+| 9.6 | `9.6 Near Mint+` | Captured |
+| 9.8 | `9.8 Near Mint/Mint` | Captured |
+| 9.9 | `9.9 Mint` | Captured |
+| 10.0 | `10 Gem Mint` | Captured |
+
+The adapter emits these values in the exact, minimum, maximum and inclusive bounded modes. If any requested grade is inferred, a reviewed note warns it may be ignored by the store. Captured labels take precedence. No inferred value receives matching-listing attribution. Later discrepancies are mapping defects under the owner decision. [Policy exception](../../DECISIONS.md#076b-wtc-grade-vocabulary-exception) · [Replay checks](../../TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+## #077 scoped owner acceptance
+
+The owner confirmed all six observations for the two exact revised URLs in the [#077 replay checklist](../../TESTING.md#076-wtc-local-validation-and-077-owner-checks). No new screenshots or counts were supplied.
+
+- **WTC-A02:** The keyword route retained In stock and the other submitted criteria. The two previously observed sold-out listings were excluded.
+- **WTC-A03:** The title-free catalog retained In stock, CGC, both grades and equal $698 bounds. No visibly sold-out listings were returned.
+
+These confirmations apply to the exact replay inputs. They do not guarantee live inventory or verify every independent filter combination. The pre-restriction screenshots remain separate. WTC-A01 is complete under the owner-approved inference exception. Fifteen grade values are captured, including both 8.0 aliases, and ten are inferred with unchanged disclosures. The owner accepted both routes in scope. No additional owner testing was required. [Acceptance and validation](../../TESTING.md#077-wtc-scoped-owner-acceptance)

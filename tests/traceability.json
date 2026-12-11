@@ -1,6 +1,62 @@
 {
   "version": 1,
   "implemented": {
+    "wtc-comics": {
+      "acceptance-in-stock-keyword": [
+        "fixture-wtc-combined",
+        "WTC scoped acceptance preserves both exact replay URLs and lifecycle"
+      ],
+      "acceptance-in-stock-catalog": [
+        "fixture-wtc-in-stock-catalog",
+        "WTC scoped acceptance preserves both exact replay URLs and lifecycle"
+      ],
+      "owner-grade-absence": [
+        "fixture-wtc-inferred-range",
+        "WTC audit all grades and both 8.0 aliases on both routes"
+      ],
+      "owner-keyword-before-stock": [
+        "WTC keyword route reproduces the exact historical replay"
+      ],
+      "owner-catalog-before-stock": [
+        "fixture-wtc-in-stock-catalog"
+      ],
+      "keyword-comparisons": [
+        "WTC routes encode phrases and apply the in-stock default"
+      ],
+      "search-grade-facet": [
+        "WTC audit all grades and both 8.0 aliases on both routes"
+      ],
+      "blank-search-grade": [
+        "WTC routes encode phrases and apply the in-stock default"
+      ],
+      "combined-replay": [
+        "fixture-wtc-combined",
+        "WTC keyword route reproduces the exact historical replay"
+      ],
+      "catalog-99": [
+        "WTC routes encode phrases and apply the in-stock default"
+      ],
+      "catalog-grade-or": [
+        "fixture-wtc-aliases",
+        "WTC audit all grades and both 8.0 aliases on both routes"
+      ],
+      "catalog-graders": [
+        "WTC company OR retains supported choices with scoped holder warnings"
+      ],
+      "stock-and-prices": [
+        "fixture-wtc-in-stock-catalog",
+        "WTC USD bounds and CAD market isolation"
+      ],
+      "market-switch": [
+        "WTC USD bounds and CAD market isolation"
+      ],
+      "raw-keyword": [
+        "WTC company OR retains supported choices with scoped holder warnings"
+      ],
+      "high-grade-label": [
+        "WTC audit all grades and both 8.0 aliases on both routes"
+      ]
+    },
     "hipcomic": {
       "acceptance-grade-10": [
         "fixture-hipcomic-a01-10",
@@ -279,7 +335,7 @@
       ],
       "closeout-identical-url": [
         "Cross-dealer combined intent, separate URL semantics and disclosures",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly"
+        "All twelve mobile cards copy their own exact URLs and reset cleanly"
       ]
     },
     "dale-roberts-comics": {
@@ -797,6 +853,30 @@
   },
   "scenarios": [
     {
+      "id": "WTC-076-app",
+      "component": "wtc-comics",
+      "source": "docs/TESTING.md#076-wtc-local-validation-and-077-owner-checks",
+      "category": "browser",
+      "tests": [
+        "WTC Open and Copy agree and isolate internal evidence"
+      ],
+      "before": "planned",
+      "coverage": "full",
+      "local": "complete"
+    },
+    {
+      "id": "WTC-076-safety",
+      "component": "wtc-comics",
+      "source": "docs/TESTING.md#076-wtc-local-validation-and-077-owner-checks",
+      "category": "validation",
+      "tests": [
+        "WTC invalid route leaves the other dealer cards independent"
+      ],
+      "before": "planned",
+      "coverage": "full",
+      "local": "complete"
+    },
+    {
       "id": "HC-074-app",
       "component": "hipcomic",
       "source": "docs/TESTING.md#074-hipcomic-local-validation-and-075-owner-checks",
@@ -986,7 +1066,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly"
+        "All twelve mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "partial",
       "coverage": "partial",
@@ -998,7 +1078,7 @@
       "source": "docs/TESTING.md#dale-roberts-december-7-owner-acceptance",
       "category": "clipboard",
       "tests": [
-        "All eleven mobile cards copy their own exact URLs and reset cleanly"
+        "All twelve mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -1038,7 +1118,7 @@
       "tests": [
         "Local validation and recovery at 1024px",
         "Local validation and recovery at 390px",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly"
+        "All twelve mobile cards copy their own exact URLs and reset cleanly"
       ],
       "before": "full",
       "coverage": "full",
@@ -1477,8 +1557,8 @@
       "id": "CC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eleven dealer adapters appear in approved order",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly twelve dealer adapters appear in approved order",
+        "All twelve mobile cards copy their own exact URLs and reset cleanly",
         "ComicConnect plans captured individual holders and rejects unsupported-only grading",
         "ComicConnect unsupported price and edition criteria preserve meaningful bounds",
         "ComicConnect unsafe configuration is logged privately and leaves six other dealers intact",
@@ -1508,8 +1588,8 @@
       "id": "MCS-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eleven dealer adapters appear in approved order",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly twelve dealer adapters appear in approved order",
+        "All twelve mobile cards copy their own exact URLs and reset cleanly",
         "MyComicShop preserves exact decimal minimum and discloses unenforced upper prices",
         "MyComicShop invalid configuration is logged privately and other dealers remain intact",
         "MyComicShop sixth card copies the single combined Open URL and excludes internal research"
@@ -1540,8 +1620,8 @@
       "id": "SWC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eleven dealer adapters appear in approved order",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly twelve dealer adapters appear in approved order",
+        "All twelve mobile cards copy their own exact URLs and reset cleanly",
         "Superworld plans separate native grader links without mapping Other to CGG",
         "Superworld discloses unsupported price bounds and declines unsupported-only searches",
         "Superworld configuration isolation and structured diagnostics preserve other dealers",
@@ -1607,8 +1687,8 @@
       "id": "QC-local-integration",
       "category": "browser",
       "tests": [
-        "Exactly eleven dealer adapters appear in approved order",
-        "All eleven mobile cards copy their own exact URLs and reset cleanly",
+        "Exactly twelve dealer adapters appear in approved order",
+        "All twelve mobile cards copy their own exact URLs and reset cleanly",
         "QualityComix preserves company OR and discloses broader certified fallback",
         "QualityComix declines unsupported-only searches and preserves applicable criteria",
         "QualityComix configuration failures stay isolated and diagnostics stay private",
@@ -1713,6 +1793,7 @@
     }
   ],
   "retainedPlans": {
+    "wtc-comics": ["public-catalog", "prefix-guidance"],
     "hipcomic": ["marketplace-routes", "marketplace-facets", "marketplace-price", "marketplace-state", "owner-repeated-grade-probe"],
     "heritage-auctions": ["public-comic-market", "public-search-facets", "inventory-price-terms"],
     "worldwide-comics": ["search-access-follow-up"],
@@ -1730,6 +1811,7 @@
     ]
   },
   "baselinePlanned": [
+    "wtc-comics",
     "hipcomic",
     "heritage-auctions",
     "worldwide-comics",

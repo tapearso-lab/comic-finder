@@ -125,3 +125,15 @@ HipComic is the eleventh adapter. The scoped implementation uses marketplace key
 ## #075 Batch 3 implementation and acceptance closeout
 
 HipComic passed scoped owner acceptance with all 25 shared grades mapped and with the retained CGC/CBCS combination. All five Batch 3 dealers are implemented and accepted in scope. Production readiness remains pending. #075A is next, followed by Batch 4 under separate authorization. [Acceptance](TESTING.md#075-hipcomic-scoped-owner-acceptance) · [Performance procedure](PERFORMANCE.md#075a-browser-initialization-investigation)
+
+## #076 WTC Comics candidate
+
+WTC starts Batch 4 as the twelfth adapter. Quoted titles use the Shopify search route, and meaningful title-free criteria use the catalog. Both routes apply documented grade aliases, repeated grader facets, and USD price bounds without an automatic availability constraint. Owner review of the availability policy and scoped #077 acceptance remain pending. [Mapping and policy](research/dealers/wtc-comics.md#076-shopify-candidate) · [Owner cases](TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+#076A approves the WTC-specific In stock default on both candidate routes. The two revised URLs are ready for #077 owner review. [Policy](DECISIONS.md#076a-wtc-comics-in-stock-default) · [Replays](TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+#076B adds ten owner-approved inferred WTC labels alongside the 15 captured grades. Both routes cover all 25 shared grades and disclose inference where used. [Mapping exception](DECISIONS.md#076b-wtc-grade-vocabulary-exception)
+
+## #077 WTC scoped acceptance
+
+The WTC keyword and catalog methods passed the exact scoped owner replays with In stock. Both are available. Shortboxed follows under separate #078 authorization, and Batch 4 remains open through #079. [Acceptance](TESTING.md#077-wtc-scoped-owner-acceptance)

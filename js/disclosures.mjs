@@ -54,6 +54,13 @@ const messages = new Map([
   ['hipcomic-raw', 'The Uncertified facet may miss raw listings that lack certification metadata. Check the listing for its holder status.'],
   ['hipcomic-raw-grade', 'HipComic filters by discrete listed grades. Traditional grade ranges and missing grade labels can affect coverage.'],
   ['hipcomic-buy-it-now-price', 'Price bounds use Buy It Now asking prices under the usual US dollar setting. Verify listing currency. Shipping, taxes and fees may increase the total cost.'],
+  ['wtc-availability', 'This search requests the store’s In stock filter. Check the listing for current availability.'],
+  ['wtc-keywords', 'Quoted title and issue terms can match descriptions, other series and other issues. Check the exact comic.'],
+  ['wtc-grader-tags', 'The store’s grading-company tags can be incorrect. Check the holder shown on each listing.'],
+  ['wtc-inferred-grade', 'This search uses inferred grade filter values. The store may ignore them. Check which grade filters are active.'],
+  ['wtc-grade-labels', 'The store filters by listed grade labels. Traditional grades and untagged comics can affect coverage.'],
+  ['wtc-usd-price', 'Price bounds use advertised prices, including discounts, in the United States / USD storefront. Verify the currency and active filters. Shipping and taxes may increase the total cost.'],
+  ['wtc-market-switch', 'Changing storefront markets can remove grade or price filters. Check the active filters after switching.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

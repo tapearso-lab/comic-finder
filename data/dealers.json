@@ -6625,10 +6625,12 @@
           "lastDate": "2026-12-05"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-10",
+          "reference": "docs/TESTING.md#077-wtc-scoped-owner-acceptance"
         },
         "production": {
           "status": "notReady"
@@ -6638,7 +6640,7 @@
         {
           "id": "basic",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "capabilities": {
             "keywords": {
               "support": "native",
@@ -6672,7 +6674,7 @@
               "evidenceIds": [
                 "combined-replay"
               ],
-              "note": "Exact combined URL executed. Independent constraint behavior on this route remains unverified."
+              "note": "15 grade values are documented. Ten additional values use the owner-approved WTC inference policy and remain behaviorally unverified."
             },
             "gradingCompany": {
               "support": "native",
@@ -6695,7 +6697,7 @@
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "combined-replay",
-                "search-grade-facet"
+                "acceptance-in-stock-keyword"
               ]
             },
             "titleFree": {
@@ -6714,7 +6716,14 @@
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-10",
+            "implementationRevision": "sha256:308a738b599fc00941909577586d20cb6cc8109c92151bcb4b950dba1ce971b7",
+            "metadataRevision": "sha256:d38958900821e995662920600cf905d489d04fe7b069f8082274beb30fc147bb",
+            "references": [
+              "docs/TESTING.md#077-wtc-scoped-owner-acceptance",
+              "docs/research/dealers/wtc-comics.md#077-scoped-owner-acceptance"
+            ]
           },
           "endpoint": "https://wtccomics.com/search",
           "bindings": [
@@ -6739,6 +6748,12 @@
             {
               "input": "priceMax",
               "parameter": "filter.v.price.lte"
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "filter.p.m.dpl.grade",
+              "valueMap": "grade-labels",
+              "encoding": "repeat"
             }
           ],
           "fixedQuery": {
@@ -6749,7 +6764,8 @@
             },
             "filter.v.availability": {
               "value": "1",
-              "purpose": "optionalRestriction"
+              "purpose": "unavoidableRestriction",
+              "warning": "Owner-approved WTC-only in-stock default. Check the listing for current availability."
             },
             "sort_by": {
               "value": "relevance",
@@ -6757,7 +6773,7 @@
               "warning": "Observed on WTC-09C. Omission and other queries remain unverified."
             }
           },
-          "adapterId": "wtc-search",
+          "adapterId": "wtc-marketplace",
           "valueMaps": {
             "graders": {
               "CGC": "Certified Guaranty Company (CGC)",
@@ -6781,6 +6797,18 @@
               "9.8 Near Mint/Mint": "9.8 Near Mint/Mint",
               "9.9 Mint": "9.9 Mint",
               "10 Gem Mint": "10 Gem Mint"
+            },
+            "inferred-grade-labels": {
+              "0.5": "0.5 Poor",
+              "1.0": "1.0 Fair",
+              "1.5": "1.5 Fair/Good",
+              "1.8": "1.8 Good-",
+              "2.0": "2.0 Good",
+              "2.5": "2.5 Good+",
+              "3.0": "3.0 Good/Very Good",
+              "3.5": "3.5 Very Good-",
+              "4.5": "4.5 Very Good+",
+              "5.0": "5.0 Very Good/Fine"
             }
           },
           "limitations": [
@@ -6834,15 +6862,27 @@
               "evidenceIds": [
                 "search-grade-facet"
               ]
+            },
+            {
+              "code": "inferred-grade-labels",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "The separate inferred grade map is owner-approved for WTC only. These values are not behaviorally verified and may be ignored.",
+              "evidenceIds": []
             }
           ]
         },
         {
           "id": "catalog",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://wtccomics.com/collections/all",
-          "adapterId": "wtc-catalog",
+          "adapterId": "wtc-marketplace",
           "bindings": [
             {
               "input": "gradingCompanies",
@@ -6857,12 +6897,19 @@
             {
               "input": "priceMax",
               "parameter": "filter.v.price.lte"
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "filter.p.m.dpl.grade",
+              "valueMap": "grade-labels",
+              "encoding": "repeat"
             }
           ],
           "fixedQuery": {
             "filter.v.availability": {
               "value": "1",
-              "purpose": "optionalRestriction"
+              "purpose": "unavoidableRestriction",
+              "warning": "Owner-approved WTC-only in-stock default. Check the listing for current availability."
             }
           },
           "valueMaps": {
@@ -6888,6 +6935,18 @@
               "9.8 Near Mint/Mint": "9.8 Near Mint/Mint",
               "9.9 Mint": "9.9 Mint",
               "10 Gem Mint": "10 Gem Mint"
+            },
+            "inferred-grade-labels": {
+              "0.5": "0.5 Poor",
+              "1.0": "1.0 Fair",
+              "1.5": "1.5 Fair/Good",
+              "1.8": "1.8 Good-",
+              "2.0": "2.0 Good",
+              "2.5": "2.5 Good+",
+              "3.0": "3.0 Good/Very Good",
+              "3.5": "3.5 Very Good-",
+              "4.5": "4.5 Very Good+",
+              "5.0": "5.0 Very Good/Fine"
             }
           },
           "capabilities": {
@@ -6904,7 +6963,8 @@
               "evidenceIds": [
                 "catalog-99",
                 "catalog-grade-or"
-              ]
+              ],
+              "note": "15 grade values are documented. Ten additional values use the owner-approved WTC inference policy and remain behaviorally unverified."
             },
             "gradingCompany": {
               "support": "partial",
@@ -6943,7 +7003,7 @@
               "evidenceIds": [
                 "catalog-grade-or"
               ],
-              "note": "A proposed adapter can expand known numeric labels into discrete OR selections. Complete range coverage is unverified."
+              "note": "15 grade values are documented. Ten additional values use the owner-approved WTC inference policy and remain behaviorally unverified."
             },
             "gradeMaximum": {
               "support": "partial",
@@ -6951,7 +7011,7 @@
               "evidenceIds": [
                 "catalog-grade-or"
               ],
-              "note": "A proposed adapter can expand known numeric labels into discrete OR selections. Complete range coverage is unverified."
+              "note": "15 grade values are documented. Ten additional values use the owner-approved WTC inference policy and remain behaviorally unverified."
             },
             "gradeRange": {
               "support": "partial",
@@ -6959,7 +7019,7 @@
               "evidenceIds": [
                 "catalog-grade-or"
               ],
-              "note": "A proposed adapter can expand known numeric labels into discrete OR selections. Complete range coverage is unverified."
+              "note": "15 grade values are documented. Ten additional values use the owner-approved WTC inference policy and remain behaviorally unverified."
             },
             "priceMinimum": {
               "support": "partial",
@@ -6987,10 +7047,24 @@
                 "market-switch"
               ],
               "note": "Scoped to observed USD storefront behavior. Currency initialization remains unresolved."
+            },
+            "directReplay": {
+              "support": "native",
+              "validation": "behaviorallyValidated",
+              "evidenceIds": [
+                "acceptance-in-stock-catalog"
+              ]
             }
           },
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-10",
+            "implementationRevision": "sha256:308a738b599fc00941909577586d20cb6cc8109c92151bcb4b950dba1ce971b7",
+            "metadataRevision": "sha256:b4a05e28075600607e8d97b435697380a1acc2fbaedc29bbe90a7289ded3fca3",
+            "references": [
+              "docs/TESTING.md#077-wtc-scoped-owner-acceptance",
+              "docs/research/dealers/wtc-comics.md#077-scoped-owner-acceptance"
+            ]
           },
           "limitations": [
             {
@@ -7044,6 +7118,18 @@
                 "stock-and-prices",
                 "market-switch"
               ]
+            },
+            {
+              "code": "inferred-grade-labels",
+              "criteria": [
+                "gradeExact",
+                "gradeMinimum",
+                "gradeMaximum",
+                "gradeRange"
+              ],
+              "trigger": "incompleteValidation",
+              "warning": "The separate inferred grade map is owner-approved for WTC only. These values are not behaviorally verified and may be ignored.",
+              "evidenceIds": []
             }
           ]
         },
@@ -7298,9 +7384,142 @@
             "applicability": "exactTestCase"
           },
           "finding": "One raw sold-out comic. Result does not establish a raw-only facet."
+        },
+        "owner-grade-absence": {
+          "kind": "browser",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence",
+          "coverage": "observation",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Owner report or screenshot collected before the in-stock default was applied.",
+            "applicability": "exactTestCase",
+            "inputs": {}
+          },
+          "finding": "None of the ten undocumented grades was selectable in the inventory seen by the owner. This does not verify an inferred label or establish permanent non-support.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence",
+              "id": "WTC-A01"
+            }
+          ]
+        },
+        "owner-keyword-before-stock": {
+          "kind": "browser",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Owner report or screenshot collected before the in-stock default was applied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Absolute Batman",
+              "issue": "2",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.8",
+              "gradeMax": "9.8",
+              "priceMax": "200"
+            }
+          },
+          "finding": "The owner reported retained quoted keywords, CGC, 9.8 and the USD 200 maximum. Absolute Batman #2 at 181 and #1 at 116 were both sold out. The screenshot predates the in-stock restriction.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence",
+              "id": "WTC-A02"
+            }
+          ]
+        },
+        "owner-catalog-before-stock": {
+          "kind": "browser",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence",
+          "coverage": "sample",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Owner report or screenshot collected before the in-stock default was applied.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "10.0",
+              "priceMin": "698",
+              "priceMax": "698"
+            }
+          },
+          "finding": "The owner reported retained CGC, both grade choices and equal USD 698 bounds. A CGC 10.0 Invincible #1 listing was visible. The screenshot predates the in-stock restriction.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence",
+              "id": "WTC-A03"
+            }
+          ]
+        },
+        "acceptance-in-stock-keyword": {
+          "kind": "browser",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/wtc-comics.md#077-scoped-owner-acceptance",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "basic",
+            "conditions": "Owner confirmed the exact revised replay with the approved In stock facet.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Absolute Batman",
+              "issue": "2",
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.8",
+              "gradeMax": "9.8",
+              "priceMax": "200",
+              "availability": "inStock",
+              "generatedUrl": "https://wtccomics.com/search?q=%22Absolute+Batman%22+%22%232%22&options%5Bprefix%5D=last&filter.v.availability=1&filter.v.price.gte=&filter.v.price.lte=200&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=9.8+Near+Mint%2FMint&sort_by=relevance"
+            }
+          },
+          "finding": "The owner confirmed In stock and other criteria were retained and that the previously observed sold-out listings were excluded. No new screenshot or count was supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/wtc-comics.md#077-scoped-owner-acceptance",
+              "id": "WTC-A02"
+            }
+          ]
+        },
+        "acceptance-in-stock-catalog": {
+          "kind": "browser",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/wtc-comics.md#077-scoped-owner-acceptance",
+          "coverage": "scopedConfirmation",
+          "scope": {
+            "methodId": "catalog",
+            "conditions": "Owner confirmed the exact revised replay with the approved In stock facet.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "9.9",
+              "gradeMax": "10.0",
+              "priceMin": "698",
+              "priceMax": "698",
+              "availability": "inStock",
+              "generatedUrl": "https://wtccomics.com/collections/all?filter.v.availability=1&filter.v.price.gte=698&filter.v.price.lte=698&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=10+Gem+Mint&filter.p.m.dpl.grade=9.9+Mint"
+            }
+          },
+          "finding": "The owner confirmed In stock, CGC, both grades and equal 698 USD bounds were retained. No visibly sold-out listings were returned. No new screenshot or count was supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/wtc-comics.md#077-scoped-owner-acceptance",
+              "id": "WTC-A03"
+            }
+          ]
         }
       },
-      "notes": "Candidate homepage pending verification. Keyword matching and facets remain unverified. December 5 public discovery located catalog facets and selectable display markets. Form submission and replay mappings remain pending; currency behavior remains unknown. December 5 owner priority validation complete. Keyword title and issue remain approximate. Catalog facets are scoped to tested labels and USD price behavior; currency initialization remains unresolved."
+      "notes": "Candidate homepage pending verification. Keyword matching and facets remain unverified. December 5 public discovery located catalog facets and selectable display markets. Form submission and replay mappings remain pending; currency behavior remains unknown. December 5 owner priority validation complete. Keyword title and issue remain approximate. Catalog facets are scoped to tested labels and USD price behavior; currency initialization remains unresolved. #076B supports 25 shared grades using 15 documented values, both 8.0 aliases and 10 separately recorded inferred labels. The #076A owner-approved In stock restriction is applied on both routes."
     },
     {
       "id": "reeces-rare-comics",

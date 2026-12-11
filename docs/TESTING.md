@@ -538,3 +538,30 @@ HipComic is available with acceptance passed. Production remains `notReady`. The
 The final #075 local run passed 333 command-line tests with 21 browser-only skips and 352 Chrome tests at each deployment path. Exact model comparisons totaled 1,635 on the command line and 1,650 per Chrome path. Three exact fixtures and one lifecycle and evidence-scope check were added. The existing browser test also checks HC-A02 Open and Copy equality. Both paths ran sequentially with unchanged timeouts and no new failures.
 
 For the #075A stability contrast, run `python3 tests/run_browser.py --timings --diagnostics` once normally and `python3 tests/run_browser.py --timings --diagnostics --pressure-workers 6` on an eight-logical-CPU host. Diagnostics probe the local server before browser launch and summarize the browser's first document and metadata responses. The pressure option uses bounded local CPU workers and cleans them up after both paths. Existing iframe and process timeout settings are unchanged. [Stability findings](PERFORMANCE.md#initialization-stability-and-controls)
+
+## #076 WTC local validation and #077 owner checks
+
+WTC-076-app compares Open and Copy for the combined keyword route and the title-free 8.0 alias fixture. It also checks that internal evidence does not render. WTC-076-safety verifies independent failure isolation for unsafe keyword and catalog destinations. Both examples check the owner-approved WTC In stock facet. The keyword candidate now exactly reproduces WTC-09C.
+
+For #077, use **Copy URL** from the local app in a fresh private Firefox window while signed out. Verify United States / USD before evaluating price controls. Record access barriers and missing filters separately from inventory outcomes. Two checks cover the materially changed paths:
+
+1. **WTC-A02 · Combined keyword replay.** Enter Absolute Batman, issue 2, CGC, exact 9.8 and maximum USD 200. Verify the quoted terms, grader, grade, maximum and In stock filter. Sample an available listing if present and note issue false positives separately. This reproduces WTC-09C. [Exact candidate URL](https://wtccomics.com/search?q=%22Absolute+Batman%22+%22%232%22&options%5Bprefix%5D=last&filter.v.availability=1&filter.v.price.gte=&filter.v.price.lte=200&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=9.8+Near+Mint%2FMint&sort_by=relevance)
+2. **WTC-A03 · Title-free catalog and boundaries.** Inspect the Grade facet on the [unrestricted catalog](https://wtccomics.com/collections/all) for any newly visible labels. Then copy the generated title-free CGC 9.9–10.0 search with both price bounds USD 698. Verify the two grades, the company, both price bounds under United States / USD, and In stock. Historical 698 inventory need not recur. [Exact candidate URL](https://wtccomics.com/collections/all?filter.v.availability=1&filter.v.price.gte=698&filter.v.price.lte=698&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=10+Gem+Mint&filter.p.m.dpl.grade=9.9+Mint)
+
+Reuse the catalog OR and 8.0 alias observations from December 5. The two checks do not require a new CAD market-switch sequence or one live search per grade. [Research and policy scope](research/dealers/wtc-comics.md#076-shopify-candidate)
+
+The full #076 suite passed 341 command-line checks with 22 browser-only skips and 361 Chrome checks per deployment path. It ran 1,826 command-line and 1,841 browser exact model comparisons. The #075A diagnostics remained enabled with unchanged timeouts. No initialization failure occurred.
+
+### Revised #077 minimum after #076B
+
+Two fresh-private Firefox checks cover the approved In stock restriction. Copy the exact WTC-A02 and WTC-A03 links above and confirm that In stock is retained alongside the expected keyword or catalog filters. The new A02 and A03 screenshots predate that restriction. They support the recorded keyword and catalog behavior but cannot confirm the effect of availability. If a historical result is absent, record the reflected filters and any current visible samples without attributing the absence to the restriction alone.
+
+WTC-A01 is complete as a facet-availability observation. No new grade-by-grade inventory test is required. The local suite verifies that both 8.0 aliases are preserved, all 25 values serialize in each mode on both routes, and a mixed captured/inferred range discloses inference. If a genuinely new native value appears later, record its exact label and report any discrepancy as a mapping defect. [Owner evidence and complete mapping](research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence)
+
+## #077 WTC scoped owner acceptance
+
+The owner confirmed WTC-A02 retained In stock and the other criteria and excluded the previously observed sold-out listings. The owner confirmed WTC-A03 retained In stock, CGC, both grades and equal $698 bounds, with no visibly sold-out listings returned. Neither observation supplied new screenshots or counts. Both confirmations are scoped to the exact generated URLs. WTC-A01 is complete under the #076B inference decision. No additional owner checks were required. [Scoped evidence](research/dealers/wtc-comics.md#077-scoped-owner-acceptance)
+
+Both native routes are available with acceptance passed. Production remains `notReady`. The implementation revision fingerprints the adapter bytes. The metadata revision fingerprints each accepted method configuration as compact UTF-8 JSON with sorted keys and the acceptance object excluded.
+
+Final #077 validation passed 344 CLI tests with 22 browser-only skips and 1,832 exact comparisons. The first Chrome root pass had one WTC Open and Copy initialization timeout. Nested passed. One unchanged sequential confirmation passed 364 tests and 1,847 comparisons per path. The timeout remains recorded for the Batch 4 review. [First-run diagnostics](PERFORMANCE.md#077-wtc-scoped-acceptance-payload-checkpoint)

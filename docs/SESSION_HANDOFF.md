@@ -2,11 +2,11 @@
 
 **Last updated:** December 10, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 3 closed with HipComic accepted in scope
+**Current phase:** Phase 1 Batch 4, WTC Comics accepted in scope
 
-**Last completed Codex prompt:** #075A — Performance, Scalability and Initialization Stability Review
+**Last completed Codex prompt:** #077 — WTC Scoped Owner Acceptance
 
-**Next action:** Await owner review and separate #076 Batch 4 authorization.
+**Next action:** Await owner review and separate #078 Shortboxed authorization.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the uncommitted #075A benchmark tooling and results. [Engineering review](PERFORMANCE.md#075a-batch-3-performance-and-initialization-review)
-2. Begin #076 only after separate owner authorization. Remeasure the attached 13-adapter path after Batch 4, and keep physical iPhone verification for release.
-3. Preserve readiness and lifecycle diagnostics on any recurrence of the three historical browser initialization timeouts. Their causes remain unconfirmed.
+1. Review the uncommitted #076–#077 WTC Comics closeout. Both methods passed scoped owner acceptance. [Acceptance](TESTING.md#077-wtc-scoped-owner-acceptance)
+2. Begin Shortboxed only under separate #078 authorization. Batch 4 remains open until #079. Keep persistent logging deferred to its approved milestone.
+3. Preserve #075A diagnostics, the Batch 4 closeout measurement and the physical iPhone release gate.
 
 ## Resume in ChatGPT
 
@@ -424,3 +424,31 @@ Started clean on sanitized `main` at `1c2f394a542723bff248fb667270c6abb99d05d7`,
 The routine and six-worker pressure Chrome passes each had 352 passes per path and 1,650 exact model comparisons. The three historical initialization timeouts did not recur. The slowest observed startup was predominantly pre-fetch, which does not establish a historical cause. Existing timeout settings were preserved. CLI validation retained 333 passes, 21 browser-only skips and 1,635 exact comparisons. Static and traceability checks passed, with 308 evidence records, 11 accepted dealers, four archives, 370 scenarios, 252 referenced tests and 105 fixtures. Startup remains 225,067 bytes with 94,434 bytes of runtime metadata.
 
 Only benchmark/diagnostic tooling and project documentation are changed. Batch 4 can proceed after separate #076 authorization. Keep the real 13-adapter measurement for Batch 4 closeout and physical iPhone verification for release.
+
+## #076 WTC Comics marketplace candidate
+
+Started clean on sanitized `main` at `ff21ae5ba00f38adab25fa4d7b6ec8b0f75a284e`, matching local `origin/main`. The twelfth adapter uses Shopify keyword and catalog GET routes, 15 documented shared grades plus the second 8.0 alias, supported repeated graders and scoped USD price filtering. Ten grade values remain undocumented. Both routes omit availability. The keyword candidate differs from the historical WTC-09C replay only by availability omission. Acceptance is `notRun` and production is `notReady`. [Mapping and availability choices](research/dealers/wtc-comics.md#076-shopify-candidate) · [#077 owner checks](TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+Validation passed 341 command-line checks with 22 browser-only skips and 1,826 exact model comparisons. Sequential Chrome passed 361 checks with 1,841 comparisons per deployment path. Traceability resolves 372 scenarios, 261 referenced tests and 107 fixtures. The 150 WTC grade-route checks supplement 825 earlier dealer-grade cases. All 308 evidence records, 11 previously accepted records and four archives are intact. Startup is 236,885 bytes. No browser initialization failures occurred and no dealer destinations were opened. [Payload and diagnostics](PERFORMANCE.md#076-wtc-comics-candidate-payload-checkpoint)
+
+The workspace contains unstaged and uncommitted #076 changes. Await separate #077 authorization. Batch 4 remains open and Shortboxed has not begun.
+
+## #076A WTC availability policy
+
+The owner approved the WTC-only In stock default on both keyword and catalog links. Both send `filter.v.availability=1` and disclose the restriction without guaranteeing current stock. WTC-A02 reproduces the historical WTC-09C URL. WTC-A03 uses the title-free equal-price catalog combination. Both methods remain candidates, acceptance `notRun` and production `notReady`. No live dealer requests were made. [Decision](DECISIONS.md#076a-wtc-comics-in-stock-default) · [Revised #077 replays](TESTING.md#076-wtc-local-validation-and-077-owner-checks)
+
+Validation passed 342 command-line tests with 22 browser-only skips and 1,828 exact comparisons. Sequential Chrome passed 362 tests per deployment path with 1,843 comparisons each. Traceability resolves 372 scenarios, 262 tests and 108 fixtures. All 11 previously accepted dealers, 308 evidence records and four archives are preserved. Startup is 237,208 bytes. Changes remain unstaged and uncommitted. Await owner review.
+
+## #076B WTC grade vocabulary completion
+
+Both WTC routes map all 25 shared grades using 15 captured grades and 10 owner-approved inferred labels, with both 8.0 aliases retained. Inferred values are disclosed and remain behaviorally unverified. WTC-A01 records inventory-specific facet absence. A02 and A03 confirm scoped search behavior before the In stock restriction. The two exact #076A replays remain the minimum #077 review. [Mapping and evidence](research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence) · [Acceptance checks](TESTING.md#revised-077-minimum-after-076b)
+
+Validation passed 343 CLI checks with 22 browser-only skips and 1,830 exact comparisons. Chrome passed 363 per path with 1,845 comparisons each. There are 311 evidence records, 375 scenarios, 263 referenced tests and 109 fixtures. All 11 previously accepted records and four archives remain intact. Startup is 238,738 bytes. The candidate methods remain acceptance `notRun` and production `notReady`. Changes remain unstaged and uncommitted. Await owner review.
+
+## #077 WTC scoped acceptance closeout
+
+The owner confirmed all six observations from WTC-A02 and WTC-A03. Both candidate methods are now `available`, with method and dealer acceptance `passed` and production `notReady`. The 15 captured and 10 inferred shared grade mappings, approved In stock default and prior limitations remain in force. No additional owner test was required. [Acceptance](TESTING.md#077-wtc-scoped-owner-acceptance)
+
+Validation passed 344 CLI checks with 22 browser-only skips and 1,832 exact model comparisons. The first root Chrome pass timed out during WTC Open and Copy initialization with metadata status 200 and controls still disabled. Nested passed. One unchanged sequential confirmation passed 364 checks with 1,847 comparisons per path. Traceability resolves 377 scenarios, 264 referenced tests and 109 fixtures. There are 313 evidence records, 12 scoped acceptances and four archives. Startup is 240,076 bytes. [Payload and diagnostic details](PERFORMANCE.md#077-wtc-scoped-acceptance-payload-checkpoint)
+
+All changes remain unstaged and uncommitted. Shortboxed is the last active dealer to implement. It is ready for separate #078 authorization and has not started. Batch 4 remains open until #079.

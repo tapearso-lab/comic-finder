@@ -15,6 +15,7 @@ import { comicLink, comicLinkHosts } from '../js/comiclink.mjs';
 import { superworld } from '../js/superworld.mjs';
 import { worldwideComics } from '../js/worldwide-comics.mjs';
 import { heritageAuctions } from '../js/heritage-auctions.mjs';
+import { wtcComics } from '../js/wtc-comics.mjs';
 import { hipComic } from '../js/hipcomic.mjs';
 
 const scenarios = {
@@ -48,6 +49,7 @@ const adapterEntries = [
   ['worldwide-comics', worldwideComics, 'www.wwcomics.com'],
   ['heritage-auctions', heritageAuctions, 'comics.ha.com'],
   ['hipcomic', hipComic, 'www.hipcomic.com'],
+  ['wtc-comics', wtcComics, 'wtccomics.com'],
 ];
 const form = document.querySelector('#search');
 const results = document.querySelector('#result-content');

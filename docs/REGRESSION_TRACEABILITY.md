@@ -30,7 +30,7 @@ When a dealer changes its interface, preserve the original record and scope new 
 | Superworld | Preserve the exact SWC-24 replay and assert where the app’s substring and numeric-single-issue route differ. Grade mappings, grader IDs and native defaults have local coverage. |
 | MyComicShop | Preserve combined and maximum replay, repeated empty keys, exact grades and price floor. Warn about reprints, price basis and catalog entries versus purchasable copies. |
 | High Grade Comics | Use the [prepared backlog](#high-grade-comics-next-slice). |
-| WTC Comics | Compare keyword and catalog routing, quote encoding, discrete grades, repeated graders and exact WTC-09C. Review availability and USD gating separately. |
+| WTC Comics | Compare keyword and catalog routing, quote encoding, discrete grades, repeated graders and exact WTC-09C. Verify the dealer-specific In stock facet and USD gating separately. |
 | Worldwide Comics | Retain the issue placeholder and exact WWC-08 replay. Test status and price mapping and recurring manual-verification warning. Preserve ambiguous raw grades. |
 | ComicLink | Separate Exchange and Auction defaults, scope and price meaning. Cover NG/PG leakage, pending stock, grouped holders and both replay cases. |
 | Heritage Auctions | Preserve Current Auctions and HA-07. Cover title approximation, grade group averages and current bid versus final cost. |
@@ -60,7 +60,7 @@ Prompt #058B reviewed the active roster's existing artifacts. Use the documented
 | MyComicShop advanced | Complete Firefox capture gives 33 options per bound, including all 25 shared grades. Both bounds are checked independently. [Selector capture](research/dealers/mycomicshop-options.json) |
 | ComicLink Exchange and Auction | All four independently captured selectors map the full 25 shared values plus blank. CL-native-vocabulary checks 75 inputs and 150 route-level mappings. [Dealer findings](research/dealers/comiclink.md) |
 | Heritage Current Auctions | Six numeric tokens are documented. Local coverage checks the other 19 shared grades as unknown. Capture both native bound inputs before expanding. Preserve the distinction between average lot grades and individual grades. [Dealer findings](research/dealers/heritage-auctions.md) |
-| WTC | Captured facet values are route- or inventory-specific snapshots. Record omissions, alternate labels and any unrecorded grades before translating a range. [WTC findings](research/dealers/wtc-comics.md) |
+| WTC | Fifteen shared values have captured native labels, including both 8.0 aliases. Ten owner-authorized inferred grades are tested separately. Exact, minimum and maximum cases cover all 25 on both routes. Historical availability scope remains separate. [WTC audit](research/dealers/wtc-comics.md#076-shopify-candidate) |
 | HipComic | All 25 shared slugs are documented. Exact, minimum and maximum tests cover every shared value, and bounded cases exercise both newly mapped grades. Result-level scope remains sample-specific. [Mapping and audit](research/dealers/hipcomic.md#075-scoped-owner-acceptance) |
 | Shortboxed web marketplace | Manual grade UI was observed. A criteria-preserving public search URL and submitted grade vocabulary remain unestablished. Keep navigation and manual filtering separate. [Marketplace findings](research/dealers/shortboxed.md) |
 

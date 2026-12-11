@@ -169,3 +169,11 @@ RM01–RM04 keep `data/dealers.json` authoritative, derive a deterministic compa
 ## #070 Worldwide Comics For Sale policy
 
 The owner approved default For Sale selection on the Worldwide Comics advanced candidate, with a dealer note stating the inventory scope. This applies to the Worldwide Comics method only, under the approved optional restriction policy. Availability remains subject to the listing. [Implementation and verification scope](research/dealers/worldwide-comics.md#070-advanced-adapter)
+
+## #076A WTC Comics in-stock default
+
+On December 10, 2026 the owner approved `filter.v.availability=1` on both WTC keyword and catalog searches. Both links disclose the filter and ask the user to verify current listing availability. This policy is dealer-specific. A shared availability control and sold-inventory controls remain deferred. [Evidence and replay scope](research/dealers/wtc-comics.md#076a-owner-approved-in-stock-default)
+
+## #076B WTC grade vocabulary exception
+
+On December 10, 2026, the owner confirmed that ten shared grade labels were absent from current WTC selections and approved using inferred labels on both WTC routes. This dealer-specific exception supersedes the no-inference requirement for these ten values only. Keep the captured and inferred maps separate, disclose inferred values in outgoing links, and treat future discrepancies as mapping defects. Availability remains governed by #076A. [Full mapping and evidence](research/dealers/wtc-comics.md#076b-grade-vocabulary-exception-and-owner-evidence)

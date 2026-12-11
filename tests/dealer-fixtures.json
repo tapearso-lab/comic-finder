@@ -3135,5 +3135,108 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-wtc-combined",
+    "evidenceId": "combined-replay",
+    "historicalReplay": "https://wtccomics.com/search?q=%22Absolute+Batman%22+%22%232%22&options%5Bprefix%5D=last&filter.v.availability=1&filter.v.price.gte=&filter.v.price.lte=200&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=9.8+Near+Mint%2FMint&sort_by=relevance",
+    "criteria": {
+      "title": "Absolute Batman",
+      "issue": "2",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.8",
+      "priceMax": "200"
+    },
+    "expected": [
+      {
+        "dealer": "wtc-comics",
+        "method": "basic",
+        "url": "https://wtccomics.com/search?q=%22Absolute+Batman%22+%22%232%22&options%5Bprefix%5D=last&filter.v.availability=1&filter.v.price.gte=&filter.v.price.lte=200&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=9.8+Near+Mint%2FMint&sort_by=relevance",
+        "codes": [
+          "wtc-keywords",
+          "wtc-availability",
+          "wtc-usd-price"
+        ],
+        "approximate": [
+          "Issue: 2"
+        ],
+        "incomplete": [
+          "Maximum asking price: $200"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-wtc-aliases",
+    "evidenceId": "catalog-grade-or",
+    "criteria": {
+      "gradeMode": "exact",
+      "gradeMin": "8.0"
+    },
+    "expected": [
+      {
+        "dealer": "wtc-comics",
+        "method": "catalog",
+        "url": "https://wtccomics.com/collections/all?filter.v.availability=1&filter.p.m.dpl.grade=8.0&filter.p.m.dpl.grade=8.0+Very+Fine"
+      }
+    ]
+  },
+  {
+    "id": "fixture-wtc-in-stock-catalog",
+    "evidenceId": "stock-and-prices",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "9.9",
+      "gradeMax": "10.0",
+      "priceMin": "698",
+      "priceMax": "698"
+    },
+    "expected": [
+      {
+        "dealer": "wtc-comics",
+        "method": "catalog",
+        "url": "https://wtccomics.com/collections/all?filter.v.availability=1&filter.v.price.gte=698&filter.v.price.lte=698&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=10+Gem+Mint&filter.p.m.dpl.grade=9.9+Mint",
+        "applied": [
+          "In-stock filter"
+        ],
+        "codes": [
+          "wtc-availability"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-wtc-inferred-range",
+    "evidenceId": "owner-grade-absence",
+    "criteria": {
+      "gradeMode": "range",
+      "gradeMin": "4.0",
+      "gradeMax": "5.5",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ]
+    },
+    "expected": [
+      {
+        "dealer": "wtc-comics",
+        "method": "catalog",
+        "url": "https://wtccomics.com/collections/all?filter.v.availability=1&filter.p.m.dpl.professional_grader=Certified+Guaranty+Company+%28CGC%29&filter.p.m.dpl.grade=5.5+Fine-&filter.p.m.dpl.grade=5.0+Very+Good%2FFine&filter.p.m.dpl.grade=4.5+Very+Good%2B&filter.p.m.dpl.grade=4.0+Very+Good",
+        "codes": [
+          "wtc-inferred-grade"
+        ],
+        "incomplete": [
+          "Grade: 4.0–5.5"
+        ]
+      }
+    ]
   }
 ]
