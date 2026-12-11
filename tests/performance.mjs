@@ -176,6 +176,11 @@ async function measureSession(viewport, cpuRate, workloads) {
         outcome.memory.push({ count, ...repeated, heap: await call('Runtime.getHeapUsage'),
           dom: await call('Memory.getDOMCounters') });
       }
+      const observed = await evaluate('new Promise(resolve => setTimeout(() => resolve(__comicFinderStartup.taskEntries), 0))');
+      for (const batch of outcome.memory) {
+        batch.longTasks = observed?.filter(task => task.start <= batch.end && task.start + task.duration >= batch.start)
+          .map(task => task.duration) ?? null;
+      }
       outcome.reset = await evaluate('__bench.resetAndSubmit()');
       await call('HeapProfiler.collectGarbage');
       outcome.reset.domAfterGc = await call('Memory.getDOMCounters');

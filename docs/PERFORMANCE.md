@@ -675,3 +675,145 @@ The twelve-dealer directory is 453,936 bytes of authoritative metadata (−8,988
 Preserve the four unresolved observations from #071E (nested High Grade), #071G (root ComicConnect), #072 (nested Heritage) and #077 (root WTC). During #078 the root WTC Open/Copy iframe again completed document loading with the controls disabled and “Loading dealer configuration…” still shown. The timeout diagnostic contained no iframe metadata resource entry. The suite server returned HTTP 200 and 304 for metadata elsewhere in that run. Nested passed, and one unchanged sequential confirmation passed both paths. The recurrence adds evidence without establishing a cause.
 
 The separately authorized post-Batch 4 checkpoint should measure the attached twelve-adapter workload and keep the synthetic 13-dealer comparison. Follow the established cold and warm, root and nested, throttled startup, rendering, payload, memory and stability procedure. Preserve the #075A environment and benchmark comparability where practical, retain unchanged diagnostic timeout settings, and separate iframe, resource and browser lifecycle observations. Physical iPhone verification remains a release gate. [Checkpoint procedure](#checkpoints) · [Prior measured review](#075a-batch-3-performance-and-initialization-review)
+
+## #079A Batch 4 performance and initialization investigation
+
+### Baseline and reproducibility
+
+Started December 10, 2026 (US Central) from clean sanitized `main` at `eb0ab5ede6810e8dc2e51fcd8cfad23ffa6e2b34`, matching local `origin/main`. There are 12 accepted adapters. Production source, metadata, and the pinned shell match HEAD. Comparative results below use the #075A 11-adapter benchmark and its raw local measurements. Both use the same loopback server, 1024×768 desktop and 390×844 mobile viewports, 1× and 4× CPU profiles as applicable, DPR 1, and the bundled Node runtime. Mobile profiles are desktop Chromium emulation. No hosted network or physical-device measurements are included.
+
+Run the six diagnostic groups four times each in the listed order. Each invocation tests root then nested in a new Chrome process and profile. The group sizes are fixed in advance. Capture each invocation’s output and exit status before the next one. Keep the 4,000 ms iframe wait, 10,000 ms Chrome virtual-time budget and existing process timeouts.
+
+```sh
+python3 tests/run_browser.py --timings --diagnostics
+python3 tests/run_browser.py --timings --diagnostics --instrument-startup
+python3 tests/run_browser.py --timings --diagnostics --instrument-startup --pressure-workers 6
+python3 tests/run_browser.py --timings --diagnostics --instrument-startup --only-wtc --cold-cache
+python3 tests/run_browser.py --timings --diagnostics --instrument-startup --only-wtc --warm-wtc
+python3 tests/run_browser.py --timings --diagnostics --instrument-startup --only-wtc --warm-wtc --pressure-workers 6
+```
+
+The reference pass serves unchanged application assets. The instrumented server adds stage marks to diagnostic copies of the shell, planner and app modules. It keeps native pinned fetch, `response.json()`, validation and activation order. The shell records navigation and errors, the search module records registry construction and fetch phases, and the app records control defaults, event registration, activation and submitted plan/render milestones. There is no settings-store initialization or search model at startup. The runtime directory is the model assembled at initialization; search planning starts on form submission. Browser exception, unhandled rejection and resource-error markers contain fixed categories, with no error strings or criteria logged.
+
+Each iframe report records load completion, polling count, form activation, and metadata Resource Timing where available. The isolated cold group uses HTTP `no-store` so the suite's initial parity read cannot warm the runtime artifact for the WTC iframe. The warm group first opens a diagnostic app iframe, then the actual WTC test opens a second iframe in the same browser profile. Full-suite groups use normal HTTP cache semantics and naturally precede WTC with earlier app frames. Serve-time marks and forced cache policy change diagnostic conditions, so compare them with the uninstrumented group and do not treat contrasts as reproduction of the exact historical conditions.
+
+After the diagnostic matrix, run the independent real-clock performance passes sequentially with the host idle:
+
+```sh
+root_report="$(mktemp)"
+nested_report="$(mktemp)"
+node tests/performance.mjs 30 / > "$root_report"
+node tests/performance.mjs 30 /comic-finder/ > "$nested_report"
+```
+
+Use the bundled VS Code Node equivalent in the original reproduction section if needed. Observe 30 cold and 30 warm starts per path/profile. Compare the actual asynchronous JSON operation with in-memory parsing and validation probes. Native SRI is part of the fetch implementation and cannot be directly isolated from the fetch promise. The separate SHA-256 pin check runs on the identical bytes and provides an integrity-cost estimate. Burst instrumentation counts observed Long Tasks overlapping the repeat windows and keeps their durations separate from per-submit elapsed time.
+
+### Initialization matrix results and incident disposition
+
+| Suite and cache mode | Root pass / attempt | Nested pass / attempt | Observed failure |
+| --- | ---: | ---: | --- |
+| Full reference, normal cache | 3 / 4 | 4 / 4 | Root QualityComix Open/Copy iframe initialization deadline |
+| Full instrumented, normal cache | 4 / 4 | 4 / 4 | None |
+| Full instrumented, normal cache, six busy CPU workers | 4 / 4 | 3 / 4 | Nested Chrome process deadline before its first test document request |
+| Isolated instrumented WTC, HTTP no-store | 4 / 4 | 4 / 4 | None |
+| Isolated instrumented WTC, primed app | 4 / 4 | 4 / 4 | None |
+| Isolated instrumented WTC, primed app, six busy CPU workers | 4 / 4 | 4 / 4 | None |
+
+Across **48 path launches**, 46 passed, one reached an iframe deadline and one reached the process deadline before loading the suite. The full-suite denominator is 24 launches and 23 completed summaries. WTC ran successfully on all **47 launches that reached its case**, including 23 full and 24 isolated runs. It was not reached in the pressure process timeout. The #077 and #078 WTC root failures were not reproduced in this matrix. The isolated cold group served two HTTP 200 runtime responses per run (suite parity and app). The WTC iframe's transferred metadata was 101,272 bytes including headers. Its virtual activation marks were 39.9–40.1 ms. Warm isolated runs transferred zero bytes in the WTC iframe and activated at 29.9–30.0 ms. These are virtual-clock observations, with real startup timing reported separately.
+
+**First captured iframe failure:** reference repetition 1, root QualityComix Open/Copy. The iframe load event fired and its document was complete. The parent polled 159 times over the existing 4,000 ms virtual deadline. The fieldset stayed disabled, the app still displayed “Loading dealer configuration…”, and the iframe had no metadata Resource Timing entry or visible initialization error. The suite's own metadata response was HTTP 200. This confirms the harness observed a real disabled form state. It does not show whether that iframe had initiated fetch or whether browser scheduling delayed its continuation. The failure on a different dealer's case weakens a WTC-specific explanation.
+
+**First captured process failure:** pressure repetition 2, nested mount. The standalone server readiness probe returned HTTP 200 in 0.001 s. The process hit the unchanged 30-second wall limit with no Chrome test-document or metadata request. This attempt failed before the app was reached, so it does not count as an iframe or application initialization failure. The exact browser launch stall remains unknown.
+
+Successful instrumented WTC traces show the shell, adapter registry, default controls, listener registration and settings synchronization before fetch. The pinned fetch then resolved, native body/JSON completed, runtime contract and directory validation passed, the directory was assigned, and the fieldset enabled before the first planning and render marks. No exception or rejection markers appeared in those successful WTC traces. Negative metadata durations appeared in healthy virtual-clock traces too. Treat them as invalid timing measurements, not failure signatures. The fetch marks bracket pinned fetch, which includes Chromium's native SRI check. Body consumption and parsing are combined in the unchanged `response.json()` path. The separate real-clock cost probes below do not identify a stage in a failed historical frame.
+
+The five historical records remain open: #071E nested High Grade, #071G root ComicConnect Copy URL, #072 nested Heritage Open/Copy, #077 root WTC Open/Copy and #078 root WTC Open/Copy. The first three lack same-frame stage instrumentation. #077 showed a metadata Resource Timing entry with HTTP 200 and a negative duration, while #078 had no metadata entry. Neither established a completed fetch promise or active controls. The #079A iframe failure shares the loading symptom, and the process failure has a separate pre-navigation scope. No diagnostic condition established a specific cause for any of the five.
+
+### Real-clock startup measurements
+
+The test uses Chrome 158.0.8127.109 on the same arm64, eight-logical-CPU, 8 GiB macOS 15.6.1 host as #075A. Startup is the time from navigation until the form enables, excluding process launch. All times are milliseconds. The #075A ready column shows **p50 / p95 / max**. Current measurements show **min / p50 / p95 / max**.
+
+| Path | Profile | Cache | Successful / attempted | #075A ready | #079A ready | #079A metadata fetch | #079A actual JSON | #079A LCP |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Root | Desktop | cold | 30 / 30 | 32.70 / 131.70 / 153.10 | 23.40 / 30.60 / 40.20 / 46.30 | 0.80 / 1.20 / 4.60 / 5.80 | 0.40 / 0.50 / 0.60 / 0.60 | 28.00 / 36.00 / 48.00 / 52.00 |
+| Root | Desktop | warm | 30 / 30 | 11.60 / 14.70 / 15.50 | 8.60 / 11.40 / 13.20 / 13.80 | 0.50 / 0.60 / 0.70 / 0.90 | 0.40 / 0.60 / 0.70 / 0.70 | 12.00 / 16.00 / 28.00 / 32.00 |
+| Root | Mobile 1× | cold | 30 / 30 | 33.90 / 49.10 / 89.70 | 25.90 / 29.40 / 40.00 / 45.00 | 0.80 / 1.40 / 6.40 / 9.00 | 0.40 / 0.50 / 0.80 / 1.50 | 24.00 / 32.00 / 52.00 / 52.00 |
+| Root | Mobile 1× | warm | 30 / 30 | 11.40 / 15.30 / 16.60 | 10.20 / 11.70 / 18.00 / 20.80 | 0.50 / 0.60 / 0.90 / 1.00 | 0.50 / 0.60 / 0.70 / 0.70 | 12.00 / 16.00 / 28.00 / 32.00 |
+| Root | Mobile 4× | cold | 30 / 30 | 75.60 / 90.00 / 102.50 | 69.60 / 75.00 / 93.00 / 126.40 | 0.50 / 0.70 / 1.90 / 6.50 | 1.40 / 2.40 / 3.20 / 3.50 | 60.00 / 64.00 / 76.00 / 100.00 |
+| Root | Mobile 4× | warm | 30 / 30 | 28.20 / 30.30 / 30.30 | 27.50 / 29.10 / 32.70 / 33.00 | 0.40 / 0.50 / 1.00 / 1.20 | 1.10 / 1.90 / 2.50 / 2.50 | 16.00 / 28.00 / 32.00 / 36.00 |
+| Nested | Desktop | cold | 30 / 30 | 31.10 / 128.60 / 190.10 | 23.60 / 30.00 / 47.10 / 60.40 | 0.80 / 1.50 / 5.30 / 5.40 | 0.40 / 0.50 / 1.20 / 1.30 | 28.00 / 36.00 / 52.00 / 56.00 |
+| Nested | Desktop | warm | 30 / 30 | 12.00 / 15.80 / 17.70 | 9.50 / 11.80 / 15.20 / 19.90 | 0.50 / 0.70 / 0.90 / 1.10 | 0.50 / 0.60 / 0.80 / 0.80 | 12.00 / 20.00 / 28.00 / 44.00 |
+| Nested | Mobile 1× | cold | 30 / 30 | 33.90 / 96.40 / 134.30 | 25.20 / 29.50 / 37.20 / 37.40 | 0.70 / 1.10 / 3.10 / 4.30 | 0.40 / 0.50 / 0.60 / 0.90 | 28.00 / 36.00 / 48.00 / 52.00 |
+| Nested | Mobile 1× | warm | 30 / 30 | 11.90 / 16.80 / 17.40 | 10.90 / 12.30 / 15.30 / 15.70 | 0.50 / 0.70 / 0.90 / 1.00 | 0.40 / 0.60 / 0.70 / 0.80 | 12.00 / 16.00 / 24.00 / 24.00 |
+| Nested | Mobile 4× | cold | 30 / 30 | 74.90 / 190.10 / 783.60 | 66.20 / 72.30 / 80.10 / 121.80 | 0.60 / 0.80 / 2.40 / 8.40 | 1.60 / 2.20 / 2.80 / 3.60 | 56.00 / 60.00 / 80.00 / 92.00 |
+| Nested | Mobile 4× | warm | 30 / 30 | 28.80 / 39.40 / 118.40 | 27.00 / 28.90 / 30.60 / 31.10 | 0.40 / 0.50 / 1.20 / 1.40 | 0.90 / 1.80 / 2.50 / 3.80 | 16.00 / 20.00 / 36.00 / 48.00 |
+
+The next table compares **p50 / p95 / max** for isolated CPU probes, with 40 samples per stage. The native fetch still includes Chromium's integrity path. The pin estimate isolates the SHA-256 calculation and Promise scheduling on the same bytes.
+
+| Path | Profile | #075A parse | #079A parse | #075A pin estimate | #079A pin estimate | #079A validation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Root | Desktop | 0.30 / 0.50 / 2.30 | 0.30 / 0.70 / 1.40 | 0.00 / 0.10 / 0.10 | 0.00 / 0.10 / 0.10 | 0.00 / 0.10 / 0.10 |
+| Root | Mobile 1× | 0.40 / 0.90 / 1.70 | 0.30 / 0.50 / 1.80 | 0.00 / 0.10 / 0.10 | 0.00 / 0.10 / 0.10 | 0.00 / 0.10 / 0.60 |
+| Root | Mobile 4× | 0.70 / 1.20 / 2.30 | 0.70 / 1.50 / 1.70 | 0.10 / 0.60 / 0.80 | 0.10 / 0.90 / 1.00 | 0.00 / 0.60 / 0.80 |
+| Nested | Desktop | 0.20 / 0.60 / 2.50 | 0.30 / 0.50 / 1.10 | 0.00 / 0.10 / 0.20 | 0.00 / 0.10 / 0.20 | 0.00 / 0.10 / 0.50 |
+| Nested | Mobile 1× | 0.40 / 0.80 / 1.80 | 0.40 / 0.70 / 1.40 | 0.00 / 0.10 / 0.10 | 0.00 / 0.10 / 0.10 | 0.00 / 0.10 / 0.10 |
+| Nested | Mobile 4× | 0.70 / 1.30 / 1.60 | 0.80 / 1.30 / 1.50 | 0.10 / 0.60 / 0.80 | 0.10 / 0.80 / 0.90 | 0.00 / 0.30 / 0.70 |
+
+### Planning, attached rendering and scale
+
+The three profiles below are shown separately for each mount. The desktop and 4× measurements use the full active directory. Statistics are **p50 / p95 / max**. Heavy refers to the broad supported multi-company, all-grade, priced request with edition exclusion. The attached submit includes form parsing, planning, result rendering and focus. The two-frame probe is a rendering opportunity rather than a measured paint.
+
+| Path | Profile | #075A heavy plan | #079A heavy plan | #079A heavy detached render | #075A heavy attached submit | #079A heavy attached submit | #079A heavy two-frame |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Root | Desktop | 0.50 / 0.60 / 0.70 | 0.70 / 0.80 / 1.10 | 0.20 / 0.30 / 0.30 | 4.10 / 5.20 / 11.70 | 4.30 / 5.50 / 8.80 | 33.30 / 33.70 / 33.70 |
+| Root | Mobile 1× | 0.50 / 0.70 / 0.80 | 0.70 / 0.80 / 1.10 | 0.30 / 0.30 / 1.70 | 4.10 / 4.80 / 8.50 | 4.40 / 6.10 / 9.30 | 33.40 / 34.30 / 34.30 |
+| Root | Mobile 4× | 2.00 / 2.80 / 3.10 | 2.80 / 3.60 / 7.70 | 1.10 / 1.50 / 1.90 | 17.40 / 19.40 / 36.90 | 18.70 / 22.40 / 40.00 | 33.20 / 34.90 / 34.90 |
+| Nested | Desktop | 0.50 / 0.60 / 0.80 | 0.70 / 1.50 / 3.40 | 0.20 / 0.30 / 1.50 | 4.10 / 5.10 / 9.90 | 4.30 / 5.00 / 7.00 | 33.30 / 34.80 / 34.80 |
+| Nested | Mobile 1× | 0.50 / 0.70 / 0.80 | 0.60 / 0.90 / 1.60 | 0.20 / 0.40 / 0.60 | 4.20 / 4.80 / 7.10 | 4.40 / 5.20 / 8.60 | 33.30 / 34.80 / 34.80 |
+| Nested | Mobile 4× | 2.20 / 3.50 / 5.90 | 2.70 / 4.20 / 5.60 | 1.00 / 1.70 / 1.90 | 17.20 / 20.20 / 32.40 | 18.80 / 21.10 / 32.60 | 33.80 / 34.70 / 34.70 |
+
+Synthetic entries rotate the current adapter mix, so link counts differ from #075A. Planning and detached rendering exclude presentation and do not fetch dealer data. Below are **p50 / p95 / max** combined costs at 4× for the partial search workload.
+
+| Synthetic dealers | #075A root | #079A root | #075A nested | #079A nested | Current links |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 13 | 2.40 / 3.40 / 7.70 | 3.00 / 4.20 / 8.30 | 2.40 / 4.20 / 5.80 | 3.00 / 5.60 / 8.00 | 18 |
+| 25 | 4.60 / 5.20 / 8.20 | 5.50 / 6.20 / 8.50 | 4.60 / 5.90 / 6.60 | 5.40 / 6.70 / 8.30 | 35 |
+| 50 | 9.20 / 11.50 / 19.80 | 10.70 / 12.10 / 15.90 | 9.10 / 10.40 / 11.70 | 10.70 / 13.10 / 17.20 | 70 |
+| 100 | 18.40 / 21.60 / 22.70 | 21.80 / 23.30 / 26.70 | 18.60 / 21.40 / 22.10 | 22.00 / 25.50 / 25.70 | 142 |
+
+### Repeated submissions and retained resources
+
+After warmup, the app ran 2,000 repeated submissions at checkpoints 0, 100, 1,000 and 2,000. The heap is DevTools post-GC JavaScript in KiB. Burst submit p95/max below come from the last 1,000-submit interval. Long tasks report the largest observed browser task overlapping the measured burst windows, which intentionally batch multiple submissions without yielding.
+
+| Path | Profile | #075A post-GC heap | #079A post-GC heap | #079A last burst submit p95 / max (ms) | #079A largest burst task (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Root | Desktop | 2226.4 → 2250.6 → 2256.8 → 2262.8 | 2294.8 → 2311.5 → 2325.3 → 2334.7 | 3.70 / 13.20 | 3054 |
+| Root | Mobile 1× | 2225.3 → 2249.1 → 2255.8 → 2261.3 | 2288.7 → 2319.2 → 2333.5 → 2342.7 | 3.70 / 22.90 | 3137 |
+| Root | Mobile 4× | 2225.2 → 2249.0 → 2254.9 → 2260.2 | 2290.5 → 2321.0 → 2335.2 → 2344.3 | 15.60 / 60.80 | 13182 |
+| Nested | Desktop | 2226.5 → 2250.7 → 2256.8 → 2262.8 | 2294.6 → 2311.2 → 2325.0 → 2334.5 | 3.60 / 20.70 | 3023 |
+| Nested | Mobile 1× | 2225.2 → 2249.0 → 2255.7 → 2261.2 | 2287.7 → 2319.1 → 2333.4 → 2342.8 | 3.80 / 15.90 | 3094 |
+| Nested | Mobile 4× | 2225.4 → 2249.3 → 2255.8 → 2261.2 | 2290.3 → 2320.8 → 2334.9 → 2343.4 | 15.80 / 70.90 | 13315 |
+
+All 360 real-clock startup loads completed. Cold metadata transferred 101,272 bytes including headers, and the warm resource entries recorded zero transfers. The slowest current cold load was 126.4 ms, with the request starting 110.1 ms into navigation. At the nested 4× maximum, the metadata request started at 110.7 ms of the 121.8 ms ready time. The earlier #075A 783.6 ms nested outlier did not recur. Current 4× cold-ready medians stayed close to #075A (75.0/72.3 ms versus 75.6/74.9 ms root/nested). Upper tails varied by profile. No startup Long Task entries were observed.
+
+The real directory has 12 records and all 12 adapters participated. The broad supported case now produces 25 links instead of 24. At 4× CPU the partial request grew from 16 to 17 links and attached p95 changed from 13.1/11.8 ms to 14.3/13.9 ms root/nested. At the synthetic 100-dealer scale, the p95 increase tracks increased measured planning time on both mounts. That workload has a different adapter mix and 142 links instead of 145. This identifies a scale cost to track without establishing a production bottleneck.
+
+The repeated-search renderer held 2,252 nodes and 23 listeners at every checkpoint in all profiles. There were zero metadata refetches, and 100 reset/submit cycles left no result elements and six listeners. The isolated DEBUG ring retained 100 records. The warmed heap starts about 62–69 KiB above #075A with one additional supported dealer. Measured growth over 2,000 calls was about 40–55 KiB, versus 35–36 KiB at #075A. The current final 1,000 added about 8–9 KiB and showed a lower per-submit growth rate than the early interval. Stable DOM and metadata resource counts argue against accumulated result nodes, listeners or repeated directory loads. The modest JS heap rise remains unexplained. Reset removes DOM and listeners but does not restore the initial heap, so a longer mixed workload with heap snapshots is the next discriminating check. The large overlapping burst tasks represent synchronous benchmark batches, not normal single submissions.
+
+### Budgets, disposition, and release gates
+
+| Provisional target | #079A outcome |
+| --- | --- |
+| Startup below 500,000 bytes uncompressed | 239,441 bytes, including 100,972 bytes of runtime metadata. Relative to #075A, startup grew 14,374 bytes and runtime metadata grew 6,538 bytes. Headroom is 260,559 bytes. |
+| Planning under 50 ms | Worst current attached-workload planning p95 was 4.2 ms and observed maximum 7.7 ms. Synthetic 13-dealer planning p95 was at most 2.7 ms under 4×. |
+| Submit/render under 100 ms | Worst attached submit p95 22.4 ms and max 40.0 ms. Worst two-frame p95 and max 50.2 ms. Synthetic 13-dealer combined p95 was at most 5.6 ms under 4×. |
+| Individual main-thread tasks below 50 ms | Zero Long Task entries during startup and isolated interaction probes. The tight 4× batch generated multi-second tasks and per-submit elapsed maxima of 60.8 ms root and 70.9 ms nested. These remain stress outliers outside the normal single-submit measurement. |
+| Mobile LCP below 2,500 ms | 4× cold p95 at most 80 ms and max 100 ms on loopback. Hosted and physical iPhone LCP remain unmeasured. |
+| Diagnostic ring at most 100 | Exactly 100 after 1,000 DEBUG searches. |
+| No sustained unbounded retention | Stable DOM, listener and metadata consumption across 2,000 calls. Modest post-GC heap growth persists with a tapering slope. No proof of unbounded retention in the observed window. |
+
+1. **Retain the browser instability as an open release-check issue.** Compare the exact same full suite under CDP real time and virtual time, with frame-scoped network and lifecycle events collected before the first navigation. This would separate a virtual-time scheduling issue from an app-side pinned-fetch stall. Preserve the current timeout and the original failing output.
+2. **Track process readiness separately.** If the pre-document Chrome deadline recurs under pressure, collect process start, DevTools readiness, first loopback request and sanitized browser diagnostics before investigating metadata or adapter code.
+3. **Repeat the mixed-query retention and device checks before release.** Use heap snapshots around longer varied searches and resets if the post-GC slope increases. Verify hosted cold/warm startup and representative searches on a physical iPhone. No planner, integrity-path or rendering optimization is justified by the sampled operating budgets.
+
+The improvement in sampled cold tails is not evidence that the historical initialization issue is fixed. This review made no production behavior change and does not grant production readiness.

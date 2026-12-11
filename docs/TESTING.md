@@ -569,3 +569,9 @@ Final #077 validation passed 344 CLI tests with 22 browser-only skips and 1,832 
 ## #078 Shortboxed deferral regression
 
 The full CLI retained 344 passes, 22 browser-only skips and 1,832 exact model comparisons. The initial root Chrome run had a WTC Open/Copy initialization timeout and the nested path passed. One unchanged sequential confirmation passed 364 tests with 1,847 exact model comparisons per path. Archive validation reconciled the ten Shortboxed evidence records to their prior live values. The traceability report retains Shortboxed under its deferred portfolio. [Diagnostic record](PERFORMANCE.md#078-batch-4-closeout-payload-and-pending-recheck)
+
+## #079A startup diagnostics and fixed-sample runs
+
+The standard Chrome suite and its timeout settings are unchanged. `--instrument-startup` serves temporary instrumented copies of startup sources and reports exact iframe stages, without editing production assets. `--only-wtc` executes the existing WTC Open/Copy case. Add `--cold-cache` for a no-store run or `--warm-wtc` to preload the app in the same profile. `--pressure-workers 6` adds bounded CPU pressure. These flags support a fixed-sample comparison and do not retry or suppress a failed test. Use the exact commands and scope notes in the [investigation methodology](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation).
+
+One uninstrumented root reference run timed out in the QualityComix Open/Copy iframe. One instrumented pressured nested run timed out before Chrome requested the test document. The WTC case passed in all runs that reached it. Neither failure was discarded or used to change timeouts. [Failure denominators and stages](PERFORMANCE.md#initialization-matrix-results-and-incident-disposition)

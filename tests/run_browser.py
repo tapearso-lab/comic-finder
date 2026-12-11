@@ -14,9 +14,24 @@ import sys
 import tempfile
 from threading import Thread
 from time import perf_counter
+from urllib.parse import urlencode
+
+from startup_probe import instrumented_response
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        if self.server.instrument_startup:
+            replacement = instrumented_response(self, self.path.split('?', 1)[0])
+            if replacement is not None:
+                return replacement
+        return super().send_head()
+
+    def end_headers(self):
+        if self.server.cold_cache:
+            self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def send_response(self, code, message=None):
         path = self.path.split('?', 1)[0]
         if self.server.started is not None:
@@ -34,8 +49,17 @@ class Handler(SimpleHTTPRequestHandler):
             self.server.missing_favicons.append(str(args[0]))
 
 
-def run(chrome, server, path):
+def run(chrome, server, path, options):
+    query = {}
+    if options.instrument_startup:
+        query['startupProbe'] = '1'
+    if options.only_wtc:
+        query['only'] = 'wtc'
+    if options.warm_wtc:
+        query['warm'] = '1'
     url = f'http://127.0.0.1:{server.server_port}{path}'
+    if query:
+        url += '?' + urlencode(query)
     with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
         completed = subprocess.run([
             chrome, '--headless', '--disable-gpu', '--no-first-run',
@@ -47,6 +71,9 @@ def run(chrome, server, path):
         ], capture_output=True, text=True, timeout=30)
     summary = re.search(r'<p id="summary"[^>]*>([^<]+)', completed.stdout)
     print(f'{path} {summary[1] if summary else "No test summary"}', flush=True)
+    trace = re.search(r'<pre id="startup-trace">([^<]*)', completed.stdout)
+    if options.instrument_startup and trace:
+        print(f'{path} WTC startup trace {trace[1]}', flush=True)
     if completed.returncode or 'data-test-status="passed"' not in completed.stdout or not summary:
         print(completed.stdout, completed.stderr)
         return False
@@ -87,10 +114,16 @@ def main():
     parser.add_argument('--timings', action='store_true', help='Print elapsed seconds per browser deployment path')
     parser.add_argument('--diagnostics', action='store_true', help='Report readiness and aggregate local request timing')
     parser.add_argument('--pressure-workers', type=int, default=0, help='Run bounded CPU workers during this diagnostic pass')
+    parser.add_argument('--instrument-startup', action='store_true', help='Serve instrumented local application copies')
+    parser.add_argument('--only-wtc', action='store_true', help='Execute only the WTC Open/Copy case')
+    parser.add_argument('--cold-cache', action='store_true', help='Disable HTTP storage for this diagnostic run')
+    parser.add_argument('--warm-wtc', action='store_true', help='Preload the app before the isolated WTC case')
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     options = parser.parse_args()
     if not 0 <= options.pressure_workers <= (os.cpu_count() or 1):
         parser.error('Pressure worker count must be between zero and the logical CPU count.')
+    if options.warm_wtc and (not options.only_wtc or options.cold_cache):
+        parser.error('Warm WTC requires an isolated case with caching enabled.')
     mac = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
     chrome = options.chrome or next(filter(None, map(shutil.which, (
         'chromium', 'chromium-browser', 'google-chrome',
@@ -108,6 +141,8 @@ def main():
             with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 server.missing_favicons = []
                 server.test_path = path
+                server.instrument_startup = options.instrument_startup
+                server.cold_cache = options.cold_cache
                 server.started = server.first_document = server.first_metadata = None
                 server.metadata_responses = Counter()
                 thread = Thread(target=server.serve_forever, daemon=True)
@@ -122,7 +157,7 @@ def main():
                     started = perf_counter()
                     server.started = started
                     try:
-                        passed = run(chrome, server, path)
+                        passed = run(chrome, server, path, options)
                     except subprocess.TimeoutExpired:
                         print(f'{path} Chrome process exceeded the existing 30 s limit', flush=True)
                         passed = False

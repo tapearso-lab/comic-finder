@@ -220,8 +220,10 @@ export function repeat(count, setup = false) {
   }
   const timings = [];
   const resources = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.runtime.json')).length;
+  const start = performance.now();
   for (let i = 0; i < count; i++) timings.push(elapsed(() => form.requestSubmit()));
   return {
+    start, end: performance.now(),
     submit: count ? stats(timings) : null,
     resultElements: results.querySelectorAll('*').length,
     cards: results.querySelectorAll('article').length,

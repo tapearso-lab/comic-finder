@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
 
-**Last completed Codex prompt:** #078 — Shortboxed Deferral and Batch 4 Closeout
+**Last completed Codex prompt:** #079A — Post-Batch 4 Performance and Stability Investigation
 
-**Next action:** Await owner review and separate authorization for the post-Batch 4 recheck.
+**Next action:** Await owner review and separate authorization for the next engineering milestone.
 
 ## Most recent working session
 
@@ -111,8 +111,8 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the uncommitted #078 closeout. Shortboxed is deferred and all 12 active dealers are accepted in scope. [Owner decision](DECISIONS.md#078-shortboxed-deferral-and-batch-4-closeout)
-2. Run the post-Batch 4 performance and initialization recheck under separate authorization. Preserve the four earlier incident records and the #078 recurrence.
+1. Review the completed #079A post-Batch 4 performance and stability evidence. No production code or dealer records changed. [Engineering review](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation)
+2. Preserve the five historical initialization incidents and the additional #079A iframe and process observations for release validation. Any follow-up harness investigation needs separate authorization.
 3. Keep persistent logging, PWA work, physical iPhone verification and release validation pending their respective milestones.
 
 ## Resume in ChatGPT
@@ -460,3 +460,11 @@ Started clean on sanitized `main` at `b168275`. Shortboxed is deferred because t
 The CLI passed 344 checks with 22 browser-only skips and 1,832 exact comparisons. Initial root Chrome reproduced the WTC Open/Copy initialization timeout while nested passed. One unchanged sequential confirmation passed 364 tests and 1,847 exact comparisons at each deployment path. Traceability retains 377 scenarios, 264 referenced tests and 109 fixtures. All 12 accepted records are identical to HEAD, with 303 active evidence records and 10 moved to the archive. Startup totals 239,441 bytes. Preserve the four earlier timeout observations and this recurrence for the separately authorized Batch 4 recheck. [Payload and incidents](PERFORMANCE.md#078-batch-4-closeout-payload-and-pending-recheck)
 
 Changes are unstaged and uncommitted. Await owner review. Performance recheck, persistent logging, PWA work and release validation remain pending.
+
+## #079A Post-Batch 4 performance and stability review
+
+Began clean on sanitized `main` at `eb0ab5ede6810e8dc2e51fcd8cfad23ffa6e2b34`, matching local `origin/main`. All 12 accepted records and production files remain unchanged. The fixed matrix recorded a QualityComix iframe timeout in an uninstrumented root run and a distinct pre-navigation Chrome process timeout in an instrumented nested pressure run. WTC Open/Copy passed every run that reached it (47/47). The five earlier initialization incidents remain unresolved. No timeouts or retry behavior were changed. [Incident evidence](PERFORMANCE.md#initialization-matrix-results-and-incident-disposition)
+
+All 360 startup samples completed. At 4×, cold-ready p95 was 93.0 ms root and 80.1 ms nested. Worst attached submit p95 was 22.4 ms. The measured application budgets passed in local workloads. Stress bursts registered long tasks, and post-GC heap rose about 40–55 KiB over 2,000 submits with stable DOM and listener counts and no directory refetches. The payload remains 239,441 bytes at HEAD. Hosted and physical iPhone validation remain release gates. [Performance and reproduction](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation)
+
+The CLI passed 344 with 22 browser-only skips and 1,832 exact comparisons. Successful full Chrome cases passed 364 with 1,847 comparisons per path. Static, parity, runtime freshness, privacy, whitespace and traceability checks passed. Only test instrumentation, benchmark tooling and the performance, testing, project status and handoff documents are modified. No remediation, logging, PWA or deployment work began. Await owner review.

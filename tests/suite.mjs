@@ -6,6 +6,10 @@ import { generateSearch as planSearch, planCompanyLinks, validateDirectory } fro
 import { copyExact, renderResults } from '../js/view.mjs';
 
 const browser = typeof document !== 'undefined';
+const diagnosticQuery = browser ? new URLSearchParams(location.search) : new URLSearchParams();
+const wtcOpenCopyTest = 'WTC Open and Copy agree and isolate internal evidence';
+const wtcOnly = diagnosticQuery.get('only') === 'wtc';
+const startupProbe = diagnosticQuery.has('startupProbe');
 const readText = async path => {
   const url = new URL(path, import.meta.url);
   return browser ? (await fetch(url)).text() :
@@ -40,6 +44,7 @@ const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.strin
 const test = async (name, run, browserOnly = false) => {
   if (testIds.has(name)) throw new Error(`Duplicate test ID: ${name}`);
   testIds.add(name);
+  if (wtcOnly && name !== wtcOpenCopyTest) return;
   if (browserOnly && !browser) {
     skipped++;
     return;
@@ -478,7 +483,7 @@ await test('Invalid Dale Roberts route does not block Reece’s', () => {
 });
 
 
-async function withLocalApp(width, run) {
+async function withLocalApp(width, run, label) {
   const frame = document.createElement('iframe');
   frame.title = 'Local application smoke test';
   frame.style.width = `${width}px`;
@@ -487,22 +492,38 @@ async function withLocalApp(width, run) {
   let poll;
   let timeout;
   let frameLoaded = false;
+  const started = performance.now();
+  let polls = 0;
+  const snapshot = () => {
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+    const metadata = win?.performance.getEntriesByType('resource')
+      .find(entry => new URL(entry.name).pathname.endsWith('/data/dealers.runtime.json'));
+    return { width, frameLoaded, polls, parentMs: Math.round(performance.now() - started), readyState: doc?.readyState,
+      controlsDisabled: doc?.querySelector('#controls')?.disabled,
+      metadataStatus: metadata?.responseStatus, metadataMs: metadata?.duration,
+      metadataResponseEnd: metadata?.responseEnd, metadataTransfer: metadata?.transferSize,
+      status: doc?.querySelector('#status')?.textContent,
+      initError: doc?.querySelector('#error:not([hidden])')?.textContent,
+      stages: win?.__startupStages,
+    };
+  };
+  const report = () => {
+    if (!startupProbe || !label) return;
+    const trace = document.querySelector('#startup-trace') ?? document.createElement('pre');
+    trace.id = 'startup-trace';
+    trace.textContent += JSON.stringify({ label, ...snapshot() }) + '\n';
+    document.body.append(trace);
+  };
   const ready = new Promise((resolve, reject) => {
     timeout = setTimeout(() => {
-      const doc = frame.contentDocument;
-      const metadata = frame.contentWindow?.performance.getEntriesByType('resource')
-        .find(entry => new URL(entry.name).pathname.endsWith('/data/dealers.runtime.json'));
-      const diagnostic = { width, frameLoaded, readyState: doc?.readyState,
-        controlsDisabled: doc?.querySelector('#controls')?.disabled,
-        metadataStatus: metadata?.responseStatus, metadataMs: metadata?.duration,
-        status: doc?.querySelector('#status')?.textContent,
-        initError: doc?.querySelector('#error:not([hidden])')?.textContent,
-      };
-      reject(new Error(`Local application did not initialize: ${JSON.stringify(diagnostic)}`));
+      report();
+      reject(new Error(`Local application did not initialize: ${JSON.stringify(snapshot())}`));
     }, 4000);
     frame.addEventListener('load', () => {
       frameLoaded = true;
       poll = setInterval(() => {
+        polls++;
         if (frame.contentDocument?.querySelector('#controls')?.disabled !== false) return;
         resolve();
       }, 25);
@@ -519,6 +540,7 @@ async function withLocalApp(width, run) {
       field.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
     };
     await run({ doc, form, update, window: frame.contentWindow });
+    report();
   } finally {
     clearInterval(poll);
     clearTimeout(timeout);
@@ -3097,7 +3119,8 @@ await test('WTC scoped acceptance preserves both exact replay URLs and lifecycle
   }
 });
 
-await test('WTC Open and Copy agree and isolate internal evidence', async () => {
+await test(wtcOpenCopyTest, async () => {
+  if (wtcOnly && diagnosticQuery.has('warm')) await withLocalApp(390, () => {}, 'prewarm');
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     let copied;
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
@@ -3129,7 +3152,7 @@ await test('WTC Open and Copy agree and isolate internal evidence', async () => 
     const container = doc.createElement('div');
     renderResults(container, model);
     assert(!container.textContent.includes(marker));
-  });
+  }, 'WTC');
 }, true);
 
 await test('WTC invalid route leaves the other dealer cards independent', () => {
