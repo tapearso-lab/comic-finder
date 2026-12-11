@@ -16,7 +16,7 @@ const resources = new Map([
   ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
   ['data/dealers.runtime.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
   ...['app', 'runtime-directory', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
-    'high-grade-comics', 'qualitycomix', 'superworld', 'mycomicshop', 'comicconnect', 'comiclink'].map(name => [`js/${name}.mjs`, 'text/javascript']),
+    'high-grade-comics', 'qualitycomix', 'superworld', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic'].map(name => [`js/${name}.mjs`, 'text/javascript']),
 ]);
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
@@ -69,7 +69,17 @@ async function connect(url) {
 function observeStartup() {
   const supported = PerformanceObserver.supportedEntryTypes;
   const perf = globalThis.__comicFinderStartup = {
-    ready: null, lcp: null, taskEntries: supported.includes('longtask') ? [] : null,
+    ready: null, lcp: null, metadataJson: null, taskEntries: supported.includes('longtask') ? [] : null,
+  };
+  const json = Response.prototype.json;
+  Response.prototype.json = async function (...args) {
+    if (!this.url.endsWith('/data/dealers.runtime.json')) return json.apply(this, args);
+    const start = performance.now();
+    try {
+      return await json.apply(this, args);
+    } finally {
+      perf.metadataJson = performance.now() - start;
+    }
   };
   if (supported.includes('largest-contentful-paint')) {
     new PerformanceObserver(list => {
@@ -113,12 +123,14 @@ async function measureSession(viewport, cpuRate, workloads) {
   const exited = once(child, 'exit');
   let devtools;
   try {
+    const launchStarted = performance.now();
     const [port] = (await poll(async () => {
       if (child.exitCode !== null) throw Error('Chromium exited before DevTools became available');
       return readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => null);
     })).split('\n');
     const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     devtools = await connect(targets.find(target => target.type === 'page').webSocketDebuggerUrl);
+    const launchMs = performance.now() - launchStarted;
     const { call } = devtools;
     const evaluate = async expression => {
       const { result, exceptionDetails } = await call('Runtime.evaluate', {
@@ -134,6 +146,8 @@ async function measureSession(viewport, cpuRate, workloads) {
       const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.runtime.json'));
       if (!metadata) throw Error('Missing startup metadata timing');
       return { dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,
+        metadataJson: sample.metadataJson, documentStatus: nav.responseStatus, metadataStatus: metadata.responseStatus,
+        afterMetadata: sample.ready - metadata.responseEnd,
         longTasks: sample.taskEntries?.map(task => task.duration) ?? null, metadataDuration: metadata.duration, metadataEnd: metadata.responseEnd,
         metadataTransfer: metadata.transferSize,
         initProxy: metadata.startTime,
@@ -149,13 +163,14 @@ async function measureSession(viewport, cpuRate, workloads) {
     // Use the same profile, origin and tab. The query string avoids racing the old document.
     await call('Page.navigate', { url: `${url}?warm` });
     const warm = await startup('?warm');
-    const outcome = { cold, warm, browser: await call('Browser.getVersion') };
+    const outcome = { cold, warm, launchMs, browser: await call('Browser.getVersion') };
     if (workloads) {
       await evaluate(`import(${JSON.stringify(mount + 'tests/performance-page.mjs')}).then(module => { globalThis.__bench = module; })`);
       outcome.workloads = await evaluate('__bench.measure()');
+      outcome.integrity = await evaluate('__bench.integrity()');
       outcome.visibleFrame = await evaluate('__bench.visibleFrame()');
       outcome.memory = [];
-      for (const count of [0, 100, 900]) {
+      for (const count of [0, 100, 900, 1000]) {
         const repeated = await evaluate(`__bench.repeat(${count}, ${count === 0})`);
         await call('HeapProfiler.collectGarbage');
         outcome.memory.push({ count, ...repeated, heap: await call('Runtime.getHeapUsage'),
@@ -198,7 +213,12 @@ try {
     const runs = [];
     for (let i = 0; i < samples; i++) {
       process.stderr.write(`${label} startup pair ${i + 1}/${samples}\n`);
-      runs.push(await measureSession(viewport, cpuRate, i === samples - 1));
+      try {
+        runs.push(await measureSession(viewport, cpuRate, i === samples - 1));
+      } catch (error) {
+        runs.push({ failure: error instanceof Error ? error.message : 'Unknown benchmark failure' });
+        process.stderr.write(`${label} startup pair ${i + 1} failed; continuing without replacing the sample\n`);
+      }
     }
     output.profiles[label] = { viewport, cpuRate, runs };
   }

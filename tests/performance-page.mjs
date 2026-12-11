@@ -13,6 +13,9 @@ import { myComicShop } from '../js/mycomicshop.mjs';
 import { comicConnect } from '../js/comicconnect.mjs';
 import { comicLink, comicLinkHosts } from '../js/comiclink.mjs';
 import { superworld } from '../js/superworld.mjs';
+import { worldwideComics } from '../js/worldwide-comics.mjs';
+import { heritageAuctions } from '../js/heritage-auctions.mjs';
+import { hipComic } from '../js/hipcomic.mjs';
 
 const scenarios = {
   title: { title: 'Batman' },
@@ -24,6 +27,9 @@ const scenarios = {
     priceMin: '50', priceMax: '150', certification: 'certified', companies: ['CGC'] },
   partial: { title: 'Batman', issue: '73,74', certification: 'certified', companies: ['CGC', 'CBCS', 'Other'],
     gradeMode: 'range', gradeMin: '0.5', gradeMax: '10.0', includeForeign: false, priceMax: '150' },
+  worstSupported: { title: 'Batman', issue: '73', certification: 'certified',
+    companies: ['CGC', 'CBCS', 'PSA', 'PGX', 'Other'], gradeMode: 'range', gradeMin: '0.5', gradeMax: '10.0',
+    includeForeign: false, priceMin: '75', priceMax: '1850' },
   unsupported: { includeForeign: false },
   exact100: { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '10.0' },
   pair: { title: 'Batman', certification: 'certified', companies: ['CGC', 'CBCS'] },
@@ -39,19 +45,24 @@ const adapterEntries = [
   ['mycomicshop', myComicShop, 'www.mycomicshop.com'],
   ['comicconnect', comicConnect, 'www.comicconnect.com'],
   ['comiclink', comicLink, comicLinkHosts],
+  ['worldwide-comics', worldwideComics, 'www.wwcomics.com'],
+  ['heritage-auctions', heritageAuctions, 'comics.ha.com'],
+  ['hipcomic', hipComic, 'www.hipcomic.com'],
 ];
 const form = document.querySelector('#search');
 const results = document.querySelector('#result-content');
 const benchmarkContainer = document.createElement('div');
 const silent = createLogger({ level: 'OFF' });
 const before = performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/data/dealers.runtime.json')).length;
-const raw = await (await fetch(new URL('../data/dealers.runtime.json', import.meta.url))).text();
+const response = await fetch(new URL('../data/dealers.runtime.json', import.meta.url));
+const metadataBytes = await response.arrayBuffer();
+const raw = new TextDecoder().decode(metadataBytes);
 const directory = validateDirectory(validateRuntimeContract(JSON.parse(raw)));
 
 function stats(values) {
   const ordered = [...values].sort((a, b) => a - b);
   const at = p => ordered[Math.ceil(ordered.length * p) - 1];
-  return { n: values.length, p50: at(.5), p95: at(.95), max: ordered.at(-1) };
+  return { n: values.length, min: ordered[0], p50: at(.5), p95: at(.95), max: ordered.at(-1) };
 }
 
 function elapsed(run) {
@@ -73,6 +84,19 @@ function prepare(input) {
     }
   }
   form.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+export async function integrity(samples = 40) {
+  const pin = document.querySelector('meta[name="dealer-runtime-integrity"]').content;
+  const timings = [];
+  for (let i = 0; i < samples + 5; i++) {
+    const start = performance.now();
+    const digest = await crypto.subtle.digest('SHA-256', metadataBytes);
+    const actual = 'sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest)));
+    if (actual !== pin) throw Error('Benchmark metadata integrity mismatch.');
+    if (i >= 5) timings.push(performance.now() - start);
+  }
+  return stats(timings);
 }
 
 export function measure(samples = 40) {
@@ -116,7 +140,8 @@ export function measure(samples = 40) {
       ...disclosureCounts(results) };
   }
   benchmarkContainer.replaceChildren();
-  return { parse: stats(parse), validation: stats(validation), search, startupDirectoryRequests: before };
+  return { parse: stats(parse), validation: stats(validation), search, directorySize: directory.dealers.length,
+    registrySize: adapterEntries.length, startupDirectoryRequests: before };
 }
 
 function disclosureCounts(container) {

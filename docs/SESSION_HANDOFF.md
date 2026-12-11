@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 3 closed with HipComic accepted in scope
 
-**Last completed Codex prompt:** #075 — HipComic Acceptance and Batch 3 Closeout
+**Last completed Codex prompt:** #075A — Performance, Scalability and Initialization Stability Review
 
-**Next action:** Await owner review. #075A Batch 3 performance assessment is next under separate authorization.
+**Next action:** Await owner review and separate #076 Batch 4 authorization.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the uncommitted #074–#075 HipComic closeout. No additional #075 owner cases are required. [Acceptance](TESTING.md#075-hipcomic-scoped-owner-acceptance)
-2. Run the Batch 3 performance assessment only under separate #075A authorization. Preserve the three earlier initialization observations and the physical iPhone release gate. [Performance procedure](PERFORMANCE.md#075a-browser-initialization-investigation)
-3. Keep Batch 4 pending. HipComic auction pricing and standalone listing-type controls remain deferred.
+1. Review the uncommitted #075A benchmark tooling and results. [Engineering review](PERFORMANCE.md#075a-batch-3-performance-and-initialization-review)
+2. Begin #076 only after separate owner authorization. Remeasure the attached 13-adapter path after Batch 4, and keep physical iPhone verification for release.
+3. Preserve readiness and lifecycle diagnostics on any recurrence of the three historical browser initialization timeouts. Their causes remain unconfirmed.
 
 ## Resume in ChatGPT
 
@@ -416,3 +416,11 @@ HC-A01 documents the two remaining grade slugs and completes all 25 shared mappi
 Final validation passed 333 command-line tests with 21 browser-only skips and 352 Chrome checks per deployment path, with 1,635 and 1,650 exact model comparisons respectively. Traceability maps 370 scenarios, 252 referenced tests, and 105 fixtures. There are 308 evidence records, 11 scoped acceptances and four archives. All ten prior accepted dealer records are preserved. Startup is 225,067 bytes. No new transient failure occurred. [Payload](PERFORMANCE.md#075-hipcomic-scoped-acceptance-payload-checkpoint)
 
 Batch 3 dealer implementation and acceptance are closed. Eleven of 13 active dealers are accepted in scope, ten are committed, and two remain for Batch 4. #074–#075 changes are unstaged and uncommitted on `main`. Await owner review. #075A is ready and has not begun.
+
+## #075A Batch 3 engineering closeout
+
+Started clean on sanitized `main` at `1c2f394a542723bff248fb667270c6abb99d05d7`, aligned with local `origin/main`. Production code and dealer data remain byte-identical to the baseline. The benchmark measured 360 startup loads with zero failures across both mounts, three viewport/CPU profiles and cold/warm conditions. The current app is within the provisional payload, planning, rendering and local LCP targets. The 4× cold tail and synchronous burst elapsed outliers warrant follow-up, while stable DOM counts and a tapering post-GC heap increase give no evidence of unbounded retention within 2,000 submissions. [Results and reproducibility](PERFORMANCE.md#075a-batch-3-performance-and-initialization-review)
+
+The routine and six-worker pressure Chrome passes each had 352 passes per path and 1,650 exact model comparisons. The three historical initialization timeouts did not recur. The slowest observed startup was predominantly pre-fetch, which does not establish a historical cause. Existing timeout settings were preserved. CLI validation retained 333 passes, 21 browser-only skips and 1,635 exact comparisons. Static and traceability checks passed, with 308 evidence records, 11 accepted dealers, four archives, 370 scenarios, 252 referenced tests and 105 fixtures. Startup remains 225,067 bytes with 94,434 bytes of runtime metadata.
+
+Only benchmark/diagnostic tooling and project documentation are changed. Batch 4 can proceed after separate #076 authorization. Keep the real 13-adapter measurement for Batch 4 closeout and physical iPhone verification for release.
