@@ -5098,10 +5098,12 @@
           "lastDate": "2026-12-05"
         },
         "implementation": {
-          "status": "notStarted"
+          "status": "implemented"
         },
         "acceptance": {
-          "status": "notRun"
+          "status": "passed",
+          "date": "2026-12-10",
+          "reference": "docs/TESTING.md#075-hipcomic-scoped-owner-acceptance"
         },
         "production": {
           "status": "notReady"
@@ -5111,7 +5113,7 @@
         {
           "id": "marketplace-search",
           "kind": "nativeGet",
-          "status": "candidate",
+          "status": "available",
           "endpoint": "https://www.hipcomic.com/search",
           "bindings": [
             {
@@ -5125,6 +5127,21 @@
             {
               "input": "priceMax",
               "parameter": "price_max"
+            },
+            {
+              "input": "gradingSelection",
+              "parameter": "details_certification",
+              "valueMap": "grading-services"
+            },
+            {
+              "input": "gradeMin",
+              "parameter": "details_grade",
+              "valueMap": "numeric-grades"
+            },
+            {
+              "input": "format",
+              "parameter": "listing_type",
+              "valueMap": "listing-types"
             }
           ],
           "capabilities": {
@@ -5163,16 +5180,22 @@
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "owner-cgc",
-                "owner-cbcs"
-              ]
+                "owner-cbcs",
+                "marketplace-facets"
+              ],
+              "note": "CGC and CBCS have scoped samples. PSA and PGX have observed single-facet values with incomplete validation."
             },
             "gradeExact": {
               "support": "native",
               "validation": "behaviorallyValidated",
               "evidenceIds": [
                 "owner-exact-grade",
-                "owner-title-free"
-              ]
+                "owner-title-free",
+                "marketplace-facets",
+                "acceptance-grade-10",
+                "acceptance-grade-15"
+              ],
+              "note": "All 25 shared slugs are documented. Result behavior remains scoped to observed examples."
             },
             "gradeDescriptor": {
               "support": "native",
@@ -5198,11 +5221,12 @@
             },
             "gradingCompaniesOr": {
               "support": "partial",
-              "validation": "observed",
+              "validation": "behaviorallyValidated",
               "evidenceIds": [
-                "owner-company-or"
+                "owner-company-or",
+                "acceptance-company-or"
               ],
-              "note": "Scoped CGC/CBCS counts. Combined item and chip verification remain open."
+              "note": "CGC/CBCS has scoped counts, retained chips and owner-reported matching listings. Other company combinations remain unverified."
             },
             "anyCertified": {
               "support": "unknown",
@@ -5216,27 +5240,36 @@
               "validation": "observed",
               "evidenceIds": [
                 "owner-grade-selections",
-                "owner-lower-grade-selection"
+                "owner-lower-grade-selection",
+                "marketplace-facets",
+                "acceptance-grade-10",
+                "acceptance-grade-15"
               ],
-              "note": "Discrete selections worked. Complete inclusive bound translation remains unverified."
+              "note": "All 25 shared slugs are documented. Result behavior remains scoped to observed examples."
             },
             "gradeMaximum": {
               "support": "partial",
               "validation": "observed",
               "evidenceIds": [
                 "owner-grade-selections",
-                "owner-lower-grade-selection"
+                "owner-lower-grade-selection",
+                "marketplace-facets",
+                "acceptance-grade-10",
+                "acceptance-grade-15"
               ],
-              "note": "Discrete selections worked. Complete inclusive bound translation remains unverified."
+              "note": "All 25 shared slugs are documented. Result behavior remains scoped to observed examples."
             },
             "gradeRange": {
               "support": "partial",
               "validation": "observed",
               "evidenceIds": [
                 "owner-grade-selections",
-                "owner-lower-grade-selection"
+                "owner-lower-grade-selection",
+                "marketplace-facets",
+                "acceptance-grade-10",
+                "acceptance-grade-15"
               ],
-              "note": "Discrete selections worked. Complete inclusive bound translation remains unverified."
+              "note": "All 25 shared slugs are documented. Result behavior remains scoped to observed examples."
             },
             "foreignEditionInclude": {
               "support": "unknown",
@@ -5331,11 +5364,14 @@
                 "gradeDescriptor"
               ],
               "trigger": "incompleteValidation",
-              "warning": "Certification OR has scoped CGC/CBCS count evidence. Grade OR uses comma-separated dealer values. Complete vocabulary, strict raw and any-certified coverage remain unverified.",
+              "warning": "The CGC/CBCS combined expression is scoped to the recorded owner check. All standard grade values are mapped. Individual result behavior, strict raw and any-certified coverage remain incompletely verified.",
               "evidenceIds": [
                 "marketplace-facets",
                 "owner-company-or",
-                "owner-grade-selections"
+                "owner-grade-selections",
+                "acceptance-company-or",
+                "acceptance-grade-10",
+                "acceptance-grade-15"
               ]
             },
             {
@@ -5379,7 +5415,55 @@
             }
           ],
           "acceptance": {
-            "status": "notRun"
+            "status": "passed",
+            "date": "2026-12-10",
+            "implementationRevision": "sha256:a5fd9f987527899b5b87a398abe0cdfc9bb29b988b405ff2f778acfda032cc60",
+            "metadataRevision": "sha256:c817dbb1f2bba80e31dff697ea3047b0dd0b2508cfdf6d87672310210a7b6cef",
+            "references": [
+              "docs/TESTING.md#075-hipcomic-scoped-owner-acceptance",
+              "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance"
+            ]
+          },
+          "adapterId": "hipcomic-marketplace",
+          "valueMaps": {
+            "grading-services": {
+              "CGC": "cgc",
+              "CBCS": "cbcs",
+              "PSA": "psa",
+              "PGX": "pgx",
+              "raw": "uncertified"
+            },
+            "numeric-grades": {
+              "10.0": "10-gem-mt",
+              "9.9": "9-9-mt",
+              "9.8": "9-8-nm-mt",
+              "9.6": "9-6-nm",
+              "9.4": "9-4-nm",
+              "9.2": "9-2-nm",
+              "9.0": "9-0-vf-nm",
+              "8.5": "8-5-vf",
+              "8.0": "8-0-vf",
+              "7.5": "7-5-vf",
+              "7.0": "7-0-fn-vf",
+              "6.5": "6-5-fn",
+              "6.0": "6-0-fn",
+              "5.5": "5-5-fn",
+              "5.0": "5-0-vg-fn",
+              "4.5": "4-5-vg",
+              "4.0": "4-0-vg",
+              "3.5": "3-5-vg",
+              "3.0": "3-0-gd-vg",
+              "2.5": "2-5-gd",
+              "2.0": "2-0-gd",
+              "1.8": "1-8-gd",
+              "1.5": "1-5-fr-gd",
+              "1.0": "1-0-fr",
+              "0.5": "0-5-pr"
+            },
+            "listing-types": {
+              "fixed": "product",
+              "auction": "auction"
+            }
           }
         },
         {
@@ -5904,9 +5988,87 @@
               "id": "HC-07"
             }
           ]
+        },
+        "acceptance-grade-10": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Owner-captured native HipComic search in the scoped acceptance review.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "10.0",
+              "gradeMax": "10.0",
+              "generatedUrl": "https://www.hipcomic.com/search?details_certification=cgc&details_grade=10-gem-mt"
+            }
+          },
+          "finding": "Owner captured the native 10.0 search value 10-gem-mt. Published API field values are owner-reported supplemental corroboration. No positive inventory observation was supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance",
+              "id": "HC-A01"
+            }
+          ]
+        },
+        "acceptance-grade-15": {
+          "kind": "browser",
+          "coverage": "observation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Owner-captured native HipComic search in the scoped acceptance review.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "gradingCompanies": [
+                "CGC"
+              ],
+              "gradeMin": "1.5",
+              "gradeMax": "1.5",
+              "generatedUrl": "https://www.hipcomic.com/search?details_certification=cgc&details_grade=1-5-fr-gd"
+            }
+          },
+          "finding": "Owner captured the native 1.5 search value 1-5-fr-gd. Published API field values are owner-reported supplemental corroboration. No positive inventory observation was supplied.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance",
+              "id": "HC-A01"
+            }
+          ]
+        },
+        "acceptance-company-or": {
+          "kind": "browser",
+          "coverage": "scopedConfirmation",
+          "date": "2026-12-10",
+          "source": "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance",
+          "scope": {
+            "methodId": "marketplace-search",
+            "conditions": "Owner-captured native HipComic search in the scoped acceptance review.",
+            "applicability": "exactTestCase",
+            "inputs": {
+              "title": "Batman",
+              "gradingCompanies": [
+                "CGC",
+                "CBCS"
+              ],
+              "generatedUrl": "https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_certification=cbcs"
+            }
+          },
+          "finding": "Screenshot showed 876 results, retained Batman, CGC and CBCS chips, All format, auctions and fixed-price listings, and visible CGC examples. Owner checklist confirmed both companies. CBCS examples are not visible in the screenshot.",
+          "testRefs": [
+            {
+              "source": "docs/research/dealers/hipcomic.md#075-scoped-owner-acceptance",
+              "id": "HC-A02"
+            }
+          ]
         }
       },
-      "notes": "Priority owner research complete. Scoped keyword, discrete facet, listing format and fixed-price evidence plus exact fresh GET replay are documented. Currency remains unknown. No format, category or availability restriction is fixed."
+      "notes": "Priority owner research complete. Scoped keyword, discrete facet, listing format and fixed-price evidence plus exact fresh GET replay are documented. Currency remains unknown. No format, category or availability restriction is fixed. #075 accepted method uses Buy It Now for requested price bounds only and applies the approved normal US USD assumption. Marketplace currency remains unknown."
     },
     {
       "id": "qualitycomix",

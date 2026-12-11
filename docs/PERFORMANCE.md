@@ -508,3 +508,13 @@ Authoritative metadata totals 442,462 bytes (+8,727 from #072), the pinned runti
 ## #073 Heritage scoped acceptance payload checkpoint
 
 Authoritative metadata totals 445,844 bytes (+3,382 from #072B). The pinned runtime directory totals 88,088 bytes (+943) and other startup assets 122,194 bytes (+933). Total uncompressed startup is **210,282 bytes** (+1,876, 0.90%), leaving **289,718 bytes** under the 500,000-byte provisional budget. Both sequential Chrome paths completed without new transient failures. Preserve the three earlier initialization observations for #075A.
+
+## #074 HipComic candidate payload checkpoint
+
+Authoritative metadata totals 448,192 bytes (+2,348 from #073). The generated runtime directory totals 93,327 bytes (+5,239) and other startup assets total 130,692 bytes (+8,498). Startup totals **224,019 bytes** (+13,737, 6.53%), with **275,981 bytes** remaining under the 500,000-byte provisional budget. This is a byte-count checkpoint. The full performance procedure remains #075A after Batch 3 acceptance.
+
+The sequential Chrome test runs completed in 3.942 seconds at root and 1.911 seconds at the nested path, with unchanged timeouts. These are full suite durations. The iframe readiness timeout now reports load completion, document readiness, fieldset state, visible app status/error, and metadata resource status/duration when available. No timeout occurred in #074. Preserve the three previous observations for #075A.
+
+## #075 HipComic scoped acceptance payload checkpoint
+
+Authoritative metadata totals 452,746 bytes (+4,554 from #074). The generated runtime directory totals 94,434 bytes (+1,107), and other startup assets total 130,633 bytes (−59). Startup totals **225,067 bytes** (+1,048, 0.47%), leaving **274,933 bytes** under the provisional 500,000-byte budget. Both Chrome suites completed with unchanged timeout settings and no new initialization observations. This byte count closes acceptance accounting. The full Batch 3 performance assessment and the three earlier initialization observations remain scheduled for #075A.

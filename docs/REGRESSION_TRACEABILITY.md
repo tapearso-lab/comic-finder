@@ -60,7 +60,8 @@ Prompt #058B reviewed the active roster's existing artifacts. Use the documented
 | MyComicShop advanced | Complete Firefox capture gives 33 options per bound, including all 25 shared grades. Both bounds are checked independently. [Selector capture](research/dealers/mycomicshop-options.json) |
 | ComicLink Exchange and Auction | All four independently captured selectors map the full 25 shared values plus blank. CL-native-vocabulary checks 75 inputs and 150 route-level mappings. [Dealer findings](research/dealers/comiclink.md) |
 | Heritage Current Auctions | Six numeric tokens are documented. Local coverage checks the other 19 shared grades as unknown. Capture both native bound inputs before expanding. Preserve the distinction between average lot grades and individual grades. [Dealer findings](research/dealers/heritage-auctions.md) |
-| WTC and HipComic | Captured facet values are route- or inventory-specific snapshots. Record omissions, alternate labels and any unrecorded grades before translating a range into a discrete set. [WTC findings](research/dealers/wtc-comics.md) · [HipComic findings](research/dealers/hipcomic.md) |
+| WTC | Captured facet values are route- or inventory-specific snapshots. Record omissions, alternate labels and any unrecorded grades before translating a range. [WTC findings](research/dealers/wtc-comics.md) |
+| HipComic | All 25 shared slugs are documented. Exact, minimum and maximum tests cover every shared value, and bounded cases exercise both newly mapped grades. Result-level scope remains sample-specific. [Mapping and audit](research/dealers/hipcomic.md#075-scoped-owner-acceptance) |
 | Shortboxed web marketplace | Manual grade UI was observed. A criteria-preserving public search URL and submitted grade vocabulary remain unestablished. Keep navigation and manual filtering separate. [Marketplace findings](research/dealers/shortboxed.md) |
 
 ## Batch 1 grade completeness audit

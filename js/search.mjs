@@ -8,6 +8,7 @@ import { myComicShop } from './mycomicshop.mjs';
 import { comicConnect } from './comicconnect.mjs';
 import { comicLink, comicLinkHosts } from './comiclink.mjs';
 import { superworld } from './superworld.mjs';
+import { hipComic } from './hipcomic.mjs';
 import { heritageAuctions } from './heritage-auctions.mjs';
 import { worldwideComics } from './worldwide-comics.mjs';
 
@@ -22,6 +23,7 @@ const adapters = new Map([
   ['comiclink', { run: comicLink, methodHosts: comicLinkHosts }],
   ['worldwide-comics', { run: worldwideComics, host: 'www.wwcomics.com' }],
   ['heritage-auctions', { run: heritageAuctions, host: 'comics.ha.com' }],
+  ['hipcomic', { run: hipComic, host: 'www.hipcomic.com' }],
 ]);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;

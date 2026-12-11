@@ -300,3 +300,33 @@ The candidate retains one marketplace route. A future adapter can use keyword en
 ## #050 USD operating assumption
 
 The [owner-designated USD default](../../DECISIONS.md#approved-phase-1-foundational-contracts) supersedes a policy-level hold based solely on unknown default currency. The v1 mode and historical findings are unchanged. Native price support remains limited to the tested route and price basis. Withhold USD bounds in known incompatible markets and retain applicable session and market warnings.
+
+## #074 marketplace candidate
+
+The candidate uses the documented marketplace GET at `/search`. It sends unquoted title and title-plus-issue keywords by default and preserves explicit quotes supplied as part of the title text. HC-02 supports a precision and recall tradeoff in one query. Neither variant establishes a structured title or issue. Issue-only behavior remains unverified. A supported grade, holder or price can produce a title-free link.
+
+### Grade and certification audit
+
+The native interface is a discrete **Grade** facet with one comma-delimited `details_grade` selection. The same options are used to construct the lower and upper sides of app ranges. No independent native minimum and maximum controls were captured. The table above documents 23 of the 25 shared values in the search route. Defaults omit the grade facet. The capture is inventory-dependent and does not establish a complete vocabulary or disabled choices. **10.0 and 1.5 are unknown**, with no confirmed unsupported shared grade. Ungraded and Not Specified remain nonnumeric and are not used in numeric ranges.
+
+The adapter enumerates documented grades in descending order. HC-04 supports scoped result-level behavior for the working grade list examples. HC-05 supports a title-free exact 9.9 example. Other documented slugs can be sent with incomplete validation. A range that includes an unknown token sends available values as an approximation and names the missing grades. An exact undocumented grade is withheld. Native raw grade labels cannot establish interval overlap or coverage of unlabeled inventory.
+
+CGC and CBCS use the repeated-key expression captured in HC-03 when selected together. The evidence is count-based. PSA and PGX have documented single-facet values, so the adapter sends them on separate links with the rest of the search criteria intact. It does not generalize OR to those services. Uncertified uses the documented facet with incomplete strict raw and metadata coverage. Any Certified has no independent native value. Unsupported selections retain supported criteria under IR-003 and disclose each omission.
+
+### Format, prices and currency
+
+Unpriced searches omit `listing_type` and preserve the marketplace’s default format scope. A search with usable USD bounds gets a **Buy It Now** link, because HC-07 and HC-08 establish asking-price filtering only for `listing_type=product`. Maximum-only sends the observed zero lower endpoint. Amounts are preserved exactly, with broader settings such as decimal behavior classified as incompletely validated. Metadata currency stays unknown. The approved normal-US operating assumption allows these scoped USD price searches with a market warning. Known incompatible currency prevents the bounds and the format restriction from being sent. Auction pricing, a standalone format selector, active-only filtering, market conversion and broader availability guarantees remain outside this implementation. No category, publisher-country or seller-location restriction is added.
+
+The exact HC-08 and HC-05 results are linked only to matching requests. Sponsorship, uncertain listing status and incomplete foreign-edition exclusion remain operational caveats. [Validation and #075 owner checks](../../TESTING.md#074-hipcomic-local-validation-and-075-owner-checks)
+
+## #075 scoped owner acceptance
+
+### HC-A01 grade vocabulary
+
+The owner captured the search URLs for [10.0 Gem Mint](https://www.hipcomic.com/search?details_certification=cgc&details_grade=10-gem-mt) and [1.5 Fair/Good](https://www.hipcomic.com/search?details_certification=cgc&details_grade=1-5-fr-gd). The exact native slugs are `10-gem-mt` and `1-5-fr-gd`. The owner also identified the same values in the [published API field reference](https://www.hipcomic.com/api-field-values) as supplemental corroboration. This completes the native mapping for the 25 shared grades. The captures document vocabulary and URL syntax. No independent positive result observation was supplied for these two values.
+
+### HC-A02 combined certification
+
+The [Batman CGC and CBCS replay](https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_certification=cbcs) showed 876 results, retained Batman, CGC and CBCS chips, All listing format, and both auction and fixed-price listings. The owner checklist confirmed examples from both companies. The screenshot itself visibly establishes CGC examples. CBCS examples are supported by the checklist, without independent screenshot confirmation. This is scoped representative evidence, with the earlier HC-03 count reconciliation preserved. No inference is made about other company combinations, exhaustive result enforcement or availability.
+
+The owner accepted the marketplace method in scope, reusing HC-08 for the combined Buy It Now search. Existing uncertainty remains for strict raw, Any Certified, foreign-edition exclusion, auction pricing, broader availability and currency compatibility. No further manual checks were required. [Acceptance and local validation](../../TESTING.md#075-hipcomic-scoped-owner-acceptance)

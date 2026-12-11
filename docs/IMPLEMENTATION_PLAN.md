@@ -117,3 +117,11 @@ Owner observations establish the 0–100 Comic Grade domain, scoped PSA/CBCS OR,
 ## #073 Heritage scoped acceptance
 
 Current Auctions passed scoped owner acceptance, with decimal amounts still explicitly withheld. Production readiness remains pending. HipComic follows under separate #074 authorization. [Acceptance](TESTING.md#073-heritage-scoped-owner-acceptance)
+
+## #074 HipComic marketplace candidate
+
+HipComic is the eleventh adapter. The scoped implementation uses marketplace keyword and title-free search, discrete grade lists, reviewed certification expressions and Buy It Now asking-price filtering for requested USD bounds. Unpriced searches keep the native format default. #075 owner acceptance remains separate. [Mapping](research/dealers/hipcomic.md#074-marketplace-candidate) · [Owner checks](TESTING.md#074-hipcomic-local-validation-and-075-owner-checks)
+
+## #075 Batch 3 implementation and acceptance closeout
+
+HipComic passed scoped owner acceptance with all 25 shared grades mapped and with the retained CGC/CBCS combination. All five Batch 3 dealers are implemented and accepted in scope. Production readiness remains pending. #075A is next, followed by Batch 4 under separate authorization. [Acceptance](TESTING.md#075-hipcomic-scoped-owner-acceptance) · [Performance procedure](PERFORMANCE.md#075a-browser-initialization-investigation)

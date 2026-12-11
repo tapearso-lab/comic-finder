@@ -2,11 +2,11 @@
 
 **Last updated:** December 10, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 3, Heritage Current Auctions accepted in scope
+**Current phase:** Phase 1 Batch 3 closed with HipComic accepted in scope
 
-**Last completed Codex prompt:** #073 — Heritage Auctions Acceptance and Closeout
+**Last completed Codex prompt:** #075 — HipComic Acceptance and Batch 3 Closeout
 
-**Next action:** Await owner review and commit authorization. #074 HipComic requires separate authorization.
+**Next action:** Await owner review. #075A Batch 3 performance assessment is next under separate authorization.
 
 ## Most recent working session
 
@@ -105,15 +105,15 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 - Worldwide Comics priority validation is complete. Canonical homepage and USD are owner-approved. Exact WWC-08 replay, optional availability and bounded numeric behavior are scoped.
 - ComicLink priority validation is complete. Preserve separate asking-price and current-bid findings, NG/PG leakage, and the exact private replay URLs.
 - Heritage Auctions priority validation is complete for Current Auctions. Fixed-price is deferred. Preserve scoped HA-07 replay, group-average grades and price caveats.
-- HipComic priority validation is complete. Preserve exact HC-08 replay, scoped grade and grader evidence, and the distinction between unknown v1 currency mode and owner-designated USD default. Full grade vocabulary, auction price basis and foreign-edition enforcement remain open.
+- HipComic priority validation is complete. Preserve exact HC-08 replay, scoped grade and grader evidence, and the distinction between unknown v1 currency mode and owner-designated USD default. All 25 shared grades are mapped. Auction price basis and foreign-edition enforcement remain open.
 - The **Include foreign editions** checkbox is approved and selected by default.
 - Reece’s is implemented for local review. Reece’s advanced method has scoped owner acceptance. Production readiness remains pending.
 
 ## Immediate next actions
 
-1. Review the uncommitted #072–#073 Heritage closeout. Current Auctions passed scoped owner acceptance. [Acceptance](TESTING.md#073-heritage-scoped-owner-acceptance)
-2. All 25 grade tokens are mapped. Keep decimal bid bounds withheld unless the owner separately approves approximate directional conversion. [Owner evidence](research/dealers/heritage-auctions.md#072b-owner-firefox-evidence)
-3. Keep Batch 3 open. HipComic follows Heritage acceptance under separate authorization. Keep #075A and physical iPhone release verification pending.
+1. Review the uncommitted #074–#075 HipComic closeout. No additional #075 owner cases are required. [Acceptance](TESTING.md#075-hipcomic-scoped-owner-acceptance)
+2. Run the Batch 3 performance assessment only under separate #075A authorization. Preserve the three earlier initialization observations and the physical iPhone release gate. [Performance procedure](PERFORMANCE.md#075a-browser-initialization-investigation)
+3. Keep Batch 4 pending. HipComic auction pricing and standalone listing-type controls remain deferred.
 
 ## Resume in ChatGPT
 
@@ -400,3 +400,19 @@ Heritage Current Auctions passed scoped owner acceptance on December 10. HA-A01 
 The full suite passed 321 command-line tests with 20 browser-only skips and 339 Chrome checks at each deployment path, with 1,507 and 1,522 exact model comparisons respectively. Traceability resolves 365 scenarios, 239 referenced tests and 100 fixtures. There are 305 evidence records, four archives and ten scoped acceptances. Startup is 210,282 bytes. All nine previously accepted dealer records are unchanged. No new transient failure occurred. Preserve the three earlier initialization observations for #075A. [Payload](PERFORMANCE.md#073-heritage-scoped-acceptance-payload-checkpoint)
 
 The #072–#073 working changes are unstaged and uncommitted. Await owner review and commit authorization. HipComic is next under separately authorized #074. Batch 3 remains open and production readiness remains pending.
+
+## #074 HipComic marketplace candidate
+
+Began clean on sanitized `main` at `2c7a9f60d15265f0d40924ab715957efea2747d1`, matching local `origin/main`. HipComic is the eleventh implemented adapter. It reproduces HC-08, maps 23 documented grades, preserves scoped CGC/CBCS OR, uses separate PSA/PGX selections as applicable and sends Buy It Now asking-price filters only for compatible USD price requests. 10.0 and 1.5, strict raw, independent Any Certified, auction pricing and broader currency/availability remain open. Listing-type controls and defaults beyond the unpriced marketplace and priced Buy It Now route remain deferred. Method is `candidate`, acceptance `notRun`, production `notReady`. [Scope and mapping](research/dealers/hipcomic.md#074-marketplace-candidate) · [#075 owner checks](TESTING.md#074-hipcomic-local-validation-and-075-owner-checks)
+
+Command-line validation passed 329 with 21 browser-only skips and 1,622 exact comparisons. Sequential Chrome passed 348 checks at each deployment path with 1,637 comparisons each. Traceability resolves 367 scenarios, 248 referenced tests and 102 fixtures. All 305 prior evidence records, ten scoped acceptances and four archives remain intact. The grade matrix adds 75 HipComic inputs to the prior 750, retaining 150 ComicLink method checks. No dealer destinations were opened. No new transient failure occurred. Iframe timeout diagnostics now capture readiness facts without changing timeout settings. [Payload](PERFORMANCE.md#074-hipcomic-candidate-payload-checkpoint)
+
+There are 13 active, eleven implemented, ten scoped accepted and committed, and zero production-ready dealers. Two implementations remain. Batch 3 stays open for #075. The working changes are unstaged and uncommitted. Await owner review and separate #075 authorization.
+
+## #075 HipComic acceptance and Batch 3 closeout
+
+HC-A01 documents the two remaining grade slugs and completes all 25 shared mappings. HC-A02 confirms the scoped Batman CGC/CBCS search, with the owner checklist supplying both company examples and the screenshot visibly supporting CGC. HC-08 remains the combined priced replay. No new manual checks were needed for acceptance, and local tests did not contact HipComic. Marketplace search is `available`, method and dealer acceptance are `passed`, and production is `notReady`. [Owner evidence](research/dealers/hipcomic.md#075-scoped-owner-acceptance) · [Validation](TESTING.md#075-hipcomic-scoped-owner-acceptance)
+
+Final validation passed 333 command-line tests with 21 browser-only skips and 352 Chrome checks per deployment path, with 1,635 and 1,650 exact model comparisons respectively. Traceability maps 370 scenarios, 252 referenced tests, and 105 fixtures. There are 308 evidence records, 11 scoped acceptances and four archives. All ten prior accepted dealer records are preserved. Startup is 225,067 bytes. No new transient failure occurred. [Payload](PERFORMANCE.md#075-hipcomic-scoped-acceptance-payload-checkpoint)
+
+Batch 3 dealer implementation and acceptance are closed. Eleven of 13 active dealers are accepted in scope, ten are committed, and two remain for Batch 4. #074–#075 changes are unstaged and uncommitted on `main`. Await owner review. #075A is ready and has not begun.

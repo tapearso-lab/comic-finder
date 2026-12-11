@@ -359,7 +359,7 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
-const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions'];
+const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
 const originalCards = input => result(input).dealers.filter(card => originalDealers.includes(card.dealerId));
 function dale(input, data = directory) {
@@ -374,7 +374,7 @@ const daleParams = input => new URL(daleLink(input).url).searchParams;
 const replayInput = { title: 'batman', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0',
   priceMin: '129.99', priceMax: '149.99' };
 const replayUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
-await test('Exactly ten dealer adapters appear in approved order', () => {
+await test('Exactly eleven dealer adapters appear in approved order', () => {
   equal(result({ title: 'Batman' }).dealers.map(d => d.dealerId), order);
   const reverse = { ...directory, dealers: [...directory.dealers].reverse() };
   equal(result({ title: 'Batman' }, reverse).dealers.map(d => d.dealerId), order);
@@ -486,9 +486,22 @@ async function withLocalApp(width, run) {
   frame.src = '../';
   let poll;
   let timeout;
+  let frameLoaded = false;
   const ready = new Promise((resolve, reject) => {
-    timeout = setTimeout(() => reject(new Error('Local application did not initialize')), 4000);
+    timeout = setTimeout(() => {
+      const doc = frame.contentDocument;
+      const metadata = frame.contentWindow?.performance.getEntriesByType('resource')
+        .find(entry => new URL(entry.name).pathname.endsWith('/data/dealers.runtime.json'));
+      const diagnostic = { width, frameLoaded, readyState: doc?.readyState,
+        controlsDisabled: doc?.querySelector('#controls')?.disabled,
+        metadataStatus: metadata?.responseStatus, metadataMs: metadata?.duration,
+        status: doc?.querySelector('#status')?.textContent,
+        initError: doc?.querySelector('#error:not([hidden])')?.textContent,
+      };
+      reject(new Error(`Local application did not initialize: ${JSON.stringify(diagnostic)}`));
+    }, 4000);
     frame.addEventListener('load', () => {
+      frameLoaded = true;
       poll = setInterval(() => {
         if (frame.contentDocument?.querySelector('#controls')?.disabled !== false) return;
         resolve();
@@ -611,13 +624,13 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
   });
 }, true);
 
-await test('All ten mobile cards copy their own exact URLs and reset cleanly', async () => {
+await test('All eleven mobile cards copy their own exact URLs and reset cleanly', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'Batman');
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink', 'Worldwide Comics', 'Heritage Auctions']);
+    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink', 'Worldwide Comics', 'Heritage Auctions', 'HipComic']);
     assert(cards[1].textContent.includes('as keywords'));
     assert(!cards[0].textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
@@ -2716,7 +2729,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     dealer.notes = marker;
     dealer.evidence['private-replay'].finding = marker;
     const model = result(heritageFixture.criteria, data);
-    const link = model.dealers.at(-1).links[0];
+    const link = model.dealers.find(card => card.dealerId === 'heritage-auctions').links[0];
     link.evidenceIds.push(marker);
     link.disclosureCodes.push(marker);
     const container = doc.createElement('div');
@@ -2738,8 +2751,204 @@ await test('HA rejects an unsafe route and preserves the other dealer cards', ()
     'https://user@comics.ha.com/c/search/results.zx', 'https://comics.ha.com/c/search/results.zx?mode=archive']) {
     method.endpoint = endpoint;
     const model = result(input, data);
+    equal(model.dealers.find(card => card.dealerId === 'heritage-auctions').status, 'unavailable');
+    equal(model.dealers.filter(card => card.dealerId !== 'heritage-auctions'),
+      result(input).dealers.filter(card => card.dealerId !== 'heritage-auctions'));
+  }
+});
+
+const hipCard = (input, data) => result(input, data).dealers.find(card => card.dealerId === 'hipcomic');
+const hipLink = input => hipCard(input).links[0];
+const hipParams = input => new URL(hipLink(input).url).searchParams;
+const hipFixture = fixtures.find(item => item.id === 'fixture-hipcomic-hc08');
+
+await test('HC exact historic replay and scoped matching evidence', async () => {
+  const report = await readText('../docs/research/dealers/hipcomic.md');
+  assert(report.includes(hipFixture.expected[0].url));
+  equal(hipLink(hipFixture.criteria).evidenceIds, ['owner-private-replay']);
+  for (const change of [{ priceMax: '105' }, { title: 'batman' }, { companies: ['CBCS'] }, { issue: '181' }]) {
+    equal(hipLink({ ...hipFixture.criteria, ...change }).evidenceIds, []);
+  }
+  const high = { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.9' };
+  equal(hipLink(high).evidenceIds, ['owner-title-free']);
+  equal(hipLink({ ...high, gradeMode: 'min' }).evidenceIds, []);
+});
+
+await test('HC keyword encoding and marketplace defaults', () => {
+  const unquoted = hipLink({ title: 'Batman', issue: '181' });
+  equal(unquoted.url, 'https://www.hipcomic.com/search?keywords=Batman+%23181');
+  assert(unquoted.approximate.includes('Issue: 181'));
+  const literal = hipLink({ title: '"Batman #181"', includeForeign: false });
+  equal(literal.url, 'https://www.hipcomic.com/search?keywords=%22Batman+%23181%22');
+  assert(literal.unenforced.includes('Foreign editions may still appear.'));
+  equal(hipParams({ title: 'Batman & Robin', issue: '#181&listing_type=auction' }).get('keywords'),
+    'Batman & Robin #181&listing_type=auction');
+  equal([...hipParams({ title: 'Batman & Robin', issue: '#181&listing_type=auction' }).keys()], ['keywords']);
+  equal(hipCard({ issue: '181' }).status, 'unavailable');
+  equal(hipParams({ issue: '181', gradeMode: 'exact', gradeMin: '9.9' }).get('keywords'), null);
+  equal(hipCard({ includeForeign: false }).status, 'unavailable');
+});
+
+await test('HC native company OR and independent company fallbacks', () => {
+  for (const [company, token] of [['CGC', 'cgc'], ['CBCS', 'cbcs'], ['PSA', 'psa'], ['PGX', 'pgx']]) {
+    equal(hipParams({ certification: 'certified', companies: [company] }).get('details_certification'), token);
+  }
+  const combined = hipLink({ title: 'Batman', certification: 'certified', companies: ['CBCS', 'CGC'] });
+  equal(combined.url, 'https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_certification=cbcs');
+  equal(combined.evidenceIds, ['owner-company-or', 'acceptance-company-or']);
+  equal(combined.observed, ['Grading companies: CGC or CBCS']);
+  const mixed = hipCard({ title: 'Batman', certification: 'certified',
+    companies: ['Other', 'CBCS', 'PSA', 'CGC', 'PGX'], gradeMode: 'exact', gradeMin: '9.8', priceMax: '100' });
+  equal(mixed.links.map(link => link.companies), [['CGC', 'CBCS'], ['PSA'], ['PGX']]);
+  for (const link of mixed.links) {
+    const params = new URL(link.url).searchParams;
+    equal(params.get('details_grade'), '9-8-nm-mt');
+    equal(params.get('listing_type'), 'product');
+    equal(params.get('price_max'), '100');
+    assert(link.unenforced.some(message => message.includes('Other')));
+    assert(link.disclosureCodes.includes('separate-grader-links'));
+  }
+  const raw = { certification: 'raw', gradeMode: 'exact', gradeMin: '9.8' };
+  equal(hipParams(raw).get('details_certification'), 'uncertified');
+  assert(hipLink(raw).disclosureCodes.includes('hipcomic-raw-grade'));
+  for (const companies of [[], ['Other']]) {
+    equal(hipCard({ certification: 'certified', companies }).status, 'unavailable');
+    const broader = hipLink({ title: 'Batman', certification: 'certified', companies });
+    equal(new URL(broader.url).searchParams.get('details_certification'), null);
+    assert(broader.unenforced.some(message => message.includes('Raw comics')));
+  }
+});
+
+await test('HC captured grades in exact minimum and maximum modes', async () => {
+  const report = await readText('../docs/research/dealers/hipcomic.md');
+  const table = report.split('### Captured marketplace grade facets')[1].split('This is the visible')[0];
+  const captured = Object.fromEntries([...table.matchAll(/\| (\d+\.\d+) [^|]+ \| `([a-z0-9-]+)`/g)]
+    .map(([, number, slug]) => [number, slug]));
+  for (const [id, grade] of [['fixture-hipcomic-a01-10', '10.0'], ['fixture-hipcomic-a01-15', '1.5']]) {
+    const fixture = fixtures.find(item => item.id === id);
+    captured[grade] = new URL(fixture.expected[0].url).searchParams.get('details_grade');
+  }
+  equal(Object.keys(captured).length, 25);
+  equal(grades.map(([grade]) => grade).filter(grade => !captured[grade]), []);
+  const scale = grades.map(([grade]) => grade);
+  for (const [index, grade] of scale.entries()) {
+    for (const [gradeMode, bounds, requested] of [
+      ['exact', { gradeMin: grade }, [grade]], ['min', { gradeMin: grade }, scale.slice(0, index + 1)],
+      ['max', { gradeMax: grade }, scale.slice(index)],
+    ]) {
+      const link = hipLink({ certification: 'certified', companies: ['CGC'], gradeMode, ...bounds });
+      const selected = requested.map(value => captured[value]);
+      equal(new URL(link.url).searchParams.get('details_grade'), selected.join(','));
+      if (selected.length > 1) assert(link.url.includes(selected.join(',')));
+      equal(link.unenforced, []);
+    }
+  }
+  equal(hipParams({ gradeMode: 'exact', gradeMin: '10.0' }).get('details_grade'), '10-gem-mt');
+  equal(hipParams({ gradeMode: 'exact', gradeMin: '1.5' }).get('details_grade'), '1-5-fr-gd');
+  equal(hipParams({ gradeMode: 'range', gradeMin: '1.0', gradeMax: '2.0' }).get('details_grade'),
+    '2-0-gd,1-8-gd,1-5-fr-gd,1-0-fr');
+  equal(hipParams({ gradeMode: 'range', gradeMin: '9.8', gradeMax: '10.0' }).get('details_grade'),
+    '10-gem-mt,9-9-mt,9-8-nm-mt');
+});
+
+await test('HC requested USD asking-price bounds use the fixed format only', () => {
+  for (const [priceMin, priceMax, minimum, maximum] of [
+    ['100', '', '100', null], ['', '100', '0', '100'], ['100', '100', '100', '100'],
+    ['75', '100', '75', '100'], ['75.01', '100.25', '75.01', '100.25'], ['', '0', '0', '0'],
+  ]) {
+    const input = { priceMin, priceMax };
+    const link = hipLink(input);
+    const params = new URL(link.url).searchParams;
+    equal(params.get('listing_type'), 'product');
+    equal(params.get('price_min'), minimum);
+    equal(params.get('price_max'), maximum);
+    assert(operationalNotes(link).some(message => message.includes('Verify listing currency')));
+  }
+  const data = structuredClone(directory);
+  data.dealers.find(dealer => dealer.id === 'hipcomic').currency = { mode: 'fixed', code: 'CAD' };
+  const input = { title: 'Batman', priceMax: '100' };
+  const [link] = hipCard(input, data).links;
+  equal(link.url, 'https://www.hipcomic.com/search?keywords=Batman');
+  assert(link.unenforced.some(message => message.includes('compatible USD')));
+  equal(hipCard({ priceMax: '100' }, data).status, 'unavailable');
+  assert(normalizeCriteria({ priceMin: '100', priceMax: '75' }).errors.priceMax);
+});
+
+await test('HC owner acceptance preserves exact scopes and lifecycle', async () => {
+  const dealer = directory.dealers.find(item => item.id === 'hipcomic');
+  const method = dealer.methods.find(item => item.id === 'marketplace-search');
+  equal([dealer.lifecycle.implementation.status, dealer.lifecycle.acceptance.status, dealer.lifecycle.production.status],
+    ['implemented', 'passed', 'notReady']);
+  equal([method.status, method.acceptance.status, method.acceptance.date], ['available', 'passed', '2026-12-10']);
+  const report = (await readText('../docs/research/dealers/hipcomic.md')).split('## #075 scoped owner acceptance')[1];
+  for (const [suffix, evidenceId] of [
+    ['a01-10', 'acceptance-grade-10'], ['a01-15', 'acceptance-grade-15'], ['a02', 'acceptance-company-or'],
+  ]) {
+    const fixture = fixtures.find(item => item.id === `fixture-hipcomic-${suffix}`);
+    const link = hipLink(fixture.criteria);
+    equal(link.url, fixture.expected[0].url);
+    assert(report.includes(link.url));
+    assert(link.evidenceIds.includes(evidenceId));
+    if (suffix !== 'a02') equal(link.observed, []);
+    const changed = hipLink({ ...fixture.criteria, priceMax: '100' });
+    assert(!changed.evidenceIds.includes(evidenceId));
+    equal(changed.observed, []);
+  }
+});
+
+await test('HC Open and Copy match the exact price route and isolate research notes', async () => {
+  await withLocalApp(390, async ({ doc, form, update, window }) => {
+    const { companies, ...fields } = hipFixture.criteria;
+    for (const [field, value] of Object.entries(fields)) update(field, value);
+    for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
+    form.requestSubmit();
+    const card = doc.querySelectorAll('#results article')[10];
+    equal(card.querySelector('h3').textContent, 'HipComic');
+    let copied;
+    Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
+    card.querySelector('button').click();
+    await Promise.resolve();
+    equal(copied, card.querySelector('a').href);
+    equal(copied, hipFixture.expected[0].url);
+    assert(card.textContent.includes('Verify listing currency'));
+    form.reset();
+    await Promise.resolve();
+    update('title', 'Batman');
+    update('certification', 'certified');
+    form.querySelector('[name="company"][value="CGC"]').click();
+    form.querySelector('[name="company"][value="CBCS"]').click();
+    form.requestSubmit();
+    const combinedCard = doc.querySelectorAll('#results article')[10];
+    const combinedFixture = fixtures.find(item => item.id === 'fixture-hipcomic-a02');
+    combinedCard.querySelector('button').click();
+    await Promise.resolve();
+    equal(copied, combinedCard.querySelector('a').href);
+    equal(copied, combinedFixture.expected[0].url);
+    assert(combinedCard.textContent.includes('matching listings observed'));
+    const data = structuredClone(directory);
+    const dealer = data.dealers.find(item => item.id === 'hipcomic');
+    const marker = 'SYNTHETIC INTERNAL HIPCOMIC RESEARCH';
+    dealer.notes = marker;
+    dealer.evidence['owner-private-replay'].finding = marker;
+    const model = result(hipFixture.criteria, data);
+    model.dealers.at(-1).links[0].disclosureCodes.push(marker);
+    model.dealers.at(-1).links[0].evidenceIds.push(marker);
+    const container = doc.createElement('div');
+    renderResults(container, model);
+    assert(!container.textContent.includes(marker));
+  });
+}, true);
+
+await test('HC unsafe configuration leaves other dealers independent', () => {
+  const input = { title: 'Batman' };
+  const baseline = result(input);
+  for (const endpoint of ['https://www.hipcomic.com.evil.invalid/search', 'https://user@www.hipcomic.com/search',
+    'https://www.hipcomic.com/search?listing_type=auction']) {
+    const data = structuredClone(directory);
+    data.dealers.find(item => item.id === 'hipcomic').methods[0].endpoint = endpoint;
+    const model = result(input, data);
     equal(model.dealers.at(-1).status, 'unavailable');
-    equal(model.dealers.slice(0, -1), result(input).dealers.slice(0, -1));
+    equal(model.dealers.slice(0, -1), baseline.dealers.slice(0, -1));
   }
 });
 
@@ -2750,6 +2959,7 @@ await test('Runtime projection preserves dealer and method isolation and URL saf
     ['comicconnect', 'advanced', 'https://example.invalid/rejected'],
     ['worldwide-comics', 'advanced', 'https://user@www.wwcomics.com/comic_search_results.asp'],
     ['heritage-auctions', 'current-auctions', 'https://comics.ha.com/c/search/results.zx?mode=archive'],
+    ['hipcomic', 'marketplace-search', 'https://www.hipcomic.com/search?listing_type=auction'],
   ]) {
     const outcomes = [directory, runtimeDirectory].map(data => {
       const modified = structuredClone(data);

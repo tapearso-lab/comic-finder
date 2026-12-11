@@ -515,3 +515,24 @@ The owner accepted Current Auctions in scope and approved retaining the positive
 The implementation revision fingerprints the adapter bytes. The metadata revision fingerprints the accepted method configuration serialized as compact UTF-8 JSON with sorted keys and the acceptance object excluded.
 
 The final local run passed 321 command-line tests with 20 browser-only skips and 339 Chrome tests at each deployment path. Exact plan comparisons totaled 1,507 on the command line and 1,522 per Chrome path. The three new regression tests are the two exact fixtures and a lifecycle and evidence-scope check. The browser suite also checks HA-A02 Open and Copy equality and rendered dispositions. Both paths used unchanged timeouts and reported no new failure.
+
+## #074 HipComic local validation and #075 owner checks
+
+HC-074-app compares Open and Copy against the exact HC-08 Buy It Now replay and verifies user-facing research isolation. HC-074-url-safety confirms a malformed HipComic destination leaves other dealer cards independent. Local fixtures preserve both the combined HC-08 and title-free exact CGC 9.9 HC-05 URLs. The grade suite checks all 75 exact, minimum and maximum inputs including vocabulary gaps.
+
+For #075, use **Copy URL** in local Comic Finder and paste into a fresh private Firefox window for any new replay. Reuse the existing owner-confirmed fixed-price replay for the price and format combination. Start signed out, report access barriers, and leave inventory behavior unknown if a check is blocked or returns no useful controls.
+
+1. **Grade vocabulary capture.** From the [title-free CGC search](https://www.hipcomic.com/search?details_certification=cgc) and, if the facet is inventory-dependent, the [unrestricted marketplace](https://www.hipcomic.com/search), expand Grade. Look for explicit 10.0 and 1.5 labels. If present, copy only the relevant facet label and public target URL or the actual native UI-generated URL. Note whether the option was enabled and whether this is a complete or inventory-scoped capture. The absence of a facet or a positive listing is inconclusive. The two unknown slugs have no proposed replay URLs.
+2. **Company OR and format default.** Copy the native candidate for Batman, Certified only, CGC plus CBCS, with grade and price unrestricted. Record whether both checks or chips persist, inspect a small listing sample for both company labels, and note whether the listing type still shows All. This addresses the remaining combined-chip and listing evidence gap without repeating separate-holder or fixed-price validation. [Exact generated replay](https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_certification=cbcs)
+
+[Existing exact HC-08 replay](https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_grade=9-8-nm-mt,9-6-nm&listing_type=product&price_min=75&price_max=100) remains the combined Buy It Now case. General user-selectable format and auction-price semantics stay deferred.
+
+Final #074 local validation passed 329 command-line checks with 21 browser-only skips and 348 Chrome checks at each deployment path. Exact comparisons totaled 1,622 command line and 1,637 per Chrome path. The suite added eight command-line passes and one browser-only pass. Both Chrome runs used unchanged timeout settings and completed without an initialization timeout. [Payload and diagnostic scope](PERFORMANCE.md#074-hipcomic-candidate-payload-checkpoint)
+
+## #075 HipComic scoped owner acceptance
+
+HC-A01 supplies native search captures for 10.0 and 1.5. Both values are mapped across exact, minimum, maximum and inclusive bounded searches. No independent positive listing observations were supplied for those individual values. HC-A02 showed the retained Batman, CGC and CBCS chips, All format, and auction and fixed-price listings. The owner checklist confirmed both companies while the screenshot visibly established CGC examples. The exact fixture records the scoped match without promotion of other requests. Reuse the earlier HC-08 priced replay. No additional owner checks are needed for this acceptance scope. [Owner captures and exact URLs](research/dealers/hipcomic.md#075-scoped-owner-acceptance)
+
+HipComic is available with acceptance passed. Production remains `notReady`. The implementation revision fingerprints the adapter bytes. The metadata revision fingerprints the accepted method configuration as compact UTF-8 JSON with sorted keys and the acceptance object excluded.
+
+The final #075 local run passed 333 command-line tests with 21 browser-only skips and 352 Chrome tests at each deployment path. Exact model comparisons totaled 1,635 on the command line and 1,650 per Chrome path. Three exact fixtures and one lifecycle and evidence-scope check were added. The existing browser test also checks HC-A02 Open and Copy equality. Both paths ran sequentially with unchanged timeouts and no new failures.

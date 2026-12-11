@@ -3017,5 +3017,123 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fixture-hipcomic-hc08",
+    "evidenceId": "owner-private-replay",
+    "criteria": {
+      "title": "Batman",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "9.6",
+      "gradeMax": "9.8",
+      "priceMin": "75",
+      "priceMax": "100"
+    },
+    "expected": [
+      {
+        "dealer": "hipcomic",
+        "method": "marketplace-search",
+        "url": "https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_grade=9-8-nm-mt,9-6-nm&listing_type=product&price_min=75&price_max=100",
+        "observed": [
+          "Grade: 9.6–9.8",
+          "Grading company: CGC",
+          "Minimum asking price: $75",
+          "Maximum asking price: $100"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-hipcomic-hc05",
+    "evidenceId": "owner-title-free",
+    "criteria": {
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.9"
+    },
+    "expected": [
+      {
+        "dealer": "hipcomic",
+        "method": "marketplace-search",
+        "url": "https://www.hipcomic.com/search?details_certification=cgc&details_grade=9-9-mt",
+        "observed": [
+          "Grade: 9.9",
+          "Grading company: CGC"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-hipcomic-a01-10",
+    "evidenceId": "acceptance-grade-10",
+    "criteria": {
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "10.0",
+      "certification": "certified"
+    },
+    "expected": [
+      {
+        "dealer": "hipcomic",
+        "method": "marketplace-search",
+        "url": "https://www.hipcomic.com/search?details_certification=cgc&details_grade=10-gem-mt",
+        "incomplete": [
+          "Grade: 10.0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-hipcomic-a01-15",
+    "evidenceId": "acceptance-grade-15",
+    "criteria": {
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "1.5",
+      "certification": "certified"
+    },
+    "expected": [
+      {
+        "dealer": "hipcomic",
+        "method": "marketplace-search",
+        "url": "https://www.hipcomic.com/search?details_certification=cgc&details_grade=1-5-fr-gd",
+        "incomplete": [
+          "Grade: 1.5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fixture-hipcomic-a02",
+    "evidenceId": "acceptance-company-or",
+    "criteria": {
+      "title": "Batman",
+      "companies": [
+        "CGC",
+        "CBCS"
+      ],
+      "certification": "certified"
+    },
+    "expected": [
+      {
+        "dealer": "hipcomic",
+        "method": "marketplace-search",
+        "url": "https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_certification=cbcs",
+        "observed": [
+          "Grading companies: CGC or CBCS"
+        ]
+      }
+    ]
   }
 ]

@@ -49,6 +49,11 @@ const messages = new Map([
   ['heritage-group-grades', 'Heritage can filter group lots by average grade. Individual comics may fall outside the requested bounds.'],
   ['heritage-certified-coverage', 'Any Certified searches cover CGC, CBCS and PSA. Other grading services are outside this search.'],
   ['heritage-current-bid', 'USD filters apply to current bids. Bids can change, and buyer’s premiums, taxes and shipping may increase the total cost.'],
+  ['hipcomic-marketplace-results', 'Sponsored listings and lots may appear. Check each listing for availability and purchase options.'],
+  ['hipcomic-keywords', 'Title and issue use keywords. Related series, variants or reprints may appear. Check the series and issue.'],
+  ['hipcomic-raw', 'The Uncertified facet may miss raw listings that lack certification metadata. Check the listing for its holder status.'],
+  ['hipcomic-raw-grade', 'HipComic filters by discrete listed grades. Traditional grade ranges and missing grade labels can affect coverage.'],
+  ['hipcomic-buy-it-now-price', 'Price bounds use Buy It Now asking prices under the usual US dollar setting. Verify listing currency. Shipping, taxes and fees may increase the total cost.'],
   ['related-series', 'Related series may appear. Check the series on the dealer site.'],
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);

@@ -1,5 +1,13 @@
 # Changelog
 
+## December 10, 2026 · HipComic scoped acceptance and Batch 3 closeout (#075)
+
+- Adds the owner-captured 10.0 and 1.5 grade slugs, records the combined CGC/CBCS replay, and makes marketplace search available. Closes Batch 3 implementation and acceptance with #075A pending.
+
+## December 10, 2026 · HipComic marketplace candidate (#074)
+
+- Adds keyword and title-free searches, 23 documented grade slugs, scoped company combinations, and Buy It Now USD asking-price filters. Preserves the exact historical HC-08 URL and leaves acceptance pending #075.
+
 ## December 10, 2026 · Heritage Current Auctions scoped acceptance (#073)
 
 - Records two integrated owner replays, preserves the distinction between an empty result and a positive sample, and makes the method available. Retains the positive whole-dollar bid policy and regenerates the pinned runtime directory.
