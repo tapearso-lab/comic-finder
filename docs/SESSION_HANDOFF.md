@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
 
-**Last completed Codex prompt:** #081A-4A — Approved Architecture Documentation Closeout
+**Last completed Codex prompt:** #081B-2 — Final Storage Boundary Verification
 
-**Next action:** Await separate authorization for #081B. The v4 architecture is approved. Mandatory Safari and physical iPhone verification is deferred to pre-release acceptance. Firefox timer-delay investigation carries into #081E.
+**Next action:** Review the #081B-2 byte-limit finding before separately authorizing #081C. The v4 architecture is approved. Mandatory Safari and physical iPhone verification is deferred to pre-release acceptance. Firefox timer-delay investigation carries into #081E.
 
 ## Most recent working session
 
@@ -111,7 +111,7 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Use the approved v4 specification when #081B is authorized. Complete the deferred Apple platform checks before release and carry the Firefox timer delays into #081E. [Architecture closeout](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout)
+1. Review the isolated #081B storage work before capture integration. Complete the deferred Apple platform checks before release and carry the Firefox timer delays into #081E. [Architecture closeout](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout)
 2. Preserve the recorded initialization incidents, including nested ComicLink, and use the bounded #079B release-validation protocol. Any follow-up harness investigation needs separate authorization.
 3. Keep PWA work, physical iPhone verification and release validation pending their respective milestones.
 
@@ -508,3 +508,15 @@ Safari and physical iPhone testing were deferred at the owner's request. The syn
 ## #081A-4A Approved architecture documentation closeout
 
 The owner approved independent v4 HPKE. The design now specifies one production profile for new vaults, with no migration from the historical prototypes. #081A through #081A-4 are complete and #081B awaits separate authorization. The mandatory Apple platform gates, #081E Firefox responsiveness follow-up, and bounded release reliability protocol remain open under their existing requirements. [Implementation specification](PERSISTENT_LOGGING_DESIGN.md) · [Owner decision](DECISIONS.md#081a-4a-independent-v4-hpke-adoption)
+
+## #081B Persistent storage and rotation
+
+Started from clean main at `008ce2d1a71c96c2d1ff726a7f2005161632e20f`. The [storage modules](ARCHITECTURE.md#activity-storage-boundary) are isolated from application startup. [Synthetic checks](TESTING.md#081b-persistent-storage-and-rotation) cover locked recording across process restart, concurrency, policy and quota paths. Keep #081C capture and #081D workspace work pending separate authorization. Retain mandatory pre-release Apple checks, unresolved Firefox timing observations for #081E and the existing bounded release protocol. Changes await owner review.
+
+## #081B-1 Storage integrity and security review
+
+The [coverage matrix](TESTING.md#081b-1-storage-integrity-and-security-review) records 91 passing storage assertions, corrections to queue admission, quota and pruning, and the limits of local evidence. The uncommitted storage changes await owner review. Carry independent suspended tabs, physical quota, browser-cache inspection and Firefox responsiveness into #081E. Keep mandatory Apple pre-release verification and the bounded reliability protocol.
+
+## #081B-2 Final storage boundary verification
+
+The [compact action fixture](TESTING.md#081b-2-compact-action-boundary) verified locked append through attempt 65 and subsequent cleanup. The 25 KiB rule limits retention to 47 valid actions, preventing direct testing of count-based replacement at 64. The 111 storage assertions passed. No production change was made. Preserve the #081E follow-ups, mandatory Apple verification and bounded release protocol.

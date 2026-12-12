@@ -1,5 +1,13 @@
 # Changelog
 
+## December 12, 2026 · Compact action boundary (#081B-2)
+
+- Verifies locked action attempts through 65, ordering, overflow, accounting and cascade cleanup. The approved byte limit permits at most 47 current v4 actions per parent.
+
+## December 12, 2026 · Encrypted Activity storage (#081B)
+
+- Adds an isolated IndexedDB vault, independent v4 HPKE writes while locked, policy and capacity rotation, linked actions, URL scrubbing and synthetic browser tests. Capture and workspace integration remain scheduled for separate milestones.
+
 ## December 10, 2026 · Shortboxed deferral and Batch 4 closeout (#078)
 
 - Archives Shortboxed because tested native URLs could not carry criteria. Preserves its research and closes Batch 4, incorporating #079. All 12 active dealers are accepted in scope.

@@ -611,3 +611,52 @@ Run the independent 20-sample HPKE format matrix and preserve it separately from
 Use the v4 fixtures for implementation acceptance. Earlier cryptographic fixtures cover historical prototypes only. Confirm fresh independent encapsulations for record creation and rewrites, a single message at sequence zero, fresh password-wrapper salt and IV on rewrap, and no bulk record rewrite on a password change. Confirm that malformed, unknown or unauthenticated rows are skipped and counted without affecting readable rows. Missing secure-context Web Crypto or native algorithm support must suspend the affected operations without a fallback or any interruption to search, Open or Copy.
 
 Safari and physical iPhone compatibility and performance checks are mandatory before release. Investigate the unresolved Firefox timer delays in #081E with the existing requirements and preserve the bounded release reliability protocol. [Approved crypto specification](PERSISTENT_LOGGING_DESIGN.md#native-web-crypto-envelope-and-key-lifecycle) · [Platform procedure and evidence](CRYPTO_FEASIBILITY.md#081a-4-final-platform-verification)
+
+## #081B Persistent storage and rotation
+
+Run with Node 22 or newer and Chrome from the repository root.
+
+```sh
+node tests/activity-hpke.mjs
+node tests/run-activity-storage.mjs /path/to/chrome
+```
+
+The storage runner serves synthetic modules on loopback and launches two sequential Chrome processes with the same disposable profile. The second process records before unlock. Two simultaneous connections in that process exercise revision messages, serialized commits and stale access. The suite uses a fixture clock, deliberately injected quota exceptions, aborted transactions, corrupted ciphertext and an interrupted scrub. Byte-boundary fixtures temporarily set a transaction-local cap to accounted usage and one byte below usage. The normal API enforces the approved presets. Inspect stored values for synthetic markers and require numeric cross-connection messages. These checks cover IndexedDB and channel payloads. OS memory, browser caches, actual disk exhaustion and suspended independent tabs need separate platform testing.
+
+December 12, 2026 · Apple M3, 8 GB, macOS 15.6.1, headless Chrome 158. The two stages passed 2 and 74 checks. A single 100-diagnostic burst across two writers took 39.2 ms from enqueue through commit, approximately 2,551 rows/s. Peak queued serialized payload was 106,624 bytes during the suite. The 32-history and 100-diagnostic queue bounds held, including higher-severity admission. The 25 KiB combined limit retained 42 actions with the realistic parent at 25,185 bytes, and counted 25 overflows. The byte limit bound this fixture before the 64-action ceiling. Queue bytes describe serialized payloads and exclude native allocations and object overhead. This sample establishes local throughput only.
+
+The v4 vector, record and password fixtures passed against the extracted modules. CLI passed 344 with 22 browser-only skips and 1,832 exact comparisons. Sequential root and nested Chrome each passed 364 with 1,847 comparisons. Retain mandatory pre-release Safari and physical iPhone verification, the #081E Firefox delay investigation and the [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate).
+
+## #081B-1 Storage integrity and security review
+
+December 12, 2026. Run the [storage procedure](#081b-persistent-storage-and-rotation) with the [storage fixtures](../tests/activity-storage.mjs) and [v4 fixtures](../tests/activity-hpke.mjs). The original 76 checks counted individual assertions, including 20 severity/threshold combinations. The revised browser run passed 2 preparation and 89 verification assertions. A single burst of 100 encrypted writes over two connections took 41.1 ms (about 2,433 rows/s). Peak serialized pending payload was 261,781 bytes. Neither figure establishes integrated responsiveness or total memory usage.
+
+| Requirement | Original evidence | Review findings and added verification | Remaining scope |
+| --- | --- | --- | --- |
+| Accounting and atomic removal | Exact cap, one byte over, history tie, cascade, explicit transaction abort | Validate counter ranges and physical store identity before removal. A substituted store aborted pruning and preserved the parent. Track expiry, quota and capacity prunes separately. | Clear routing metadata is trusted for locked maintenance. Consistent malicious counter replacement cannot be detected by range checks. |
+| Severity and age rotation | Four severity victims, expiry boundary, independent unlimited retention | Quota recovery now considers expiry before priority and compares equal-priority incoming age and ID. Older incoming fixture preserves newer resident. Distinct times make the retry fixture deterministic. | Exercise physical quota and storage eviction in #081E. |
+| Parent and action limits | Parent ordering, linked read, missing parent, cascade and overflow | Check available bytes across earlier parent groups before allowing an append that could evict its own parent. The measured 42 retained actions plus 25 overflows consumed 25,185 bytes. | The [compact boundary test](#081b-2-compact-action-boundary) proves the byte cap binds before count-based trimming. Multi-parent deficit coverage remains separate. |
+| Queue admission | 32 history mutations, 100 diagnostics, priority and oversized rejection | Validate encrypted size and payload before displacement. Choose lowest severities first and reserve sufficient bytes before dropping any victim. Tests cover DEBUG versus INFO, impossible combined admission, and a paused native seal still occupying one slot. | Limits cover serialized data. The caller supplies bounded typed inputs. Object, native and transient encoding allocations are outside this count. |
+| Quota and failure containment | Injected first and repeated add failures, retry and suspension | A notification exception after commit previously entered the write failure path. Injecting a quota-shaped notification error now confirms one committed write and local lock. | Real disk exhaustion and browser-specific asynchronous commit errors require #081E. |
+| Vault, revisions and locking | Restart, password rewrap, stale unlock, reset confirmation, idle expiry, stale policy write and cross-connection lock | Paused native decrypt followed by lock rejects pending plaintext. Existing v4 fixtures check stale grants and authentication. | Independent suspended tabs and background lifecycle in #081E. Two connections share one execution environment. |
+| URL scrub | Interrupted replacement, visibility barrier, unlock resumption, fresh encapsulation and disabled URL capture | A preference change during an active scrub keeps the barrier revision stable. Category generation still rejects stale writes. | A real concurrent preference change during a long scrub needs integration coverage. The storage projection assumes designated URL keys. Method-specific reconstruction belongs to #081C. |
+| Confidentiality and errors | Synthetic marker inspection of all four stores, bad tag isolation, numeric messages | All 612 observed broadcasts were numeric revisions. Queue failures resolve without passing raw exceptions to a persistent sink. No capture sink or application error forwarding is installed. | Marker inspection cannot prove absence of arbitrary secrets. Inspect browser caches and suspended contexts in #081E. |
+| Startup and search isolation | Existing CLI and sequential browser suites | No import from the application entry path. CLI passed 344 with 22 skips and 1,832 comparisons. Root and nested each passed 364 with 1,847 comparisons. | Integrated overhead and failure injection follow capture integration. |
+
+The v4 security fixtures and historical RSA, batch and experimental curve fixtures passed separately. Preserve mandatory Apple acceptance, the #081E Firefox timer investigation and the [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate).
+
+## #081B-2 Compact action boundary
+
+The [compactBoundary fixture](../tests/activity-storage.mjs) uses one planned parent with a single result link key and the shortest valid action type, `openInvoked`. All 65 appends run locked. An independent byte calculation uses actual encapsulation and ciphertext lengths, the canonical size-zero AAD and the approved overhead. The parent accounts for 501 bytes. Each action requires 210 payload bytes, 142 AAD bytes, 32 encapsulation bytes, a 16-byte tag and 128 overhead bytes, totaling 528. Fixed-length IDs and timestamps preclude further shortening. [Approved v4 profile](PERSISTENT_LOGGING_DESIGN.md#native-web-crypto-envelope-and-key-lifecycle)
+
+| Attempt | Retained | Overflow | Combined accounted bytes |
+| ---: | ---: | ---: | ---: |
+| 47 | 47 | 0 | 25,317 |
+| 48 | 47 | 1 | 25,317 |
+| 63 | 47 | 16 | 25,317 |
+| 64 | 47 | 17 | 25,317 |
+| 65 | 47 | 18 | 25,317 |
+
+A 48th action leaves only 256 bytes for a parent. Even the fixed overhead, encapsulation, tag and parent AAD exceed that allowance. The 64 shortest actions alone require 33,792 bytes. With the approved 25,600-byte combined limit the 64-row branch is unreachable. Index ordering by timestamp and ID was checked against independently sorted generated IDs, including a delayed arrival before saturation. The delayed oldest attempt at 65 was rejected by byte capacity. Oldest-first replacement and tie-breaking for eviction remain unexercised. Changing the wire profile, accounting or retention policy requires a separate decision.
+
+Chrome passed 2 preparation and 109 verification assertions, including unlocked joining and cascade removal of the parent, actions, overflow counter and usage. The v4 security fixture passed. This test-only change leaves #081E and mandatory pre-release gates in force.

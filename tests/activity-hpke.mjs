@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { hpkeContext, hpkeReader, hpkeVault, hpkeWriter } from '../tools/logging/hpke.mjs';
+import { hpkeContext, hpkeReader, hpkeVault, hpkeWriter } from '../js/activity/hpke.mjs';
 import { exportParts } from '../tools/logging/hpke-export.mjs';
 import { fixture, password, vault } from './activity-crypto-fixtures.mjs';
 
