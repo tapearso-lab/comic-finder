@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 11, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 12, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-The #080A [persistent logging, security and activity design](PERSISTENT_LOGGING_DESIGN.md) incorporates the owner-approved security, locked capture, rotation, capacity and export policies. Final design review and separate #081 implementation authorization are pending. All 12 active dealers remain accepted in scope. Batch 4 is closed, #079C remediation is unwarranted and the [bounded release reliability protocol](PERFORMANCE.md#disposition-and-bounded-release-gate) remains in effect.
+The owner approved independent v4 RFC 9180 X25519 HPKE in #081A-4A. #081A through #081A-4 are complete, with Chrome and Firefox meeting the scoped synthetic desktop export budgets. #081B is ready for separate authorization. Safari and physical iPhone verification are mandatory before release. Unresolved Firefox timer delays carry into #081E under the existing requirements. All 12 active dealers remain accepted. [Approved design](PERSISTENT_LOGGING_DESIGN.md) · [Feasibility closeout](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout) · [Reliability incident register](PERFORMANCE.md#079b-targeted-browser-reliability-and-mixed-retention) · [Bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate)
 
 ## Project objective and current development phase
 

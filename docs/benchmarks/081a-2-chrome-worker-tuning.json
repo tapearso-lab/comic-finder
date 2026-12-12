@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "environment": {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "matrix": "tune"
+  },
+  "cases": [
+    {
+      "shape": "fragmented",
+      "mb": 20,
+      "seed": {
+        "bytes": 19999360,
+        "seeded": 11878,
+        "discarded": 19802,
+        "headerCount": 7920,
+        "actionCount": 11878,
+        "config": {
+          "batch": 8,
+          "retained": 3,
+          "realistic": false,
+          "actions": 1,
+          "lanes": 4
+        },
+        "reopenedCounts": null,
+        "seedMs": 2426.199999809265,
+        "deliveredElapsedMs": 2433.0999999046326,
+        "responsiveness": {
+          "timerLag": {
+            "n": 151,
+            "p50": 0,
+            "p95": 2,
+            "max": 2.5
+          },
+          "peakHeapBytes": 1040951,
+          "longTasks": 0,
+          "longestTaskMs": null
+        }
+      },
+      "first": {
+        "rows": 50,
+        "joined": 50,
+        "matches": 0,
+        "headersOpened": 36,
+        "firstRequested": 50,
+        "persistedCount": 11878,
+        "unlockMs": 48.799999713897705,
+        "elapsedMs": 55.40000009536743,
+        "rowsPerSecond": 902.5270742586338,
+        "blobBytes": 19681,
+        "stagesMs": {
+          "storage": 1.3000001907348633,
+          "openAndJoin": 45.89999961853027,
+          "serialize": 0.10000038146972656,
+          "blob": 0.6999998092651367
+        },
+        "maxPageChars": 19649,
+        "serialization": "strings",
+        "width": 8,
+        "cacheSize": 16,
+        "reopenedCounts": {
+          "headers": 7920,
+          "parents": 11878,
+          "actions": 11878
+        },
+        "firstChunkRedacted": true,
+        "deliveredElapsedMs": 134.80000019073486,
+        "responsiveness": {
+          "timerLag": {
+            "n": 8,
+            "p50": 0.09999990463256836,
+            "p95": 2,
+            "max": 2
+          },
+          "peakHeapBytes": 1063655,
+          "longTasks": 0,
+          "longestTaskMs": null
+        }
+      },
+      "exported": {
+        "rows": 11878,
+        "joined": 11878,
+        "matches": 0,
+        "headersOpened": 7920,
+        "firstRequested": null,
+        "persistedCount": 11878,
+        "unlockMs": 47.200000286102295,
+        "elapsedMs": 9822.699999809265,
+        "rowsPerSecond": 1209.239822068336,
+        "blobBytes": 4668085,
+        "stagesMs": {
+          "storage": 281.69999742507935,
+          "openAndJoin": 9507.200002193451,
+          "serialize": 3.1999993324279785,
+          "blob": 3.5
+        },
+        "maxPageChars": 37727,
+        "serialization": "strings",
+        "width": 8,
+        "cacheSize": 16,
+        "reopenedCounts": {
+          "headers": 7920,
+          "parents": 11878,
+          "actions": 11878
+        },
+        "firstChunkRedacted": true,
+        "deliveredElapsedMs": 9897.599999904633,
+        "responsiveness": {
+          "timerLag": {
+            "n": 618,
+            "p50": 0,
+            "p95": 1.1999998092651367,
+            "max": 2.5999999046325684
+          },
+          "peakHeapBytes": 1125214,
+          "longTasks": 0,
+          "longestTaskMs": null
+        }
+      },
+      "filter": {
+        "rows": 11878,
+        "joined": 11878,
+        "matches": 0,
+        "headersOpened": 7920,
+        "firstRequested": null,
+        "persistedCount": 11878,
+        "unlockMs": 49.40000009536743,
+        "elapsedMs": 9794.400000095367,
+        "rowsPerSecond": 1212.7338070616213,
+        "blobBytes": null,
+        "stagesMs": {
+          "storage": 289.39999628067017,
+          "openAndJoin": 9473.500002384186,
+          "serialize": 1.4999990463256836,
+          "blob": 0
+        },
+        "maxPageChars": 0,
+        "serialization": "strings",
+        "width": 8,
+        "cacheSize": 16,
+        "reopenedCounts": {
+          "headers": 7920,
+          "parents": 11878,
+          "actions": 11878
+        },
+        "firstChunkRedacted": null,
+        "deliveredElapsedMs": 9874.5,
+        "responsiveness": {
+          "timerLag": {
+            "n": 616,
+            "p50": 0,
+            "p95": 1,
+            "max": 2.200000286102295
+          },
+          "peakHeapBytes": 1225116,
+          "longTasks": 0,
+          "longestTaskMs": null
+        }
+      },
+      "tuning": [
+        {
+          "rows": 11878,
+          "joined": 11878,
+          "matches": 0,
+          "headersOpened": 7920,
+          "firstRequested": null,
+          "persistedCount": 11878,
+          "unlockMs": 47.09999990463257,
+          "elapsedMs": 9794.800000190735,
+          "rowsPerSecond": 1212.6842814318516,
+          "blobBytes": 4668085,
+          "stagesMs": {
+            "storage": 283.70000076293945,
+            "openAndJoin": 9473.300000190735,
+            "serialize": 3.699998378753662,
+            "blob": 3.200000286102295
+          },
+          "maxPageChars": 37727,
+          "serialization": "strings",
+          "width": 1,
+          "cacheSize": 1,
+          "reopenedCounts": {
+            "headers": 7920,
+            "parents": 11878,
+            "actions": 11878
+          },
+          "firstChunkRedacted": true,
+          "deliveredElapsedMs": 9878.099999904633,
+          "responsiveness": {
+            "timerLag": {
+              "n": 617,
+              "p50": 0,
+              "p95": 1,
+              "max": 2.0999999046325684
+            },
+            "peakHeapBytes": 1305117,
+            "longTasks": 0,
+            "longestTaskMs": null
+          }
+        },
+        {
+          "rows": 11878,
+          "joined": 11878,
+          "matches": 0,
+          "headersOpened": 7920,
+          "firstRequested": null,
+          "persistedCount": 11878,
+          "unlockMs": 47.19999980926514,
+          "elapsedMs": 9779.800000190735,
+          "rowsPerSecond": 1214.5442646852025,
+          "blobBytes": 4668085,
+          "stagesMs": {
+            "storage": 272.9000024795532,
+            "openAndJoin": 9475.399999141693,
+            "serialize": 3.6999993324279785,
+            "blob": 3.5
+          },
+          "maxPageChars": 37727,
+          "serialization": "strings",
+          "width": 4,
+          "cacheSize": 8,
+          "reopenedCounts": {
+            "headers": 7920,
+            "parents": 11878,
+            "actions": 11878
+          },
+          "firstChunkRedacted": true,
+          "deliveredElapsedMs": 9853.800000190735,
+          "responsiveness": {
+            "timerLag": {
+              "n": 615,
+              "p50": 0,
+              "p95": 1.3000001907348633,
+              "max": 2.8000001907348633
+            },
+            "peakHeapBytes": 852903,
+            "longTasks": 0,
+            "longestTaskMs": null
+          }
+        },
+        {
+          "rows": 11878,
+          "joined": 11878,
+          "matches": 0,
+          "headersOpened": 7920,
+          "firstRequested": null,
+          "persistedCount": 11878,
+          "unlockMs": 47.60000038146973,
+          "elapsedMs": 9877.5,
+          "rowsPerSecond": 1202.531004808909,
+          "blobBytes": 4668085,
+          "stagesMs": {
+            "storage": 298.40000009536743,
+            "openAndJoin": 9527.800000190735,
+            "serialize": 14.900000095367432,
+            "blob": 2
+          },
+          "maxPageChars": 37727,
+          "serialization": "page-blobs",
+          "width": 8,
+          "cacheSize": 16,
+          "reopenedCounts": {
+            "headers": 7920,
+            "parents": 11878,
+            "actions": 11878
+          },
+          "firstChunkRedacted": true,
+          "deliveredElapsedMs": 9954.800000190735,
+          "responsiveness": {
+            "timerLag": {
+              "n": 622,
+              "p50": 0,
+              "p95": 2,
+              "max": 2.700000286102295
+            },
+            "peakHeapBytes": 939322,
+            "longTasks": 0,
+            "longestTaskMs": null
+          }
+        }
+      ],
+      "cancellation": {
+        "canceled": true,
+        "rowsBeforeCancellation": 96,
+        "terminationCallMs": 0,
+        "exportDelivered": false,
+        "deliveredElapsedMs": 164.5,
+        "responsiveness": {
+          "timerLag": {
+            "n": 10,
+            "p50": 0,
+            "p95": 2.0999999046325684,
+            "max": 2.0999999046325684
+          },
+          "peakHeapBytes": 993066,
+          "longTasks": 0,
+          "longestTaskMs": null
+        }
+      }
+    }
+  ],
+  "security": {
+    "concurrentUnique": true,
+    "abortedAtomic": true,
+    "staleGeneration": true,
+    "lastReferenceDeleted": true,
+    "partialDeletionPreservedHeader": true,
+    "finalSurvivorRemovedHeader": true,
+    "reloadedWrapOnly": true,
+    "apiRefusedExportAndUnwrap": true,
+    "deliveredElapsedMs": 47.40000009536743,
+    "responsiveness": {
+      "timerLag": {
+        "n": 2,
+        "p50": 0.2999997138977051,
+        "p95": 1.200000286102295,
+        "max": 1.200000286102295
+      },
+      "peakHeapBytes": 969188,
+      "longTasks": 0,
+      "longestTaskMs": null
+    }
+  },
+  "profile": {
+    "rsaUnwrapAndImport": {
+      "n": 16,
+      "p50": 1.1999998092651367,
+      "p95": 1.4000000953674316,
+      "max": 1.4000000953674316
+    },
+    "symmetricUnwrapAndImport": {
+      "n": 512,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.10000038146972656
+    },
+    "payloadAuthentication": {
+      "n": 512,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.10000038146972656
+    },
+    "decodeAndValidate": {
+      "n": 512,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.10000038146972656
+    },
+    "standaloneRawImport": {
+      "n": 128,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.19999980926513672
+    },
+    "rsaOnly64Width1": {
+      "n": 3,
+      "p50": 74.2999997138977,
+      "p95": 75,
+      "max": 75
+    },
+    "rsaOnly64Width4": {
+      "n": 3,
+      "p50": 73.69999980926514,
+      "p95": 75,
+      "max": 75
+    },
+    "rsaOnly64Width8": {
+      "n": 3,
+      "p50": 75.40000009536743,
+      "p95": 76,
+      "max": 76
+    },
+    "rsaOnly64Width16": {
+      "n": 3,
+      "p50": 100,
+      "p95": 117.09999990463257,
+      "max": 117.09999990463257
+    },
+    "x25519_128_headers_before_unwrap": {
+      "n": 5,
+      "p50": 3.6999998092651367,
+      "p95": 3.8000001907348633,
+      "max": 3.8000001907348633
+    },
+    "deliveredElapsedMs": 1396.3000001907349,
+    "responsiveness": {
+      "timerLag": {
+        "n": 87,
+        "p50": 0,
+        "p95": 1.200000286102295,
+        "max": 2.1000003814697266
+      },
+      "peakHeapBytes": 997480,
+      "longTasks": 0,
+      "longestTaskMs": null
+    }
+  },
+  "processTreeRss": {
+    "unit": "KiB",
+    "samples": 110,
+    "peak": 815200,
+    "minimum": 102320,
+    "includesSharedPages": true
+  }
+}

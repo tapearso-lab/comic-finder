@@ -1,0 +1,49 @@
+{
+  "before": {
+    "bytes": 149532,
+    "seeded": 24,
+    "discarded": 0,
+    "headerCount": 24,
+    "actionCount": 72,
+    "config": {
+      "batch": 2,
+      "retained": 2,
+      "realistic": true,
+      "actions": 3,
+      "lanes": 2
+    },
+    "reopenedCounts": null,
+    "seedElapsedMs": 557.9000000953674
+  },
+  "after": {
+    "rows": 25,
+    "joined": 72,
+    "matches": 0,
+    "headersOpened": 25,
+    "firstRequested": null,
+    "persistedCount": 25,
+    "unlockMs": 53.59999990463257,
+    "elapsedMs": 43.299999713897705,
+    "rowsPerSecond": 577.3672093576463,
+    "blobBytes": 76870,
+    "stagesMs": {
+      "storage": 1.799999713897705,
+      "openAndJoin": 35.90000009536743,
+      "serialize": 0.7000002861022949,
+      "blob": 0.8999996185302734
+    },
+    "maxPageChars": 76838,
+    "serialization": "strings",
+    "width": 8,
+    "cacheSize": 16,
+    "publicOnlySealAfterRestart": true,
+    "redactedBlob": true
+  },
+  "processTreeRss": {
+    "unit": "KiB",
+    "samples": 4,
+    "peak": 710080,
+    "minimum": 165584,
+    "includesSharedPages": true
+  }
+}

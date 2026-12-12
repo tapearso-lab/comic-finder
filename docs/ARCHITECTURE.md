@@ -105,7 +105,7 @@ Directory loading, search coordination, adapter configuration and clipboard fall
 
 ### Approved persistent extension
 
-The #080A design adds an independent persistent threshold and a separate search activity channel. A public-key writer seals independent search, action and diagnostic envelopes into IndexedDB. Password-bound private-key access is confined to unlocked Activity operations. An Open/Copy action appends its own envelope under an opaque parent ID, allowing locked recording without decrypting the search. The writer and maintenance are independent of startup and the search coordinator. [Storage and key lifecycle](PERSISTENT_LOGGING_DESIGN.md#password-protection-and-recording-availability)
+The #080A design adds an independent persistent threshold and a separate search activity channel. A public-key writer seals independent search, action and diagnostic v4 RFC 9180 X25519 HPKE envelopes into IndexedDB. New vaults use v4 exclusively under the [approved cryptographic specification](PERSISTENT_LOGGING_DESIGN.md#native-web-crypto-envelope-and-key-lifecycle). Password-bound private-key access is confined to unlocked Activity operations. An Open/Copy action appends its own envelope under an opaque parent ID, allowing locked recording without decrypting the search. The writer and maintenance are independent of startup and the search coordinator. [Storage and key lifecycle](PERSISTENT_LOGGING_DESIGN.md#password-protection-and-recording-availability)
 
 ### High Grade advanced adapter
 

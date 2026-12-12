@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 11, 2026 (US Central)
+**Last updated:** December 12, 2026 (US Central)
 
 **Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
 
-**Last completed Codex prompt:** #080A — Finalize Approved Logging and Security Design
+**Last completed Codex prompt:** #081A-4A — Approved Architecture Documentation Closeout
 
-**Next action:** Review the finalized design before separately authorizing #081.
+**Next action:** Await separate authorization for #081B. The v4 architecture is approved. Mandatory Safari and physical iPhone verification is deferred to pre-release acceptance. Firefox timer-delay investigation carries into #081E.
 
 ## Most recent working session
 
@@ -111,8 +111,8 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the #080A design and authorize implementation separately. [Implementation readiness](PERSISTENT_LOGGING_DESIGN.md#implementation-readiness)
-2. Preserve the seven prior incidents and use the bounded #079B release-validation protocol. Any follow-up harness investigation needs separate authorization.
+1. Use the approved v4 specification when #081B is authorized. Complete the deferred Apple platform checks before release and carry the Firefox timer delays into #081E. [Architecture closeout](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout)
+2. Preserve the recorded initialization incidents, including nested ComicLink, and use the bounded #079B release-validation protocol. Any follow-up harness investigation needs separate authorization.
 3. Keep PWA work, physical iPhone verification and release validation pending their respective milestones.
 
 ## Resume in ChatGPT
@@ -480,3 +480,31 @@ Standard Chrome passed 364 tests and 1,847 exact comparisons per path. CLI passe
 ## #080A Finalized logging and security design
 
 Verified sanitized `main` at `36a4b6bb72bb8c7b10bcc9e127ea0fa8cc4ef668` and carried forward the uncommitted #080 draft. The [final design](PERSISTENT_LOGGING_DESIGN.md) specifies password setup, continuous hybrid-encrypted writes while locked, separate Open/Copy action envelopes, 15-minute Activity inactivity locking, private-key rewrapping and approved rotation and capacity presets. The first durable capture begins after password setup. Native crypto and maximum capacity performance are implementation verification items. No design blocker is known. All 12 accepted records and the [bounded reliability gate](PERFORMANCE.md#disposition-and-bounded-release-gate) remain in effect. Stop for final design review before #081.
+
+## #081A Cryptographic foundation and feasibility
+
+Began clean at `96d14ef85c23b3ffb3fdbc63920fe3eb637ce115`. Isolated native Web Crypto, security fixtures and synthetic benchmarks are implemented. In Chrome, compact maximum search export work extrapolates to roughly 122 seconds before download overhead against the approved five-second desktop gate. Review a bounded batch wrapping design before storage integration. Physical iPhone and Safari verification remain pending. Production paths and dealer records are untouched. [Reproduction and results](CRYPTO_FEASIBILITY.md)
+
+## #081A-1 Cryptographic performance remediation
+
+Continued uncommitted #081A work at `96d14ef85c23b3ffb3fdbc63920fe3eb637ce115`. Added isolated AES-KW and AES-GCM batch wrapping experiments, public-only writer and integrity fixtures, and a native P-256 key-management comparison. The original v1 results and fixtures remain available. Packed and sparse workload evidence and proposed design amendments are recorded for owner review. Production files and 12 accepted dealer records remain unchanged. [Comparative results and threat model](CRYPTO_FEASIBILITY.md#081a-1-batch-performance-remediation)
+
+## #081A-2 Architecture and fragmentation feasibility
+
+Continued uncommitted #081A work at `96d14ef85c23b3ffb3fdbc63920fe3eb637ce115`. Measured complete synthetic IndexedDB exports on Chrome and Firefox with retrieval, joins, redaction and Blob creation. Chrome's 100 MB RSA singleton layout took 97.45 s and its X25519 experimental layout took 7.50 s. Firefox's fragmented RSA layout took 150.12 s. No candidate established the approved first-export gate. The copied-profile requirement rules out a persisted wrap-only symmetric key. The nested ComicLink incident is registered and the bounded release protocol is preserved. Physical iPhone and Safari verification remain available via the local HTTPS procedure. No production storage, capture or Activity code began. [Measurements, security analysis and machine-readable reports](CRYPTO_FEASIBILITY.md#081a-2-architecture-and-fragmentation-feasibility)
+
+## #081A-3 Independent HPKE candidate
+
+Continued the uncommitted feasibility work at `96d14ef85c23b3ffb3fdbc63920fe3eb637ce115`. The owner changed only the export completion thresholds. The isolated candidate uses RFC 9180 Base mode with X25519, HKDF-SHA256 and AES-256-GCM, one fresh encapsulation per record and a password-wrapped recipient private key. The [report](CRYPTO_FEASIBILITY.md#081a-3-final-independent-hpke-candidate) distinguishes direct per-format screening, 20-sample joint runs, restart and cancellation probes, and device checks still owned by the reviewer. No architecture was adopted in production.
+
+Chrome and Firefox met the approved desktop tiers in the joint 20-sample matrix. Maximum compact-history Blob p95 was 11.58 s in Chrome and 21.59 s in Firefox. The independently measured screening cases and browser restart probe are archived. No Safari or physical iPhone acceptance is claimed. CLI and sequential root/nested Chrome checks passed. Keep the approved security and ownership boundaries in place until separate authorization.
+
+## #081A-4 Platform verification and architecture review
+
+Chrome and Firefox each completed all 480 independent export deliveries across eight workloads and three formats. Both met all desktop p95 budgets. The slowest maximum-capacity p95 was 11.492 s in Chrome and 14.223 s in Firefox. The independent reports preserve earlier joint and interrupted checkpoint provenance. Full content-filter and export cancellation suppressed pending output in both browsers. Firefox window timer outliers recurred without a confirmed cause.
+
+Safari and physical iPhone testing were deferred at the owner's request. The synthetic HTTPS server passed loopback validation with normal certificate checks and temporary certificate material outside the checkout. Proceed with device verification when the owner resumes it. The v4 candidate remains staged for final owner architecture approval. The unresolved browser reliability incident register and bounded release protocol remain in effect. [Evidence, design proposal and platform procedure](CRYPTO_FEASIBILITY.md#081a-4-final-platform-verification)
+
+## #081A-4A Approved architecture documentation closeout
+
+The owner approved independent v4 HPKE. The design now specifies one production profile for new vaults, with no migration from the historical prototypes. #081A through #081A-4 are complete and #081B awaits separate authorization. The mandatory Apple platform gates, #081E Firefox responsiveness follow-up, and bounded release reliability protocol remain open under their existing requirements. [Implementation specification](PERSISTENT_LOGGING_DESIGN.md) · [Owner decision](DECISIONS.md#081a-4a-independent-v4-hpke-adoption)

@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "environment": {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "matrix": "hpke-lag"
+  },
+  "cases": [
+    {
+      "shape": "compact",
+      "mb": 100,
+      "limit": null,
+      "formatRuns": {
+        "joint": {
+          "sampleTarget": 3,
+          "gateMs": 30000,
+          "samples": [
+            {
+              "rows": 182481,
+              "joined": 0,
+              "matches": 0,
+              "headersOpened": 0,
+              "firstRequested": null,
+              "persistedCount": 182481,
+              "unlockMs": 3,
+              "elapsedMs": 14100,
+              "rowsPerSecond": 12941.91489361702,
+              "blobBytes": 33394178,
+              "blobBytesByFormat": {
+                "json": 33394178,
+                "csv": 10948947,
+                "txt": 21167841
+              },
+              "stagesMs": {
+                "storage": 796,
+                "openAndJoin": 12909,
+                "serialize": 336,
+                "blob": 15
+              },
+              "maxPageChars": 17568,
+              "serialization": "page-blobs",
+              "format": "joint",
+              "width": 8,
+              "cacheSize": 16,
+              "reopenedCounts": {
+                "headers": 0,
+                "parents": 182481,
+                "actions": 0
+              },
+              "firstChunkRedacted": true,
+              "workerTelemetry": {
+                "maximumLagMs": 101,
+                "delayedTicks": [
+                  {
+                    "elapsedMs": 3232,
+                    "lagMs": 91,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 40224,
+                      "elapsedMs": 3076
+                    }
+                  },
+                  {
+                    "elapsedMs": 5095,
+                    "lagMs": 95,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 52128,
+                      "elapsedMs": 4078
+                    }
+                  },
+                  {
+                    "elapsedMs": 6919,
+                    "lagMs": 101,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 78912,
+                      "elapsedMs": 6084
+                    }
+                  },
+                  {
+                    "elapsedMs": 9202,
+                    "lagMs": 93,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 104640,
+                      "elapsedMs": 8090
+                    }
+                  },
+                  {
+                    "elapsedMs": 11903,
+                    "lagMs": 77,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 145440,
+                      "elapsedMs": 11185
+                    }
+                  },
+                  {
+                    "elapsedMs": 14107,
+                    "lagMs": 85,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 171456,
+                      "elapsedMs": 13199
+                    }
+                  }
+                ],
+                "peakWorkerHeapBytes": null,
+                "windowStartOffsetMs": 4
+              },
+              "deliveredElapsedMs": 14136,
+              "progressReports": 14,
+              "firstProgressMs": 63,
+              "responsiveness": {
+                "timerLag": {
+                  "n": 881,
+                  "p50": 0,
+                  "p95": 1,
+                  "max": 5
+                },
+                "delayedTicks": [],
+                "peakHeapBytes": null,
+                "longTasks": null,
+                "longestTaskMs": null
+              }
+            },
+            {
+              "rows": 182481,
+              "joined": 0,
+              "matches": 0,
+              "headersOpened": 0,
+              "firstRequested": null,
+              "persistedCount": 182481,
+              "unlockMs": 3,
+              "elapsedMs": 13926,
+              "rowsPerSecond": 13103.61912968548,
+              "blobBytes": 33394178,
+              "blobBytesByFormat": {
+                "json": 33394178,
+                "csv": 10948947,
+                "txt": 21167841
+              },
+              "stagesMs": {
+                "storage": 811,
+                "openAndJoin": 12720,
+                "serialize": 356,
+                "blob": 1
+              },
+              "maxPageChars": 17568,
+              "serialization": "page-blobs",
+              "format": "joint",
+              "width": 8,
+              "cacheSize": 16,
+              "reopenedCounts": {
+                "headers": 0,
+                "parents": 182481,
+                "actions": 0
+              },
+              "firstChunkRedacted": true,
+              "workerTelemetry": {
+                "maximumLagMs": 101,
+                "delayedTicks": [
+                  {
+                    "elapsedMs": 2453,
+                    "lagMs": 86,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 27360,
+                      "elapsedMs": 2036
+                    }
+                  },
+                  {
+                    "elapsedMs": 4734,
+                    "lagMs": 101,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 53376,
+                      "elapsedMs": 4045
+                    }
+                  },
+                  {
+                    "elapsedMs": 7417,
+                    "lagMs": 80,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 92928,
+                      "elapsedMs": 7059
+                    }
+                  },
+                  {
+                    "elapsedMs": 9567,
+                    "lagMs": 67,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 119040,
+                      "elapsedMs": 9067
+                    }
+                  },
+                  {
+                    "elapsedMs": 12478,
+                    "lagMs": 66,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 158592,
+                      "elapsedMs": 12076
+                    }
+                  }
+                ],
+                "peakWorkerHeapBytes": null,
+                "windowStartOffsetMs": 9
+              },
+              "deliveredElapsedMs": 13963,
+              "progressReports": 14,
+              "firstProgressMs": 68,
+              "responsiveness": {
+                "timerLag": {
+                  "n": 871,
+                  "p50": 0,
+                  "p95": 1,
+                  "max": 1
+                },
+                "delayedTicks": [],
+                "peakHeapBytes": null,
+                "longTasks": null,
+                "longestTaskMs": null
+              }
+            },
+            {
+              "rows": 182481,
+              "joined": 0,
+              "matches": 0,
+              "headersOpened": 0,
+              "firstRequested": null,
+              "persistedCount": 182481,
+              "unlockMs": 3,
+              "elapsedMs": 13999,
+              "rowsPerSecond": 13035.28823487392,
+              "blobBytes": 33394178,
+              "blobBytesByFormat": {
+                "json": 33394178,
+                "csv": 10948947,
+                "txt": 21167841
+              },
+              "stagesMs": {
+                "storage": 738,
+                "openAndJoin": 12835,
+                "serialize": 380,
+                "blob": 0
+              },
+              "maxPageChars": 17568,
+              "serialization": "page-blobs",
+              "format": "joint",
+              "width": 8,
+              "cacheSize": 16,
+              "reopenedCounts": {
+                "headers": 0,
+                "parents": 182481,
+                "actions": 0
+              },
+              "firstChunkRedacted": true,
+              "workerTelemetry": {
+                "maximumLagMs": 98,
+                "delayedTicks": [
+                  {
+                    "elapsedMs": 2470,
+                    "lagMs": 86,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 27360,
+                      "elapsedMs": 2046
+                    }
+                  },
+                  {
+                    "elapsedMs": 4755,
+                    "lagMs": 96,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 53184,
+                      "elapsedMs": 4054
+                    }
+                  },
+                  {
+                    "elapsedMs": 6847,
+                    "lagMs": 98,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 79200,
+                      "elapsedMs": 6062
+                    }
+                  },
+                  {
+                    "elapsedMs": 9175,
+                    "lagMs": 78,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 105024,
+                      "elapsedMs": 8072
+                    }
+                  },
+                  {
+                    "elapsedMs": 12596,
+                    "lagMs": 87,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 158976,
+                      "elapsedMs": 12160
+                    }
+                  }
+                ],
+                "peakWorkerHeapBytes": null,
+                "windowStartOffsetMs": 7
+              },
+              "deliveredElapsedMs": 14040,
+              "progressReports": 14,
+              "firstProgressMs": 74,
+              "responsiveness": {
+                "timerLag": {
+                  "n": 875,
+                  "p50": 0,
+                  "p95": 1,
+                  "max": 1
+                },
+                "delayedTicks": [],
+                "peakHeapBytes": null,
+                "longTasks": null,
+                "longestTaskMs": null
+              }
+            }
+          ],
+          "durationMs": {
+            "n": 3,
+            "p50": 13999,
+            "p95": 14100,
+            "max": 14100
+          }
+        },
+        "json": {
+          "sampleTarget": 3,
+          "gateMs": 30000,
+          "samples": [
+            {
+              "rows": 182481,
+              "joined": 0,
+              "matches": 0,
+              "headersOpened": 0,
+              "firstRequested": null,
+              "persistedCount": 182481,
+              "unlockMs": 4,
+              "elapsedMs": 13753,
+              "rowsPerSecond": 13268.45051988657,
+              "blobBytes": 33394178,
+              "blobBytesByFormat": {
+                "json": 33394178
+              },
+              "stagesMs": {
+                "storage": 683,
+                "openAndJoin": 12957,
+                "serialize": 72,
+                "blob": 0
+              },
+              "maxPageChars": 17568,
+              "serialization": "page-blobs",
+              "format": "json",
+              "width": 8,
+              "cacheSize": 16,
+              "reopenedCounts": {
+                "headers": 0,
+                "parents": 182481,
+                "actions": 0
+              },
+              "firstChunkRedacted": true,
+              "workerTelemetry": {
+                "maximumLagMs": 100,
+                "delayedTicks": [
+                  {
+                    "elapsedMs": 2438,
+                    "lagMs": 88,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 27936,
+                      "elapsedMs": 2046
+                    }
+                  },
+                  {
+                    "elapsedMs": 4723,
+                    "lagMs": 100,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 53664,
+                      "elapsedMs": 4082
+                    }
+                  },
+                  {
+                    "elapsedMs": 6818,
+                    "lagMs": 73,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 80352,
+                      "elapsedMs": 6092
+                    }
+                  },
+                  {
+                    "elapsedMs": 8851,
+                    "lagMs": 70,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 106944,
+                      "elapsedMs": 8103
+                    }
+                  },
+                  {
+                    "elapsedMs": 11910,
+                    "lagMs": 78,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 147264,
+                      "elapsedMs": 11116
+                    }
+                  }
+                ],
+                "peakWorkerHeapBytes": null,
+                "windowStartOffsetMs": 11
+              },
+              "deliveredElapsedMs": 13796,
+              "progressReports": 14,
+              "firstProgressMs": 77,
+              "responsiveness": {
+                "timerLag": {
+                  "n": 858,
+                  "p50": 0,
+                  "p95": 1,
+                  "max": 9
+                },
+                "delayedTicks": [],
+                "peakHeapBytes": null,
+                "longTasks": null,
+                "longestTaskMs": null
+              }
+            },
+            {
+              "rows": 182481,
+              "joined": 0,
+              "matches": 0,
+              "headersOpened": 0,
+              "firstRequested": null,
+              "persistedCount": 182481,
+              "unlockMs": 4,
+              "elapsedMs": 13639,
+              "rowsPerSecond": 13379.353325023829,
+              "blobBytes": 33394178,
+              "blobBytesByFormat": {
+                "json": 33394178
+              },
+              "stagesMs": {
+                "storage": 670,
+                "openAndJoin": 12855,
+                "serialize": 76,
+                "blob": 0
+              },
+              "maxPageChars": 17568,
+              "serialization": "page-blobs",
+              "format": "json",
+              "width": 8,
+              "cacheSize": 16,
+              "reopenedCounts": {
+                "headers": 0,
+                "parents": 182481,
+                "actions": 0
+              },
+              "firstChunkRedacted": true,
+              "workerTelemetry": {
+                "maximumLagMs": 98,
+                "delayedTicks": [
+                  {
+                    "elapsedMs": 2448,
+                    "lagMs": 88,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 27936,
+                      "elapsedMs": 2053
+                    }
+                  },
+                  {
+                    "elapsedMs": 4647,
+                    "lagMs": 98,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 54432,
+                      "elapsedMs": 4059
+                    }
+                  },
+                  {
+                    "elapsedMs": 5053,
+                    "lagMs": 54,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 54432,
+                      "elapsedMs": 4059
+                    }
+                  },
+                  {
+                    "elapsedMs": 6841,
+                    "lagMs": 80,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 80640,
+                      "elapsedMs": 6062
+                    }
+                  },
+                  {
+                    "elapsedMs": 8856,
+                    "lagMs": 62,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 107328,
+                      "elapsedMs": 8071
+                    }
+                  },
+                  {
+                    "elapsedMs": 10109,
+                    "lagMs": 50,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 120576,
+                      "elapsedMs": 9072
+                    }
+                  },
+                  {
+                    "elapsedMs": 11895,
+                    "lagMs": 88,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 147936,
+                      "elapsedMs": 11079
+                    }
+                  }
+                ],
+                "peakWorkerHeapBytes": null,
+                "windowStartOffsetMs": 7
+              },
+              "deliveredElapsedMs": 13681,
+              "progressReports": 14,
+              "firstProgressMs": 83,
+              "responsiveness": {
+                "timerLag": {
+                  "n": 853,
+                  "p50": 0,
+                  "p95": 1,
+                  "max": 1
+                },
+                "delayedTicks": [],
+                "peakHeapBytes": null,
+                "longTasks": null,
+                "longestTaskMs": null
+              }
+            },
+            {
+              "rows": 182481,
+              "joined": 0,
+              "matches": 0,
+              "headersOpened": 0,
+              "firstRequested": null,
+              "persistedCount": 182481,
+              "unlockMs": 4,
+              "elapsedMs": 13587,
+              "rowsPerSecond": 13430.55862221241,
+              "blobBytes": 33394178,
+              "blobBytesByFormat": {
+                "json": 33394178
+              },
+              "stagesMs": {
+                "storage": 859,
+                "openAndJoin": 12635,
+                "serialize": 49,
+                "blob": 0
+              },
+              "maxPageChars": 17568,
+              "serialization": "page-blobs",
+              "format": "json",
+              "width": 8,
+              "cacheSize": 16,
+              "reopenedCounts": {
+                "headers": 0,
+                "parents": 182481,
+                "actions": 0
+              },
+              "firstChunkRedacted": true,
+              "workerTelemetry": {
+                "maximumLagMs": 93,
+                "delayedTicks": [
+                  {
+                    "elapsedMs": 2432,
+                    "lagMs": 83,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 27840,
+                      "elapsedMs": 2043
+                    }
+                  },
+                  {
+                    "elapsedMs": 4622,
+                    "lagMs": 93,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 54432,
+                      "elapsedMs": 4046
+                    }
+                  },
+                  {
+                    "elapsedMs": 6854,
+                    "lagMs": 74,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 80928,
+                      "elapsedMs": 6056
+                    }
+                  },
+                  {
+                    "elapsedMs": 8818,
+                    "lagMs": 53,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 107808,
+                      "elapsedMs": 8065
+                    }
+                  },
+                  {
+                    "elapsedMs": 11913,
+                    "lagMs": 81,
+                    "latestProgress": {
+                      "phase": "export",
+                      "rows": 148896,
+                      "elapsedMs": 11091
+                    }
+                  }
+                ],
+                "peakWorkerHeapBytes": null,
+                "windowStartOffsetMs": 7
+              },
+              "deliveredElapsedMs": 13625,
+              "progressReports": 14,
+              "firstProgressMs": 73,
+              "responsiveness": {
+                "timerLag": {
+                  "n": 849,
+                  "p50": 0,
+                  "p95": 1,
+                  "max": 1
+                },
+                "delayedTicks": [],
+                "peakHeapBytes": null,
+                "longTasks": null,
+                "longestTaskMs": null
+              }
+            }
+          ],
+          "durationMs": {
+            "n": 3,
+            "p50": 13639,
+            "p95": 13753,
+            "max": 13753
+          }
+        }
+      },
+      "seed": {
+        "seeded": 182481,
+        "actionCount": 0,
+        "bytes": 99999588,
+        "headerCount": 0,
+        "seedThroughputRowsPerSecond": 5660.431788572492,
+        "seedMs": 32305,
+        "deliveredElapsedMs": 32313,
+        "progressReports": 712,
+        "firstProgressMs": 116,
+        "responsiveness": {
+          "timerLag": {
+            "n": 2014,
+            "p50": 0,
+            "p95": 1,
+            "max": 5
+          },
+          "delayedTicks": [],
+          "peakHeapBytes": null,
+          "longTasks": null,
+          "longestTaskMs": null
+        }
+      },
+      "first": {
+        "rows": 50,
+        "joined": 0,
+        "matches": 0,
+        "headersOpened": 0,
+        "firstRequested": 50,
+        "persistedCount": 182481,
+        "unlockMs": 3,
+        "elapsedMs": 29,
+        "rowsPerSecond": 1724.1379310344828,
+        "blobBytes": 9305,
+        "blobBytesByFormat": {
+          "json": 9305
+        },
+        "stagesMs": {
+          "storage": 0,
+          "openAndJoin": 4,
+          "serialize": 0,
+          "blob": 0
+        },
+        "maxPageChars": 9149,
+        "serialization": "page-blobs",
+        "format": "json",
+        "width": 8,
+        "cacheSize": 16,
+        "reopenedCounts": {
+          "headers": 0,
+          "parents": 182481,
+          "actions": 0
+        },
+        "firstChunkRedacted": true,
+        "workerTelemetry": {
+          "maximumLagMs": 1,
+          "delayedTicks": [],
+          "peakWorkerHeapBytes": null,
+          "windowStartOffsetMs": 9
+        },
+        "deliveredElapsedMs": 104,
+        "progressReports": 1,
+        "firstProgressMs": 103,
+        "responsiveness": {
+          "timerLag": {
+            "n": 6,
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "delayedTicks": [],
+          "peakHeapBytes": null,
+          "longTasks": null,
+          "longestTaskMs": null
+        }
+      },
+      "exported": {
+        "rows": 182481,
+        "joined": 0,
+        "matches": 0,
+        "headersOpened": 0,
+        "firstRequested": null,
+        "persistedCount": 182481,
+        "unlockMs": 4,
+        "elapsedMs": 13753,
+        "rowsPerSecond": 13268.45051988657,
+        "blobBytes": 33394178,
+        "blobBytesByFormat": {
+          "json": 33394178
+        },
+        "stagesMs": {
+          "storage": 683,
+          "openAndJoin": 12957,
+          "serialize": 72,
+          "blob": 0
+        },
+        "maxPageChars": 17568,
+        "serialization": "page-blobs",
+        "format": "json",
+        "width": 8,
+        "cacheSize": 16,
+        "reopenedCounts": {
+          "headers": 0,
+          "parents": 182481,
+          "actions": 0
+        },
+        "firstChunkRedacted": true,
+        "workerTelemetry": {
+          "maximumLagMs": 100,
+          "delayedTicks": [
+            {
+              "elapsedMs": 2438,
+              "lagMs": 88,
+              "latestProgress": {
+                "phase": "export",
+                "rows": 27936,
+                "elapsedMs": 2046
+              }
+            },
+            {
+              "elapsedMs": 4723,
+              "lagMs": 100,
+              "latestProgress": {
+                "phase": "export",
+                "rows": 53664,
+                "elapsedMs": 4082
+              }
+            },
+            {
+              "elapsedMs": 6818,
+              "lagMs": 73,
+              "latestProgress": {
+                "phase": "export",
+                "rows": 80352,
+                "elapsedMs": 6092
+              }
+            },
+            {
+              "elapsedMs": 8851,
+              "lagMs": 70,
+              "latestProgress": {
+                "phase": "export",
+                "rows": 106944,
+                "elapsedMs": 8103
+              }
+            },
+            {
+              "elapsedMs": 11910,
+              "lagMs": 78,
+              "latestProgress": {
+                "phase": "export",
+                "rows": 147264,
+                "elapsedMs": 11116
+              }
+            }
+          ],
+          "peakWorkerHeapBytes": null,
+          "windowStartOffsetMs": 11
+        },
+        "deliveredElapsedMs": 13796,
+        "progressReports": 14,
+        "firstProgressMs": 77,
+        "responsiveness": {
+          "timerLag": {
+            "n": 858,
+            "p50": 0,
+            "p95": 1,
+            "max": 9
+          },
+          "delayedTicks": [],
+          "peakHeapBytes": null,
+          "longTasks": null,
+          "longestTaskMs": null
+        }
+      },
+      "filter": {
+        "rows": 182481,
+        "joined": 0,
+        "matches": 0,
+        "headersOpened": 0,
+        "firstRequested": null,
+        "persistedCount": 182481,
+        "unlockMs": 4,
+        "elapsedMs": 13554,
+        "rowsPerSecond": 13463.258078795927,
+        "blobBytes": null,
+        "blobBytesByFormat": null,
+        "stagesMs": {
+          "storage": 768,
+          "openAndJoin": 12715,
+          "serialize": 21,
+          "blob": 0
+        },
+        "maxPageChars": 0,
+        "serialization": "page-blobs",
+        "format": "json",
+        "width": 8,
+        "cacheSize": 16,
+        "reopenedCounts": {
+          "headers": 0,
+          "parents": 182481,
+          "actions": 0
+        },
+        "firstChunkRedacted": null,
+        "workerTelemetry": {
+          "maximumLagMs": 91,
+          "delayedTicks": [
+            {
+              "elapsedMs": 2417,
+              "lagMs": 81,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 28032,
+                "elapsedMs": 2039
+              }
+            },
+            {
+              "elapsedMs": 4614,
+              "lagMs": 91,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 54720,
+                "elapsedMs": 4050
+              }
+            },
+            {
+              "elapsedMs": 5059,
+              "lagMs": 60,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 54720,
+                "elapsedMs": 4050
+              }
+            },
+            {
+              "elapsedMs": 6834,
+              "lagMs": 87,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 81312,
+                "elapsedMs": 6059
+              }
+            },
+            {
+              "elapsedMs": 8931,
+              "lagMs": 72,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 108000,
+                "elapsedMs": 8062
+              }
+            },
+            {
+              "elapsedMs": 10120,
+              "lagMs": 52,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 121248,
+                "elapsedMs": 9068
+              }
+            },
+            {
+              "elapsedMs": 11889,
+              "lagMs": 76,
+              "latestProgress": {
+                "phase": "filter",
+                "rows": 148896,
+                "elapsedMs": 11097
+              }
+            }
+          ],
+          "peakWorkerHeapBytes": null,
+          "windowStartOffsetMs": 8
+        },
+        "deliveredElapsedMs": 13593,
+        "progressReports": 14,
+        "firstProgressMs": 74,
+        "responsiveness": {
+          "timerLag": {
+            "n": 848,
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "delayedTicks": [],
+          "peakHeapBytes": null,
+          "longTasks": null,
+          "longestTaskMs": null
+        }
+      },
+      "tuning": [],
+      "cancellation": {
+        "canceled": true,
+        "rowsBeforeCancellation": 96,
+        "terminationCallMs": 0,
+        "exportDelivered": false,
+        "resultDelivered": false,
+        "phase": "export",
+        "deliveredElapsedMs": 73,
+        "progressReports": 1,
+        "firstProgressMs": 73,
+        "responsiveness": {
+          "timerLag": {
+            "n": 4,
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "delayedTicks": [],
+          "peakHeapBytes": null,
+          "longTasks": null,
+          "longestTaskMs": null
+        }
+      }
+    }
+  ],
+  "security": {
+    "concurrentUnique": true,
+    "abortedAtomic": true,
+    "staleGeneration": true,
+    "lastReferenceDeleted": true,
+    "partialDeletionPreservedHeader": true,
+    "finalSurvivorRemovedHeader": true,
+    "reloadedWrapOnly": true,
+    "apiRefusedExportAndUnwrap": true,
+    "deliveredElapsedMs": 61,
+    "progressReports": 0,
+    "firstProgressMs": null,
+    "responsiveness": {
+      "timerLag": {
+        "n": 3,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "delayedTicks": [],
+      "peakHeapBytes": null,
+      "longTasks": null,
+      "longestTaskMs": null
+    }
+  },
+  "profile": {
+    "rsaUnwrapAndImport": {
+      "n": 16,
+      "p50": 7,
+      "p95": 9,
+      "max": 9
+    },
+    "symmetricUnwrapAndImport": {
+      "n": 512,
+      "p50": 0,
+      "p95": 0,
+      "max": 2
+    },
+    "payloadAuthentication": {
+      "n": 512,
+      "p50": 0,
+      "p95": 0,
+      "max": 2
+    },
+    "decodeAndValidate": {
+      "n": 512,
+      "p50": 0,
+      "p95": 0,
+      "max": 1
+    },
+    "standaloneRawImport": {
+      "n": 128,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "rsaOnly64Width1": {
+      "n": 3,
+      "p50": 473,
+      "p95": 527,
+      "max": 527
+    },
+    "rsaOnly64Width4": {
+      "n": 3,
+      "p50": 240,
+      "p95": 245,
+      "max": 245
+    },
+    "rsaOnly64Width8": {
+      "n": 3,
+      "p50": 237,
+      "p95": 242,
+      "max": 242
+    },
+    "rsaOnly64Width16": {
+      "n": 3,
+      "p50": 238,
+      "p95": 238,
+      "max": 238
+    },
+    "x25519_128_headers_before_unwrap": {
+      "n": 5,
+      "p50": 4,
+      "p95": 5,
+      "max": 5
+    },
+    "deliveredElapsedMs": 4254,
+    "progressReports": 0,
+    "firstProgressMs": null,
+    "responsiveness": {
+      "timerLag": {
+        "n": 263,
+        "p50": 0,
+        "p95": 1,
+        "max": 19
+      },
+      "delayedTicks": [],
+      "peakHeapBytes": null,
+      "longTasks": null,
+      "longestTaskMs": null
+    }
+  },
+  "startCase": 0,
+  "processTreeRss": {
+    "unit": "KiB",
+    "samples": 270,
+    "peak": 1863408,
+    "minimum": 56864,
+    "includesSharedPages": true
+  }
+}

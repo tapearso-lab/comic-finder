@@ -585,3 +585,29 @@ All 24 scheduled #079B CDP path launches passed at 364 checks and 1,847 exact co
 ## #080A persistent logging acceptance
 
 Before accepting #081, verify locked encrypted recording after setup and restart, Open/Copy appends without decryption, parent deletion and rotation races, password rewrap, destructive reset and locked denial of all log access paths. Verify threshold matrices, severity-first diagnostic rotation, display and share redaction, and ciphertext and exposed metadata inspection. Measure encryption and export at default and maximum approved capacities on the target browsers and physical iPhone. Keep the existing bounded release reliability protocol. [Detailed gates](PERSISTENT_LOGGING_DESIGN.md#implementation-sequence-and-measurable-acceptance) · [Security cases](PERSISTENT_LOGGING_DESIGN.md#security-and-rotation-acceptance) · [Bounded release gate](PERFORMANCE.md#disposition-and-bounded-release-gate)
+
+## #081A cryptographic foundation verification
+
+Run `node tests/activity-crypto.mjs` for deterministic synthetic record fixtures, native randomized encryption, password and key mismatch cases, authenticated envelope tampering, locked public-only recording and stale unlock/read/rewrap behavior. The crypto benchmark can be reproduced from the CLI or a secure-context browser. The existing CLI and root/nested Chrome regressions remain separate. [Commands, gate comparison and remaining checks](CRYPTO_FEASIBILITY.md)
+
+## #081A-1 batch crypto verification
+
+Run `node tests/activity-batches.mjs` alongside the #081A v1 fixtures. The prototypes exercise wrap-only locked recording, metadata and cross-group integrity, password rewrap, revocation guards, partial deletion and a new encrypted envelope for URL scrubbing. The benchmark separates packed capacity runs from sparse estimates and requires trusted HTTPS on physical iPhone. [Batch methodology and results](CRYPTO_FEASIBILITY.md#081a-1-batch-performance-remediation)
+
+The #081A-1 first standard Chrome pair recorded 364 root checks and 363 nested checks with one initialization timeout. The nested ComicLink desktop 1,024 px frame had loaded and was at document `complete`. Its controls remained disabled with “Loading dealer configuration…” after 159 polls and 4,000 ms parent time. The first run reported 1,847 root and 1,846 nested comparisons. The benchmark code has no production imports. Preserve the observation independently of any diagnostic confirmation. The earliest failed startup stage remains unknown.
+
+One sequential diagnostic confirmation passed both paths at 364 checks and 1,847 exact comparisons each. Both server readiness probes returned HTTP 200 in 0.003 s, with one observed metadata response per path. No timeout settings changed. The first nested failure remains open and the successful confirmation does not establish its cause.
+
+## #081A-3 HPKE candidate verification
+
+Run the v1, batch, experimental X25519 header and HPKE fixtures separately from the application suite. `node tests/activity-hpke.mjs` verifies the published suite vector, malformed and low-order encapsulations, an injected all-zero shared secret, unsupported native crypto, metadata substitution, fresh encapsulations, rewrap and stale reads. It also checks formula-sensitive CSV cells and text control escaping. The disposable browser restart harness distinguishes public-only post-restart recording from reading after unlock. The local export benchmark checks actual IDB joins and redaction, Blob construction and worker cancellation. Evaluate the tiered timing limits using the measured workload and sample counts. Keep the original reliability incident register and bounded release protocol. [Feasibility record and machine-readable results](CRYPTO_FEASIBILITY.md#081a-3-final-independent-hpke-candidate)
+
+## #081A-4 Independent platform verification
+
+Run the independent 20-sample HPKE format matrix and preserve it separately from the earlier joint stress results. The filter probe verifies absent-match IndexedDB reads, incremental progress and suppression of pending output on cancellation in both browsers. The trusted-local-HTTPS server passed its allowlist and trust smoke check on loopback. Owner Safari and physical iPhone verification were deferred. Keep the existing reliability register and bounded protocol. [Platform procedure and evidence](CRYPTO_FEASIBILITY.md#081a-4-final-platform-verification)
+
+## #081A-4A Approved v4 acceptance
+
+Use the v4 fixtures for implementation acceptance. Earlier cryptographic fixtures cover historical prototypes only. Confirm fresh independent encapsulations for record creation and rewrites, a single message at sequence zero, fresh password-wrapper salt and IV on rewrap, and no bulk record rewrite on a password change. Confirm that malformed, unknown or unauthenticated rows are skipped and counted without affecting readable rows. Missing secure-context Web Crypto or native algorithm support must suspend the affected operations without a fallback or any interruption to search, Open or Copy.
+
+Safari and physical iPhone compatibility and performance checks are mandatory before release. Investigate the unresolved Firefox timer delays in #081E with the existing requirements and preserve the bounded release reliability protocol. [Approved crypto specification](PERSISTENT_LOGGING_DESIGN.md#native-web-crypto-envelope-and-key-lifecycle) · [Platform procedure and evidence](CRYPTO_FEASIBILITY.md#081a-4-final-platform-verification)

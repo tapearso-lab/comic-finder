@@ -183,3 +183,13 @@ On December 10, 2026, the owner confirmed that ten shared grade labels were abse
 ## #078 Shortboxed deferral and Batch 4 closeout
 
 On December 10, 2026, the owner deferred Shortboxed from Phase 1 because its native URLs could not reliably transfer search criteria. This supersedes the #044 scope decision. Manual navigation, external keyword fallback and undocumented API access are outside the approved integration. Reconsider in Phase 2 only with supported search links or explicit programmatic authorization and adequate inventory coverage. #078 incorporates the planned #079 closeout. All 12 remaining active dealers are accepted in scope. [Deferral and archived record](research/dealers/shortboxed.md#078-phase-1-deferral)
+
+## #081A-3 tiered export completion targets
+
+The owner replaced the bulk export performance threshold with desktop/iPhone p95 targets of 2/3 seconds for up to 100 records, 10/20 seconds at default retained capacity and 30/60 seconds at maximum capacity. Both categories and all export formats must provide progress, cancellation, bounded working memory and pending-output suppression upon lock. Other security, retention, capacity and responsiveness requirements remain in effect. At this checkpoint the independent HPKE envelope was a feasibility candidate. The owner subsequently approved it in [#081A-4A](#081a-4a-independent-v4-hpke-adoption). [Approved limits](PERSISTENT_LOGGING_DESIGN.md#export-completion-limits)
+
+## #081A-4A Independent v4 HPKE adoption
+
+On December 12, 2026, the owner approved independent per-record v4 RFC 9180 Base HPKE with X25519, HKDF-SHA256 and AES-256-GCM. New vaults use the approved v4 profile exclusively. Earlier feasibility formats remain historical prototypes with no migration authorized. Keep the approved password wrapper, locked public-only recording, disclosure, retention and performance policies.
+
+Close #081A through #081A-4. #081B is ready for separate authorization. Safari and physical iPhone verification are mandatory pre-release gates. Carry unresolved Firefox window timer delays into #081E and retain the existing responsiveness requirements and bounded release reliability protocol. [Authoritative design](PERSISTENT_LOGGING_DESIGN.md) · [Feasibility evidence](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout)

@@ -856,7 +856,7 @@ There were zero pre-navigation, initialization or harness failures in the measur
 
 During commissioning, the first virtual CDP policy spent its budget on the blank tab before test navigation on both paths. Frame events confirmed the ordering. Pausing the blank tab and applying the unchanged 10,000 ms budget after navigation corrected this confirmed harness defect. It is separate from the seven earlier incidents and excluded from the matrix counts. The standard uninstrumented sequential command also passed both paths. Its first test-document request arrived 16.426 s after root launch and 4.439 s after nested launch. This is a browser-to-document interval. The suites completed in 20.194 and 8.318 s, within the existing process limit.
 
-| Prior incident | Evidence-based classification | #079B disposition |
+| Incident | Evidence-based classification | Disposition |
 | --- | --- | --- |
 | #071E nested High Grade | Iframe readiness deadline. Startup stage unknown. | Unresolved. Case passed in both clocks. |
 | #071G root ComicConnect Copy URL | Iframe readiness deadline. Startup stage unknown. | Unresolved. Case passed in both clocks. |
@@ -865,6 +865,7 @@ During commissioning, the first virtual CDP policy spent its budget on the blank
 | #078 root WTC Open/Copy | Loaded iframe, no frame-local metadata timing entry, disabled controls. Server responses elsewhere in the suite do not identify this iframe. | Unresolved. The same WTC case passed in both clocks. |
 | #079A root QualityComix Open/Copy | Document loaded, 159 readiness polls, controls disabled and no frame metadata entry. An iframe load-listener miss does not explain this attempt. | Unresolved. QualityComix passed in all #079B runs. |
 | #079A nested under pressure | Process wall deadline before any Chrome request to the test server, despite a successful server readiness probe. | Pre-navigation browser or harness failure. Exact launch mechanism unresolved. No recurrence in the 12 pressured #079B launches. |
+| #081A-1 nested ComicLink Open/Copy | Standard Chrome first run at 1,024 px. Iframe loaded, document state complete, 159 polls / 4,000 ms parent time, controls disabled, status “Loading dealer configuration…”. Root passed 364 and nested passed 363 with one failure. | Startup stage and cause unresolved. One unchanged-timeout diagnostic confirmation passed 364 checks at both paths. This later incident is outside the #079B matrix. [First failure and confirmation](TESTING.md#081a-1-batch-crypto-verification) |
 
 ### Retention commissioning observation
 

@@ -1,0 +1,444 @@
+{
+  "chrome": {
+    "version": 1,
+    "environment": {
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "matrix": "hpke-filter"
+    },
+    "cases": [
+      {
+        "shape": "compact",
+        "mb": 20,
+        "seed": {
+          "seeded": 36496,
+          "actionCount": 0,
+          "bytes": 19999808,
+          "headerCount": 0,
+          "seedThroughputRowsPerSecond": 8040.006168014119,
+          "seedMs": 4594.800000190735,
+          "deliveredElapsedMs": 4610.799999713898,
+          "progressReports": 142,
+          "firstProgressMs": 109.90000009536743,
+          "responsiveness": {
+            "timerLag": {
+              "n": 288,
+              "p50": 0,
+              "p95": 1,
+              "max": 1.8000001907348633
+            },
+            "delayedTicks": [],
+            "peakHeapBytes": 1131942,
+            "longTasks": 0,
+            "longestTaskMs": null
+          }
+        },
+        "filter": {
+          "rows": 36496,
+          "joined": 0,
+          "matches": 0,
+          "headersOpened": 0,
+          "firstRequested": null,
+          "persistedCount": 36496,
+          "unlockMs": 49.5,
+          "elapsedMs": 2374.5,
+          "rowsPerSecond": 15369.97262581596,
+          "blobBytes": null,
+          "blobBytesByFormat": null,
+          "stagesMs": {
+            "storage": 378.60000133514404,
+            "openAndJoin": 1845.3999977111816,
+            "serialize": 3.399998188018799,
+            "blob": 0
+          },
+          "maxPageChars": 0,
+          "serialization": "strings",
+          "format": "json",
+          "width": 8,
+          "cacheSize": 16,
+          "reopenedCounts": {
+            "headers": 0,
+            "parents": 36496,
+            "actions": 0
+          },
+          "firstChunkRedacted": null,
+          "deliveredElapsedMs": 2457.7999997138977,
+          "progressReports": 3,
+          "firstProgressMs": 194.59999990463257,
+          "responsiveness": {
+            "timerLag": {
+              "n": 153,
+              "p50": 0,
+              "p95": 1,
+              "max": 1.1000003814697266
+            },
+            "delayedTicks": [],
+            "peakHeapBytes": 1176303,
+            "longTasks": 0,
+            "longestTaskMs": null
+          }
+        },
+        "cancellation": {
+          "canceled": true,
+          "rowsBeforeCancellation": 96,
+          "terminationCallMs": 0,
+          "exportDelivered": false,
+          "resultDelivered": false,
+          "phase": "filter",
+          "deliveredElapsedMs": 100.7999997138977,
+          "progressReports": 1,
+          "firstProgressMs": 100.7999997138977,
+          "responsiveness": {
+            "timerLag": {
+              "n": 6,
+              "p50": 0.09999990463256836,
+              "p95": 1.3999996185302734,
+              "max": 1.3999996185302734
+            },
+            "delayedTicks": [],
+            "peakHeapBytes": 1194931,
+            "longTasks": 0,
+            "longestTaskMs": null
+          }
+        }
+      }
+    ],
+    "security": {
+      "concurrentUnique": true,
+      "abortedAtomic": true,
+      "staleGeneration": true,
+      "lastReferenceDeleted": true,
+      "partialDeletionPreservedHeader": true,
+      "finalSurvivorRemovedHeader": true,
+      "reloadedWrapOnly": true,
+      "apiRefusedExportAndUnwrap": true,
+      "deliveredElapsedMs": 58.700000286102295,
+      "progressReports": 0,
+      "firstProgressMs": null,
+      "responsiveness": {
+        "timerLag": {
+          "n": 3,
+          "p50": 0,
+          "p95": 1.700000286102295,
+          "max": 1.700000286102295
+        },
+        "delayedTicks": [],
+        "peakHeapBytes": 989078,
+        "longTasks": 0,
+        "longestTaskMs": null
+      }
+    },
+    "profile": {
+      "rsaUnwrapAndImport": {
+        "n": 16,
+        "p50": 1.200000286102295,
+        "p95": 1.5,
+        "max": 1.5
+      },
+      "symmetricUnwrapAndImport": {
+        "n": 512,
+        "p50": 0,
+        "p95": 0,
+        "max": 0.20000028610229492
+      },
+      "payloadAuthentication": {
+        "n": 512,
+        "p50": 0,
+        "p95": 0,
+        "max": 0.10000038146972656
+      },
+      "decodeAndValidate": {
+        "n": 512,
+        "p50": 0,
+        "p95": 0,
+        "max": 0.10000038146972656
+      },
+      "standaloneRawImport": {
+        "n": 128,
+        "p50": 0,
+        "p95": 0,
+        "max": 0.20000028610229492
+      },
+      "rsaOnly64Width1": {
+        "n": 3,
+        "p50": 77.19999980926514,
+        "p95": 78,
+        "max": 78
+      },
+      "rsaOnly64Width4": {
+        "n": 3,
+        "p50": 76.09999990463257,
+        "p95": 77.7999997138977,
+        "max": 77.7999997138977
+      },
+      "rsaOnly64Width8": {
+        "n": 3,
+        "p50": 75,
+        "p95": 75,
+        "max": 75
+      },
+      "rsaOnly64Width16": {
+        "n": 3,
+        "p50": 81.59999990463257,
+        "p95": 84.69999980926514,
+        "max": 84.69999980926514
+      },
+      "x25519_128_headers_before_unwrap": {
+        "n": 5,
+        "p50": 4,
+        "p95": 5.200000286102295,
+        "max": 5.200000286102295
+      },
+      "deliveredElapsedMs": 1788.8999996185303,
+      "progressReports": 0,
+      "firstProgressMs": null,
+      "responsiveness": {
+        "timerLag": {
+          "n": 87,
+          "p50": 0,
+          "p95": 1.0999999046325684,
+          "max": 382.40000009536743
+        },
+        "delayedTicks": [
+          {
+            "elapsedMs": 1216,
+            "lagMs": 382.40000009536743,
+            "visibility": "visible",
+            "lastProgress": null
+          }
+        ],
+        "peakHeapBytes": 1023910,
+        "longTasks": 0,
+        "longestTaskMs": null
+      }
+    },
+    "startCase": 0,
+    "processTreeRss": {
+      "unit": "KiB",
+      "samples": 21,
+      "peak": 806672,
+      "minimum": 44448,
+      "includesSharedPages": true
+    }
+  },
+  "firefox": {
+    "version": 1,
+    "environment": {
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "matrix": "hpke-filter"
+    },
+    "cases": [
+      {
+        "shape": "compact",
+        "mb": 20,
+        "seed": {
+          "seeded": 36496,
+          "actionCount": 0,
+          "bytes": 19999808,
+          "headerCount": 0,
+          "seedThroughputRowsPerSecond": 5081.592871066555,
+          "seedMs": 7260,
+          "deliveredElapsedMs": 7285,
+          "progressReports": 142,
+          "firstProgressMs": 149,
+          "responsiveness": {
+            "timerLag": {
+              "n": 453,
+              "p50": 0,
+              "p95": 1,
+              "max": 13
+            },
+            "delayedTicks": [],
+            "peakHeapBytes": null,
+            "longTasks": null,
+            "longestTaskMs": null
+          }
+        },
+        "filter": {
+          "rows": 36496,
+          "joined": 0,
+          "matches": 0,
+          "headersOpened": 0,
+          "firstRequested": null,
+          "persistedCount": 36496,
+          "unlockMs": 3,
+          "elapsedMs": 2848,
+          "rowsPerSecond": 12814.606741573034,
+          "blobBytes": null,
+          "blobBytesByFormat": null,
+          "stagesMs": {
+            "storage": 171,
+            "openAndJoin": 2655,
+            "serialize": 6,
+            "blob": 0
+          },
+          "maxPageChars": 0,
+          "serialization": "strings",
+          "format": "json",
+          "width": 8,
+          "cacheSize": 16,
+          "reopenedCounts": {
+            "headers": 0,
+            "parents": 36496,
+            "actions": 0
+          },
+          "firstChunkRedacted": null,
+          "deliveredElapsedMs": 2874,
+          "progressReports": 3,
+          "firstProgressMs": 39,
+          "responsiveness": {
+            "timerLag": {
+              "n": 179,
+              "p50": 0,
+              "p95": 1,
+              "max": 1
+            },
+            "delayedTicks": [],
+            "peakHeapBytes": null,
+            "longTasks": null,
+            "longestTaskMs": null
+          }
+        },
+        "cancellation": {
+          "canceled": true,
+          "rowsBeforeCancellation": 96,
+          "terminationCallMs": 0,
+          "exportDelivered": false,
+          "resultDelivered": false,
+          "phase": "filter",
+          "deliveredElapsedMs": 49,
+          "progressReports": 1,
+          "firstProgressMs": 49,
+          "responsiveness": {
+            "timerLag": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "delayedTicks": [],
+            "peakHeapBytes": null,
+            "longTasks": null,
+            "longestTaskMs": null
+          }
+        }
+      }
+    ],
+    "security": {
+      "concurrentUnique": true,
+      "abortedAtomic": true,
+      "staleGeneration": true,
+      "lastReferenceDeleted": true,
+      "partialDeletionPreservedHeader": true,
+      "finalSurvivorRemovedHeader": true,
+      "reloadedWrapOnly": true,
+      "apiRefusedExportAndUnwrap": true,
+      "deliveredElapsedMs": 345,
+      "progressReports": 0,
+      "firstProgressMs": null,
+      "responsiveness": {
+        "timerLag": {
+          "n": 21,
+          "p50": 0,
+          "p95": 1,
+          "max": 1
+        },
+        "delayedTicks": [],
+        "peakHeapBytes": null,
+        "longTasks": null,
+        "longestTaskMs": null
+      }
+    },
+    "profile": {
+      "rsaUnwrapAndImport": {
+        "n": 16,
+        "p50": 9,
+        "p95": 11,
+        "max": 11
+      },
+      "symmetricUnwrapAndImport": {
+        "n": 512,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "payloadAuthentication": {
+        "n": 512,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "decodeAndValidate": {
+        "n": 512,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "standaloneRawImport": {
+        "n": 128,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "rsaOnly64Width1": {
+        "n": 3,
+        "p50": 490,
+        "p95": 511,
+        "max": 511
+      },
+      "rsaOnly64Width4": {
+        "n": 3,
+        "p50": 278,
+        "p95": 287,
+        "max": 287
+      },
+      "rsaOnly64Width8": {
+        "n": 3,
+        "p50": 266,
+        "p95": 279,
+        "max": 279
+      },
+      "rsaOnly64Width16": {
+        "n": 3,
+        "p50": 259,
+        "p95": 380,
+        "max": 380
+      },
+      "x25519_128_headers_before_unwrap": {
+        "n": 5,
+        "p50": 4,
+        "p95": 5,
+        "max": 5
+      },
+      "deliveredElapsedMs": 5386,
+      "progressReports": 0,
+      "firstProgressMs": null,
+      "responsiveness": {
+        "timerLag": {
+          "n": 329,
+          "p50": 0,
+          "p95": 1,
+          "max": 57
+        },
+        "delayedTicks": [
+          {
+            "elapsedMs": 4700,
+            "lagMs": 57,
+            "visibility": "visible",
+            "lastProgress": null
+          }
+        ],
+        "peakHeapBytes": null,
+        "longTasks": null,
+        "longestTaskMs": null
+      }
+    },
+    "startCase": 0,
+    "processTreeRss": {
+      "unit": "KiB",
+      "samples": 38,
+      "peak": 1392976,
+      "minimum": 33376,
+      "includesSharedPages": true
+    }
+  }
+}

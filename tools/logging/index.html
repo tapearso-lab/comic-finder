@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Comic Finder crypto feasibility</title>
+<main>
+  <h1>Crypto feasibility</h1>
+  <p>This secure-context benchmark uses generated records in memory. Keep this tab visible and the device awake while it runs.</p>
+  <label><input id="capacity" type="checkbox"> Also time default and maximum realistic search counts</label>
+  <button id="run">Run baseline benchmark</button>
+  <button id="batch">Run batch benchmark with full capacity workloads</button>
+  <label for="fragmentation-matrix">IndexedDB benchmark workload</label>
+  <select id="fragmentation-matrix">
+    <option value="smoke">Short validation</option>
+    <option value="focus">Default and maximum capacity probes</option>
+    <option value="full">Full matrix including maximum singleton export (may take minutes)</option>
+    <option value="tune">Worker concurrency and serialization comparison</option>
+    <option value="diagnostic">Diagnostic default and maximum capacities</option>
+    <option value="x25519">Experimental X25519 first exports</option>
+    <option value="hpke-filter">HPKE content-filter progress and cancellation</option>
+    <option value="hpke-smoke">HPKE short validation</option>
+    <option value="hpke">HPKE capacity screening</option>
+    <option value="hpke-joint">HPKE 20-sample joint JSON, CSV and text probe (long)</option>
+    <option value="hpke-acceptance">HPKE 20-sample capacity verification (long)</option>
+    <option value="profile">Native cryptography profile only</option>
+  </select>
+  <button id="fragmentation">Run IndexedDB fragmentation benchmark</button>
+  <button id="cancel-fragmentation" disabled>Cancel IndexedDB benchmark</button>
+  <button id="save-fragmentation" disabled>Save benchmark JSON</button>
+  <p id="status" role="status"></p>
+  <pre id="results"></pre>
+</main>
+<script type="module" src="./page.mjs"></script>
+</html>
+<script type="module" src="./fragmentation-page.mjs"></script>
