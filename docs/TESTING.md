@@ -396,15 +396,86 @@ The owner passed nine of nine groups on December 7, 2026, including the expressl
 
 ## Local regression workflow
 
+### Development and qualification tiers
+
+Use the [local runner](../tests/run_regression.py) from the repository root. Choose one appropriate command for a given revision. Each includes the single CLI pass and evidence check. Use `--plan` to inspect commands without running them, `--verbose` to retain successful child output including Activity measurements, and `--node` or `--chrome` for nonstandard executables. A failed job prints its original output and stops the plan with that exit status. Preserve the first failure.
+
+| Tier | Example | Scope |
+| --- | --- | --- |
+| Smoke | `python3 tests/run_regression.py smoke` | Complete CLI and trace. For browser smoke use `targeted --target smoke-ui` instead to include one root desktop submit, link, disclosure and focus case. |
+| Targeted | `python3 tests/run_regression.py targeted --base HEAD` | Map the working tree as described below. Use a branch reference instead of HEAD to include branch changes. |
+| Targeted by component | `python3 tests/run_regression.py targeted --target hipcomic --target comiclink` | Repeat targets to form a union. Explicit targets alone are focused feedback on those areas only. Combine with `--base` to widen inferred scope. |
+| Full regression | `python3 tests/run_regression.py full --verbose` | CLI and trace, repository preservation and privacy, diff, selection checks, generated freshness, standard unfiltered root and nested Chrome, all four crypto scripts and storage, capture and workspace. |
+| Extended qualification | Follow the [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate), [performance checkpoints](PERFORMANCE.md#scope-and-reproduction) and applicable [acceptance procedures](TESTING.md#public-beta-acceptance) | Separate, scheduled work. Preserve the standard pair and all eight CDP cells, clocks, pressure, ordering, evidence, deadlines, platform and owner checks. No automatic release command. Coordinate the standard pair once within the prescribed round. |
+
+Smoke and targeted results never confer acceptance. Use full regression before acceptance and for uncertain scope. The runner uses the installed Python, Node, Git and Chromium. The capture benchmark needs its historical Git baseline. Keep the original commands below for diagnostics and individually scheduled steps. Avoid repeating already completed jobs on the same inputs.
+
+#### Change mapping
+
+The runner compares the current tree and index to the merge base, includes nonignored untracked paths and represents renames as deletion plus addition. It tests the working tree. Inspect `--plan` for scope before running. Unresolved bases, empty scopes, unknown targets or paths and any broad dependency select full regression. This includes harness, configuration, shell, directory, shared criteria, planner, disclosure, logging, storage and crypto infrastructure, research inputs and this file. A missing expected group during execution is a failure requiring investigation.
+
+| Path or explicit target | Additional checks beyond CLI and trace |
+| --- | --- |
+| Dealer module in js, target its filename stem | Both mounts with shared DOM regressions, browser-specific sentinels, startup and dealer actions. Reece’s and Dale share owner T3. All grade matrices, cross-dealer fallback, exact URLs and parity remain in the CLI. See `--help` for names. |
+| js/view.mjs or `ui` | Both mounts with every browser-only case and four shared sentinels. |
+| styles.css | Union of UI and Activity including workspace layout. |
+| `startup` | Favicon and pinned startup failure/reload checks on both mounts. Functional feedback only. |
+| `security` | v1, batches, fragmentation and v4 HPKE. |
+| Activity panels, workspace, query or export modules, or `activity` | Security plus storage, capture and workspace. |
+| README, changelog and ordinary docs Markdown, or `docs` | Repository validation against HEAD and diff whitespace. Research and testing Markdown are suite inputs and widen inferred scope to full. |
+
+The [suite](../tests/suite.mjs) tags all browser-only cases as shared by default. Narrow a tag only after checking cross-component dependencies. Keep the four shared browser checks for native URL generation, clipboard behavior, logger storage isolation and cross-dealer parity. The UI target filters 338 shared cases already executed by the same callbacks in Node. The two generator cases are Node-only. The complete pair remains necessary for browser engine equivalence at acceptance. Filtered cases are reported separately from skips and passes. The browser runner rejects selection with CDP, instrumentation, pressure, cold-cache and WTC diagnostics. Single-mount selection requires a development group.
+
+Run `python3 tests/test_selection.py` when changing selection. It registers the real cases without executing test bodies, checks the union across all dealers, validates mappings and guardrails, and verifies a failing child exits with its original evidence. Review expected counts and group membership when adding cases. Inventory output is never traceability or execution evidence.
+
+### #084C bounded validation
+
+December 13, 2026. Same local checkout, Node 24.24.0, Python 3 and installed Chrome, disposable profiles and existing deadlines. One comparison in table order timed from process launch through completion with merged visible stdout and stderr in UTF-8. The baseline used the #084B CLI command plus the standard browser runner. The other rows used the new runner. Excludes repository, security, Activity and extended jobs from all three rows.
+
+| Search development workflow | CLI passes | Browser passes | Total executions | Model comparisons | Wall seconds | Bytes / lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standard CLI and both mounts | 344 | 366 × 2 | 1,076 | 5,528 | 7.915 | 388 / 5 |
+| Targeted UI and both mounts | 344 | 28 × 2 | 400 | 1,954 | 4.106 | 357 / 3 |
+| CLI smoke | 344 | 0 | 344 | 1,832 | 1.261 | 216 / 2 |
+
+UI feedback avoided 676 executions (63%), 3.809 s (48%) and 31 bytes (8%) in this sample. Smoke avoids browser work and is comparable to the existing CLI alone. Launch variance precludes a reliable timing forecast. All three retained 368 registered IDs, 24 expected CLI skips, 812 CLI inputs, 377 scenarios, 264 referenced tests, 109 fixtures and 288/288 local completion. Both UI mounts passed all 24 browser-only cases and four sentinels with 61 comparisons over 53 inputs each. Both standard mounts retained 1,848 comparisons over 813 inputs each.
+
+**First failure preserved.** The initial root smoke-ui command passed CLI then exited 1 after Chrome exceeded the unchanged 30 s process deadline. No stage details were captured. A separate diagnostic HipComic run passed 16 cases per mount with 350 filtered and 50 comparisons each. A single diagnostic root smoke launch passed one case with 365 filtered in 1.228 s. The original timeout remains unresolved and distinct from release evidence. No matrix runs or deadline changes.
+
+Separate component checks covered all four security scripts and the three Activity jobs, with storage 2 + 109, capture 790 across 14 methods and workspace 77. These were exercised in separate groups to avoid repeating the standard pair. The combined full command was inspected as a plan. No new performance or platform acceptance. Collect further samples during routine work before considering CI or finer CLI selection.
+
+### Individual commands
+
 Run from the repository root with installed Node, Python 3 and Chromium. The application has no runtime dependency on these tools.
 
 ```sh
-node tests/suite.mjs
+python3 tests/run_cli.py
 python3 tests/run_browser.py
-node tests/suite.mjs --list-tests | python3 tests/report_traceability.py
 python3 tests/validate_repository.py HEAD
 git diff --check
 ```
+
+For routine CLI feedback run only the first command. The [CLI runner](../tests/run_cli.py) invokes Node once with `--list-tests`, checks the totals and passes the original output to the traceability reporter. Use `--node` for an alternate executable. Choose `--tables` for breakdowns or `--details` for JSON with the CLI summary on stderr instead of running a second suite. Keep Python assertions enabled. A failed producer stops the runner before reporting. Preserve stderr and the exit status from either stage. Check each command before proceeding.
+
+For full regression keep both standard browser mounts, repository checks and all applicable Activity, security, generation and performance checks. The [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate) remains unchanged.
+
+### #084B single-pass validation
+
+December 13, 2026. One sequential before/after sample with Node 24.24.0 and Python 3 on the same checkout. Measured elapsed wall time from process launch through trace completion and counted visible stdout plus stderr in UTF-8, excluding internal registration transport. The original workflow ran the plain suite and then the listing suite with the table reporter. The replacement used the default runner. Browser, repository and qualification work is outside this comparison.
+
+| CLI and trace | Before | After |
+| --- | ---: | ---: |
+| Node launches | 2 | 1 |
+| Passed case executions | 688 | 344 |
+| Browser-only skip reports from Node | 48 | 24 |
+| Exact model comparisons | 3,664 | 1,832 |
+| Seconds | 1.937 | 1.216 |
+| Visible bytes | 4,186 | 191 |
+| Visible lines | 65 | 3 |
+
+Observed savings were 0.721 s (37%) and 3,995 bytes (95%). Timing is illustrative. One separate instrumented invocation of the tables option confirmed a single Node launch and byte-identical registration, totals and coverage tables. All 368 IDs, 812 distinct CLI inputs, 377 scenarios, 264 referenced tests, 109 fixtures and 288/288 complete local cases remain. Replaying captured output verified JSON mode, ordered failure messages and exit 17, a missing owner-t3 registration, truncated output, inconsistent counts and a failure summary paired with exit zero. No browser rerun. Next measure routine timings over scheduled work before considering [CI or selective feedback](REGRESSION_RATIONALIZATION.md).
+
+### Browser and repository checks
 
 Use the browser runner's --chrome argument or CHROME_BINARY for a nonstandard installation. On the development Mac, an installed VS Code executable with ELECTRON_RUN_AS_NODE=1 can replace Node. The browser runner uses temporary profiles, loopback-only servers, external host resolution blocked, and root and nested deployment paths. The suite exercises 390 px and 1024 px app frames. A missing browser or browser failure fails the runner. The command-line suite counts browser-only checks as skipped. Physical iPhone and applicable future offline/PWA verification stay separate.
 

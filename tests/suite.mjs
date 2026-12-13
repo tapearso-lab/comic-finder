@@ -41,9 +41,32 @@ const failures = [];
 const assert = (condition, message = 'Assertion failed') => { if (!condition) throw new Error(message); };
 const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.stringify(expected),
   `Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
-const test = async (name, run, browserOnly = false) => {
+// Development groups never affect the unfiltered CLI or qualification commands.
+const inventory = !browser && process.argv.includes('--development-inventory');
+const development = diagnosticQuery.getAll('development');
+const groups = new Map();
+function selectedForDevelopment(group, targets) {
+  if (!group) return false;
+  if (targets.includes('ui') || targets.includes(group)) return true;
+  // Adapter feedback retains common DOM regressions and native browser sentinels.
+  return targets.some(value => !['smoke', 'startup'].includes(value)) &&
+    ['shared', 'sentinel', 'smoke', 'startup'].includes(group);
+}
+let filtered = 0;
+const test = async (name, run, browserOnly = false, group = browserOnly ? 'shared' : null) => {
   if (testIds.has(name)) throw new Error(`Duplicate test ID: ${name}`);
   testIds.add(name);
+  if (inventory) {
+    groups.set(name, { browserOnly, group });
+    return;
+  }
+  if (development.length) {
+    if (group) groups.set(name, { browserOnly, group });
+    if (!selectedForDevelopment(group, development)) {
+      filtered++;
+      return;
+    }
+  }
   if (wtcOnly && name !== wtcOpenCopyTest) return;
   if (diagnosticQuery.get('only') === 'search-ui' && (!browserOnly ||
       /^(CF-006|Runtime startup)/.test(name))) return;
@@ -166,7 +189,7 @@ await test('Exact documented Action Comics #520 replay URL', () => {
   const expected = 'https://reececomics.com/search?title=Action+Comics&issue_number=520&publisher=&signature_series=0&page_quality=&condition_min=&condition_max=&price_min=&price_max=&since=&pedigree=';
   equal(link({ title: 'Action Comics', issue: '520' }).url, expected);
   assert(link({ title: 'Action Comics', issue: '520' }).applied.includes('Issue: 520'));
-});
+}, false, 'sentinel');
 const thor = { title: 'thor', issue: '148' };
 const thorGrades = { ...thor, gradeMode: 'range', gradeMin: '4.0', gradeMax: '6.5' };
 const exact99 = { gradeMode: 'exact', gradeMin: '9.9' };
@@ -341,7 +364,7 @@ await test('Clipboard copies exact URL and reports failures', async () => {
   equal(written, url);
   equal(await copyExact(url, { writeText: async () => { throw new Error(); } }), false);
   equal(await copyExact(url, null), false);
-});
+}, false, 'sentinel');
 await test('Invalid directory structures and unknown versions rejected', () => {
   throws(() => validateDirectory({ ...directory, schemaVersion: 2 }));
   throws(() => validateDirectory({ schemaVersion: 1, dealers: [{}] }));
@@ -678,7 +701,7 @@ await test('Desktop search controls, link totals, disclosures and edit focus', a
     assert(anyCompany.checked && !form.querySelector('[name=company]:checked'));
     assert(doc.querySelector('#results').hidden);
   });
-}, true);
+}, true, 'smoke');
 
 await test('Title-free grade search keeps unavailable cards and visible cautions', async () => {
   await withLocalApp(1024, async ({ doc, form, update }) => {
@@ -932,7 +955,7 @@ await test('Owner T3 Open and Copy use the exact fixture on both cards', async (
     await Promise.resolve();
     equal(writes, fixture.expected.map(item => item.url));
   });
-}, true);
+}, true, 'original');
 
 await test('Copy fallback exposes the exact active URL without diagnostic text', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
@@ -1028,7 +1051,7 @@ await test('Logger has no network or storage side effects and tolerates a broken
   equal(fetchCalls, 0);
   if (storage) equal(Object.keys(storage), storageKeys);
   equal(log.entries().map(item => item.searchId), Array(order.length + 2).fill(1));
-});
+}, false, 'sentinel');
 
 await test('Throwing or unsafe adapters are isolated and logged with search correlation', () => {
   const valid = dealer({ title: 'Batman' });
@@ -1092,7 +1115,7 @@ await test('CF-006 app and suite favicons resolve and decode at the mounted path
     await icon.decode();
     assert(icon.naturalWidth > 0 && icon.naturalHeight > 0);
   });
-}, true);
+}, true, 'startup');
 
 await test('High Grade preserves company OR as labeled single-grader links with disclosed omissions', () => {
   const input = { title: 'Batman', issue: '73', certification: 'certified',
@@ -1255,7 +1278,7 @@ await test('High Grade newly mapped grade renders as sent with incomplete verifi
   assert(card.textContent.includes('Grade: 10.0'));
   const href = card.querySelector('a').href;
   equal(highGradeBounds({ url: href }), [['10'], ['10']]);
-}, true);
+}, true, 'high-grade-comics');
 
 await test('High Grade scope does not transfer confirmation to a changed grade, price or title', () => {
   const fixture = fixtures.find(item => item.id === 'fixture-hgc-09a');
@@ -1324,7 +1347,7 @@ await test('High Grade grouped card copies both independent destinations without
     equal(writes, links.map(link => link.href));
     assert(!/grader-cbcs|HGC-20|adapter\.planned|private session/.test(card.textContent));
   });
-}, true);
+}, true, 'high-grade-comics');
 
 const qualityComixCard = (input, data = directory) =>
   result(input, data).dealers.find(card => card.dealerId === order[3]);
@@ -1464,7 +1487,7 @@ await test('QualityComix grouped card copies both exact Open URLs and keeps evid
     renderResults(container, output);
     assert(!container.textContent.includes(marker));
   });
-}, true);
+}, true, 'qualitycomix');
 
 await test('QualityComix accepted Batman URL matches Open Search and Copy URL', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
@@ -1483,7 +1506,7 @@ await test('QualityComix accepted Batman URL matches Open Search and Copy URL', 
     assert(card.textContent.includes('Preview-only records may be outside these results.'));
     assert(!/pending[- ]sale|QC-061|2,626/i.test(card.textContent));
   });
-}, true);
+}, true, 'qualitycomix');
 
 const superworldCard = input => result(input).dealers.find(card => card.dealerId === order[4]);
 
@@ -1616,7 +1639,7 @@ await test('Superworld fifth card copies separate exact Open URLs and excludes i
     renderResults(container, model);
     assert(!container.textContent.includes(marker));
   });
-}, true);
+}, true, 'superworld');
 
 const myComicShopCard = input => result(input).dealers.find(card => card.dealerId === order[5]);
 const mcsSelectors = JSON.parse(await readText('../docs/research/dealers/mycomicshop-options.json'));
@@ -1804,7 +1827,7 @@ await test('MyComicShop sixth card copies the single combined Open URL and exclu
     renderResults(container, model);
     assert(!/SYNTHETIC PRIVATE|minimum-price|MCS-13/.test(container.textContent));
   });
-}, true);
+}, true, 'mycomicshop');
 
 const comicConnectCard = input => result(input).dealers.find(card => card.dealerId === order[6]);
 const ccFields = ['min_grade', 'max_grade'];
@@ -2072,7 +2095,7 @@ await test('ComicConnect seventh card copies exact translated links and excludes
     assert(container.textContent.includes('Sent · matching listings observed'));
     assert(!container.textContent.includes(replay.evidenceId));
   });
-}, true);
+}, true, 'comicconnect');
 
 const comicLinkCard = (input, data = directory) => result(input, data).dealers.find(card => card.dealerId === 'comiclink');
 const clFields = ['Condition', 'ConditionTo'];
@@ -2296,7 +2319,7 @@ await test('ComicLink card labels, discloses and copies both native methods at d
       assert(!container.textContent.includes('SYNTHETIC PRIVATE COMICLINK'));
     });
   }
-}, true);
+}, true, 'comiclink');
 
 await test('ComicLink owner replay records retain exact application URLs and criterion scope', async () => {
   const dealer = directory.dealers.find(record => record.id === 'comiclink');
@@ -2435,7 +2458,7 @@ await test('Runtime parity extends to cross-dealer mixed filters and title-free 
       }
     }
   }
-});
+}, false, 'sentinel');
 
 const worldwideCard = (input, data = directory) => result(input, data).dealers.find(card => card.dealerId === 'worldwide-comics');
 function worldwideLink(input) {
@@ -2629,7 +2652,7 @@ await test('WWC app Open and Copy agree and keep synthetic research private', as
     renderResults(container, model);
     assert(!container.textContent.includes(dealer.notes));
   });
-}, true);
+}, true, 'worldwide-comics');
 
 const heritageCard = (input, data) => result(input, data).dealers.find(card => card.dealerId === 'heritage-auctions');
 const heritageLink = input => heritageCard(input).links[0];
@@ -2844,7 +2867,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     assert(!unavailable.querySelector('a, button'));
     assert(!unavailable.textContent.includes('Featured content'));
   });
-}, true);
+}, true, 'heritage-auctions');
 
 await test('HA rejects an unsafe route and preserves the other dealer cards', () => {
   const data = structuredClone(directory);
@@ -3040,7 +3063,7 @@ await test('HC Open and Copy match the exact price route and isolate research no
     renderResults(container, model);
     assert(!container.textContent.includes(marker));
   });
-}, true);
+}, true, 'hipcomic');
 
 await test('HC unsafe configuration leaves other dealers independent', () => {
   const input = { title: 'Batman' };
@@ -3234,7 +3257,7 @@ await test(wtcOpenCopyTest, async () => {
     renderResults(container, model);
     assert(!container.textContent.includes(marker));
   }, 'WTC');
-}, true);
+}, true, 'wtc-comics');
 
 await test('WTC invalid route leaves the other dealer cards independent', () => {
   for (const [methodId, input, endpoint] of [
@@ -3318,16 +3341,31 @@ await test('Runtime startup uses only the pinned projection and recovers after r
     form.requestSubmit();
     equal(doc.querySelectorAll('#results article').length, order.length);
   });
-}, true);
+}, true, 'startup');
 
+if (inventory) {
+  const targets = new Set(['ui', ...[...groups.values()].map(item => item.group).filter(Boolean)]);
+  const selections = {};
+  for (const target of targets) {
+    selections[target] = [...groups].filter(([, item]) => selectedForDevelopment(item.group, [target]))
+      .map(([name]) => name);
+  }
+  console.log(JSON.stringify({ cases: Object.fromEntries(groups), selections }));
+} else if (development.length) {
+  const available = new Set([...groups.values()].map(item => item.group));
+  for (const value of development) {
+    if (value !== 'ui' && !available.has(value)) failures.push('No browser group: ' + value);
+  }
+  if (!passed && !failures.length) failures.push('Empty development selection');
+}
 if (!browser && process.argv.includes('--list-tests')) console.log(JSON.stringify([...testIds]));
-const summary = `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
+const summary = (development.length ? `Development: ${filtered} filtered. ` : '') + `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
 const paritySummary = `${parityComparisons} exact model comparisons, ${parityQueries.size} distinct inputs.`;
 if (browser) {
   document.querySelector('#summary').textContent = `${summary} ${paritySummary}`;
   document.querySelector('#detail').textContent = failures.join('\n');
   document.body.dataset.testStatus = failures.length ? 'failed' : 'passed';
-} else {
+} else if (!inventory) {
   console.log(summary);
   console.log(paritySummary);
   for (const failure of failures) console.error(failure);

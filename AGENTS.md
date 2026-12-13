@@ -12,6 +12,12 @@
 - Obtain explicit user authorization before committing, pushing, publishing or deploying.
 - Report changed files, tests performed, limitations and recommended next steps after every implementation task.
 
+## Regression workflow
+
+Use the [testing tiers and change mapping](docs/TESTING.md#development-and-qualification-tiers). Run `python3 tests/run_regression.py smoke` for quick CLI feedback or `python3 tests/run_regression.py targeted --base HEAD` for working-tree changes. Use the branch base to include committed changes. Inspect `--plan` when needed. Select explicit targets for focused iterations only. Do not duplicate included CLI, trace or browser jobs.
+
+Use `python3 tests/run_regression.py full --verbose` for uncertain scope, integration and acceptance. Preserve first failures and all applicable privacy, security, owner and performance checks. Development selections cannot replace either standard mount or any release reliability cell. Follow the [extended protocol](docs/PERFORMANCE.md#disposition-and-bounded-release-gate) separately for qualification. Keep new browser-specific tests in the development selection and verify mappings with [selection checks](tests/test_selection.py).
+
 ## Documentation ownership
 
 | Source | Owns |

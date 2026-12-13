@@ -6,6 +6,10 @@
 
 ## Most recent working session
 
+**#084C ready for owner review.** Preserve uncommitted #084A–C work. Use the [tiered workflow](TESTING.md#development-and-qualification-tiers). The [bounded validation](TESTING.md#084c-bounded-validation) records one unresolved root development smoke timeout and the separate diagnostic result. Standard and UI pairs passed. Full jobs were checked in groups. No release round or runtime changes. CI, narrower CLI selection and release substitutions remain undecided. Await owner direction.
+
+### Previous session
+
 **#083A–#083F closed.** The owner confirmed [15 of 15 hosted desktop checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox. [Release references](PUBLIC_BETA.md#desktop-beta-publication-083e) are main `d64ce86`, published `pages-beta` at `a625aca` and rollback parent `3e595b9`.
 
 **Next session** — Check the sanitized main branch and working tree first. The #083E–F documentation edits were uncommitted at handoff. Preserve them. Await owner selection from the [seven remaining beta refinements](ROADMAP.md#beta-refinement-backlog). Suggested first scope is title-free history summaries, a dealer-name dropdown and readable record details with expandable JSON. No implementation or further publication is authorized.

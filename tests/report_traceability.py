@@ -124,7 +124,9 @@ def summary(rows, by):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--details', action='store_true', help='Print the evidence inventory as JSON')
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument('--details', action='store_true', help='Print the evidence inventory as JSON')
+    output.add_argument('--brief', action='store_true', help='Print only portfolio totals')
     args = parser.parse_args()
     registration = json.loads(sys.stdin.readline())
     assert len(set(registration)) == len(registration), 'Duplicate registered tests'
@@ -145,7 +147,7 @@ def main():
         deferred[dealer_id] = record
     dealers.update(deferred)
     fixtures = fixture_ids(index['scenarios'], dealers)
-    assert fixtures <= tests
+    assert fixtures <= tests, ('Missing registered fixtures', sorted(fixtures - tests))
     rows = list(inventory(index, dealers, active_adapters))
     ids = set()
     reverse = defaultdict(list)
@@ -176,6 +178,13 @@ def main():
     assert fixtures <= reverse.keys(), 'Unlinked fixture'
     if args.details:
         print(json.dumps({'scenarios': rows, 'testsToEvidence': reverse}, indent=2))
+        return
+    if args.brief:
+        counts = Counter(row['coverage'] for row in rows)
+        eligible = sum(counts[key] for key in ('full', 'partial', 'uncovered'))
+        complete = sum(row['local'] == 'complete' for row in rows)
+        print(f'{len(rows)} scenarios, {len(reverse)} referenced tests, {len(fixtures)} fixtures, '
+              f'{complete}/{eligible} locally complete, {counts["uncovered"]} uncovered.')
         return
     summary(rows, 'component')
     summary(rows, 'category')

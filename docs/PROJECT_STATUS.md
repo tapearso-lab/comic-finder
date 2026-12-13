@@ -4,6 +4,8 @@
 
 ## Current engineering milestone
 
+[#084C selective regression](TESTING.md#084c-bounded-validation) is implemented for development and awaiting owner review. The first root browser smoke process timeout remains unexplained. Full acceptance and release gates are unchanged.
+
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Seven [beta refinements](ROADMAP.md#beta-refinement-backlog) remain. Production readiness is unchanged.
 
 The [#083B initialization timeout](TESTING.md#083b-desktop-acceptance) remains unresolved despite the successful #083C comparison and #083D bounded round. The Activity overhead exception applies only to the public beta.

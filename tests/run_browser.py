@@ -51,6 +51,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 def run(chrome, server, path, options):
     query = {}
+    if options.development:
+        query["development"] = options.development
     if options.instrument_startup:
         query['startupProbe'] = '1'
     if options.only_wtc:
@@ -59,7 +61,7 @@ def run(chrome, server, path, options):
         query['warm'] = '1'
     url = f'http://127.0.0.1:{server.server_port}{path}'
     if query:
-        url += '?' + urlencode(query)
+        url += '?' + urlencode(query, doseq=True)
     with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
         if options.cdp_clock:
             completed = subprocess.run([
@@ -80,6 +82,9 @@ def run(chrome, server, path, options):
         ], capture_output=True, text=True, timeout=30)
     summary = re.search(r'<p id="summary"[^>]*>([^<]+)', completed.stdout)
     print(f'{path} {summary[1] if summary else "No test summary"}', flush=True)
+    if options.development and (not summary or not summary[1].startswith('Development: ')):
+        print('Missing development result', completed.stdout, completed.stderr)
+        return False
     trace = re.search(r'<pre id="startup-trace">([^<]*)', completed.stdout)
     if options.instrument_startup and trace:
         print(f'{path} WTC startup trace {trace[1]}', flush=True)
@@ -118,8 +123,17 @@ def probe_readiness(server, path):
         connection.close()
 
 
+def find_chrome(override):
+    mac = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    return override or next(filter(None, map(shutil.which, (
+        'chromium', 'chromium-browser', 'google-chrome',
+    ))), None) or (str(mac) if mac.is_file() else None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--development', action='append', help='Development browser group (repeatable)')
+    parser.add_argument('--mount', choices=('root', 'nested'), help='Development only, default both')
     parser.add_argument('--timings', action='store_true', help='Print elapsed seconds per browser deployment path')
     parser.add_argument('--diagnostics', action='store_true', help='Report readiness and aggregate local request timing')
     parser.add_argument('--pressure-workers', type=int, default=0, help='Run bounded CPU workers during this diagnostic pass')
@@ -137,10 +151,12 @@ def main():
         parser.error('Warm WTC requires an isolated case with caching enabled.')
     if options.cdp_clock and (not options.node or options.only_wtc):
         parser.error('CDP clock comparisons require Node and the full suite.')
-    mac = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-    chrome = options.chrome or next(filter(None, map(shutil.which, (
-        'chromium', 'chromium-browser', 'google-chrome',
-    ))), None) or (str(mac) if mac.is_file() else None)
+    if options.development and (options.only_wtc or options.cdp_clock or options.pressure_workers
+                                or options.instrument_startup or options.cold_cache):
+        parser.error('Development selection cannot be combined with reliability diagnostics.')
+    if options.mount and not options.development:
+        parser.error('A single mount is only for development selections.')
+    chrome = find_chrome(options.chrome)
     if not chrome:
         parser.error('Installed Chromium is required. Set --chrome or CHROME_BINARY.')
     root = Path(__file__).resolve().parents[1]
@@ -150,6 +166,8 @@ def main():
     with cpu_pressure(options.pressure_workers), tempfile.TemporaryDirectory(prefix='comic-finder-path-') as nested:
         Path(nested, 'comic-finder').symlink_to(root, target_is_directory=True)
         for directory, path in ((root, '/tests/'), (nested, '/comic-finder/tests/')):
+            if options.mount and options.mount != ('root' if directory == root else 'nested'):
+                continue
             handler = partial(Handler, directory=directory)
             with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 server.missing_favicons = []

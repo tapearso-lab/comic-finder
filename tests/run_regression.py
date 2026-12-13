@@ -1,0 +1,159 @@
+"""Plan or run local development feedback and full regression. Never runs release qualification."""
+import argparse
+import os
+import re
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter
+
+from run_browser import find_chrome
+
+ROOT = Path(__file__).resolve().parents[1]
+DEALERS = {'reeces', 'dale-roberts', 'high-grade-comics', 'qualitycomix', 'superworld',
+           'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics',
+           'heritage-auctions', 'hipcomic', 'wtc-comics'}
+ADAPTERS = {f'js/{name}.mjs' for name in DEALERS}
+TARGETS = DEALERS | {'docs', 'ui', 'activity', 'security', 'smoke-ui', 'startup'}
+SECURITY = ('crypto', 'batches', 'fragmentation', 'hpke')
+
+
+def changed(base):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=ROOT)
+
+    ancestor = git('merge-base', '--', base, 'HEAD').strip().decode()
+    # Treat a rename as deletion plus addition. Include staged-only paths even
+    # if a working tree edit reversed the staged change.
+    paths = set()
+    for command in [('diff', '--no-renames', '--name-only', '-z', ancestor, '--'),
+                    ('diff', '--cached', '--no-renames', '--name-only', '-z', ancestor, '--'),
+                    ('ls-files', '--others', '--exclude-standard', '-z')]:
+        paths.update(os.fsdecode(path) for path in git(*command).split(b'\0') if path)
+    return paths
+
+
+def scope(paths):
+    targets = set()
+    for path in paths:
+        if path in ADAPTERS:
+            targets.add(Path(path).stem)
+        elif path == 'js/view.mjs':
+            targets.add('ui')
+        elif path == 'styles.css':
+            targets.update(('ui', 'activity'))
+        elif path in {'js/activity/panels.mjs', 'js/activity/workspace.mjs',
+                      'js/activity/query.mjs', 'js/activity/export.mjs'}:
+            targets.add('activity')
+        elif path.startswith('docs/research/') or path == 'docs/TESTING.md':
+            # These include inputs read by the suite, even in Markdown.
+            return {'full'}
+        elif path in {'README.md', 'CHANGELOG.md'} or (path.startswith('docs/') and path.endswith('.md')):
+            targets.add('docs')
+        else:
+            return {'full'}
+    return targets or {'full'}
+
+
+def jobs(targets, node, chrome):
+    python = sys.executable
+    full = 'full' in targets
+    yield 'CLI + trace', [python, 'tests/run_cli.py', '--node', node]
+    if full or 'docs' in targets:
+        yield 'repository', [python, 'tests/validate_repository.py', 'HEAD']
+        yield 'whitespace', ['git', 'diff', '--check']
+    if full:
+        yield 'selection', [python, 'tests/test_selection.py', '--node', node]
+        yield 'freshness', [node, 'tools/generate-runtime-directory.mjs', '--check']
+    groups = {'original' if d in {'reeces', 'dale-roberts'} else d for d in DEALERS & targets}
+    if 'startup' in targets:
+        groups.add('startup')
+    if 'ui' in targets:
+        groups = {'ui'}
+    elif 'smoke-ui' in targets and not groups - {'startup'}:
+        groups = {'smoke'}
+    if full or groups:
+        cmd = [python, 'tests/run_browser.py']
+        if chrome:
+            cmd.extend(['--chrome', chrome])
+        if not full:
+            for group in sorted(groups):
+                cmd.extend(['--development', group])
+            if groups == {'smoke'}:
+                cmd.extend(['--mount', 'root'])
+        yield 'browser', cmd
+    if full or targets & {'security', 'activity'}:
+        for name in SECURITY:
+            yield name, [node, f'tests/activity-{name}.mjs']
+    if full or 'activity' in targets:
+        for name in ('storage', 'capture', 'workspace'):
+            flags = [] if name == 'storage' else ['--' + name]
+            yield name, [node, 'tests/run-activity-storage.mjs', chrome, *flags]
+
+
+def concise(name, raw):
+    text = raw.decode(errors='replace').strip()
+    if name == 'CLI + trace':
+        return ' '.join(text.splitlines()).replace(' exact model comparisons', ' comparisons').replace(
+            ' distinct inputs', ' inputs')
+    if name == 'browser':
+        return ' '.join(re.sub(
+            r'^(\S+) (?:Development: (\d+) filtered\. )?(\d+) passed, 0 failed, 0 skipped\. (\d+) exact model comparisons, (\d+) distinct inputs\.$',
+            lambda m: f'{m[1]} {m[3]} passed, {m[2] or 0} filtered, {m[4]} comparisons/{m[5]} inputs',
+            line) for line in text.splitlines())
+    return 'passed'
+
+
+def execute(plan, verbose=False):
+    for name, cmd in plan:
+        if None in cmd:
+            print(f'{name} requires Chromium. Set CHROME_BINARY.', file=sys.stderr)
+            return 2
+        started = perf_counter()
+        result = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if result.returncode:
+            print(f'{name} failed ({result.returncode})', file=sys.stderr, flush=True)
+            sys.stderr.buffer.write(result.stdout)
+            return result.returncode if result.returncode > 0 else 128 - result.returncode
+        detail = result.stdout.decode(errors='replace').strip() if verbose else concise(name, result.stdout)
+        print(f'{name} {perf_counter() - started:.2f}s  {detail}', flush=True)
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('tier', choices=('smoke', 'targeted', 'full'))
+    parser.add_argument('--target', action='append', default=[], help=', '.join(sorted(TARGETS)))
+    parser.add_argument('--base', help='Infer targets from merge base and current working tree')
+    parser.add_argument('--verbose', action='store_true', help='Show successful child output including Activity reports')
+    parser.add_argument('--plan', action='store_true', help='Show commands without executing them')
+    parser.add_argument('--node', default='node')
+    parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
+    args = parser.parse_args()
+    if args.tier != 'targeted' and (args.target or args.base is not None):
+        parser.error('Scope options require targeted')
+    if not __debug__:
+        parser.error('Enable Python assertions')
+    targets = {args.tier}
+    if args.tier == 'targeted':
+        targets = set(args.target)
+        if args.base is not None:
+            try:
+                targets.update(scope(changed(args.base)))
+            except subprocess.CalledProcessError:
+                print('Cannot resolve changed paths. Using full regression.', file=sys.stderr)
+                targets.add('full')
+        if not targets or not targets <= TARGETS:
+            print('Broad, empty or unknown scope. Using full regression.', file=sys.stderr)
+            targets = {'full'}
+    print('Local regression — ' + ', '.join(sorted(targets)), flush=True)
+    plan = list(jobs(targets, args.node, find_chrome(args.chrome)))
+    if args.plan:
+        for name, cmd in plan:
+            print(name, *cmd)
+        return 0
+    return execute(plan, args.verbose)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

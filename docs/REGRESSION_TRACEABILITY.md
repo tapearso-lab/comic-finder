@@ -2,6 +2,10 @@
 
 Use the [suite](../tests/suite.mjs), [fixture catalog](../tests/dealer-fixtures.json), [traceability index](../tests/traceability.json) and [coverage report](../tests/report_traceability.py) together. The [directory](../data/dealers.json), dealer reports and [behavioral plan](research/BEHAVIORAL_TEST_PLAN.md) own original criteria, outcomes, exact URLs, dates and qualifications. The detailed report resolves those references and provides reverse links from tests to evidence.
 
+Run `python3 tests/run_cli.py` for combined validation. Select `--tables` or `--details` on that invocation for expanded results. See the [local workflow](TESTING.md#local-regression-workflow).
+
+Development [tiers](TESTING.md#development-and-qualification-tiers) retain the complete CLI and trace pass. The development inventory only describes registered groups. Browser selection counts do not extend evidence coverage.
+
 ## Inventory and counting
 
 The #057 inventory covers all 13 active dealers, captured discovery, and separately identified owner acceptance, shared behavior, defects and research gaps. Four archived reports were reviewed and verified unchanged. They are outside the current implementation denominator. The unit is a stable dealer/evidence key or named acceptance scenario. Grouped records with unavailable individual attribution remain grouped. Observations sharing a prepared test ID can stay separate when their actual criteria differ. Shortboxed SB-01 and Worldwide WWC-01 reference their constituent evidence as aliases. Local presentation and live tests remain separate when they verify different claims. A missing URL or setting remains missing.
