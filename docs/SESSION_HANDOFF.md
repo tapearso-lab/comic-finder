@@ -4,15 +4,15 @@
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
-**Current checkpoint:** [#083D desktop beta acceptance](TESTING.md#083d-desktop-beta-acceptance) passed. GO for owner review of the local candidate. The capture submit target remains missed and no publishing action has been taken.
-
-**Earlier evidence:** [#083C comparison](TESTING.md#083c-bounded-initialization-comparison) completed. Both clocks passed on both revisions. Cause unresolved and no fix proposed. [#083B release blocked](TESTING.md#083b-desktop-acceptance). Owner visual review passed. Root Chrome timed out before HipComic interaction. Nested passed. No retry. #083A desktop search is uncommitted. The form, counts, disclosure summaries and card controls passed [targeted browser checks](TESTING.md#083a-desktop-search). The hosted beta remains unchanged.
-
-**Previous checkpoint:** #083 publication closeout recorded December 13, 2026. The owner confirmed [hosted acceptance](TESTING.md#083-hosted-owner-acceptance) without a release-blocking defect. [Release record](PUBLIC_BETA.md)
-
-**Next action:** Await explicit owner authorization for any commit or publication. Preserve the unresolved #083B incident. Preserve the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work), unresolved performance evidence and reliability incident register.
-
 ## Most recent working session
+
+**#083A–#083F closed.** The owner confirmed [15 of 15 hosted desktop checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox. [Release references](PUBLIC_BETA.md#desktop-beta-publication-083e) are main `d64ce86`, published `pages-beta` at `a625aca` and rollback parent `3e595b9`.
+
+**Next session** — Check the sanitized main branch and working tree first. The #083E–F documentation edits were uncommitted at handoff. Preserve them. Await owner selection from the [seven remaining beta refinements](ROADMAP.md#beta-refinement-backlog). Suggested first scope is title-free history summaries, a dealer-name dropdown and readable record details with expandable JSON. No implementation or further publication is authorized.
+
+**Carry forward** — Keep the [#083B timeout](TESTING.md#083b-desktop-acceptance) and earlier incidents unresolved. Preserve the [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate), the public-beta-only Activity exception (2.4 ms p95 against 2 ms) and all [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work), including Safari and physical mobile verification. Production classifications are unchanged.
+
+## Earlier session records
 
 Prompts #016, #016B, #017, #017B and #018 are complete. On November 30 the product owner approved the [version 1 specification](research/DEALER_METADATA_SCHEMA.md). On December 1 the authorized migration validated and replaced the seed data with the [version 1 directory](../data/dealers.json), preserving all 17 IDs, names, homepages, flags and historical information. Three generic seed notes were replaced with scoped research summaries.
 

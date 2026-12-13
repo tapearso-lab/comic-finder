@@ -1,5 +1,10 @@
 # Changelog
 
+## December 13, 2026 · Desktop beta accepted (#083A–#083F)
+
+- Updated the search form, dynamic dealer count and search link labels. Compact cards keep actions and material limitations visible while details are collapsed. Added Edit search criteria and Expand all / Collapse all.
+- [Published](docs/PUBLIC_BETA.md#desktop-beta-publication-083e) accepted main `d64ce86` as `a625aca`, retaining `3e595b9` for rollback. The owner confirmed [15 of 15 hosted checks](docs/TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox.
+
 ## December 13, 2026 · Public beta published (#082–#083)
 
 - Published [Comic Finder on GitHub Pages](https://tapearso-lab.github.io&#47;comic-finder/) from the dedicated `pages-beta` branch at `3e595b9`, with the runtime from accepted main `707dd57`.

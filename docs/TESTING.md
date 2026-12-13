@@ -1,5 +1,11 @@
 # Testing and release acceptance
 
+## #083F hosted desktop acceptance
+
+December 13, 2026. The owner confirmed **all 15 hosted desktop checks passed in both Chrome and Firefox** on [the #083E release](PUBLIC_BETA.md#desktop-beta-publication-083e). This records the owner's report. No browser runs were repeated for closeout.
+
+Milestones #083A–#083F are closed. The [#083B timeout](#083b-desktop-acceptance) remains unexplained after [#083C](#083c-bounded-initialization-comparison). The successful [#083D round](#083d-desktop-beta-acceptance) and hosted acceptance do not resolve historical incidents. Activity submit overhead of 2.4 ms p95 against 2 ms remains a public-beta-only exception. Safari, physical mobile verification and other [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work) remain open. Production readiness is unchanged.
+
 ## #083D desktop beta acceptance
 
 December 13, 2026. **GO for the desktop beta update, subject to owner review.** The unchanged #083A candidate over `649239a` retains [CLI evidence](#083b-desktop-acceptance) of 344 passes, 24 browser-only skips and 1,832 comparisons. No new publication. The [original timeout](#083b-desktop-acceptance) and [inconclusive investigation](#083c-bounded-initialization-comparison) remain on record.

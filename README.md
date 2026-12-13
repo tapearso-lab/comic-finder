@@ -4,7 +4,7 @@
 
 Build searches across 12 comic dealers, review which filters each dealer supports and open or copy the generated links. Comic Finder requires an internet connection. Check inventory and prices on the dealer’s site.
 
-All 12 active dealers passed scoped acceptance. Five other candidates are archived or deferred. The owner confirmed [hosted beta acceptance](docs/TESTING.md#083-hosted-owner-acceptance). Safari, physical mobile verification and full offline support remain [Phase 2 work](docs/ROADMAP.md#phase-2-verification-and-offline-work). [Release record](docs/PUBLIC_BETA.md) · [Dealer directory](data/dealers.json) · [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
+All 12 active dealers passed scoped acceptance. Five other candidates are archived or deferred. The owner confirmed [hosted desktop beta acceptance](docs/TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox. Safari, physical mobile verification and full offline support remain [Phase 2 work](docs/ROADMAP.md#phase-2-verification-and-offline-work). [Release record](docs/PUBLIC_BETA.md) · [Dealer directory](data/dealers.json) · [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
 
 ## Using Activity
 

@@ -1,5 +1,21 @@
 # Public beta publication and hosted checks
 
+## Desktop beta publication (#083E)
+
+Published December 13, 2026. [Open the desktop beta](https://tapearso-lab.github.io&#47;comic-finder/). GitHub reported [successful deployment](https://github.com/tapearso-lab&#47;comic-finder/actions/runs/49142890929) for the new branch tip. At [#083F](TESTING.md#083f-hosted-desktop-acceptance) the owner confirmed all 15 hosted checks passed in both desktop Chrome and Firefox. This closes #083A–#083F.
+
+| Reference | Commit |
+| --- | --- |
+| Accepted main, clean and confirmed on origin before publication | `d64ce8641e880189dd33c93902d65670f8eee8a4` |
+| Published pages-beta | `a625acaef0612b017aef94d63e2141dc72fca8aa` |
+| Rollback checkpoint, direct parent | `3e595b963d3e4aa7c1baff6874ccb02c3cadcda7` |
+
+The prior deployment and HTTPS index matched the checkpoint before publication. An isolated index preserved the approved manifest and empty `.nojekyll`. Only the shell, stylesheet, app, disclosures and view modules changed. Privacy, runtime freshness and SHA-256 pin checks passed. After a fast-forward push to pages-beta only, all 34 public runtime responses at ordinary HTTPS URLs matched the accepted bytes, including the project root and runtime directory. Main remained at the accepted revision.
+
+The owner accepted [Activity submit overhead](TESTING.md#083d-desktop-beta-acceptance) for public beta only. The measured 2.4 ms p95 exceeds the unchanged 2 ms target. The earlier failure, performance findings, [Phase 2 obligations and beta backlog](ROADMAP.md#phase-2-verification-and-offline-work) and production classifications stand.
+
+Use the [hosted checklist](#reusable-hosted-smoke-checklist) in fresh desktop profiles. Check the dynamic dealer count, compact cards, visible limitations, Expand all, Collapse all and Edit search criteria focus. If an essential check fails, preserve sanitized evidence and request rollback authorization. To restore the checkpoint after authorization, verify the serving tip, revert the publication commit on pages-beta, compare the resulting tree with the checkpoint, then fast-forward and verify deployment again. Preserve both commits.
+
 ## December 13, 2026 · Public beta released (#083)
 
 [Open Comic Finder](https://tapearso-lab.github.io&#47;comic-finder/)
@@ -60,7 +76,7 @@ Record both source and publication commit IDs. In the repository open **Settings
 
 ## Reusable hosted smoke checklist
 
-These boxes are a blank template for future releases. The [December 13 acceptance record](TESTING.md#083-hosted-owner-acceptance) identifies the checks confirmed for this beta.
+These boxes are a blank template for future releases. See the [original hosted acceptance](TESTING.md#083-hosted-owner-acceptance) and [desktop update acceptance](TESTING.md#083f-hosted-desktop-acceptance) for release-specific evidence.
 
 Use fresh signed-out desktop Chrome and Firefox profiles, synthetic inputs and a disposable password. Record revision, browser, date, path, result and sanitized failures. Do not attach personal exports.
 

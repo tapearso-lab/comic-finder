@@ -12,23 +12,22 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 | 2 | #081D [Activity workspace and exports](TESTING.md#081d-activity-workspace-and-exports), locally validated | Password setup and lifecycle, locked recording, independent controls, protected browsing, filtering, restore, deletion and redacted or personal JSON, CSV, text and clipboard output. |
 | 3 | #081E essential acceptance complete | [Integrated evidence](TESTING.md#081e-public-beta-acceptance) supports owner review for online publication. |
 | 4 | #082 publishing branch and #083 public beta closeout complete | [Owner hosted acceptance passed](TESTING.md#083-hosted-owner-acceptance). No release blockers identified in scope. |
+| 5 | #083A–#083F desktop beta complete | [All 15 hosted checks passed](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox. |
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 
 ### Beta refinement backlog
 
-Recorded at #083. The introduction and search link labels passed #083A visual review and [#083D desktop acceptance](TESTING.md#083d-desktop-beta-acceptance). Publication awaits owner authorization. Remaining items await prioritization.
+The [accepted desktop release](PUBLIC_BETA.md#desktop-beta-publication-083e) completed two #083 backlog items. The introduction now counts active dealers dynamically, and search link counts use consistent terminology and singular or plural labels. The seven remaining beta refinements await owner prioritization. [Password-reset notifications](#phase-2-password-reset-notifications) remain separate Phase 2 work.
 
 | Area | Requested refinement |
 | --- | --- |
 | Export filenames | Include the UTC timestamp with millisecond precision and the selected export profile. |
-| Introduction | Correct the introductory dealer count to reflect all 12 active dealers. |
 | Search history | Give title-free searches meaningful summaries using the submitted criteria. |
 | Filtering | Offer a dealer-name dropdown instead of requiring users to enter a dealer ID. |
 | Record details | Present human-readable fields with expandable raw JSON. |
 | Text exports | Improve TXT formatting for readability. |
 | Storage | Show utilization and remaining capacity percentages with greater precision. |
-| Search links | Use consistent search link terminology and correct singular and plural labels. |
 | Diagnostics | Record a meaningful application release identifier. |
 
 ### Dealer metadata milestones
