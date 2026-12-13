@@ -816,3 +816,28 @@ All 240 current samples observed the first Activity resource at or after form re
 All 35 current submissions including warmups reached storage. Submit meets the 100 ms total limit but misses the paired limit. In the separate profiling frame logger setup measured 0.2 ms, deferred module import 4.5 ms and connection 1.5 ms (single observations). Over 30 profiled submits, p95 was 0.2 ms for event delivery, 0.4 ms for URL sanitization, 0.3 ms for cloning, JSON canonicalization and byte accounting, and below timer resolution for queue insertion and scheduling. The span from beginning correlation through admission minus planner time measured 0.7 ms p95 and includes validation display work. These component timings exclude rendering, focus and asynchronous sealing. They cannot explain the entire paired tail. Retain both failed gates and investigate pre-fetch scheduling and full-dispatch variability in #081E. No thresholds changed.
 
 The capture fixture passed 790 assertions including the extra profiling exercises, independent threshold checks and persistence count. All 14 methods remained covered. Storage passed 2 + 109 checks. All four security suites passed. CLI passed 344 with 22 browser skips and 1,832 exact comparisons. Sequential Chrome passed 364 and 1,847 exact comparisons per path. Runtime freshness and traceability remained unchanged. Preserve all earlier reliability incidents and the bounded release protocol.
+
+## #081D Activity workspace and exports
+
+December 13, 2026. Local implementation candidate against `8f4fbe3eceff24f85b6e9f448d2dd0705f187f26`. Use a disposable Chrome profile and the standard Node runtime. The runner isolates external navigation and uses synthetic data. Run these commands separately, along with the [local regression workflow](#local-regression-workflow) and [security fixtures](#081c-logging-capture-and-integration).
+
+```sh
+node tests/run-activity-storage.mjs /path/to/chrome --workspace
+node tests/run-activity-storage.mjs /path/to/chrome --capture
+node tests/run-activity-storage.mjs /path/to/chrome
+```
+
+The [workspace fixture](../tests/activity-workspace.mjs) passed 77 checks. It exercises the real search frame, IndexedDB and native crypto with mocked confirmation, clipboard and download handoff. It exercises the registered 15-minute callback directly. This is not a physical wait or an OS clipboard/download validation. The first fixture exposed an immediate re-unlock race. Unlock now waits for the pending manual lock commit. During deletion coverage development, fixture selection was corrected to target seeded rows by content and reacquire them after rerendering.
+
+| Boundary | Local evidence |
+| --- | --- |
+| Startup and security | Deferred module load, 390 px fit, setup, wrong password, locked search capture, manual and inactivity lock, immediate re-unlock, connected-tab lock, password rewrap, declined and confirmed destructive reset, preserved opt-out, independent nested setup and return to search |
+| Browsing | History text and diagnostic component filters, 50-row cursor and reverse navigation, page and all-matching selection, editable restoration preserving zero without submission, URL scrub, independent retention, capacity and threshold controls |
+| Deletion and stale work | Single, selected, filtered, disable-and-clear and independent category clear, stale preview invalidation, cancellation, lock during filtering and export, object URL revocation |
+| Export | Both categories in JSON, CSV and TXT, personal and sharing profiles, criteria and URL combinations, internal ID exclusion, injected formula prefixes including full-width variants, embedded quotes and line boundaries, selected, all, filtered and date scopes, local date boundaries, preview/copy equality, clipboard refusal, oversized download-only output |
+
+Capture passed 790 assertions over 14 methods. Storage passed 2 preparation and 109 execution checks. HPKE, legacy crypto, batch and fragmentation fixtures passed. CLI passed 344 with 22 browser skips and 1,832 exact comparisons. Standard sequential root and nested Chrome passed 364 with 1,847 exact comparisons each. Runtime generation remained fresh. Traceability retained 377 scenarios, 264 referenced tests and 109 shared fixtures.
+
+Critical assets total 247,958 bytes (+652 vs #081C, +8,517 vs pre-capture), including unchanged 100,972-byte runtime data. Deferred writer modules total 52,118 bytes. First Activity use adds 34,778 bytes of workspace modules. These are uncompressed file sizes. The capture fixture's incidental paired submit p95 of 2.0 ms does not close the earlier 2.2 ms miss. No replacement startup matrix was run.
+
+Pending [#081E beta acceptance](#public-beta-acceptance) includes independent desktop Firefox functional review, keyboard and focus checks, real clipboard/download handling, browser privacy and the bounded release round. Higher capacities (history 50/100 MB and diagnostics 10/25/50 MB) remain disabled until validated. The effective 47-action compact limit, prior startup and submit misses and [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work) remain open. No hosted smoke test was performed.

@@ -176,3 +176,14 @@ if (error.hidden) try {
 
 // Let form activation observers run before initiating the writer import.
 queueMicrotask(activateRecording);
+
+document.querySelector('#activity').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  try {
+    const { openWorkspace } = await import('./activity/workspace.mjs');
+    openWorkspace(form, button);
+  } catch {
+    status.textContent = 'Activity unavailable. Search still works. Reload to retry.';
+  } finally { button.disabled = false; }
+});

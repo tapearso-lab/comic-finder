@@ -178,3 +178,6 @@ export function recordAction(link, type) {
   }
   correlation = undefined;
 }
+
+export const activityVault = () => capture?.vault;
+export const eventMessage = code => events.get(code)?.[2] ?? 'Unknown event';

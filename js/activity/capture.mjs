@@ -41,7 +41,7 @@ export async function connect(log, open = openActivity) {
   const links = new WeakMap();
   log.emit('storage.ready');
   return {
-    accepts: vault.accepts,
+    vault, accepts: vault.accepts,
     diagnostic(event, correlationId) {
       if (!vault.accepts(event.severity)) return;
       const { timestamp: occurredAt, severity, component, code, dealerId, context: facts } = event;

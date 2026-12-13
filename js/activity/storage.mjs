@@ -115,21 +115,30 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
   let peakQueuedBytes = 0;
   let unreadable = 0;
 
+  let listener;
+  function changed(reason) {
+    try { listener?.(reason); } catch { /* UI observers cannot interrupt storage. */ }
+  }
   function localLock() {
     clearTimeout(idle);
+    const active = Boolean(reader);
     reader?.lock();
     reader = null;
     epoch++;
+    if (active) changed('lock');
   }
   function accept(state) {
     if (snapshot && state.revision < snapshot.revision) return;
-    if (snapshot && state.lock !== snapshot.lock) localLock();
+    const invalidate = snapshot && state.lock !== snapshot.lock;
     if (snapshot && state.generation !== snapshot.generation) {
       suspended.clear();
       unreadable = 0;
       drops = 0;
     }
+    const revised = snapshot && state.revision !== snapshot.revision;
     snapshot = state;
+    if (invalidate) localLock();
+    if (revised) changed('revision');
   }
   async function refresh() {
     accept(await read(state => state));
@@ -312,11 +321,20 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     } catch { return rejected(); }
   }
 
-  async function setup(password) {
+  async function setup(password, preferences) {
     const generation = snapshot.generation;
+    const token = epoch;
     const descriptor = await hpkeVault.setup(password, { namespace, generation });
     await write(state => {
       requireState(!state.descriptor && state.generation === generation);
+      if (preferences) {
+        requireState(token === epoch && typeof preferences.urls === 'boolean');
+        state.urls = preferences.urls;
+        for (const key of categories) {
+          state[key].enabled = preferences[key];
+          validatePolicy(key, state[key]);
+        }
+      }
       state.descriptor = descriptor;
     });
   }
@@ -383,11 +401,16 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     });
     suspended.clear();
   }
-  async function configure(name, patch) {
+  async function configure(name, patch, expected) {
+    const token = epoch;
     const base = snapshot;
     requireState(categories.includes(name));
     patch = structuredClone(patch);
     await write(async (state, store) => {
+      if (expected !== undefined) {
+        guard(state, token);
+        requireState(state.revision === expected);
+      }
       const policy = state[name];
       requireState(policy.generation === base[name].generation && base.generation === state.generation);
       for (const [key, value] of Object.entries(patch)) {
@@ -447,6 +470,49 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     requireState(snapshot.revision <= found.state.revision);
     return found.state.scrub ? withoutUrls(payload) : payload;
   }
+  // Optimistic read snapshot. Every page and final handoff must observe the
+  // same committed revision. Only opaque chronological keys survive between pages.
+  async function selection(name, range) {
+    requireState(categories.includes(name));
+    const token = epoch;
+    const result = await read(async (state, store) => {
+      guard(state, token);
+      const policy = state[name];
+      const lower = policy.days === null ? -Infinity : now() - policy.days * 86400000;
+      const start = Math.max(lower + 1, range?.start ?? -Infinity);
+      const end = range?.end ?? Infinity;
+      const ids = start >= end ? [] : await request(store(name).index('time').getAllKeys(
+        IDBKeyRange.bound([Number.isFinite(start) ? new Date(start).toISOString() : ''],
+          [Number.isFinite(end) ? new Date(end).toISOString() : []], false, true)));
+      return { ids, revision: state.revision, days: policy.days };
+    });
+    guard(snapshot, token);
+    return result;
+  }
+  async function verify(revision) {
+    const token = epoch;
+    await refresh();
+    guard(snapshot, token);
+    requireState(snapshot.revision === revision);
+  }
+  async function deleteSelection(name, ids, revision, clear = false, disable = false) {
+    requireState(categories.includes(name));
+    const token = epoch;
+    await write(async (state, store) => {
+      guard(state, token);
+      requireState(state.revision === revision);
+      if (clear) {
+        if (disable) state[name].enabled = false;
+        return clearCategory(state, store, name);
+      }
+      for (const id of ids) {
+        const row = await request(store(name).get(id));
+        guard(state, token);
+        requireState(row && !expired(state[name], row.metadata.timestamp, now()));
+        await remove(state, store, row, name);
+      }
+    });
+  }
   async function erase(name, key) {
     requireState(categories.includes(name));
     const token = epoch;
@@ -457,10 +523,11 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
       if (row) await remove(state, store, row, name);
     });
   }
-  async function scrub() {
+  async function scrub(expected) {
     const token = epoch;
     const revision = await write(state => {
       guard(state, token);
+      if (expected !== undefined) requireState(state.revision === expected);
       if (!state.scrub) {
         state.scrub = true;
         state.urlRevision++;
@@ -520,8 +587,14 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     return !closed && !suspended.has(diagnostics) && Boolean(admitted(snapshot, diagnostics, severity));
   }
   return { accepts, close, setup, lock, unlock, touch, reset, rewrap, configure, enqueue, maintain, get,
+    selection, verify, deleteSelection, dismiss: localLock, observe(callback) { listener = callback; },
     erase, scrub, usage, refresh, retry: name => suspended.delete(name),
-    status: () => ({ setup: Boolean(snapshot.descriptor), locked: !reader || now() >= deadline,
+    status: () => ({ revision: snapshot.revision, preferences: {
+      [history]: snapshot[history].enabled, [diagnostics]: snapshot[diagnostics].enabled, urls: snapshot.urls,
+      historyDays: snapshot[history].days, diagnosticDays: snapshot[diagnostics].days,
+      historyMB: snapshot[history].capacity / 1000000, diagnosticMB: snapshot[diagnostics].capacity / 1000000,
+      threshold: snapshot[diagnostics].threshold,
+    }, setup: Boolean(snapshot.descriptor), locked: !reader || now() >= deadline,
       history: Boolean(snapshot.descriptor && snapshot[history].enabled && !suspended.has(history)),
       urls: snapshot.urls && !snapshot.scrub, suspended: [...suspended] }) };
 }

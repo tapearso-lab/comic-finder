@@ -1,5 +1,10 @@
 # Changelog
 
+## December 13, 2026 · Activity workspace and exports (#081D)
+
+- Add optional local password setup, locked recording, protected search history and diagnostics, restoration, independent storage controls and historical URL removal.
+- Add filtered and selected exports with shared redaction, previews, safe CSV cells, downloads and bounded clipboard copies. Load the workspace on demand. Larger capacity presets remain disabled pending validation.
+
 ## December 13, 2026 · Logging performance review (#081C-1)
 
 - Skip ignored diagnostic construction, coalesce drain scheduling and defer the writer import until activation observers run. Equalize benchmark delivery, separate profiling and document [all 24 events and corrected results](docs/TESTING.md#081c-1-logging-integration-review). Root throttled cold startup and submit remain above their paired limits.

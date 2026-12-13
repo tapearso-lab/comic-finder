@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 online public beta preparation. All 12 active dealers accepted in scope.
 
-**Current checkpoint:** Owner accepted #081C functionality. The [accelerated release decision](DECISIONS.md#accelerated-phase-1-public-beta) supersedes earlier handoff scheduling. The working tree includes the uncommitted #081C and #081C-1 implementation. Preserve it.
+**Current checkpoint:** Owner accepted #081C functionality. The [accelerated release decision](DECISIONS.md#accelerated-phase-1-public-beta) supersedes earlier handoff scheduling. The #081D working tree is uncommitted on verified baseline `8f4fbe3eceff24f85b6e9f448d2dd0705f187f26`.
 
-**Next action:** Await separate #081D authorization for Activity and exports. Then complete [#081E essential acceptance and the hosted checklist](TESTING.md#public-beta-acceptance). Do not publish without authorization. The two measured misses, Safari and physical mobile checks, extended performance, Firefox responsiveness, physical quota, suspended tabs and full offline/PWA work remain [open in Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). Keep the bounded reliability protocol.
+**Next action:** Await #081D owner review and separate authorization for [#081E essential acceptance and the hosted checklist](TESTING.md#public-beta-acceptance). Do not publish without authorization. The two measured misses, Safari and physical mobile checks, extended performance, Firefox responsiveness, physical quota, suspended tabs and full offline/PWA work remain [open in Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). Keep the bounded reliability protocol.
 
 ## Most recent working session
 
@@ -536,3 +536,9 @@ Stop for owner review before #081D. Keep #081E pre-fetch and submit attribution,
 ## December 13, 2026 · Accelerated public beta planning
 
 Documentation only. The owner accepted capture functionality and changed the release order. Preserve all earlier results, the 47-action limitation and first-failure evidence. No new benchmark, integrated acceptance, publication or hosted smoke run took place. Follow the [roadmap](ROADMAP.md#accelerated-public-beta).
+
+## December 13, 2026 · #081D Activity workspace
+
+Implemented [on-demand Activity](ARCHITECTURE.md#activity-workspace-and-exports) and protected exports from the clean #081D baseline. [Local evidence](TESTING.md#081d-activity-workspace-and-exports) records 77 workspace checks, the lock race correction and regression outcomes. Chrome clipboard and download handoff were simulated. Unvalidated higher capacities are disabled. Concurrent writes may require refreshing a snapshot. Retain the compact action ceiling, earlier performance evidence, Phase 2 list and bounded release protocol.
+
+Stop for owner review. The next separate task is #081E essential acceptance. Publication and hosted smoke testing remain pending.

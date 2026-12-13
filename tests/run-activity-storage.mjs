@@ -11,6 +11,7 @@ let stage;
 let profiling = false;
 const server = createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (stage === 'workspace' && req.url.startsWith('/comic-finder/')) req.url = req.url.slice('/comic-finder'.length);
   if (stage === 'capture' && req.url === '/profile') {
     profiling = true;
     res.end();
@@ -25,7 +26,8 @@ const server = createServer(async (req, res) => {
     res.end(execFileSync('git', ['show', 'cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907:' + req.url.slice(10)]));
   } else if (req.url === '/') {
     res.setHeader('Content-Type', 'text/html');
-    const invocation = stage === 'capture'
+    const invocation = stage === 'workspace' ? "await (await import('/tests/activity-workspace.mjs')).testWorkspace()"
+      : stage === 'capture'
       ? "await (await import('/tests/activity-capture.mjs')).testCapture()"
       : `await (await import('/tests/activity-storage.mjs')).testStorage(${JSON.stringify(stage)})`;
     res.end(`<script type="module">
@@ -106,7 +108,8 @@ async function run(phase) {
   }
 }
 try {
-  if (process.argv[3] === '--capture') await run('capture');
+  if (process.argv[3] === '--workspace') await run('workspace');
+  else if (process.argv[3] === '--capture') await run('capture');
   else {
     await run('prepare');
     if (!process.exitCode) await run('verify');

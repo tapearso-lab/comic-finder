@@ -4,6 +4,14 @@ Comic Finder is a mobile-first comic book search portal in development. It targe
 
 The [version 1 dealer directory](data/dealers.json) contains 12 active dealers. All 12 are implemented and accepted in scope. Five original candidates are archived or deferred, including Shortboxed, so all 17 have a recorded disposition. Batch 4 is closed. Production readiness and deployment remain pending. [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
 
+## Using Activity
+
+Choose **Activity** to review recording preferences and set a unique password. Search works without setup. After setup this browser can keep recording even while Activity is locked. Use HTTPS or a secure local context with IndexedDB and native X25519 support. Records are local to this browser profile, origin and application path. Losing the password requires deleting both logs. Browser data removal can also erase them.
+
+Unlock to browse Search history or Technical diagnostics. Apply filters, expand a record or restore criteria into the search form for review. Restoration does not contact a dealer. Close locks this tab. **Lock Activity** also locks other connected tabs. Inactivity locks the workspace after 15 minutes.
+
+Select records or choose a scope under Export. Redacted sharing starts without criteria or URLs. Review the preview before copying or downloading. Personal exports, clipboard copies and restored form values are outside the vault. Turning off URL capture affects future searches. Use **Remove stored URLs** for existing history.
+
 ## Run locally
 
 From the root of your local checkout:
