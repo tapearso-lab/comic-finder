@@ -1,6 +1,6 @@
 import { companies, grades, normalizeCriteria } from './criteria.mjs';
 import { generateSearch, loadDirectory } from './search.mjs';
-import { renderResults } from './view.mjs';
+import { describeCoverage, renderResults } from './view.mjs';
 import { logger, beginRecording, activateRecording, beginSubmission, finishSubmission } from './logger.mjs';
 
 beginRecording();
@@ -17,6 +17,7 @@ const gradeMax = document.querySelector('#grade-max');
 let directory;
 let validating = false;
 
+const grid = document.querySelector('#graders');
 const choices = ['Any grading company', ...companies].map((company, index) => {
   const input = document.createElement('input');
   input.type = 'checkbox';
@@ -25,8 +26,9 @@ const choices = ['Any grading company', ...companies].map((company, index) => {
   input.defaultChecked = index === 0;
   const label = document.createElement('label');
   label.className = 'check';
-  label.append(input, document.createTextNode(company));
-  companyControls.append(label);
+  label.append(input, document.createTextNode(index ? company : 'Any company'));
+  if (index) grid.append(label);
+  else companyControls.insertBefore(label, grid);
   return input;
 });
 const [anyCompany, ...specificCompanies] = choices;
@@ -100,6 +102,24 @@ form.addEventListener('reset', () => {
   queueMicrotask(syncControls);
 });
 
+const expand = document.querySelector('#expand');
+const heading = document.querySelector('#results-heading');
+
+function syncExpansion() {
+  expand.textContent = content.querySelector('details:not([open])') ? 'Expand all' : 'Collapse all';
+}
+
+content.addEventListener('toggle', syncExpansion, true);
+expand.addEventListener('click', () => {
+  const open = Boolean(content.querySelector('details:not([open])'));
+  for (const detail of content.querySelectorAll('details')) detail.open = open;
+  syncExpansion();
+});
+document.querySelector('#edit').addEventListener('click', () => {
+  form.elements.title.focus({ preventScroll: true });
+  form.scrollIntoView({ block: 'start' });
+});
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!directory) return;
@@ -138,8 +158,12 @@ form.addEventListener('submit', event => {
   }
   finishSubmission({ submittedAt, criteria, result, generationMs, state: 'planned' });
   renderResults(content, result);
+  heading.textContent = describeCoverage(result);
+  expand.hidden = !content.querySelector('details');
+  syncExpansion();
   results.hidden = false;
-  document.querySelector('#results-heading').focus();
+  heading.focus({ preventScroll: true });
+  results.scrollIntoView({ block: 'start' });
 });
 
 let stage;
@@ -163,6 +187,8 @@ try {
 if (error.hidden) try {
   directory = await loadDirectory(document.querySelector('meta[name="dealer-runtime-integrity"]')?.content, report);
   report();
+  const count = directory.dealers.filter(dealer => dealer.enabled).length;
+  document.querySelector('#dealer-count').textContent = count + (count === 1 ? ' active dealer' : ' active dealers');
   logger.emit('metadata.ready');
   controls.disabled = false;
   logger.emit('app.ready', { context: { durationMs: performance.now() } });

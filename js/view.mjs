@@ -1,5 +1,5 @@
 import { recordAction } from './logger.mjs';
-import { operationalNotes } from './disclosures.mjs';
+import { operationalNotes, operationalHighlights } from './disclosures.mjs';
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -12,6 +12,15 @@ function appendList(parent, title, items) {
   const list = element('ul');
   for (const item of items) list.append(element('li', item));
   parent.append(element('h4', title), list);
+}
+
+export function describeCoverage(result) {
+  const dealers = result.dealers.filter(dealer => dealer.links.length);
+  const total = result.dealers.length;
+  const links = dealers.reduce((sum, dealer) => sum + dealer.links.length, 0);
+  const coverage = dealers.length === total ? total : dealers.length + ' of ' + total;
+  return links + (links === 1 ? ' search link' : ' search links') +
+    ' · ' + coverage + (total === 1 ? ' dealer' : ' dealers');
 }
 
 export function describeRequest(request) {
@@ -82,19 +91,40 @@ function showLink(link) {
   });
 
   section.append(actions, status, manual);
-  appendList(section, 'Applied in the supported scope', link.applied);
-  appendList(section, 'Sent · matching listings observed', link.observed ?? []);
-  appendList(section, 'Sent · filtering not fully verified', link.incomplete);
-  appendList(section, 'Approximate', link.approximate);
-  appendList(section, 'Unenforced', link.unenforced);
-  appendList(section, 'Dealer notes', operationalNotes(link));
+  const assessments = [
+    ['Unenforced', link.unenforced], ['Approximate', link.approximate],
+    ['Sent · filtering not fully verified', link.incomplete],
+    ['Sent · matching listings observed', link.observed ?? []],
+  ];
+  for (const [title, items] of assessments) {
+    if (!items.length) continue;
+    const line = element('p');
+    line.className = 'limitation';
+    line.append(element('strong', title), ' · ', items.join(' · '));
+    section.append(line);
+  }
+  const notes = operationalNotes(link);
+  if (notes.length) {
+    const preview = element('p', operationalHighlights(link).join(' '));
+    preview.className = 'cautions';
+    section.append(preview);
+  }
+  const detail = element('details');
+  const heading = notes.length ? 'Search details and dealer notes' : 'Search details';
+  detail.append(element('summary', heading));
+  appendList(detail, 'Applied in the supported scope', link.applied);
+  for (const [title, items] of assessments) appendList(detail, title, items);
+  appendList(detail, 'Dealer notes', notes);
+  if (detail.childElementCount > 1) section.append(detail);
   return section;
 }
 
 export function renderResults(container, result) {
   const summary = element('p');
   summary.append(element('strong', 'Requested '), document.createTextNode(describeRequest(result.requested)));
-  container.replaceChildren(summary);
+  const cards = element('div');
+  cards.className = 'dealer-cards';
+  container.replaceChildren(summary, cards);
   if (!result.dealers.length) container.append(element('p', 'No enabled search adapter is available.'));
   for (const dealer of result.dealers) {
     const card = element('article');
@@ -104,6 +134,6 @@ export function renderResults(container, result) {
       appendList(card, 'Unenforced', dealer.unenforced ?? []);
     }
     for (const link of dealer.links) card.append(showLink(link));
-    container.append(card);
+    cards.append(card);
   }
 }
