@@ -4,9 +4,9 @@
 
 **Current phase:** Phase 1 online public beta preparation. All 12 active dealers accepted in scope.
 
-**Current checkpoint:** Owner accepted #081C functionality. The [accelerated release decision](DECISIONS.md#accelerated-phase-1-public-beta) supersedes earlier handoff scheduling. The #081D working tree is uncommitted on verified baseline `8f4fbe3eceff24f85b6e9f448d2dd0705f187f26`.
+**Current checkpoint:** [#081E essential acceptance](TESTING.md#081e-public-beta-acceptance) passed locally for `bd14356b7b1ca434dc8e2baeef9ca26ca8072652`. GO recommendation for the online beta only. The uncommitted work is documentation.
 
-**Next action:** Await #081D owner review and separate authorization for [#081E essential acceptance and the hosted checklist](TESTING.md#public-beta-acceptance). Do not publish without authorization. The two measured misses, Safari and physical mobile checks, extended performance, Firefox responsiveness, physical quota, suspended tabs and full offline/PWA work remain [open in Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). Keep the bounded reliability protocol.
+**Next action:** Await owner review and explicit authorization for the publication commit, push and GitHub Pages configuration. Use the [publication and hosted smoke checklist](PUBLIC_BETA.md). Preserve the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work) and unresolved incident register.
 
 ## Most recent working session
 
@@ -111,9 +111,9 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Review the isolated #081B storage work before capture integration. Complete the deferred Apple platform checks before release and carry the Firefox timer delays into #081E. [Architecture closeout](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout)
-2. Preserve the recorded initialization incidents, including nested ComicLink, and use the bounded #079B release-validation protocol. Any follow-up harness investigation needs separate authorization.
-3. Keep PWA work, physical iPhone verification and release validation pending their respective milestones.
+1. Obtain explicit owner authorization before the [beta publication steps](PUBLIC_BETA.md). Record the source revision, serving revision and previous Pages state.
+2. After authorized publication, verify external access and complete the hosted smoke checklist. Preserve first-failure evidence and stop sign-off on failure.
+3. Keep historical incidents, the earlier performance misses and [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work) open.
 
 ## Resume in ChatGPT
 
@@ -542,3 +542,7 @@ Documentation only. The owner accepted capture functionality and changed the rel
 Implemented [on-demand Activity](ARCHITECTURE.md#activity-workspace-and-exports) and protected exports from the clean #081D baseline. [Local evidence](TESTING.md#081d-activity-workspace-and-exports) records 77 workspace checks, the lock race correction and regression outcomes. Chrome clipboard and download handoff were simulated. Unvalidated higher capacities are disabled. Concurrent writes may require refreshing a snapshot. Retain the compact action ceiling, earlier performance evidence, Phase 2 list and bounded release protocol.
 
 Stop for owner review. The next separate task is #081E essential acceptance. Publication and hosted smoke testing remain pending.
+
+## December 13, 2026 · #081E essential release acceptance
+
+Verified the clean candidate and both desktop browser paths, real inactivity timers, native transfer and restart behavior, storage privacy and the bounded release protocol. No first failure in the scheduled round. Local TLS verified the proposed 34-file runtime tree. Publication, remote Pages configuration and hosted smoke testing remain pending. Keep the larger capacities disabled, compact action limitation and previous performance misses open. Do not repeat the bounded round to improve results or treat local checks as hosted acceptance.

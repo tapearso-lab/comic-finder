@@ -2,7 +2,7 @@
 
 ## Public beta acceptance
 
-**Pending.** The [December 13 owner decision](DECISIONS.md#accelerated-phase-1-public-beta) governs this release. Earlier checkpoint sections preserve the criteria and evidence at the time, including superseded pre-release assignments. #081C functional acceptance does not cover #081D, integrated verification or hosting. Use synthetic data. Record revision, environment, path, expected and observed outcomes, failures and untested items. Keep private paths, passwords and exports out of the repository.
+**[Local acceptance passed](#081e-public-beta-acceptance). Hosted checks pending.** The [December 13 owner decision](DECISIONS.md#accelerated-phase-1-public-beta) governs this release. Earlier checkpoint sections preserve the criteria and evidence at the time, including superseded pre-release assignments. #081C functional acceptance does not cover #081D, integrated verification or hosting. Use synthetic data. Record revision, environment, path, expected and observed outcomes, failures and untested items. Keep private paths, passwords and exports out of the repository.
 
 ### Essential integrated checks for #081E
 
@@ -841,3 +841,56 @@ Capture passed 790 assertions over 14 methods. Storage passed 2 preparation and 
 Critical assets total 247,958 bytes (+652 vs #081C, +8,517 vs pre-capture), including unchanged 100,972-byte runtime data. Deferred writer modules total 52,118 bytes. First Activity use adds 34,778 bytes of workspace modules. These are uncompressed file sizes. The capture fixture's incidental paired submit p95 of 2.0 ms does not close the earlier 2.2 ms miss. No replacement startup matrix was run.
 
 Pending [#081E beta acceptance](#public-beta-acceptance) includes independent desktop Firefox functional review, keyboard and focus checks, real clipboard/download handling, browser privacy and the bounded release round. Higher capacities (history 50/100 MB and diagnostics 10/25/50 MB) remain disabled until validated. The effective 47-action compact limit, prior startup and submit misses and [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work) remain open. No hosted smoke test was performed.
+
+## #081E Public beta acceptance
+
+**December 13, 2026 · GO for owner-authorized online beta publication** of `bd14356b7b1ca434dc8e2baeef9ca26ca8072652`. Clean sanitized main at entry. No production changes. Hosted sign-off remains pending. [Publication and smoke checklist](PUBLIC_BETA.md)
+
+### Integrated evidence
+
+Desktop macOS, installed Chrome 158 and Firefox 162 in headless mode, disposable profiles, loopback-only application, synthetic data. Native browser automation used Chrome CDP and Firefox WebDriver BiDi. The temporary acceptance drivers kept profiles, test inputs, downloads and traces outside the repository. The purpose was functional acceptance, without repeating the deferred performance benchmarks.
+
+| Check | Chrome | Firefox |
+| --- | --- | --- |
+| Functional capture including 14 methods and failure frames | 575 passed | 575 passed |
+| Workspace fixture including 390 px layout, both mounts and higher capacity restrictions | 77 passed | 77 passed |
+| Actual idle check, UI still open at seconds | 895.201 | 895.334 |
+| Locked UI first observed at seconds | 900.061 | 899.985 |
+| Full browser process restart, locked write, Open action and subsequent unlock | Passed | Passed |
+| Second tab, independent unlock, lock propagation and preview removal | Passed | Passed |
+| Category × scope × format preview checks | 24/24 | 24/24 |
+| Native clipboard write and keyboard paste matched preview | 9/9 | 9/9 |
+| Actual downloaded files matched preview | 9/9 | 9/9 |
+| Cancellation suppressed preview and file handoff | Passed | Passed |
+
+For inactivity, set up a fresh password, unlock and observe the open panel without interacting. Measure from the first observation of the loaded view, just after the vault started its lease. Poll at one second, then 100 ms near expiration. Both sessions returned to authentication with rows and output removed. The small offset in Firefox is within this observation boundary. No clock replacement, manual callback invocation or virtual time was used for this check.
+
+Run the [workspace fixture](#081d-activity-workspace-and-exports) in each browser. The regular Chrome command uses the existing runner. For Firefox serve its same module entry on loopback with root and nested application mounts. Invoke the [capture fixture](../tests/activity-capture.mjs) through the end of the pending, denied and unsupported crypto frame loop, returning before the baseline timing frames. The in-memory test-only cutoff excludes the paired timing and profiling assertions from the prior 790 count. No application files were instrumented for these fixture checks. The workspace fixtures cover password setup, rejection, rewrap, destructive reset with retained opt-out, manual lock, restoration, independent retention and capture policy, selection, deletion, scrub, formula escaping and lock-time cancellation. Fixture confirmation dialogs, callback timing, clipboard and downloads are simulated. Separate runs above exercised real timers and transfer paths.
+
+For the native checks, load the project subdirectory, Tab to Activity, verify visible focus and activate it with Enter. Set up and terminate the browser, then relaunch the same profile at the same origin. Confirm the vault starts locked, submit a formula-leading synthetic title and issue, suppress outbound Open navigation and unlock to inspect the newly recorded search and action. For each of JSON, CSV and TXT, export redacted history, personal history and diagnostics. Paste via keyboard into a temporary text area and compare with the preview. Read each actual file from a disposable download directory, compare after textarea newline normalization, verify CSV CRLF separately, parse JSON and check the personal CSV apostrophe. Only the personal history included the title marker. No password marker appeared. Cancel preparation and verify no new file or preview. A separate two-tab run checked that locking the peer suppressed an existing preview.
+
+Check all, date, filtered and selected records for each category and format. Use a rejected price, a title search and a title-free CGC 9.9 search. Verify all/date counts of three, one matching title, two matching completion events and one selected record. The initial driver had only completion events, so its strict-subset assertion was invalid. Adding the rejected case supplied the distinct event. Earlier Chrome automation commissioning also required an Enter keydown carrying the return character. Neither adjustment changed application behavior or the fixed reliability round.
+
+### Security, privacy and release consistency
+
+- Chrome storage passed 2 preparation and 109 verification checks, including restart, expiry, severity rotation, quota recovery and interrupted operations. All four security fixture suites passed (v4 HPKE, historical crypto, batch and fragmentation). The earlier compact-action evidence still applies.
+- In each native restart run, inspect all four IndexedDB stores with a read-only transaction. Seven v4 envelopes with ciphertext were present. No synthetic title, password, sampled destination host, action type or completion code appeared in the marker scan. Each run observed three numeric revision broadcasts. Web Storage, cookies and Cache Storage were empty. Resource timing showed no external loads. The local server and external network restrictions prevented dealer access.
+- After the two-tab runs, scans of disposable HTTP cache files for the UTF-8 and UTF-16LE synthetic title and password found zero matches in 36 Chrome and 67 Firefox files. These are scoped marker checks, not proof against forensic recovery, compromised browsers or intentional plaintext exports.
+- The runtime artifact matched the shell SHA-256 pin and passed generation freshness. Relative assets and static/dynamic imports resolved under the expected HTTPS project path. A temporary allowlisted tree of all 34 files (334,854 bytes) from the exact revision served over loopback TLS. A test client trusting only the disposable certificate verified each response byte against the checkout and checked module MIME types. No system trust changes. This does not establish GitHub's TLS, MIME, cache or public access behavior.
+- Repository checks covered privacy, portability, links, evidence and whitespace. Git object integrity passed. All 48 commits reachable from the baseline used the intended handle and GitHub no-reply identities for author and committer. No tracked private key, certificate, environment, database, HAR or log filenames were found in the scoped scan. This local review cannot verify GitHub-managed historical copies or remote settings.
+
+### Bounded reliability result
+
+One standard sequential pair and exactly one [fixed eight-cell round](PERFORMANCE.md#disposition-and-bounded-release-gate) used the intended revision. Root preceded nested in each pair. The CDP commands followed the [browser experiment](PERFORMANCE.md#browser-experiment) with startup instrumentation, diagnostics, existing deadlines and zero or six pressure workers. Each pair's output and exit status were saved before proceeding. No retry, timeout change or failure trace was required.
+
+| Scheduled order | Root | Nested |
+| --- | ---: | ---: |
+| Standard | 364 passed | 364 passed |
+| CDP real, normal | 364 passed | 364 passed |
+| CDP virtual, normal | 364 passed | 364 passed |
+| CDP virtual, pressure | 364 passed | 364 passed |
+| CDP real, pressure | 364 passed | 364 passed |
+
+Zero failures in 10 path launches. Each had 1,847 exact model comparisons and no skipped tests. CLI passed 344 with 22 browser-only skips and 1,832 comparisons. Traceability retained 377 scenarios, 264 referenced tests and 109 shared fixtures. This result leaves historical initialization incidents unresolved.
+
+The [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work), earlier 51.3 ms startup and 2.2 ms submit misses, unvalidated larger capacities and 47-action compact fixture limit remain unchanged. Public hosting, live dealer inventory and production readiness were not tested or authorized.

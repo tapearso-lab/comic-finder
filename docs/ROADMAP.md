@@ -9,9 +9,9 @@ The immediate goal is a public HTTPS search portal under GitHub Pages at `/comic
 | Order | Milestone | Exit evidence |
 | --- | --- | --- |
 | 1 | #081C functional integration accepted | Preserve the [two performance misses](TESTING.md#081c-1-logging-integration-review) and the effective 47-action boundary. |
-| 2 | #081D [Activity workspace and exports](TESTING.md#081d-activity-workspace-and-exports), local candidate | Password setup and lifecycle, locked recording, independent controls, protected browsing, filtering, restore, deletion and redacted or personal JSON, CSV, text and clipboard output. |
-| 3 | #081E essential acceptance | Record [integrated checks](TESTING.md#public-beta-acceptance) on the intended revision. Stop on unresolved functional, security, privacy or reliability failures. |
-| 4 | Public beta publication and smoke test | After separate authorization publish the verified revision, immediately verify external access and hosted flows, and record disposition. |
+| 2 | #081D [Activity workspace and exports](TESTING.md#081d-activity-workspace-and-exports), locally validated | Password setup and lifecycle, locked recording, independent controls, protected browsing, filtering, restore, deletion and redacted or personal JSON, CSV, text and clipboard output. |
+| 3 | #081E essential acceptance complete | [Integrated evidence](TESTING.md#081e-public-beta-acceptance) supports owner review for online publication. |
+| 4 | [Public beta publication and smoke test](PUBLIC_BETA.md), pending | After separate authorization publish the verified revision, immediately verify external access and hosted flows, and record disposition. |
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 
