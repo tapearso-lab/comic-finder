@@ -1,5 +1,13 @@
 # Changelog
 
+## December 13, 2026 · Logging performance review (#081C-1)
+
+- Skip ignored diagnostic construction, coalesce drain scheduling and defer the writer import until activation observers run. Equalize benchmark delivery, separate profiling and document [all 24 events and corrected results](docs/TESTING.md#081c-1-logging-integration-review). Root throttled cold startup and submit remain above their paired limits.
+
+## December 13, 2026 · Logging capture and integration (#081C)
+
+- Adds independent diagnostic and search activity capture for configured local vaults. Records submissions, validation and planning outcomes, reviewed destinations and Open/Copy actions. Loads the encrypted writer asynchronously after initialization. Activity controls and exports remain scheduled for #081D.
+
 ## December 12, 2026 · Compact action boundary (#081B-2)
 
 - Verifies locked action attempts through 65, ordering, overflow, accounting and cascade cleanup. The approved byte limit permits at most 47 current v4 actions per parent.

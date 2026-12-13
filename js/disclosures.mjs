@@ -76,3 +76,5 @@ export function operationalNotes(link) {
   }
   return notes;
 }
+
+export const knownDisclosure = code => code === 'partial-companies' || messages.has(code);

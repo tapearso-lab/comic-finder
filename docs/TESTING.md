@@ -1,8 +1,30 @@
 # Testing and release acceptance
 
+## Public beta acceptance
+
+**Pending.** The [December 13 owner decision](DECISIONS.md#accelerated-phase-1-public-beta) governs this release. Earlier checkpoint sections preserve the criteria and evidence at the time, including superseded pre-release assignments. #081C functional acceptance does not cover #081D, integrated verification or hosting. Use synthetic data. Record revision, environment, path, expected and observed outcomes, failures and untested items. Keep private paths, passwords and exports out of the repository.
+
+### Essential integrated checks for #081E
+
+1. **Search and reliability.** On the intended revision run [repository and regression checks](#local-regression-workflow), runtime freshness, integrity and exact model parity. Preserve all 12 dealer records, 14 available methods and reviewed disclosures. Use the standard sequential root/nested pair as part of the [bounded reliability round](PERFORMANCE.md#disposition-and-bounded-release-gate). Keep the eight fixed CDP cells, first-failure evidence and existing timeouts. Stop sign-off on failure. Confirm title/issue and title-free planning, validation, isolated adapter failures, exact Open/Copy and manual fallback. Automated checks must suppress external navigation.
+2. **Integrated Activity.** Run storage, security and capture fixtures plus #081D tests. Exercise desktop Chrome and Firefox functional flows, keyboard navigation, visible focus and narrow layouts. Verify disclosure and password setup, wrong-password refusal, rewrap, confirmed destructive reset, manual and 15-minute idle lock, locked restart and encrypted writes. Verify independent policies, ordinary concurrent tabs, retention, rotation, clearing, action joins and URL scrubbing. Keep the effective action limit visible in acceptance evidence.
+3. **Privacy and exports.** Require unlock for history, diagnostics, filtering, restoration, previews, deletion, clipboard and files. Exercise selection, date ranges, filtered and complete results in JSON, CSV and text for both categories. Check redaction, formula protection, clipboard size, cancellation, progress and suppression of pending output on lock. Inspect browser stores, cache, network, messages and diagnostics for unintended plaintext or sensitive data using synthetic markers. Check no external telemetry or Activity transmission. Explicit personal exports and copied content leave vault protection.
+4. **Failure isolation.** Test absent setup, rejected or pending storage, simulated quota errors, unavailable crypto, corrupted records, stale writes and interrupted scrubbing. Keep the vault fail-closed without plaintext fallback. Search, Open and Copy must remain usable through Activity failure. Invalid directory integrity must prevent unsafe planning. Any actual disclosure, data corruption, lock bypass or core reliability failure blocks sign-off even if discovered during deferred work.
+
+### GitHub Pages publication and hosted smoke test
+
+After approval and separate publishing authorization, release the verified shell, modules, styles and pinned runtime directory together under HTTPS at `/comic-finder/`. Follow the [runtime contract](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract). Exclude private exports, profiles, certificates and secrets. Record the intended revision and previous known-good hosting state.
+
+- From a signed-out browser outside the local server, open the public URL directly, then reload. Verify no authentication prompt, project-relative assets, correct revision, directory integrity and enabled controls. Confirm the app requests the runtime directory rather than the authoritative research file.
+- Generate a title/issue search and a title-free graded search. Check the expected dealer results, disclosures, exact link and Copy equality and keyboard access. Use synthetic inputs and avoid automated dealer requests.
+- In a disposable hosted profile verify search before setup, synthetic password setup, a locked submission, reload while locked, unlock, restoration, redacted export and clearing. Check browser network and storage boundaries again. Localhost verification does not establish hosted-origin behavior.
+- Record URL, revision, browser, date and pass, fail or unverified outcomes. Disclose beta limits. Stop public sign-off on failure, retain sanitized evidence and seek authorized rollback or withdrawal if needed. Do not declare hosted success from local checks alone.
+
+The [Phase 2 list](ROADMAP.md#phase-2-verification-and-offline-work) owns deferred device, stress and offline work. No extended benchmark is required for this beta. Keep the original numerical limits and misses. The following broader test inventory applies to implemented features and future milestones.
+
 ## Foundation checks available now
 
-- Parse the version 1 dealer envelope and confirm 13 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies`, `harley-yee-rare-comics`, `raremarq` and `ebay` are absent and reserved against reassignment. Check the current count of thirteen priority validations complete and zero remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
+- Parse the version 1 dealer envelope and confirm 12 unique active IDs and compare their names, homepages and inclusion settings with the seed and approved scope. Verify `gray-skull-hobbies`, `harley-yee-rare-comics`, `raremarq`, `shortboxed` and `ebay` are absent and reserved against reassignment. Check the current count of twelve active priority validations complete and zero remaining. Allow the owner-approved Worldwide Comics canonical homepage as the documented exception to seed homepage preservation. Check method acceptance, currency, lifecycle and evidence references against the [schema](research/DEALER_METADATA_SCHEMA.md).
 - Resolve local documentation links and check representative ignored and visible paths with Git.
 - Review files intended for staging for credentials, personal collection information and private exports.
 
@@ -21,7 +43,7 @@
 - Check Google as the default and exercise a configured alternative. Confirm that outbound actions are clearly labeled and combined external queries target the selected dealers.
 - Test a missing native method with an available external fallback, homepage-only navigation and a dealer with no usable method. Surface unsupported criteria and distinguish homepage links from searches.
 - Simulate an observable launch failure, such as a blocked new window. Report the failure and leave inventory unknown. Explain that external search coverage depends on the provider's index, including when the destination shows no matches.
-- Before release, investigate the search mechanisms of all 13 active dealers individually. Gray Skull Hobbies, Harley Yee Rare Comics, Raremarq and eBay have archived plans outside current release scope. Scoped priority research is complete. Method-specific acceptance remains separate. Record the date, behavior, supported criteria, verification notes and known limitations. Unsupported or unavailable mechanisms are valid documented outcomes.
+- Before release, investigate the search mechanisms of all 12 active dealers individually. Gray Skull Hobbies, Harley Yee Rare Comics, Raremarq, Shortboxed and eBay have archived plans outside current release scope. Scoped priority research is complete. Method-specific acceptance remains separate. Record the date, behavior, supported criteria, verification notes and known limitations. Unsupported or unavailable mechanisms are valid documented outcomes.
 
 ## Manual dealer validation
 
@@ -86,6 +108,8 @@ Heritage’s owner evidence covers current auctions only. Use exact HA-06D for t
 
 ## Settings and offline acceptance after implementation
 
+Offline reopening and service-worker cache checks move to Phase 2. Browser privacy and protected Activity settings remain in the beta gate.
+
 - Add, edit, disable and remove dealers. Confirm the search selector reflects local changes. Save a search and verify persistence across reloads and reopening the same browser profile.
 - Export settings and verify the standard filename, JSON version and absence of credentials, API keys and authentication tokens. Import into a fresh profile, inspect the proposed changes and confirm. Verify that settings and saved searches are restored.
 - Try malformed JSON, unsupported schema versions, unsafe URL destinations and invalid search templates. Verify validation rejects them and existing settings remain intact. Cancel a valid preview and verify the same. Confirm that a valid preview leaves settings intact until explicit confirmation.
@@ -109,6 +133,8 @@ Heritage’s owner evidence covers current auctions only. Use exact HA-06D for t
 - Validate all records in the single versioned file. Reject unknown fixed-shape fields and unsupported versions. Test migration before replacement and preserve stable dealer IDs and inclusion flags. [Schema specification](research/DEALER_METADATA_SCHEMA.md)
 
 ## Browser and deployment acceptance after implementation
+
+Use the [public beta checklist](#public-beta-acceptance) for the online release. Retain the following full platform, installation and offline checks for Phase 2.
 
 - Test search and settings flows in Safari and Firefox. Check mobile and desktop layouts, keyboard navigation, visible focus and light and dark modes.
 - Install from Safari on a physical iPhone and launch from the home screen.
@@ -660,3 +686,133 @@ The [compactBoundary fixture](../tests/activity-storage.mjs) uses one planned pa
 A 48th action leaves only 256 bytes for a parent. Even the fixed overhead, encapsulation, tag and parent AAD exceed that allowance. The 64 shortest actions alone require 33,792 bytes. With the approved 25,600-byte combined limit the 64-row branch is unreachable. Index ordering by timestamp and ID was checked against independently sorted generated IDs, including a delayed arrival before saturation. The delayed oldest attempt at 65 was rejected by byte capacity. Oldest-first replacement and tie-breaking for eviction remain unexercised. Changing the wire profile, accounting or retention policy requires a separate decision.
 
 Chrome passed 2 preparation and 109 verification assertions, including unlocked joining and cascade removal of the parent, actions, overflow counter and usage. The v4 security fixture passed. This test-only change leaves #081E and mandatory pre-release gates in force.
+
+## #081C Logging capture and integration
+
+Run the following with Node 22 or newer, the baseline commit available locally and a Chrome executable. The capture fixture suppresses navigation and replaces the clipboard. Keep timing probes separate from other browser work.
+
+```sh
+node tests/run-activity-storage.mjs /path/to/chrome --capture
+node tests/run-activity-storage.mjs /path/to/chrome
+node tests/activity-hpke.mjs
+node tests/performance.mjs --capture /
+node tests/performance.mjs --capture /comic-finder/
+```
+
+The [capture fixture](../tests/activity-capture.mjs) passed 715 assertions in a disposable Chrome profile. It uses a synthetic password, native IndexedDB, the real application frame and isolated fault frames. The already-configured writer operates while locked. New profiles need separate setup before recording. The test inspects encrypted records through a separately unlocked connection.
+
+| Boundary | Local coverage |
+| --- | --- |
+| Diagnostic catalog | 24 codes across DEBUG, INFO, WARN and ERROR. Event-specific context excludes arbitrary input, invalid classes, nonfinite timing and error text. The two sinks exercise all 20 severity/threshold combinations each, opposite OFF settings and observer isolation. |
+| Startup and faults | Eight directory stage markers, readiness, duplicate exception identity, pending or denied database open and rejected native key generation. Each fault frame submits and invokes both link actions with all 12 cards present. |
+| History | Rejected price, omitted invalid raw input, validated planned criteria and timing, history disabled independently from diagnostics, URLs disabled independently from history and correlation across the plan, diagnostic completion and clipboard. |
+| Destinations | All 14 available methods across 12 dealers, including both ComicLink channels and both WTC routes. Compare exact native query ordering, repeated fields, HipComic comma encoding, unknown fields, fragment stripping, modified allowed values, userinfo and wrong paths. |
+| Actions | Prevent default Open navigation. Verify the exact clipboard argument, successful Copy, manual Copy offered, a single fallback warning and joined actions. |
+| Isolation | Existing v4 and storage fixtures cover encryption, restart, admission, priority, rotation, quota and lock behavior. Full application regression remains separate. |
+
+### Capture performance procedure
+
+Compare the working tree with `cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907` on loopback. Alternate baseline and capture order across 30 pairs for each mode. Clear the HTTP cache before each cold navigation and follow with a warm navigation in the same profile. The 1024 × 768 desktop and 390 × 844 viewport at 4× CPU throttling use real browser time. Each final capture series includes ten working, ten pending and ten denied IndexedDB opens. Time form readiness from navigation to observation of enabled controls. Report the nearest-rank p95 of individual paired differences against the 10 ms limit. Cold here refers to HTTP cache state within a running browser process. The first screening run recorded 16.9 ms paired p95 on root throttled cold startup. The subsequent measurement was interrupted before its first report could be saved. The complete series below uses the revised logger loading path.
+
+The handler probe uses 30 alternating pairs after five warmups, default INFO diagnostics, a configured synthetic vault, all enabled dealers and a 40 ms pause between interactions. It includes DOM work and focus handling in submit, suppresses Open navigation and includes the mocked Copy promise continuation. The separate diagnostic instrumentation times projection and planning event delivery. Independent runs showed substantial variability in complete submit timing. The initial implementation repeated planning and measured 8.1 ms paired p95. After removing that pass and reducing URL reconstruction work, a subsequent probe measured 3.2 ms. The December 13 probe measured the following values in ms.
+
+| Handler | Baseline p95 | Capture p95 | Paired delta p95 | Added-work limit |
+| --- | ---: | ---: | ---: | ---: |
+| Submit | 3.9 | 5.2 | 2.1 | 2 |
+| Open | 0.1 | 0.1 | 0.1 | 2 |
+| Copy | 0.1 | 0.3 | 0.2 | 2 |
+
+Submit stayed below the 100 ms total budget. Its paired difference exceeds the added-work gate. The instrumented capture subset measured 1.0 ms p95. That probe omits some handler work and cannot clear the paired miss. Preserve this finding for #081E alongside independent suspended tabs, physical quota, browser-cache privacy, Firefox timer delays, paced Long Tasks and retained-resource checks. Safari and physical iPhone acceptance remain mandatory before release. Keep the [bounded release reliability protocol](PERFORMANCE.md#disposition-and-bounded-release-gate).
+
+### December 13 paired form readiness
+
+All 240 pairs completed. Times are milliseconds. The control is the pre-integration revision, so differences include all changes since that revision and browser variability. They do not isolate encryption time.
+
+| Path | Profile | Cache | Baseline p95 | Capture p95 | Paired delta p95 |
+| --- | --- | --- | ---: | ---: | ---: |
+| Root | Desktop | Cold | 23.7 | 24.7 | 8.8 |
+| Root | Desktop | Warm | 24.8 | 27.2 | 9.9 |
+| Root | Mobile 4× | Cold | 40.0 | 51.6 | 23.6 |
+| Root | Mobile 4× | Warm | 33.2 | 31.5 | 3.4 |
+| Nested | Desktop | Cold | 25.8 | 30.7 | 10.2 |
+| Nested | Desktop | Warm | 25.4 | 24.9 | 3.8 |
+| Nested | Mobile 4× | Cold | 34.2 | 38.5 | 8.4 |
+| Nested | Mobile 4× | Warm | 36.9 | 41.4 | 11.8 |
+
+Three paired series exceed 10 ms. Even subtracting the separate p95 values, root mobile cold exceeds 10 ms. No cause is established. The critical payload grew from 239,441 to 246,929 bytes (+7,488 against 10,000 allowed), including unchanged 100,972-byte runtime data. Deferred Activity modules total 48,666 additional bytes after activation. This readiness probe did not retain LCP or Long Task samples. Recheck both for integrated acceptance.
+
+Storage passed 2 preparation and 109 execution checks. HPKE, legacy crypto, batch and fragmentation fixtures passed. CLI passed 344 with 22 browser skips and 1,832 exact comparisons. Sequential Chrome passed 364 with 1,847 exact comparisons per path. Traceability retained 377 scenarios, 264 referenced tests and 109 shared fixtures. No dealer navigation was required.
+
+## #081C-1 Logging integration review
+
+The preceding #081C results remain the original evidence. Reproduce with the same two `--capture` startup commands, sequentially, followed by the capture fixture above in an otherwise idle browser environment. Use the same baseline commit, 30 pairs per cell, five handler warmups and 30 measured handler pairs. The historical control excludes the integration entirely. It measures revision overhead, including other changes to planning and metadata handling. It does not isolate a runtime toggle.
+
+### Audit and corrections
+
+- The old server read candidate modules from disk but held baseline modules in memory. Both critical module sets now use memory with identical stat and cache handling. Each arm clears HTTP cache once for cold then immediately navigates warm. Within a path and CPU profile the arms share a browser process. Alternating order balances first position 15/15 and 5/5 within each storage condition. This does not eliminate JIT, scheduling, code cache or thermal variability. The 4× profile throttles CPU on a narrow viewport, without emulating a physical phone or cellular network.
+- Readiness uses a MutationObserver on enabled controls in the document clock. The dynamic writer import now starts from a microtask queued after the activation mutation. Resource Timing records the earliest Activity request relative to readiness. A zero offset is indistinguishable at timer resolution. The static application graph excludes the storage and crypto modules. Denied and indefinitely pending opens test failure isolation. LCP and Long Task observations extend only through the short post-ready sampling window.
+- Compute capture minus baseline **within each pair**, then sort. With 30 pairs the nearest-rank p95 is observation 29, sensitive to two stalls. Report both arm p95s, the paired median, tail and exceedances. Independent p95 subtraction is descriptive only. Do not remove outliers or substitute later runs.
+- The prior handler measurement instrumented only the candidate. Both gate arms now execute uninstrumented code. Full submit includes planning, rendering, focus and synchronous queue admission. Open suppresses navigation. Copy includes mocked promise completion. A separate frame after the gate profiles the same workload with injected clocks. Nested intervals overlap and cannot be summed. Storage commit checks run outside timing.
+- A below-console event can now skip construction when the persistent observer rejects its severity. The console remains independent if the filter throws. Startup still collects bounded facts pending policy and admission checks again before persistence. The first queue entry schedules a drain and the active loop consumes subsequent entries. The in-flight head remains charged and protected. URL reconstruction, immutable snapshots, canonical JSON, byte accounting, security checks and queue limits remain intact.
+
+### Diagnostic ownership review
+
+The [catalog](../js/logger.mjs) supplies fixed messages, codes, severity, component and time. The facts column lists additional allowed context. Search events can carry a console sequence or encrypted correlation. Adapter events also carry an allowlisted dealer ID. No event accepts arbitrary exception text, URLs or submitted values. The console threshold also governs its ring. Storage health reports other than readiness bypass the persistent observer. Open is history-only.
+
+| Code | Level | Owner, trigger and duplicate boundary | Facts |
+| --- | --- | --- | --- |
+| app.started | DEBUG | Logger bootstrap once per module evaluation | Navigation elapsed ms |
+| app.ready | INFO | App enables validated controls once | Navigation elapsed ms |
+| app.exception | ERROR | Global error/rejection handlers only for unhandled faults, repeated object identity suppressed per page | Exception or rejection class |
+| settings.ready | INFO | Initial control synchronization succeeds once | None |
+| settings.failed | ERROR | Initial synchronization throws, replaces success and stops directory initialization | None |
+| metadata.stage | DEBUG | Loader reports each completed stage once, from pin through validation | Stage and elapsed ms |
+| metadata.ready | INFO | App receives validated model once | None |
+| metadata.failed | ERROR | App catches terminal loader failure instead of ready or generic exception | Stage, invalid or network-or-integrity class |
+| search.started | DEBUG | Coordinator enters planning once per valid submission | Title, issue and price presence, grade mode, company count |
+| search.rejected | INFO | Form rejects one submission before planning, no field feedback logged | None |
+| search.timing | DEBUG | Form times one successful planning call | Elapsed ms |
+| search.fallback | INFO | Form finds generated links with omitted company coverage, at most once across dealers | None |
+| search.completed | INFO | Coordinator returns aggregate plan once, including isolated dealer failures | Dealer count |
+| search.failed | ERROR | Form catches failure escaping planner, no additional generic report | None |
+| adapter.planned | DEBUG | Coordinator accepts one valid dealer result | Link and omitted company counts |
+| adapter.configuration | WARN | Coordinator coalesces configuration callbacks per otherwise valid result | None |
+| adapter.invalid-url | ERROR | Coordinator rejects one unsafe dealer result instead of planned or failed | None |
+| adapter.failed | ERROR | Coordinator catches dealer exception or malformed result once | None |
+| clipboard.copied | INFO | Copy handler observes fulfillment once per action | None |
+| clipboard.unavailable | WARN | Copy handler offers manual fallback instead of success | None |
+| storage.ready | INFO | Capture connects once per writer, policy loaded without implying vault setup | None |
+| storage.rotation | INFO | Storage coalesces normal rotation per category per hour per connection | None |
+| storage.recovered | WARN | Storage commits after quota recovery once per recovered write | None |
+| storage.failed | ERROR | Writer initialization or capture boundary catches an operation failure, or storage enters suspension once per category until retry | None |
+
+The review retains all 24 classifications. Rejected submission and completed clipboard events describe normal outcomes. Routine field feedback and unsupported criteria remain outside diagnostics. An integrity fetch rejection alone cannot identify a digest mismatch. Distinct failed operations remain distinct. The global weak set cannot deduplicate primitive rejection reasons by identity.
+
+### December 13, 2026 · Single corrected matrix
+
+All 240 pairs completed with no replacements. Times in ms. The last column counts individual pairs above 10 ms, not initialization failures.
+
+| Path | CPU | Cache | Original paired p95 | Control p95 | Current p95 | Paired median | Paired p95 | Paired max | Above 10 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Root | Desktop | Cold | 8.8 | 27.8 | 25.9 | 0.1 | 7.7 | 12.8 | 1 |
+| Root | Desktop | Warm | 9.9 | 25.1 | 28.0 | 0.5 | 7.4 | 10.3 | 1 |
+| Root | 4× | Cold | 23.6 | 46.3 | 81.4 | −0.2 | **51.3** | 63.8 | 3 |
+| Root | 4× | Warm | 3.4 | 41.9 | 40.0 | 0.2 | 3.8 | 29.1 | 1 |
+| Nested | Desktop | Cold | 10.2 | 24.9 | 25.5 | −0.2 | 7.3 | 7.6 | 0 |
+| Nested | Desktop | Warm | 3.8 | 24.8 | 24.4 | −0.4 | 7.8 | 9.1 | 0 |
+| Nested | 4× | Cold | 8.4 | 44.3 | 33.3 | 0.2 | 4.1 | 11.9 | 1 |
+| Nested | 4× | Warm | 11.8 | 37.3 | 33.1 | 1.1 | 2.7 | 6.2 | 0 |
+
+The nested misses did not recur at p95. Changes in both arms and the small tail sample prevent attributing the improvement to one fix. Root 4× cold still fails under either p95 convention. Its three exceedances (zero-based pairs 14 denied, 22 pending, 24 working) added 51.3, 63.8 and 12.3 ms. Navigation through metadata request start accounted for 51.1, 61.2 and 13.1 ms of those differences. Logger resource durations were 1.3, 1.0 and 0.7 ms. All three measured the control first. The early interval includes page loading, module scheduling and initialization. Resource timing cannot isolate parsing, compilation or browser stalls. No evidence establishes a single cause or clears the gate.
+
+All 240 current samples observed the first Activity resource at or after form readiness. Cold logger request p95 ranged from 1.7 to 2.7 ms across configurations, with warm p95 at timer resolution. Current startup LCP p95 ranged from 32 to 48 ms against 2,500 ms. No Long Tasks were reported in these current startup windows. Neither result covers sustained interaction. Required assets total 247,306 bytes (+7,865 vs 239,441, within both size limits), including unchanged 100,972-byte metadata. Deferred Activity modules total 48,864 bytes.
+
+| Handler | Original paired p95 | Control p95 | Current p95 | Paired p95 | Paired max | Above 2 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Submit | 2.1 | 3.6 | 5.3 | **2.2** | 2.3 | 2/30 |
+| Open | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0/30 |
+| Copy | 0.2 | 0.1 | 0.2 | 0.2 | 0.2 | 0/30 |
+
+All 35 current submissions including warmups reached storage. Submit meets the 100 ms total limit but misses the paired limit. In the separate profiling frame logger setup measured 0.2 ms, deferred module import 4.5 ms and connection 1.5 ms (single observations). Over 30 profiled submits, p95 was 0.2 ms for event delivery, 0.4 ms for URL sanitization, 0.3 ms for cloning, JSON canonicalization and byte accounting, and below timer resolution for queue insertion and scheduling. The span from beginning correlation through admission minus planner time measured 0.7 ms p95 and includes validation display work. These component timings exclude rendering, focus and asynchronous sealing. They cannot explain the entire paired tail. Retain both failed gates and investigate pre-fetch scheduling and full-dispatch variability in #081E. No thresholds changed.
+
+The capture fixture passed 790 assertions including the extra profiling exercises, independent threshold checks and persistence count. All 14 methods remained covered. Storage passed 2 + 109 checks. All four security suites passed. CLI passed 344 with 22 browser skips and 1,832 exact comparisons. Sequential Chrome passed 364 and 1,847 exact comparisons per path. Runtime freshness and traceability remained unchanged. Preserve all earlier reliability incidents and the bounded release protocol.

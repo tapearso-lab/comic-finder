@@ -1,4 +1,4 @@
-import { logger } from './logger.mjs';
+import { recordAction } from './logger.mjs';
 import { operationalNotes } from './disclosures.mjs';
 
 function element(tag, text) {
@@ -49,6 +49,10 @@ function showLink(link) {
   open.className = 'button';
   open.href = link.url;
   open.target = '_blank';
+  open.addEventListener('click', () => recordAction(link, 'openInvoked'));
+  open.addEventListener('auxclick', event => {
+    if (event.button === 1) recordAction(link, 'openInvoked');
+  });
   open.rel = 'noopener noreferrer';
   const copy = element('button', 'Copy URL');
   copy.type = 'button';
@@ -68,7 +72,7 @@ function showLink(link) {
   manual.append(urlField);
   copy.addEventListener('click', async () => {
     const copied = await copyExact(link.url);
-    if (!copied) logger.emit('clipboard.unavailable');
+    recordAction(link, copied ? 'copySucceeded' : 'manualCopyOffered');
     manual.hidden = copied;
     status.textContent = copied ? 'URL copied.' : 'Clipboard unavailable. Select and copy this URL.';
     if (!copied) {

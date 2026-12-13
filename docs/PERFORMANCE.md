@@ -1,5 +1,7 @@
 # Performance baseline
 
+The [public beta decision](DECISIONS.md#accelerated-phase-1-public-beta) defers extended measurements and physical-device testing to Phase 2. Historical limits and incident evidence remain intact. Keep the bounded reliability round below for beta.
+
 ## Scope and reproduction
 
 Measured December 8, 2026 (US Central) from `main` at `587edd667096c2fcd457090d198270c2b49fe9b1`, initially clean and matching the locally recorded `origin/main`. Four implemented and accepted dealers were committed. This run added uncommitted test tooling and documentation. Production files matched HEAD. The host was an Apple M3 Mac (Mac15,12, 8 cores, 8 GB RAM), macOS 15.6.1, with headless Chrome 158.0.8127.109. The command-line runtime was VS Code’s Node 24.22.3.
@@ -892,4 +894,4 @@ Continue monitoring application initialization and retained resources. These exp
 
 At release review, run one unchanged standard root/nested pair and one fixed CDP round of eight path/clock/pressure cells on the intended release revision. Record the outcome of every scheduled launch. Preserve the first frame-scoped trace and stop release sign-off if a failure occurs. Do not widen the matrix or tune timeouts to obtain a pass. Use the earliest proven stage to assign follow-up. A pre-document failure belongs to browser launch or harness investigation. A captured real-clock initialization failure with fetch, validation or activation evidence belongs to the corresponding application or browser integration stage. A virtual-only failure with real-time activation under the same conditions merits targeted harness review.
 
-Verify three hosted cold/warm pairs and representative searches on a physical iPhone before release. Repeat a single paired retention run after material changes to rendering or state lifetimes. If fixed-input DOM/listener counts fail to return or late post-GC heap trends upward over successive checkpoints, collect targeted heap snapshots before approving remediation. No historical cause was closed by #079B.
+In Phase 2 verify three hosted cold/warm pairs and representative searches on a physical iPhone. Repeat a single paired retention run after material changes to rendering or state lifetimes. If fixed-input DOM/listener counts fail to return or late post-GC heap trends upward over successive checkpoints, collect targeted heap snapshots before approving remediation. No historical cause was closed by #079B.

@@ -1,8 +1,9 @@
-import { logger } from './logger.mjs';
 import { companies, grades, normalizeCriteria } from './criteria.mjs';
 import { generateSearch, loadDirectory } from './search.mjs';
 import { renderResults } from './view.mjs';
+import { logger, beginRecording, activateRecording, beginSubmission, finishSubmission } from './logger.mjs';
 
+beginRecording();
 const form = document.querySelector('#search');
 const controls = document.querySelector('#controls');
 const companyControls = document.querySelector('#companies');
@@ -52,9 +53,10 @@ function clearResults() {
 
 function readCriteria() {
   const data = new FormData(form);
-  return normalizeCriteria({
+  const input = {
     ...Object.fromEntries(data), companies: data.getAll('company'), includeForeign: data.has('foreign'),
-  });
+  };
+  return { ...normalizeCriteria(input), input };
 }
 
 function showValidation(errors = {}) {
@@ -102,30 +104,75 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   if (!directory) return;
   clearResults();
-  const { errors, criteria } = readCriteria();
+  const submittedAt = new Date().toISOString();
+  const { errors, criteria, input } = readCriteria();
+  beginSubmission();
   showValidation(errors);
   if (errors) {
+    logger.emit('search.rejected');
+    const valid = {};
+    for (const key of ['title', 'issue', 'gradeMin', 'gradeMax', 'gradeMode', 'certification',
+      'companies', 'priceMin', 'priceMax', 'includeForeign']) {
+      if (!errors[key] && input[key] !== undefined) valid[key] = input[key];
+    }
+    finishSubmission({ submittedAt, state: 'validationRejected', criteria: valid, errors });
     const first = form.querySelector('[aria-invalid]') ?? summary;
     first.focus({ preventScroll: true });
     first.scrollIntoView({ block: 'center', behavior: 'instant' });
     return;
   }
-  const result = generateSearch(criteria, directory);
+  const start = performance.now();
+  let result;
+  try {
+    result = generateSearch(criteria, directory);
+  } catch {
+    logger.emit('search.failed');
+    finishSubmission({ submittedAt, criteria, state: 'planningFailed', generationMs: performance.now() - start });
+    summary.textContent = 'Search could not be generated. Please try again.';
+    return;
+  }
+  const generationMs = performance.now() - start;
+  logger.emit('search.timing', { context: { durationMs: generationMs } });
+  if (result.dealers.some(dealer => dealer.links.length && dealer.companyCoverage?.omitted?.length)) {
+    logger.emit('search.fallback');
+  }
+  finishSubmission({ submittedAt, criteria, result, generationMs, state: 'planned' });
   renderResults(content, result);
   results.hidden = false;
   document.querySelector('#results-heading').focus();
 });
 
-syncControls();
+let stage;
+let last = performance.now();
+function report(next) {
+  const now = performance.now();
+  if (stage) logger.emit('metadata.stage', { context: { stage, durationMs: now - last } });
+  stage = next;
+  last = now;
+}
+
 try {
-  directory = await loadDirectory(document.querySelector('meta[name="dealer-runtime-integrity"]')?.content);
+  syncControls();
+  logger.emit('settings.ready');
+} catch {
+  logger.emit('settings.failed');
+  status.textContent = '';
+  error.textContent = 'Search controls could not be initialized. Reload this page.';
+  error.hidden = false;
+}
+if (error.hidden) try {
+  directory = await loadDirectory(document.querySelector('meta[name="dealer-runtime-integrity"]')?.content, report);
+  report();
   logger.emit('metadata.ready');
   controls.disabled = false;
-  logger.emit('app.ready');
+  logger.emit('app.ready', { context: { durationMs: performance.now() } });
   status.textContent = '';
 } catch {
-  logger.emit('metadata.failed');
+  logger.emit('metadata.failed', { context: { stage, errorClass: stage === 'fetch' ? 'network-or-integrity' : 'invalid' } });
   status.textContent = '';
   error.textContent = 'Dealer configuration could not be loaded or does not match this app version. Check your connection or local server, then reload this page.';
   error.hidden = false;
 }
+
+// Let form activation observers run before initiating the writer import.
+queueMicrotask(activateRecording);

@@ -35,12 +35,12 @@ def diagnostic_source(request_path, file):
             "const form = document.querySelector('#search');": 'app-module',
             "const choices = ['Any grading company',": 'controls-defaults-start',
             "form.addEventListener('input',": 'event-registration-start',
-            'syncControls();\ntry {': 'event-registration-end',
+            '  syncControls();\n  logger.emit(': 'event-registration-end',
             "  directory = await loadDirectory": 'initial-directory-start',
             "  logger.emit('metadata.ready');": 'directory-assigned',
-            "  logger.emit('app.ready');": 'form-active',
-            "  logger.emit('metadata.failed');": 'initialization-rejected',
-            '  const result = generateSearch(criteria, directory);': 'first-plan-start',
+            "  logger.emit('app.ready',": 'form-active',
+            "  logger.emit('metadata.failed',": 'initialization-rejected',
+            '    result = generateSearch(criteria, directory);': 'first-plan-start',
             '  renderResults(content, result);': 'first-render-start',
         }
         for anchor, stage in phases.items():
@@ -54,13 +54,10 @@ def diagnostic_source(request_path, file):
         source = insert(source, 'const record = value', prefix=mark('registry-constructed') + '\n')
         source = insert(source, '  const response = await fetch', prefix=mark('metadata-fetch-start') + '\n')
         source = insert(source, '  if (!response.ok)', prefix=mark('metadata-fetch-resolved') + '\n')
-        anchor = '  return validateDirectory(validateRuntimeContract(await response.json()));'
-        staged = '\n'.join([
-            mark('body-json-start'), 'const parsed = await response.json();', mark('body-json-end'),
-            'const contract = validateRuntimeContract(parsed);', mark('contract-validated'),
-            'const directory = validateDirectory(contract);', mark('directory-validated'), 'return directory;',
-        ])
-        return insert(source, anchor).replace(anchor, staged, 1), 'text/javascript'
+        source = insert(source, '  const body = await response.text();', prefix=mark('body-json-start') + '\n')
+        source = insert(source, '  const parsed = JSON.parse(body);', suffix='\n' + mark('body-json-end'))
+        source = insert(source, '  const contract = validateRuntimeContract(parsed);', suffix='\n' + mark('contract-validated'))
+        return source.replace('  return validateDirectory(contract);', '  const directory = validateDirectory(contract);\n' + mark('directory-validated') + '\nreturn directory;'), 'text/javascript'
     return None
 
 

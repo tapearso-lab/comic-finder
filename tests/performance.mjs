@@ -1,6 +1,6 @@
 // Local-only Chromium benchmark. Requires a Node runtime with native fetch and WebSocket.
 import { createServer } from 'node:http';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync } from 'node:fs';
 import { readFile, stat, mkdtemp, rm } from 'node:fs/promises';
@@ -16,9 +16,21 @@ if (!['/', '/comic-finder/'].includes(mount)) throw Error('Use / or /comic-finde
 const resources = new Map([
   ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
   ['data/dealers.runtime.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
-  ...['app', 'runtime-directory', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
+  ...['app', 'activity/capture', 'activity/destinations', 'activity/storage', 'activity/database',
+    'activity/hpke', 'activity/recipient', 'activity/records', 'runtime-directory', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
     'high-grade-comics', 'qualitycomix', 'superworld', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic', 'wtc-comics'].map(name => [`js/${name}.mjs`, 'text/javascript']),
 ]);
+const captureMode = process.argv[2] === '--capture';
+const baseline = new Map();
+const candidate = new Map();
+let before = false;
+if (captureMode) {
+  for (const name of resources.keys()) {
+    if (!name.startsWith('js/') || name.includes('activity/')) continue;
+    candidate.set(name, await readFile(new URL(name, root)));
+    baseline.set(name, execFileSync('git', ['show', 'cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907:' + name]));
+  }
+}
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   const name = pathname.startsWith(mount) ? (pathname.slice(mount.length) || 'index.html') : null;
@@ -32,13 +44,13 @@ const server = createServer(async (request, response) => {
     const modified = (await stat(file)).mtime.toUTCString();
     const headers = { 'Content-Type': type, 'Last-Modified': modified };
     if (request.headers['if-modified-since'] === modified) response.writeHead(304, headers).end();
-    else response.writeHead(200, headers).end(await readFile(file));
+    else response.writeHead(200, headers).end(((before ? baseline : candidate).get(name) ?? await readFile(file)));
   } catch {
     response.writeHead(500).end();
   }
 });
 
-function observeStartup() {
+function observeStartup(measureBody) {
   const supported = PerformanceObserver.supportedEntryTypes;
   const perf = globalThis.__comicFinderStartup = {
     ready: null, lcp: null, metadataJson: null, taskEntries: supported.includes('longtask') ? [] : null,
@@ -53,6 +65,25 @@ function observeStartup() {
       perf.metadataJson = performance.now() - start;
     }
   };
+  // Keep body-through-parse timing for the split directory loader in the
+  // general benchmark. The paired readiness probe uses neither this hook nor its timing.
+  if (measureBody) {
+    const text = Response.prototype.text;
+    Response.prototype.text = async function (...args) {
+      if (!this.url.endsWith('/data/dealers.runtime.json')) return text.apply(this, args);
+      const start = performance.now();
+      const body = await text.apply(this, args);
+      Response.prototype.text = text;
+      const parse = JSON.parse;
+      JSON.parse = function (source, ...options) {
+        if (source !== body) return parse(source, ...options);
+        JSON.parse = parse;
+        try { return parse(source, ...options); }
+        finally { perf.metadataJson = performance.now() - start; }
+      };
+      return body;
+    };
+  }
   if (supported.includes('largest-contentful-paint')) {
     new PerformanceObserver(list => {
       perf.lcp = list.getEntries().at(-1)?.startTime ?? perf.lcp;
@@ -157,7 +188,11 @@ async function measureSession(viewport, cpuRate, workloads) {
       const nav = performance.getEntriesByType('navigation')[0];
       const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.runtime.json'));
       if (!metadata) throw Error('Missing startup metadata timing');
-      return { dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,
+      const entries = performance.getEntriesByType('resource');
+      const logger = entries.find(e => e.name.endsWith('/js/logger.mjs'));
+      const activity = entries.filter(e => e.name.includes('/js/activity/'));
+      return { loggerMs: logger?.duration, firstActivity: activity.length ? Math.min(...activity.map(e => e.startTime)) : null,
+        dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,
         metadataJson: sample.metadataJson, documentStatus: nav.responseStatus, metadataStatus: metadata.responseStatus,
         afterMetadata: sample.ready - metadata.responseEnd,
         longTasks: sample.taskEntries?.map(task => task.duration) ?? null, metadataDuration: metadata.duration, metadataEnd: metadata.responseEnd,
@@ -168,8 +203,50 @@ async function measureSession(viewport, cpuRate, workloads) {
     await call('Page.enable');
     await call('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: false });
     if (cpuRate !== 1) await call('Emulation.setCPUThrottlingRate', { rate: cpuRate });
-    await call('Page.addScriptToEvaluateOnNewDocument', { source: `(${observeStartup})()` });
+    await call('Page.addScriptToEvaluateOnNewDocument', { source: `(${observeStartup})(${!captureMode})` });
     const url = `http://127.0.0.1:${server.address().port}${mount}`;
+    if (captureMode) {
+      // Cycle denied and pending storage alongside working storage. Installation
+      // runs before application modules, with identical navigation timing probes.
+      await call('Page.addScriptToEvaluateOnNewDocument', { source: `
+        const index = Number(location.search.slice(1).split('-')[0]);
+        if (location.search.includes('-false-')) {
+          if (index % 3 === 1) IDBFactory.prototype.open = () => ({});
+          if (index % 3 === 2) IDBFactory.prototype.open = () => { throw Error('denied'); };
+        }` });
+      const pairs = [];
+      await call('Page.navigate', { url });
+      await startup('');
+      await evaluate(`(async () => {
+        const { openActivity } = await import('./js/activity/storage.mjs');
+        const vault = await openActivity();
+        await vault.setup('synthetic');
+        vault.close();
+      })()`);
+      for (let i = 0; i < 30; i++) {
+        const pair = {};
+        for (const control of [i % 2 === 0, i % 2 !== 0]) {
+          before = control;
+          await call('Network.clearBrowserCache');
+          const sample = {};
+          for (const mode of ['cold', 'warm']) {
+            const query = '?' + i + '-' + control + '-' + mode;
+            await call('Page.navigate', { url: url + query });
+            const data = await startup(query);
+            sample[mode] = data.ready;
+            sample[mode + 'Stages'] = {
+              loggerMs: data.loggerMs, toMetadata: data.initProxy, fetch: data.metadataDuration,
+              afterFetch: data.afterMetadata, lcp: data.lcp, tasks: data.longTasks,
+              writerDelay: data.firstActivity === null ? null : data.firstActivity - data.ready,
+            };
+          }
+          pair[control ? 'baseline' : 'capture'] = sample;
+        }
+        pairs.push(pair);
+      }
+      before = false;
+      return pairs;
+    }
     await call('Page.navigate', { url });
     const cold = await startup('');
     // Use the same profile, origin and tab. The query string avoids racing the old document.
@@ -221,11 +298,11 @@ if (!existsSync(chrome)) throw Error('Set CHROME_BINARY to an installed Chrome o
 if (typeof WebSocket !== 'function') throw Error('Use Node 22+ or the bundled VS Code Node runtime');
 const retentionTaskCheck = process.argv[2] === '--retention-task-check';
 const retentionMode = process.argv[2] === '--retention' || retentionTaskCheck;
-const samples = Number(retentionMode ? 1 : process.argv[2] ?? 5);
+const samples = Number(retentionMode || captureMode ? 1 : process.argv[2] ?? 5);
 if (!Number.isInteger(samples) || samples < 1) throw Error('Enter a positive startup sample count');
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 try {
-  const files = Object.fromEntries(await Promise.all([...resources.keys()].filter(name => !name.startsWith('tests/'))
+  const files = Object.fromEntries(await Promise.all([...resources.keys()].filter(name => !name.startsWith('tests/') && !name.startsWith('js/activity/'))
     .map(async name => [name, (await stat(new URL(name, root))).size])));
   const output = { mount, files, profiles: {} };
   if (retentionMode) {
@@ -239,6 +316,7 @@ try {
     ['mobileViewport', { width: 390, height: 844 }, 1],
     ['mobileCpu4x', { width: 390, height: 844 }, 4],
   ]) {
+    if (captureMode && label === 'mobileViewport') continue;
     const runs = [];
     for (let i = 0; i < samples; i++) {
       process.stderr.write(`${label} startup pair ${i + 1}/${samples}\n`);

@@ -2,11 +2,31 @@
 
 ## Phase 1 — Search portal
 
-Launch native dealer searches and combined external keyword searches for individual dealers or selected groups. Offer title and issue searches and title-free searches with meaningful criteria, saved searches, editable dealers and local settings import and export. Provide iPhone installation, responsive layouts and light and dark modes. Distinguish native dealer searches from external keyword searches and identify unsupported criteria. The [approved Phase 1 requirements](REQUIREMENTS.md#approved-phase-1-requirements) govern URL copying, OR grader selection, foreign editions and USD price filtering. International currency support and conversion are deferred.
+### Accelerated public beta
+
+The immediate goal is a public HTTPS search portal under GitHub Pages at `/comic-finder/`. Preserve all 12 scoped dealer integrations, accessible responsive search, accurate limitations and exact Open/Copy destinations. Search works without Activity setup. Activity remains local and encrypted. Describe the beta as online and disclose unverified platforms. Broader search, dealer editing, settings and appearance requirements remain tracked in [Requirements](REQUIREMENTS.md). Advertise only implemented and verified features.
+
+| Order | Milestone | Exit evidence |
+| --- | --- | --- |
+| 1 | #081C functional integration accepted | Preserve the [two performance misses](TESTING.md#081c-1-logging-integration-review) and the effective 47-action boundary. |
+| 2 | #081D Activity workspace and exports, next | Password setup and lifecycle, locked recording, independent controls, protected browsing, filtering, restore, deletion and redacted or personal JSON, CSV, text and clipboard output. |
+| 3 | #081E essential acceptance | Record [integrated checks](TESTING.md#public-beta-acceptance) on the intended revision. Stop on unresolved functional, security, privacy or reliability failures. |
+| 4 | Public beta publication and smoke test | After separate authorization publish the verified revision, immediately verify external access and hosted flows, and record disposition. |
+
+The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 
 ### Dealer metadata milestones
 
 Prompts #017 and #017B completed the [approved versioned schema](research/DEALER_METADATA_SCHEMA.md) using ComicConnect, QualityComix and Reece’s Rare Comics as examples. Prompt #018 migrated and validated all 17 authorized records. Prompt #019 reviewed the foundation and Prompt #020 resolved the findings. The owner committed and pushed the foundation. The Dale Roberts closeout is committed. Superworld closeout is committed. The MyComicShop, High Grade Comics and WTC Comics closeouts are committed. Prompt #032 removed Gray Skull Hobbies by owner decision. Harley Yee Rare Comics was subsequently deferred by owner decision. The active scope is 12 dealers, all with completed priority research and scoped acceptance. Five original candidates are archived or deferred, accounting for all 17. ComicLink is committed and Heritage priority validation is complete for current auctions. HipComic priority validation is complete. Shortboxed was deferred because the native URL did not reliably transfer criteria. Raremarq was strategically deferred from Phase 1. Original comic artwork is a possible future product expansion pending owner approval. eBay was strategically deferred for future market research. Batch 4 closed under #078, including the originally planned #079 closeout. [Approved metadata architecture](ARCHITECTURE.md#approved-dealer-metadata-architecture)
+
+## Phase 2 verification and offline work
+
+These obligations remain open and do not block the public beta. Keep the original targets and record results separately.
+
+- Verify Safari and physical mobile devices including iPhone. Cover hosted cold/warm startup, touch, accessibility, clipboard, restart, vault lifecycle, filtering and exports at approved capacities. Desktop viewport tests cannot establish device support.
+- Investigate the root throttled cold and submit misses, Firefox window timer delays, sustained memory and listener retention, paced Long Tasks, scaling and extended capacity, responsiveness and export performance.
+- Exercise actual quota exhaustion and eviction, independent suspended tabs, delayed policy changes, lock propagation and resumed writes. Retain simulated failures and ordinary multi-tab safety in the beta gate.
+- Complete installation, manifest and service-worker scoping, offline assets and directory consistency, update recovery, offline messaging and cache isolation. Never cache personal Activity content. Check browser privacy on the online beta independently.
 
 ## Phase 2 — Consolidated search results
 
@@ -51,18 +71,6 @@ Proposed capability for optionally finding publicly previewable inventory and sc
 
 Implementation requires separate owner authorization and dealer-specific access permission, terms and rate-limit review. Scope research to publicly exposed and authorized interfaces. Unpublished product pages, hidden images, undocumented endpoints and restricted systems are outside this proposal. [QualityComix comparison](research/dealers/qualitycomix.md#061-pending-inventory-comparison)
 
-### Remaining Phase 1 sequence
+### Phase 1 sequence history
 
-1. #069A interim performance and scalability assessment.
-2. #069B generated runtime metadata, complete and committed.
-3. #070–071 Worldwide Comics implemented and accepted in scope. Combined owner commit recorded at `6850ca9`.
-4. #072–073 Heritage Auctions.
-5. #074–075 HipComic.
-6. #075A Batch 3 performance assessment.
-7. #076–078 WTC Comics accepted and Shortboxed deferred. #078 closes Batch 4 and incorporates #079.
-8. Post-Batch 4 performance and initialization recheck.
-9. Post-Batch 4 engineering milestone for persistent logging, search activity and diagnostics.
-10. Final Phase 1 integration, security, performance and release acceptance.
-11. Phase 1 production deployment.
-
-The owner approved the post-Batch 4 milestone without assigning its implementation prompt number. [Requirements](REQUIREMENTS.md#persistent-local-logging-and-search-activity) · [Privacy decision and design proposals](DECISIONS.md#persistent-logging-and-search-history)
+#069A–#079B covered directory projection, dealer closeout and engineering review. #080–#081C covered design, cryptographic feasibility, storage and capture. See the [current sequence](#accelerated-public-beta) and [project status](PROJECT_STATUS.md).

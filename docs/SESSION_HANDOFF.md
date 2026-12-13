@@ -1,12 +1,12 @@
 # Session handoff
 
-**Last updated:** December 12, 2026 (US Central)
+**Last updated:** December 13, 2026 (US Central)
 
-**Current phase:** Phase 1 Batch 4 closed, Shortboxed deferred
+**Current phase:** Phase 1 online public beta preparation. All 12 active dealers accepted in scope.
 
-**Last completed Codex prompt:** #081B-2 — Final Storage Boundary Verification
+**Current checkpoint:** Owner accepted #081C functionality. The [accelerated release decision](DECISIONS.md#accelerated-phase-1-public-beta) supersedes earlier handoff scheduling. The working tree includes the uncommitted #081C and #081C-1 implementation. Preserve it.
 
-**Next action:** Review the #081B-2 byte-limit finding before separately authorizing #081C. The v4 architecture is approved. Mandatory Safari and physical iPhone verification is deferred to pre-release acceptance. Firefox timer-delay investigation carries into #081E.
+**Next action:** Await separate #081D authorization for Activity and exports. Then complete [#081E essential acceptance and the hosted checklist](TESTING.md#public-beta-acceptance). Do not publish without authorization. The two measured misses, Safari and physical mobile checks, extended performance, Firefox responsiveness, physical quota, suspended tabs and full offline/PWA work remain [open in Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). Keep the bounded reliability protocol.
 
 ## Most recent working session
 
@@ -317,7 +317,7 @@ The session began clean on `main` at `807abd0`, matching local `origin/main`, wi
 
 The baseline command-line suite passed 291 with 17 browser-only skips and Chrome passed 308 at both deployment paths, with zero failures. The assessment also preserved all 294 evidence records, four archives and eight acceptances. Only assessment and governance documentation is pending commit.
 
-Persistent logging, search activity and diagnostics are now approved Phase 1 work after Batch 4 dealer implementation and before final integration, security, performance and release acceptance. Detailed storage, retention, opt-in, export and UI choices remain proposals for owner approval. [Roadmap](ROADMAP.md#remaining-phase-1-sequence) · [Privacy policy and proposals](DECISIONS.md#persistent-logging-and-search-history)
+Persistent logging, search activity and diagnostics are now approved Phase 1 work after Batch 4 dealer implementation and before final integration, security, performance and release acceptance. Detailed storage, retention, opt-in, export and UI choices remain proposals for owner approval. [Roadmap](ROADMAP.md#accelerated-public-beta) · [Privacy policy and proposals](DECISIONS.md#persistent-logging-and-search-history)
 
 ## #069B generated runtime metadata closeout
 
@@ -520,3 +520,19 @@ The [coverage matrix](TESTING.md#081b-1-storage-integrity-and-security-review) r
 ## #081B-2 Final storage boundary verification
 
 The [compact action fixture](TESTING.md#081b-2-compact-action-boundary) verified locked append through attempt 65 and subsequent cleanup. The 25 KiB rule limits retention to 47 valid actions, preventing direct testing of count-based replacement at 64. The 111 storage assertions passed. No production change was made. Preserve the #081E follow-ups, mandatory Apple verification and bounded release protocol.
+
+## December 13, 2026 · #081C
+
+Started at clean main `cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907`. The [capture integration](ARCHITECTURE.md#activity-capture-integration) is uncommitted. All 12 dealers remain unchanged. [Local validation](TESTING.md#081c-logging-capture-and-integration) includes 715 capture checks. Setup and Activity controls remain outside this checkpoint. Before writer readiness, submissions are dropped and only bounded startup diagnostics can wait for policy verification.
+
+Keep the 10 ms startup and 2 ms submit gates open. Investigate the paired startup outliers and complete handler cost in #081E alongside Firefox timer delays, suspended tabs, physical quota, browser-cache privacy and sustained resource checks. Keep the bounded release protocol and mandatory Safari and physical iPhone checks. No release or deployment authorization.
+
+## December 13, 2026 · #081C-1
+
+Continued uncommitted #081C on the same baseline. [Review and measurements](TESTING.md#081c-1-logging-integration-review) preserve the original results and record the single corrected matrix, handler gate, separate component profile and 24-event audit. The nested misses cleared in this sample. Root throttled cold startup and submit remain over budget. The largest delays preceded metadata fetch. No storage or crypto dependency on activation was observed. The cause of the tail remains unresolved.
+
+Stop for owner review before #081D. Keep #081E pre-fetch and submit attribution, paced Long Tasks and resource retention, independent suspended tabs, physical quota, browser-cache privacy and Firefox timer delays. Preserve the 47-action effective boundary, mandatory Safari and physical iPhone checks and [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate). No acceptance limits changed.
+
+## December 13, 2026 · Accelerated public beta planning
+
+Documentation only. The owner accepted capture functionality and changed the release order. Preserve all earlier results, the 47-action limitation and first-failure evidence. No new benchmark, integrated acceptance, publication or hosted smoke run took place. Follow the [roadmap](ROADMAP.md#accelerated-public-beta).

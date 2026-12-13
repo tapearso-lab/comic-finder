@@ -16,7 +16,7 @@ function withoutUrls(payload) {
 function admitted(state, name, severity) {
   const policy = state[name];
   return state.descriptor && policy.enabled && (name === history ||
-    (levels.slice(0, 4).includes(severity) && levels.indexOf(severity) >= levels.indexOf(policy.threshold)));
+    (levels.includes(severity) && severity !== 'OFF' && levels.indexOf(severity) >= levels.indexOf(policy.threshold)));
 }
 
 function validatePolicy(name, policy) {
@@ -77,7 +77,7 @@ async function append(state, store, row, now) {
   return Boolean(await request(store(m.store).getKey(m.id)));
 }
 
-export async function openActivity(namespace = new URL('../../', import.meta.url).pathname, now = Date.now) {
+export async function openActivity(namespace = new URL('../../', import.meta.url).pathname, now = Date.now, notify = () => {}) {
   requireState(/^\/[a-zA-Z0-9/_-]{0,126}$/.test(namespace));
   const name = 'comic-finder-activity:' + namespace;
   const db = await openDatabase(name);
@@ -96,6 +96,18 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
   let idle;
   let closed = false;
   const suspended = new Set();
+  const lastRotation = new Map();
+  function signal(code, category) {
+    if (code === 'storage.rotation') {
+      if (now() - (lastRotation.get(category) ?? -Infinity) < 3600000) return;
+      lastRotation.set(category, now());
+    }
+    try { notify(code); } catch { /* Health observers cannot affect commits. */ }
+  }
+  function suspend(category) {
+    if (!suspended.has(category)) signal('storage.failed');
+    suspended.add(category);
+  }
   const queue = [];
   let draining = false;
   let queuedBytes = 0;
@@ -129,7 +141,9 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
       const result = await callback(state, store);
       return { result, state };
     });
+    const rotated = snapshot && categories.filter(key => state[key].pruned > snapshot[key].pruned);
     accept(state);
+    for (const key of rotated ?? []) signal('storage.rotation', key);
     // A failed notification cannot undo a committed transaction or trigger quota recovery.
     if (!closed) {
       try { channel.postMessage(state.revision); } catch { localLock(); }
@@ -183,7 +197,7 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     try {
       seal = await hpkeWriter(base.descriptor, namespace);
     } catch (error) {
-      suspended.add(name);
+      suspend(name);
       throw error;
     }
     const row = await seal({ routing, payload: item.payload });
@@ -194,16 +208,18 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     }
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        return await write(async (state, store) => {
+        const committed = await write(async (state, store) => {
           check(state);
           const saved = await append(state, store, row, now());
           if (!saved) state[name].dropped++;
           return saved;
         });
+        if (attempt && committed) signal('storage.recovered');
+        return committed;
       } catch (error) {
         if (error.name !== 'QuotaExceededError') throw error;
         if (attempt) {
-          suspended.add(name);
+          suspend(name);
           return false;
         }
         try {
@@ -213,7 +229,7 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
           });
           if (recovered === false) return false;
         } catch (failure) {
-          suspended.add(name);
+          suspend(name);
           throw failure;
         }
       }
@@ -229,7 +245,7 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
       try {
         if (!closed && !suspended.has(item.name)) saved = await record(item);
       } catch (error) {
-        if (error.name === 'NotSupportedError' || error.name === 'InvalidStateError') suspended.add(item.name);
+        if (error.name === 'NotSupportedError' || error.name === 'InvalidStateError') suspend(item.name);
       }
       if (!saved) drops++;
       queue.shift();
@@ -250,11 +266,12 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
           !admitted(snapshot, name, input.severity)) return rejected();
       const payload = { ...structuredClone(input), schemaVersion: 1, id: id() };
       // Retain only the JSON representation charged to the queue.
-      const canonical = JSON.parse(JSON.stringify(payload));
+      const serialized = JSON.stringify(payload);
+      const canonical = JSON.parse(serialized);
       const routing = { store, schemaVersion: 1, id: payload.id, parentId: canonical.parentId ?? null,
         timestamp: canonical.submittedAt ?? canonical.occurredAt ?? canonical.timestamp, severity: canonical.severity ?? null };
       const data = name === history && (!snapshot.urls || snapshot.scrub) ? withoutUrls(canonical) : canonical;
-      const bytes = encoder.encode(JSON.stringify(data)).length;
+      const bytes = encoder.encode(data === canonical ? serialized : JSON.stringify(data)).length;
       const full = () => queuedBytes + bytes > 262144 ||
         queue.filter(entry => entry.name === name).length >= (name === history ? 32 : 100);
       validateRouting({ ...routing, size: sizeOf(routing, bytes) });
@@ -288,7 +305,9 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
         queuedBytes += bytes;
         peakQueuedBytes = Math.max(peakQueuedBytes, queuedBytes);
       });
-      queueMicrotask(drain);
+      // The first queued entry schedules one drain. It also consumes entries
+      // appended while a seal is in flight.
+      if (queue.length === 1 && !draining) queueMicrotask(drain);
       return { id: payload.id, done };
     } catch { return rejected(); }
   }
@@ -497,8 +516,12 @@ export async function openActivity(namespace = new URL('../../', import.meta.url
     guard(snapshot, token);
     return result;
   }
-  return { close, setup, lock, unlock, touch, reset, rewrap, configure, enqueue, maintain, get,
+  function accepts(severity) {
+    return !closed && !suspended.has(diagnostics) && Boolean(admitted(snapshot, diagnostics, severity));
+  }
+  return { accepts, close, setup, lock, unlock, touch, reset, rewrap, configure, enqueue, maintain, get,
     erase, scrub, usage, refresh, retry: name => suspended.delete(name),
     status: () => ({ setup: Boolean(snapshot.descriptor), locked: !reader || now() >= deadline,
-      suspended: [...suspended] }) };
+      history: Boolean(snapshot.descriptor && snapshot[history].enabled && !suspended.has(history)),
+      urls: snapshot.urls && !snapshot.scrub, suspended: [...suspended] }) };
 }

@@ -193,3 +193,11 @@ The owner replaced the bulk export performance threshold with desktop/iPhone p95
 On December 12, 2026, the owner approved independent per-record v4 RFC 9180 Base HPKE with X25519, HKDF-SHA256 and AES-256-GCM. New vaults use the approved v4 profile exclusively. Earlier feasibility formats remain historical prototypes with no migration authorized. Keep the approved password wrapper, locked public-only recording, disclosure, retention and performance policies.
 
 Close #081A through #081A-4. #081B is ready for separate authorization. Safari and physical iPhone verification are mandatory pre-release gates. Carry unresolved Firefox window timer delays into #081E and retain the existing responsiveness requirements and bounded release reliability protocol. [Authoritative design](PERSISTENT_LOGGING_DESIGN.md) · [Feasibility evidence](CRYPTO_FEASIBILITY.md#081a-4a-approved-architecture-closeout)
+
+## Accelerated Phase 1 public beta
+
+On December 13, 2026 the owner accepted #081C **functionally** and prioritized externally accessible GitHub Pages hosting. This decision supersedes the timing of earlier #079B, #080A, #081A-4A and #081B–C release obligations for the beta. It leaves the approved security design, numerical targets, reliability incident register and 12 dealer acceptance scopes intact. The [#081C-1 evidence](TESTING.md#081c-1-logging-integration-review) records two failed performance gates. Neither is a pass.
+
+Complete #081D Activity and exports, then essential #081E integration, security and privacy checks. Keep the bounded browser reliability protocol. Move directly from candidate approval to separately authorized Pages publication and hosted smoke checks. Public beta availability is distinct from general production readiness. No dealer lifecycle flags change.
+
+Move Safari and physical mobile validation, extended performance and Firefox responsiveness work, physical storage pressure and suspended-tab investigations, installation and full offline/PWA enhancements to [Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). Continue to block release on actual security, privacy, data integrity or core search failures. No authorization to publish accompanies this decision. [Beta acceptance](TESTING.md#public-beta-acceptance)

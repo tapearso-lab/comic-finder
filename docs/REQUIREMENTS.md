@@ -2,13 +2,15 @@
 
 ## Approved Phase 1 requirements
 
+The [accelerated public beta](ROADMAP.md#accelerated-public-beta) is an online release within the broader product plan. Apply [essential beta acceptance](TESTING.md#public-beta-acceptance) to the integrated search and Activity experience. Keep every password, encryption, privacy and failure-isolation requirement. The owner moved Safari and physical mobile verification, extended performance, Firefox responsiveness, physical quota and suspended-tab investigations, installation and full offline/PWA work to [Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). The broader requirements below do not imply completed functionality or platform verification.
+
 - Support title and issue search plus publisher, year, variant, format, grading company, grade and price criteria. Allow grade-only and other title-free searches when at least one meaningful criterion is supplied. Examples include `CGC 9.9`, `Amazing Heroes 192`, `Incredible Hulk 340 CGC 9.8`, `Adam Hughes variant` and `Golden Age Batman`. Launch native or external keyword searches where supported.
 - Launch searches for individual dealers or selected groups. Support combined external keyword searches and native searches with the criterion disclosures below. Use Google as the configurable default through a lightweight provider interface. Launch by browser navigation with no paid API, backend service or authentication requirement.
 - Place **Open Search** and an always-visible **Copy URL** action alongside each generated link, including each link within a dealer group. Copy the exact generated destination so the user can paste it into a private browser session.
 - Label native dealer and external search engine actions distinctly. For each requested criterion, distinguish behaviorally validated native filtering, native filtering with incomplete validation, approximate or keyword-based filtering, and unsupported or unenforced filtering. Use dealer capability evidence and limitations to produce warnings that match the generated search. Explain external indexing and coverage limits. Failed or unavailable searches leave inventory status unknown.
 - Allow a search to proceed when a meaningful search can still be generated. Explicitly identify constraints the dealer cannot enforce, unavoidable inventory restrictions, and unresolved parameter effects. Apply optional inventory restrictions only when requested or approved.
 - Save searches locally. Let users add, edit, disable and remove dealers, and import and export local settings.
-- Provide an installable iPhone home screen app, responsive desktop and mobile layouts, and light and dark modes.
+- Provide responsive desktop and mobile layouts and light and dark modes. Move iPhone installation to Phase 2.
 - Provide accessible controls and keyboard navigation. Support Safari and Firefox and work under the GitHub Pages `/comic-finder/` subdirectory.
 
 Phase 1 launches searches. Retrieval, consolidation and inventory verification belong to Phase 2. Deduplication and comprehensive market analysis belong to Phase 4.
@@ -40,6 +42,8 @@ Phase 1 translates criteria and launches searches. Phase 2 may normalize individ
 - Use USD as the sole Phase 1 search currency. Pass amounts directly to compatible price filters according to configured dealer currency. All 13 active dealers in the #050 roster use owner-designated USD as the normal US operating default. Keep documented fixed USD distinct from that assumption. Request USD via a selectable mechanism only when documented. Withhold bounds for known incompatible currency, unsupported price controls or unestablished route price basis. Absent an approved USD default or other compatibility evidence, withhold USD bounds. Label the actual reviewed asking-price or current-bid basis and disclose that shipping, tax, premiums and other separate fees may increase acquisition cost. No external-session currency detection or conversion is required.
 
 ## Offline behavior
+
+Implement full offline support in Phase 2. The online beta requires connectivity.
 
 Limit offline caching to application resources and the bundled dealer directory. Keep user settings in browser local storage. Identify searches requiring internet access when offline and avoid presenting any dealer inventory as current.
 

@@ -13,6 +13,13 @@ import { hipComic } from './hipcomic.mjs';
 import { heritageAuctions } from './heritage-auctions.mjs';
 import { worldwideComics } from './worldwide-comics.mjs';
 
+// Bind reviewed adapter output to the link object before DOM presentation.
+const planned = new WeakMap();
+export function plannedDestination(link, dealerId) {
+  const snapshot = planned.get(link);
+  if (snapshot?.dealerId === dealerId) return snapshot;
+}
+
 const adapters = new Map([
   ['reeces-rare-comics', { run: reeces, host: 'reececomics.com' }],
   ['dale-roberts-comics', { run: daleRoberts, host: 'www.dalerobertscomics.com' }],
@@ -58,13 +65,24 @@ export function validateDirectory(data) {
   return data;
 }
 
-export async function loadDirectory(integrity) {
+export async function loadDirectory(integrity, report = () => {}) {
+  report('pin');
   if (typeof integrity !== 'string' || !/^sha256-[A-Za-z0-9+/]{43}=$/.test(integrity)) {
     throw new Error('Missing or invalid runtime directory integrity pin.');
   }
+  report('fetch');
   const response = await fetch(new URL('../data/dealers.runtime.json', import.meta.url), { integrity });
+  report('response');
   if (!response.ok) throw new Error('Could not load the dealer directory.');
-  return validateDirectory(validateRuntimeContract(await response.json()));
+  report('integrity');
+  report('body');
+  const body = await response.text();
+  report('parse');
+  const parsed = JSON.parse(body);
+  report('contract');
+  const contract = validateRuntimeContract(parsed);
+  report('validation');
+  return validateDirectory(contract);
 }
 
 // Representations supplied by adapters are restricted to documented, reviewed choices.
@@ -128,16 +146,23 @@ export function generateSearch(criteria, directory, { diagnostics = logger, regi
     const dealer = directory.dealers.find(record => record.id === id);
     if (!dealer?.enabled) continue;
     const scope = { dealerId: id, searchId };
+    let configuration = false;
     try {
-      const result = run(criteria, dealer, planCompanyLinks, () => diagnostics.emit('adapter.configuration', scope));
+      const result = run(criteria, dealer, planCompanyLinks, () => { configuration = true; });
       if (!validResult(result, id)) {
         throw new Error('Invalid dealer result.');
       }
       if (result.links.every(link => safeDestination(link.url, methodHosts ? methodHosts[link.methodId] : host))) {
+        if (configuration) diagnostics.emit('adapter.configuration', scope);
         diagnostics.emit('adapter.planned', { ...scope, context: {
           linkCount: result.links.length,
           omittedCompanyCount: result.companyCoverage?.omitted.length,
         } });
+        if (registry === adapters) {
+          for (const link of result.links) {
+            planned.set(link, Object.freeze({ dealerId: id, methodId: link.methodId, url: link.url }));
+          }
+        }
         results.push(result);
         continue;
       }
