@@ -2,7 +2,7 @@
 
 ## Public beta acceptance
 
-**[Local acceptance passed](#081e-public-beta-acceptance). Hosted checks pending.** The [December 13 owner decision](DECISIONS.md#accelerated-phase-1-public-beta) governs this release. Earlier checkpoint sections preserve the criteria and evidence at the time, including superseded pre-release assignments. #081C functional acceptance does not cover #081D, integrated verification or hosting. Use synthetic data. Record revision, environment, path, expected and observed outcomes, failures and untested items. Keep private paths, passwords and exports out of the repository.
+**[Local acceptance passed](#081e-public-beta-acceptance). [Hosted owner acceptance passed](#083-hosted-owner-acceptance).** The [December 13 owner decision](DECISIONS.md#accelerated-phase-1-public-beta) governs this release. Earlier checkpoint sections preserve the criteria and evidence at the time, including superseded pre-release assignments. #081C functional acceptance does not cover #081D, integrated verification or hosting. Use synthetic data. Record revision, environment, path, expected and observed outcomes, failures and untested items. Keep private paths, passwords and exports out of the repository.
 
 ### Essential integrated checks for #081E
 
@@ -894,3 +894,17 @@ One standard sequential pair and exactly one [fixed eight-cell round](PERFORMANC
 Zero failures in 10 path launches. Each had 1,847 exact model comparisons and no skipped tests. CLI passed 344 with 22 browser-only skips and 1,832 comparisons. Traceability retained 377 scenarios, 264 referenced tests and 109 shared fixtures. This result leaves historical initialization incidents unresolved.
 
 The [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work), earlier 51.3 ms startup and 2.2 ms submit misses, unvalidated larger capacities and 47-action compact fixture limit remain unchanged. Public hosting, live dealer inventory and production readiness were not tested or authorized.
+
+## #083 Hosted owner acceptance
+
+**December 13, 2026 · Passed in the reported scope.** The owner confirmed successful publication of the [public beta](PUBLIC_BETA.md) from `pages-beta` commit `3e595b963d3e4aa7c1baff6874ccb02c3cadcda7`, corresponding to main `707dd57454ce846f00507880d580d006ebae61f6`. No release-blocking defect was identified.
+
+| Area | Owner-confirmed hosted observations |
+| --- | --- |
+| Search | Title and issue searches and title-free CGC 9.9 searches covered all 12 dealers. Representative URL replay passed in a private window. |
+| Protected Activity | Password setup, unlock, recording while locked, persistence across reload, criteria restoration and resubmission passed. |
+| Diagnostics | INFO, DEBUG and WARN threshold behavior, structured diagnostic events and search correlation passed. |
+| Search history exports | JSON, CSV and TXT each passed with both full personal and redacted sharing profiles, covering all six combinations. |
+| Sharing | Representative clipboard verification and a redacted diagnostics JSON export passed. |
+
+This record summarizes owner observations only. It contains no personal records, search logs, exported data or credentials. Browser-specific results, exhaustive dealer replay and additional hosted export combinations were not reported. Keep the [local evidence](#081e-public-beta-acceptance) separate. The [refinement backlog](ROADMAP.md#beta-refinement-backlog), unresolved performance results and Phase 2 verification remain open.

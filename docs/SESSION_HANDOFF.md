@@ -2,11 +2,11 @@
 
 **Last updated:** December 13, 2026 (US Central)
 
-**Current phase:** Phase 1 online public beta preparation. All 12 active dealers accepted in scope.
+**Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
-**Current checkpoint:** [#081E essential acceptance](TESTING.md#081e-public-beta-acceptance) passed locally for `bd14356b7b1ca434dc8e2baeef9ca26ca8072652`. GO recommendation for the online beta only. The uncommitted work is documentation.
+**Current checkpoint:** #083 publication closeout recorded December 13, 2026. The owner confirmed [hosted acceptance](TESTING.md#083-hosted-owner-acceptance) without a release-blocking defect. [Release record](PUBLIC_BETA.md)
 
-**Next action:** Await owner review and explicit authorization for the publication commit, push and GitHub Pages configuration. Use the [publication and hosted smoke checklist](PUBLIC_BETA.md). Preserve the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work) and unresolved incident register.
+**Next action:** Await owner review and prioritization of the [beta refinement backlog](ROADMAP.md#beta-refinement-backlog). Preserve the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work), unresolved performance evidence and reliability incident register.
 
 ## Most recent working session
 
@@ -111,9 +111,7 @@ Prompt #054 started clean on main at `feba611`, matching local origin/main, with
 
 ## Immediate next actions
 
-1. Obtain explicit owner authorization before the [beta publication steps](PUBLIC_BETA.md). Record the source revision, serving revision and previous Pages state.
-2. After authorized publication, verify external access and complete the hosted smoke checklist. Preserve first-failure evidence and stop sign-off on failure.
-3. Keep historical incidents, the earlier performance misses and [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work) open.
+Review the open refinements with the owner before starting implementation. Keep future releases separate from the completed first publication. The Phase 2 email notification proposal requires trusted infrastructure and does not change the beta password-reset policy.
 
 ## Resume in ChatGPT
 
@@ -546,3 +544,7 @@ Stop for owner review. The next separate task is #081E essential acceptance. Pub
 ## December 13, 2026 · #081E essential release acceptance
 
 Verified the clean candidate and both desktop browser paths, real inactivity timers, native transfer and restart behavior, storage privacy and the bounded release protocol. No first failure in the scheduled round. Local TLS verified the proposed 34-file runtime tree. Publication, remote Pages configuration and hosted smoke testing remain pending. Keep the larger capacities disabled, compact action limitation and previous performance misses open. Do not repeat the bounded round to improve results or treat local checks as hosted acceptance.
+
+## December 13, 2026 · #083 public beta closeout
+
+Recorded the owner-confirmed GitHub Pages publication of `pages-beta` at `3e595b963d3e4aa7c1baff6874ccb02c3cadcda7` against accepted main `707dd57454ce846f00507880d580d006ebae61f6`. The 34 runtime files match locally. This session changed documentation only. No new hosted tests, benchmarks or deployment. Preserve the #081C-1 startup and submit misses, higher-capacity restrictions, 47-action compact fixture limit and the bounded reliability protocol.

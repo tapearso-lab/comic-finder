@@ -4,13 +4,13 @@
 
 ## Current engineering milestone
 
-**Accelerated Phase 1 public beta.** [#081E essential acceptance](TESTING.md#081e-public-beta-acceptance) supports GO for owner-authorized publication of `bd14356b7b1ca434dc8e2baeef9ca26ca8072652`. Both desktop browsers passed integrated checks and the bounded release round passed all ten path launches. All 12 active dealers remain accepted in scope and five remain archived or deferred. No production or dealer changes. The next step is owner review of the [publication instructions](PUBLIC_BETA.md). No deployment occurred. Hosted acceptance and general production readiness remain unverified.
+**Public beta live since December 13, 2026.** The owner confirmed [hosted acceptance](TESTING.md#083-hosted-owner-acceptance) with no release-blocking defects identified. The [release record](PUBLIC_BETA.md) links accepted main `707dd57` to published `pages-beta` commit `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. [Beta refinements](ROADMAP.md#beta-refinement-backlog) await prioritization. General production readiness remains open.
 
 The [v4 design](PERSISTENT_LOGGING_DESIGN.md) and [storage evidence](TESTING.md#081b-2-compact-action-boundary) remain in force. The 25 KiB combined cap permits 47 compact actions in the current fixture. The nominal 64-action ceiling is unreachable. [#081C-1](TESTING.md#081c-1-logging-integration-review) missed root throttled cold startup (51.3 ms added p95 against 10 ms) and submit (2.2 ms against 2 ms). Performance acceptance remains open. See the [Phase 2 obligations](ROADMAP.md#phase-2-verification-and-offline-work), [beta gates](TESTING.md#public-beta-acceptance) and [bounded reliability protocol](PERFORMANCE.md#disposition-and-bounded-release-gate).
 
 ## Project objective and current development phase
 
-Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **Phase 1 is preparing an online public beta.** The repository contains planning documents, research and a 12-record active version 1 dealer directory. Reece’s, Dale Roberts and High Grade Comics are implemented, accepted in scope and committed. QualityComix is implemented, accepted in scope and committed as the first Batch 2 dealer. Superworld Comics is implemented, accepted in scope and committed. MyComicShop is implemented, accepted in scope and committed. Batch 2 implementation and acceptance are complete. Batch 3 began with ComicConnect, whose advanced method passed [scoped owner acceptance](TESTING.md#comicconnect-owner-review).
+Build a personal, iPhone-first comic search and market research tool with secondary support for Mac and Windows. **The Phase 1 online public beta is available.** The repository contains planning documents, research and a 12-record active version 1 dealer directory. Reece’s, Dale Roberts and High Grade Comics are implemented, accepted in scope and committed. QualityComix is implemented, accepted in scope and committed as the first Batch 2 dealer. Superworld Comics is implemented, accepted in scope and committed. MyComicShop is implemented, accepted in scope and committed. Batch 2 implementation and acceptance are complete. Batch 3 began with ComicConnect, whose advanced method passed [scoped owner acceptance](TESTING.md#comicconnect-owner-review).
 
 ## Approved architecture, stack and development environment
 
@@ -33,7 +33,7 @@ The continuity session used a local macOS Git checkout with zsh. Keep desktop Fi
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Search portal and local settings | Foundation and active dealer priority research complete. Batch 1 implementation and scoped owner acceptance complete. Batch 2 implementation and scoped owner acceptance are complete. Batch 3 implementation and scoped owner acceptance are complete. The #075A engineering checkpoint is complete. Batch 4 is complete. WTC Comics passed scoped acceptance and Shortboxed was deferred. Application-wide release checks remain pending. |
+| 1 | Search portal and local settings | Foundation and active dealer priority research complete. Batch 1 implementation and scoped owner acceptance complete. Batch 2 implementation and scoped owner acceptance are complete. Batch 3 implementation and scoped owner acceptance are complete. The #075A engineering checkpoint is complete. Batch 4 is complete. WTC Comics passed scoped acceptance and Shortboxed was deferred. Public beta publication and scoped hosted acceptance are complete. |
 | 2 | Authorized consolidated listings, availability, sorting and filtering | Deferred |
 | 3 | Personal want lists, alerts and synchronization | Deferred |
 | 4 | Market research, deduplication, price history, listing formats and exports | Deferred |
@@ -93,7 +93,7 @@ Provider query conventions and additional providers, dealer canonical domains an
 
 Dealer forms and result counts can change. Form controls, parameter reflection and sampled matches establish different levels of evidence. A failed search leaves inventory unknown, and a zero-result replay alone cannot prove matching. Search engine indexing limits coverage. Observe dealer access terms, stop at challenges and confirm authorization separately for any programmatic access.
 
-The approved foundation and preserved search mappings support future Phase 1 implementation planning. Application-wide production readiness and deployment evidence remain pending. Continuity documents summarize readiness at the capability level. Detailed gaps belong in the linked dealer or project records. [Session gap audit](SESSION_HANDOFF.md#documentation-gap-audit)
+The approved foundation and preserved search mappings support future Phase 1 implementation planning. The public beta is hosted. General production readiness remains pending. Continuity documents summarize readiness at the capability level. Detailed gaps belong in the linked dealer or project records. [Session gap audit](SESSION_HANDOFF.md#documentation-gap-audit)
 
 The #049 sequence starts with Reece’s, Dale Roberts and High Grade Comics. Dale Roberts passed scoped owner acceptance. The tested price and disclosure scopes are recorded in TESTING.md.
 

@@ -1,6 +1,22 @@
 # Public beta publication and hosted checks
 
-**Authorization required.** These instructions describe a future first publication. They have not been executed. The candidate is `bd14356b7b1ca434dc8e2baeef9ca26ca8072652` in the sanitized checkout. Review [#081E evidence](TESTING.md#081e-public-beta-acceptance) and obtain explicit approval for the release branch commit, push and Pages change. Publishing the site does not approve general production readiness or change dealer flags.
+## December 13, 2026 · Public beta released (#083)
+
+[Open Comic Finder](https://tapearso-lab.github.io&#47;comic-finder/)
+
+The owner confirmed successful publication on GitHub Pages and passed the [hosted acceptance checks](TESTING.md#083-hosted-owner-acceptance). No release-blocking defect was identified in that scope. This is an online public beta. General production readiness and the [Phase 2 verification work](ROADMAP.md#phase-2-verification-and-offline-work) remain open.
+
+| Release reference | Revision |
+| --- | --- |
+| Accepted main baseline | `707dd57454ce846f00507880d580d006ebae61f6` |
+| Published pages-beta root commit | `3e595b963d3e4aa7c1baff6874ccb02c3cadcda7` |
+| [#081E local acceptance](TESTING.md#081e-public-beta-acceptance) | `bd14356b7b1ca434dc8e2baeef9ca26ca8072652` |
+
+The #082 publishing branch contains the 34 accepted runtime files and an empty `.nojekyll` marker. The runtime files match the accepted main baseline byte for byte. The owner’s hosted report is the evidence of publication. No site changes were made during #083.
+
+## First-publication procedure retained for reference
+
+The branch and site now exist. Do not repeat the first-publication commands below. Future changes require separate authorization and must preserve the existing publishing history. Track [beta refinements](ROADMAP.md#beta-refinement-backlog) separately from the shipped release.
 
 ## Before publication
 
@@ -42,7 +58,9 @@ git -C "$site" push "$remote" HEAD:refs/heads/pages-beta
 
 Record both source and publication commit IDs. In the repository open **Settings → Pages → Build and deployment**. Choose **Deploy from a branch**, select **pages-beta** and **/(root)**, then **Save**. Check the Pages deployment run for that branch commit. Enable **Enforce HTTPS** when available. Verify the displayed site URL before testing. See GitHub's [publishing source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [HTTPS guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
 
-## Immediate hosted smoke test
+## Reusable hosted smoke checklist
+
+These boxes are a blank template for future releases. The [December 13 acceptance record](TESTING.md#083-hosted-owner-acceptance) identifies the checks confirmed for this beta.
 
 Use fresh signed-out desktop Chrome and Firefox profiles, synthetic inputs and a disposable password. Record revision, browser, date, path, result and sanitized failures. Do not attach personal exports.
 

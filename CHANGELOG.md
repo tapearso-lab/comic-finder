@@ -1,5 +1,10 @@
 # Changelog
 
+## December 13, 2026 · Public beta published (#082–#083)
+
+- Published [Comic Finder on GitHub Pages](https://tapearso-lab.github.io&#47;comic-finder/) from the dedicated `pages-beta` branch at `3e595b9`, with the runtime from accepted main `707dd57`.
+- The owner passed [hosted acceptance](docs/TESTING.md#083-hosted-owner-acceptance) for search across 12 dealers, protected Activity, diagnostics and exports. No release-blocking defects were identified. [Refinements](docs/ROADMAP.md#beta-refinement-backlog) remain open.
+
 ## December 13, 2026 · Activity workspace and exports (#081D)
 
 - Add optional local password setup, locked recording, protected search history and diagnostics, restoration, independent storage controls and historical URL removal.

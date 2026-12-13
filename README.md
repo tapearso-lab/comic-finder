@@ -1,8 +1,10 @@
 # Comic Finder
 
-Comic Finder is a mobile-first comic book search portal in development. It targets iPhone first, with secondary support for Mac and Windows. Phase 1 will launch searches across selected dealers and marketplaces from one interface. Consolidated inventory is scheduled for Phase 2.
+**[Open the Comic Finder public beta](https://tapearso-lab.github.io&#47;comic-finder/)** · Published December 13, 2026
 
-The [version 1 dealer directory](data/dealers.json) contains 12 active dealers. All 12 are implemented and accepted in scope. Five original candidates are archived or deferred, including Shortboxed, so all 17 have a recorded disposition. Batch 4 is closed. Production readiness and deployment remain pending. [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
+Build searches across 12 comic dealers, review which filters each dealer supports and open or copy the generated links. Comic Finder requires an internet connection. Check inventory and prices on the dealer’s site.
+
+All 12 active dealers passed scoped acceptance. Five other candidates are archived or deferred. The owner confirmed [hosted beta acceptance](docs/TESTING.md#083-hosted-owner-acceptance). Safari, physical mobile verification and full offline support remain [Phase 2 work](docs/ROADMAP.md#phase-2-verification-and-offline-work). [Release record](docs/PUBLIC_BETA.md) · [Dealer directory](data/dealers.json) · [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
 
 ## Using Activity
 

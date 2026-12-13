@@ -4,16 +4,32 @@
 
 ### Accelerated public beta
 
-The immediate goal is a public HTTPS search portal under GitHub Pages at `/comic-finder/`. Preserve all 12 scoped dealer integrations, accessible responsive search, accurate limitations and exact Open/Copy destinations. Search works without Activity setup. Activity remains local and encrypted. Describe the beta as online and disclose unverified platforms. Broader search, dealer editing, settings and appearance requirements remain tracked in [Requirements](REQUIREMENTS.md). Advertise only implemented and verified features.
+The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13, 2026. Preserve all 12 scoped dealer integrations, accessible responsive search, accurate limitations and exact Open/Copy destinations. Search works without Activity setup. Activity remains local and encrypted. Describe the beta as online and disclose unverified platforms. Broader search, dealer editing, settings and appearance requirements remain tracked in [Requirements](REQUIREMENTS.md). Advertise only implemented and verified features.
 
 | Order | Milestone | Exit evidence |
 | --- | --- | --- |
 | 1 | #081C functional integration accepted | Preserve the [two performance misses](TESTING.md#081c-1-logging-integration-review) and the effective 47-action boundary. |
 | 2 | #081D [Activity workspace and exports](TESTING.md#081d-activity-workspace-and-exports), locally validated | Password setup and lifecycle, locked recording, independent controls, protected browsing, filtering, restore, deletion and redacted or personal JSON, CSV, text and clipboard output. |
 | 3 | #081E essential acceptance complete | [Integrated evidence](TESTING.md#081e-public-beta-acceptance) supports owner review for online publication. |
-| 4 | [Public beta publication and smoke test](PUBLIC_BETA.md), pending | After separate authorization publish the verified revision, immediately verify external access and hosted flows, and record disposition. |
+| 4 | #082 publishing branch and #083 public beta closeout complete | [Owner hosted acceptance passed](TESTING.md#083-hosted-owner-acceptance). No release blockers identified in scope. |
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
+
+### Beta refinement backlog
+
+Recorded at #083. These items are open and have no assigned implementation order.
+
+| Area | Requested refinement |
+| --- | --- |
+| Export filenames | Include the UTC timestamp with millisecond precision and the selected export profile. |
+| Introduction | Correct the introductory dealer count to reflect all 12 active dealers. |
+| Search history | Give title-free searches meaningful summaries using the submitted criteria. |
+| Filtering | Offer a dealer-name dropdown instead of requiring users to enter a dealer ID. |
+| Record details | Present human-readable fields with expandable raw JSON. |
+| Text exports | Improve TXT formatting for readability. |
+| Storage | Show utilization and remaining capacity percentages with greater precision. |
+| Search links | Use consistent search link terminology and correct singular and plural labels. |
+| Diagnostics | Record a meaningful application release identifier. |
 
 ### Dealer metadata milestones
 
@@ -27,6 +43,10 @@ These obligations remain open and do not block the public beta. Keep the origina
 - Investigate the root throttled cold and submit misses, Firefox window timer delays, sustained memory and listener retention, paced Long Tasks, scaling and extended capacity, responsiveness and export performance.
 - Exercise actual quota exhaustion and eviction, independent suspended tabs, delayed policy changes, lock propagation and resumed writes. Retain simulated failures and ordinary multi-tab safety in the beta gate.
 - Complete installation, manifest and service-worker scoping, offline assets and directory consistency, update recovery, offline messaging and cache isolation. Never cache personal Activity content. Check browser privacy on the online beta independently.
+
+### Phase 2 password-reset notifications
+
+Investigate email notifications to configured recipients after an Activity password reset. Use trusted infrastructure for delivery and keep credentials out of public client code. This is a notification request only. Preserve explicit destructive reset, with no password recovery or disclosure of passwords, keys or log contents. The current beta sends no reset emails.
 
 ## Phase 2 — Consolidated search results
 
