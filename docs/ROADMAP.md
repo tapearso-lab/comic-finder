@@ -17,7 +17,7 @@ The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes seque
 
 ### Beta refinement backlog
 
-Recorded at #083. These items are open and have no assigned implementation order.
+Recorded at #083. The introduction and search link labels passed #083A visual review and [#083D desktop acceptance](TESTING.md#083d-desktop-beta-acceptance). Publication awaits owner authorization. Remaining items await prioritization.
 
 | Area | Requested refinement |
 | --- | --- |

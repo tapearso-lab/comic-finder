@@ -65,16 +65,48 @@ const messages = new Map([
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);
 
-export function operationalNotes(link) {
+// Short versions for closed cards. Unlisted disclosures stay visible in full.
+const highlights = new Map([
+  ['asking-price', 'USD asking prices exclude shipping, taxes and fees.'],
+  ['reece-grader-display', 'CGC may appear unchecked on the dealer site.'],
+  ['grouped-series', 'Listings may be grouped by series.'],
+  ['high-grade-variants', 'Other volumes or variants may appear.'],
+  ['qualitycomix-pending', 'Preview-only records may be excluded.'],
+  ['qualitycomix-equal-grade-heading', 'The heading may say “and up” despite both grade bounds.'],
+  ['superworld-submit-default', 'Behavior without the standard submit setting is unverified.'],
+  ['mycomicshop-advanced-default', 'Behavior without the advanced fields is unverified.'],
+  ['mycomicshop-broadening', 'Related titles, other issues, reprints or variants may match.'],
+  ['mycomicshop-grade-stock', 'Grade bounds exclude out-of-stock items.'],
+  ['comicconnect-related-titles', 'Related series and reprints may appear.'],
+  ['comiclink-pending-exchange', 'Sale-pending listings may appear.'],
+  ['comiclink-pending-auctions', 'Pending or upcoming lots may have no current bid.'],
+  ['worldwide-verification', 'Visitor verification may be required.'],
+  ['worldwide-for-sale', 'For Sale selected. Check availability.'],
+  ['worldwide-related-titles', 'Related titles, variants or reprints may appear.'],
+  ['worldwide-grouped', 'CGC and CBCS are grouped. Individual filtering is unavailable and coverage is unverified.'],
+  ['heritage-current-auctions', 'Featured lots may fall outside current comic auctions.'],
+  ['heritage-keywords', 'Related series, variants, reprints and group lots may match.'],
+  ['hipcomic-marketplace-results', 'Sponsored listings and lots may appear. Check availability.'],
+  ['hipcomic-keywords', 'Keywords may match related series, variants or reprints.'],
+  ['wtc-availability', 'In stock requested. Check availability.'],
+  ['wtc-keywords', 'Quoted terms can match descriptions, other series or issues.'],
+  ['wtc-grader-tags', 'Grading-company tags may be incorrect.'],
+  ['wtc-market-switch', 'Changing markets can remove grade or price filters.'],
+]);
+
+function notesFor(link, compact) {
   const notes = [];
   for (const code of link.disclosureCodes ?? []) {
     if (code === 'partial-companies' && link.companies?.length) {
       notes.push(`This search includes ${link.companies.join(' or ')} only.`);
     } else if (messages.has(code)) {
-      notes.push(messages.get(code));
+      notes.push((compact && highlights.get(code)) || messages.get(code));
     }
   }
   return notes;
 }
+
+export const operationalNotes = link => notesFor(link, false);
+export const operationalHighlights = link => notesFor(link, true);
 
 export const knownDisclosure = code => code === 'partial-companies' || messages.has(code);

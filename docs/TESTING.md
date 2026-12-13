@@ -1,5 +1,83 @@
 # Testing and release acceptance
 
+## #083D desktop beta acceptance
+
+December 13, 2026. **GO for the desktop beta update, subject to owner review.** The unchanged #083A candidate over `649239a` retains [CLI evidence](#083b-desktop-acceptance) of 344 passes, 24 browser-only skips and 1,832 comparisons. No new publication. The [original timeout](#083b-desktop-acceptance) and [inconclusive investigation](#083c-bounded-initialization-comparison) remain on record.
+
+One owner-authorized [bounded round](PERFORMANCE.md#disposition-and-bounded-release-gate) used the standard runner followed by the instrumented CDP commands, diagnostics and timings. Root preceded nested. Each pair's output and exit code were saved locally. No retries or deadline changes.
+
+| Scheduled pair | Root passed | Nested passed |
+| --- | ---: | ---: |
+| Standard | 366 | 366 |
+| Real, normal | 366 | 366 |
+| Virtual, normal | 366 | 366 |
+| Virtual, six pressure workers | 366 | 366 |
+| Real, six pressure workers | 366 | 366 |
+
+All ten launches had zero failures or skips and 1,848 exact model comparisons over 813 distinct inputs each. All eight CDP traces were free of reported exceptions and tracked network failures. Coverage includes HipComic, exact URLs, Open and Copy, multi-destination counts, expanded notes and visible limitations. Chrome and Firefox repeated the #083A preview with 13 links across 12 dealers, results heading focus, Enter activation of expand, collapse and edit, return to title and no page overflow at 1024, 768, 390 and 320 CSS pixels.
+
+The Chrome capture fixture passed 790 assertions across 14 methods with 35 timed submissions saved. Across 30 measured pairs the p95 capture overhead was 2.4 ms for submit, 0.1 ms for Open and 0.2 ms for Copy. Seven submit pairs exceeded 2 ms. The earlier 2.2 ms miss remains open alongside this observation under the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work). The startup overhead comparison was not repeated. This functional beta decision does not grant performance or platform acceptance.
+
+### Targeted local measurements
+
+Chrome 158.0.8127.109 on loopback. Used the existing performance runner with five pairs per profile on each mount. In a disposable copy omitted the block from `outcome.memory` through `outcome.scaleCompanies` after visible-frame measurement to exclude unrelated stress and scaling. All 60 navigations completed. Times in ms. Ready columns show median / nearest-rank p95 (maximum at five). Other columns show the highest scenario p95 across 13 scenarios, 40 samples each for planning, detached rendering and attached form submission, ten each for the two-frame rendering opportunity.
+
+| Mount and profile | Cold ready | Warm ready | Plan | Detached render | Attached submit | Two frames |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Root desktop | 32.4 / 318 | 15.7 / 16.7 | 0.7 | 0.5 | 4.3 | 50 |
+| Nested desktop | 30.3 / 39.2 | 18.2 / 28.5 | 0.7 | 0.5 | 3.9 | 34.2 |
+| Root 390 px | 36.1 / 39.9 | 13.4 / 16.7 | 1.1 | 0.7 | 8.1 | 75.6 |
+| Nested 390 px | 34.2 / 39 | 14.8 / 17 | 1 | 0.8 | 7.8 | 73.1 |
+| Root 390 px 4× CPU | 74.4 / 77.9 | 30.4 / 32.4 | 3.7 | 2.3 | 24.1 | 38.2 |
+| Nested 390 px 4× CPU | 76.1 / 80.3 | 29.3 / 32.8 | 3.5 | 2.1 | 22 | 38.4 |
+
+The first root desktop cold load began fetching metadata at 286.3 ms, ended the resource at 287.5 ms and activated at 318 ms. Cause unknown. No Long Tasks were reported during startup or the visible-frame intervals. Maximum simulated mobile LCP was 80 ms. Planning and submit p95 stayed below 50 and 100 ms respectively. Startup assets were 257,026 of 500,000 bytes. These viewport checks do not establish physical-device or hosted timing.
+
+## #083C bounded initialization comparison
+
+December 13, 2026. The [original #083B failure](#083b-desktop-acceptance) remains the release evidence. Its root frame had no metadata resource timing entry in the timeout snapshot. The load listener fired and polling ran, ruling out a missed load callback and the pre-navigation stall seen under pressure at #079A. Missing timing does not prove absence of a request. The 159 polls and disabled controls resemble #079A QualityComix and #081A-1 ComicLink. #078 WTC also lacked a metadata entry, while #077 WTC had a response entry without proof of activation. The earlier #071E, #071G and #072 cases lack stage detail. See the [incident register](PERFORMANCE.md#disposition-and-bounded-release-gate). No shared cause is established.
+
+One preselected normal-load root Chrome launch per revision and clock, in table order, within the 15-minute limit. Used disposable copies of accepted main `707dd57` (all 34 runtime files matched published `3e595b9`) and that tree with the five #083A runtime changes and candidate suite. Each used its own full suite. In each scratch copy restricted the existing runner loop to root and passed `'HipComic'` as the existing withLocalApp trace label for HC Open and Copy. Used `tests/run_browser.py --instrument-startup --diagnostics --timings --cdp-clock real` or `virtual` with the installed Node equivalent via `--node`. Fresh profiles, existing deadlines, no retries. Standard #083B used dump-DOM virtual time, a different driver from CDP. Neither these probes nor the two additional candidate UI cases are timing-neutral.
+
+| Revision / clock | Passed / comparisons | Suite wall s | HC frame key | Fetch start / resolved | Directory validated / active | Parent snapshot |
+| --- | --- | ---: | ---: | --- | --- | ---: |
+| Beta real | 364 / 1,847 | 4.127 | 18 | 6.5 / 7.8 | 8.4 / 8.4 | 41 |
+| Candidate real | 366 / 1,848 | 3.075 | 20 | 6.8 / 8.2 | 8.6 / 8.7 | 43 |
+| Candidate virtual | 366 / 1,848 | 2.279 | 20 | 20 / 30 | 30 / 30 | 45 |
+| Beta virtual | 364 / 1,847 | 2.301 | 18 | 20 / 30 | 30 / 30 | 45 |
+
+Stage values are frame clock timestamps in ms. Parent snapshots include test actions and use a separate clock. Virtual values indicate event order only. All four server probes returned 200 in 2 ms. Each suite had 813 distinct inputs, zero failures or skips, no CDP exceptions or tracked network failures. Each HC frame recorded a metadata request, 200 response and loading completion, zero resource transfer bytes consistent with cache reuse, integrity-enabled fetch resolution, body and JSON completion, validation and activation by the first poll. Each server saw one metadata response across the suite. The candidate real frame loaded at 7.8 ms before fetch resolution at 8.2 ms. Document completion alone cannot establish readiness.
+
+Review found no new await or network request before activation. The grading grid and toolbar have matching shell elements. The new enabled-dealer count runs synchronously after validation inside the existing error boundary. A caught failure there would clear the loading message and expose an error, unlike the original snapshot. Card rendering follows submission. The metadata, shell pin, loader, readiness predicate and 25 ms polling interval are unchanged. No evidence isolates an application exception, metadata stall, browser scheduling delay or harness clock issue in #083B.
+
+Keep release blocked. No correction is justified by zero recurrences in four observations. For the next authorized acceptance attempt preserve the standard pair and bounded gate. If the symptom recurs, prioritize a frame-matched startup and network trace at failure before considering changes. These runs do not complete #083B or supersede Phase 2 evidence.
+
+## #083B desktop acceptance
+
+December 13, 2026, local #083A candidate over `649239a`. Owner visual review passed all six Chrome and Firefox screenshots. **Release blocked** by the first standard Chrome pair (`python3 tests/run_browser.py`, exit 1).
+
+| Run | Passed | Failed | Skipped | Exact model comparisons | Distinct inputs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CLI | 344 | 0 | 24 | 1,832 | 812 |
+| Chrome root | 365 | 1 | 0 | 1,848 | 813 |
+| Chrome nested | 366 | 0 | 0 | 1,848 | 813 |
+
+First failure from the root suite, reproduced here verbatim from the test detail field.
+
+```text
+HC Open and Copy match the exact price route and isolate research notes: Local application did not initialize: {"width":390,"frameLoaded":true,"polls":159,"parentMs":4000,"readyState":"complete","controlsDisabled":true,"status":"Loading dealer configuration…"}
+```
+
+The frame reached document completion before the harness deadline but did not activate in time. This blocked the root HipComic interaction before submission. No URL mismatch was reported. Parent time is a harness observation. The standard run cannot distinguish a browser or harness delay from application initialization failure. The nested run was part of the same scheduled pair. No retry or timeout change.
+
+Stopped at the failed gate. All eight CDP cells, targeted startup, planning and rendering measurements, dedicated Activity capture and repeat keyboard and overflow checks remain pending. Prior #083A evidence stands separately. No new performance acceptance or change to Phase 2 obligations.
+
+## #083A desktop search
+
+Local candidate against `649239a`, December 13, 2026. Serve the checkout over loopback and open `tests/?only=search-ui` relative to each mount. Chrome and Firefox each passed 22 targeted checks with zero failures or skips at both `/` and `/comic-finder/`. Each run included 16 exact model comparisons across 12 inputs. Coverage includes title-free searches, grading controls, multi-link counts, collapsed limitations, full notes, Open and Copy destinations and focus.
+
+In both desktop browsers a synthetic title and issue search produced 13 links across 12 dealers. Keyboard checks covered expansion, collapse and return to editing. The 1366 × 900 preview and narrower viewport checks down to 320 CSS pixels showed no horizontal page overflow. No dealer requests or physical-device tests. Startup assets total 257,026 bytes against 247,958 previously, within the 500,000-byte budget. Timing was not reassessed. Full regression awaits the acceptance checkpoint.
+
 ## Public beta acceptance
 
 **[Local acceptance passed](#081e-public-beta-acceptance). [Hosted owner acceptance passed](#083-hosted-owner-acceptance).** The [December 13 owner decision](DECISIONS.md#accelerated-phase-1-public-beta) governs this release. Earlier checkpoint sections preserve the criteria and evidence at the time, including superseded pre-release assignments. #081C functional acceptance does not cover #081D, integrated verification or hosting. Use synthetic data. Record revision, environment, path, expected and observed outcomes, failures and untested items. Keep private paths, passwords and exports out of the repository.

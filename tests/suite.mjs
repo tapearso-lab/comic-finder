@@ -3,7 +3,7 @@ import { createLogger, logger } from '../js/logger.mjs';
 import { operationalNotes } from '../js/disclosures.mjs';
 import { grades, normalizeCriteria, normalizeGrade, overlapsGrade } from '../js/criteria.mjs';
 import { generateSearch as planSearch, planCompanyLinks, validateDirectory } from '../js/search.mjs';
-import { copyExact, renderResults } from '../js/view.mjs';
+import { copyExact, describeCoverage, renderResults } from '../js/view.mjs';
 
 const browser = typeof document !== 'undefined';
 const diagnosticQuery = browser ? new URLSearchParams(location.search) : new URLSearchParams();
@@ -45,6 +45,8 @@ const test = async (name, run, browserOnly = false) => {
   if (testIds.has(name)) throw new Error(`Duplicate test ID: ${name}`);
   testIds.add(name);
   if (wtcOnly && name !== wtcOpenCopyTest) return;
+  if (diagnosticQuery.get('only') === 'search-ui' && (!browserOnly ||
+      /^(CF-006|Runtime startup)/.test(name))) return;
   if (browserOnly && !browser) {
     skipped++;
     return;
@@ -321,6 +323,10 @@ await test('Synthetic multiple links render one dealer and independent exact act
   const container = document.createElement('div');
   renderResults(container, fixture);
   equal(container.querySelectorAll('article').length, 1);
+  equal(describeCoverage(fixture), '2 search links · 1 dealer');
+  const one = { links: [original] };
+  equal(describeCoverage({ dealers: [one] }), '1 search link · 1 dealer');
+  equal(describeCoverage({ dealers: [one, { links: [] }] }), '1 search link · 1 of 2 dealers');
   equal([...container.querySelectorAll('h4')].filter(node => selected.includes(node.textContent)).map(node => node.textContent), selected);
   equal([...container.querySelectorAll('a')].map(a => a.href), saved.links.map(item => item.url));
   for (const anchor of container.querySelectorAll('a')) assert(anchor.rel.includes('noopener'));
@@ -566,7 +572,7 @@ for (const width of [1024, 390]) {
       form.elements.priceMax.value = '-2';
       submit.scrollIntoView();
       form.requestSubmit();
-      assert(results.hidden && !results.querySelector('a, button'));
+      assert(results.hidden && !results.querySelector('#result-content a, #result-content button'));
       equal(summary.textContent, 'Search not generated. Correct the highlighted fields.');
       equal(summary.getAttribute('role'), 'status');
       assert(summary.nextElementSibling.contains(submit));
@@ -620,6 +626,80 @@ for (const width of [1024, 390]) {
   }, true);
 }
 
+await test('Desktop search controls, link totals, disclosures and edit focus', async () => {
+  await withLocalApp(1366, async ({ doc, form, update }) => {
+    const count = directory.dealers.filter(d => d.enabled).length;
+    equal(doc.querySelector('#dealer-count').textContent, count + ' active dealers');
+    const { title, issue, certification, gradeMode, anyCompany } = form.elements;
+    const ratio = title.offsetWidth / issue.offsetWidth;
+    assert(ratio > 2.9 && ratio < 3.1);
+    equal(certification.offsetTop, gradeMode.offsetTop);
+    assert(doc.querySelector('#companies').hidden && anyCompany.checked);
+    const input = { title: 'Batman', issue: '130', certification: 'certified',
+      gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0', priceMin: '50', priceMax: '100' };
+    for (const [name, value] of Object.entries(input)) update(name, value);
+    const companies = ['CGC', 'CBCS', 'PSA'];
+    for (const name of companies) form.querySelector(`[name=company][value="${name}"]`).click();
+    assert(!anyCompany.checked && !doc.querySelector('#companies').hidden);
+    form.elements.foreign.checked = false;
+    form.requestSubmit();
+    const expected = result({ ...input, companies, includeForeign: false });
+    const links = expected.dealers.flatMap(dealer => dealer.links);
+    const destinations = [...doc.querySelectorAll('#results article section')];
+    const expand = doc.querySelector('#expand');
+    const heading = doc.querySelector('#results-heading');
+    assert(doc.activeElement === heading);
+    equal(heading.textContent, links.length + ' search links · ' + count + ' dealers');
+    equal(destinations.map(node => node.querySelector('a').href), links.map(link => link.url));
+    assert(!doc.querySelector('#results details[open]'));
+    assert(doc.querySelector('#result-content').innerText.includes('CGC or CBCS or PSA'));
+    assert(doc.querySelector('#results article').getBoundingClientRect().top ===
+      doc.querySelectorAll('#results article')[1].getBoundingClientRect().top);
+    for (const [index, node] of destinations.entries()) {
+      const link = links[index];
+      for (const item of [...link.unenforced, ...link.approximate, ...link.incomplete]) {
+        assert(node.innerText.includes(item), 'Missing visible limitation: ' + item);
+      }
+      assert(node.querySelector('a').offsetWidth && node.querySelector('button').offsetWidth);
+    }
+    expand.click();
+    assert(!doc.querySelector('#results details:not([open])'));
+    equal(expand.textContent, 'Collapse all');
+    for (const [index, node] of destinations.entries()) {
+      for (const note of operationalNotes(links[index])) assert(node.innerText.includes(note));
+      assert(node.querySelector('a').offsetWidth && node.querySelector('button').offsetWidth);
+    }
+    expand.click();
+    assert(!doc.querySelector('#results details[open]'));
+    doc.querySelector('#edit').click();
+    assert(doc.activeElement === title);
+    equal(title.value, input.title);
+    anyCompany.click();
+    assert(anyCompany.checked && !form.querySelector('[name=company]:checked'));
+    assert(doc.querySelector('#results').hidden);
+  });
+}, true);
+
+await test('Title-free grade search keeps unavailable cards and visible cautions', async () => {
+  await withLocalApp(1024, async ({ doc, form, update }) => {
+    update('certification', 'certified');
+    form.querySelector('[value=CGC]').click();
+    update('gradeMode', 'exact');
+    update('gradeMin', '1.5');
+    form.requestSubmit();
+    const cards = [...doc.querySelectorAll('#results article')];
+    const total = cards.length;
+    const available = cards.filter(card => card.querySelector('a')).length;
+    const links = doc.querySelectorAll('#results article a').length;
+    const coverage = available === total ? total : available + ' of ' + total;
+    equal(doc.querySelector('#results-heading').textContent, links + ' search links · ' + coverage + ' dealers');
+    assert(cards.at(-1).innerText.includes('inferred grade'));
+    assert(cards.at(-1).innerText.includes('In stock'));
+    assert(!doc.querySelector('#results details[open]'));
+    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+  });
+}, true);
+
 await test('Thor partial OR keeps requested intent and copies the exact displayed link', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('title', 'thor');
@@ -640,7 +720,7 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
     equal(url, scopeFixtures.at(-1)[2]);
     let copied;
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
-    root.querySelector('button').click();
+    root.querySelector('article button').click();
     await new Promise(resolve => setTimeout(resolve, 0));
     equal(copied, url);
     assert(root.textContent.includes('URL copied.'), 'Missing copy confirmation');
@@ -667,7 +747,7 @@ await test('All twelve mobile cards copy their own exact URLs and reset cleanly'
     equal(writes, cards.map(card => card.querySelector('a').href));
     form.elements.priceMin.value = '-1';
     form.requestSubmit();
-    assert(!doc.querySelector('#results a, #results button'));
+    assert(doc.querySelector('#results').hidden && !doc.querySelector('#result-content a, #result-content button'));
     assert(doc.querySelector('#error-priceMin'));
     form.reset();
     await Promise.resolve();

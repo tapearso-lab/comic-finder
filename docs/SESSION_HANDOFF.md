@@ -4,9 +4,13 @@
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
-**Current checkpoint:** #083 publication closeout recorded December 13, 2026. The owner confirmed [hosted acceptance](TESTING.md#083-hosted-owner-acceptance) without a release-blocking defect. [Release record](PUBLIC_BETA.md)
+**Current checkpoint:** [#083D desktop beta acceptance](TESTING.md#083d-desktop-beta-acceptance) passed. GO for owner review of the local candidate. The capture submit target remains missed and no publishing action has been taken.
 
-**Next action:** Await owner review and prioritization of the [beta refinement backlog](ROADMAP.md#beta-refinement-backlog). Preserve the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work), unresolved performance evidence and reliability incident register.
+**Earlier evidence:** [#083C comparison](TESTING.md#083c-bounded-initialization-comparison) completed. Both clocks passed on both revisions. Cause unresolved and no fix proposed. [#083B release blocked](TESTING.md#083b-desktop-acceptance). Owner visual review passed. Root Chrome timed out before HipComic interaction. Nested passed. No retry. #083A desktop search is uncommitted. The form, counts, disclosure summaries and card controls passed [targeted browser checks](TESTING.md#083a-desktop-search). The hosted beta remains unchanged.
+
+**Previous checkpoint:** #083 publication closeout recorded December 13, 2026. The owner confirmed [hosted acceptance](TESTING.md#083-hosted-owner-acceptance) without a release-blocking defect. [Release record](PUBLIC_BETA.md)
+
+**Next action:** Await explicit owner authorization for any commit or publication. Preserve the unresolved #083B incident. Preserve the [Phase 2 deferrals](ROADMAP.md#phase-2-verification-and-offline-work), unresolved performance evidence and reliability incident register.
 
 ## Most recent working session
 
