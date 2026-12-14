@@ -1,5 +1,7 @@
-"""Plan or run local development feedback and full regression. Never runs release qualification."""
+"""Plan or run local development feedback and full regression. Release qualification requires explicit opt-in."""
 import argparse
+import hashlib
+import json
 import os
 import re
 from pathlib import Path
@@ -18,11 +20,15 @@ TARGETS = DEALERS | {'docs', 'ui', 'activity', 'security', 'smoke-ui', 'startup'
 SECURITY = ('crypto', 'batches', 'fragmentation', 'hpke')
 
 
-def changed(base):
+def comparison_base(base):
+    return subprocess.check_output(['git', 'merge-base', '--', base, 'HEAD'],
+                                   cwd=ROOT, text=True).strip()
+
+
+def changed(ancestor):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT)
 
-    ancestor = git('merge-base', '--', base, 'HEAD').strip().decode()
     # Treat a rename as deletion plus addition. Include staged-only paths even
     # if a working tree edit reversed the staged change.
     paths = set()
@@ -55,15 +61,23 @@ def scope(paths):
     return targets or {'full'}
 
 
-def jobs(targets, node, chrome):
+def resolve_targets(tier, targets):
+    if not targets or not targets <= TARGETS or (tier == 'ci' and targets != {'docs'}):
+        return {'full'}
+    # Automated runs always include repository preservation and privacy.
+    return targets | {'docs'} if tier == 'auto' else targets
+
+
+def jobs(targets, node, chrome, base="HEAD", reliability=False):
     python = sys.executable
     full = 'full' in targets
     yield 'CLI + trace', [python, 'tests/run_cli.py', '--node', node]
     if full or 'docs' in targets:
-        yield 'repository', [python, 'tests/validate_repository.py', 'HEAD']
-        yield 'whitespace', ['git', 'diff', '--check']
+        yield 'repository', [python, 'tests/validate_repository.py', base]
+        yield 'whitespace', ['git', 'diff', '--check', base, '--']
     if full:
         yield 'selection', [python, 'tests/test_selection.py', '--node', node]
+        yield 'automation', [python, 'tests/test_automation.py']
         yield 'freshness', [node, 'tools/generate-runtime-directory.mjs', '--check']
     groups = {'original' if d in {'reeces', 'dale-roberts'} else d for d in DEALERS & targets}
     if 'startup' in targets:
@@ -72,7 +86,10 @@ def jobs(targets, node, chrome):
         groups = {'ui'}
     elif 'smoke-ui' in targets and not groups - {'startup'}:
         groups = {'smoke'}
-    if full or groups:
+    if reliability:
+        yield 'reliability', [python, 'tests/run_reliability.py', '--run', '--node', node,
+                              *(['--chrome', chrome] if chrome else [])]
+    elif full or groups:
         cmd = [python, 'tests/run_browser.py']
         if chrome:
             cmd.extend(['--chrome', chrome])
@@ -93,6 +110,8 @@ def jobs(targets, node, chrome):
 
 def concise(name, raw):
     text = raw.decode(errors='replace').strip()
+    if name == 'reliability':
+        return text
     if name == 'CLI + trace':
         return ' '.join(text.splitlines()).replace(' exact model comparisons', ' comparisons').replace(
             ' distinct inputs', ' inputs')
@@ -104,16 +123,39 @@ def concise(name, raw):
     return 'passed'
 
 
-def execute(plan, verbose=False):
+def failure_report(path, name, result):
+    # Never publish raw subprocess text, tracebacks, form values or browser DOM.
+    text = result.stdout.decode(errors='replace')
+    locations = re.findall(r'((?:tests|tools|js)/[a-zA-Z0-9_/-]+\.(?:py|mjs))(?::|", line )(\d+)', text)
+    report = {
+        'revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+        'job': name, 'exit': result.returncode,
+        'outputBytes': len(result.stdout), 'sha256': hashlib.sha256(result.stdout).hexdigest(),
+        'mounts': re.findall(r'^(/(?:comic-finder/)?tests/) (\d+ passed, \d+ failed, \d+ skipped|Chrome process exceeded|No test summary)', text, re.M),
+        'locations': [f'{file}:{line}' for file, line in locations[:10]],
+        'reproduce': 'python3 tests/run_regression.py full --verbose',
+    }
+    path.write_text(json.dumps(report, indent=2) + '\n')
+
+
+def execute(plan, verbose=False, artifact=None):
     for name, cmd in plan:
-        if None in cmd:
-            print(f'{name} requires Chromium. Set CHROME_BINARY.', file=sys.stderr)
-            return 2
         started = perf_counter()
-        result = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        try:
+            if None in cmd:
+                raise FileNotFoundError('Chromium required. Set CHROME_BINARY.')
+            result = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        except OSError as error:
+            result = subprocess.CompletedProcess(cmd, 2, stdout=str(error).encode())
         if result.returncode:
             print(f'{name} failed ({result.returncode})', file=sys.stderr, flush=True)
-            sys.stderr.buffer.write(result.stdout)
+            if artifact:
+                try:
+                    failure_report(artifact, name, result)
+                except (OSError, subprocess.CalledProcessError):
+                    print('Could not save failure metadata.', file=sys.stderr)
+            else:
+                sys.stderr.buffer.write(result.stdout)
             return result.returncode if result.returncode > 0 else 128 - result.returncode
         detail = result.stdout.decode(errors='replace').strip() if verbose else concise(name, result.stdout)
         print(f'{name} {perf_counter() - started:.2f}s  {detail}', flush=True)
@@ -122,7 +164,9 @@ def execute(plan, verbose=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('tier', choices=('smoke', 'targeted', 'full'))
+    parser.add_argument('tier', nargs='?', default='auto', choices=('auto', 'smoke', 'targeted', 'full', 'ci'))
+    parser.add_argument('--reliability', action='store_true', help='Full local release review only')
+    parser.add_argument('--failure-report', type=Path, help='CI-only shareable failure metadata')
     parser.add_argument('--target', action='append', default=[], help=', '.join(sorted(TARGETS)))
     parser.add_argument('--base', help='Infer targets from merge base and current working tree')
     parser.add_argument('--verbose', action='store_true', help='Show successful child output including Activity reports')
@@ -130,29 +174,40 @@ def main():
     parser.add_argument('--node', default='node')
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     args = parser.parse_args()
-    if args.tier != 'targeted' and (args.target or args.base is not None):
-        parser.error('Scope options require targeted')
+    if args.target and args.tier != 'targeted':
+        parser.error('Explicit targets require targeted')
+    if args.base is not None and args.tier not in ('auto', 'targeted', 'ci'):
+        parser.error('Base requires auto, targeted or ci')
+    if args.reliability and (args.tier != 'full' or os.environ.get('CI')):
+        parser.error('Reliability requires explicit local full regression')
+    if args.tier == 'ci':
+        if not args.base or args.verbose or not (args.plan or args.failure_report):
+            parser.error('CI requires a comparison base, concise output and a failure report')
+    elif args.failure_report:
+        parser.error('Failure report is for CI only')
     if not __debug__:
         parser.error('Enable Python assertions')
     targets = {args.tier}
-    if args.tier == 'targeted':
+    base = 'HEAD'
+    if args.tier in ('auto', 'ci', 'targeted'):
         targets = set(args.target)
-        if args.base is not None:
+        if args.tier != 'targeted' or args.base is not None:
             try:
-                targets.update(scope(changed(args.base)))
+                base = comparison_base(args.base or 'HEAD')
+                targets.update(scope(changed(base)))
             except subprocess.CalledProcessError:
+                if args.tier == 'ci':
+                    parser.error('Cannot verify the PR comparison base')
                 print('Cannot resolve changed paths. Using full regression.', file=sys.stderr)
                 targets.add('full')
-        if not targets or not targets <= TARGETS:
-            print('Broad, empty or unknown scope. Using full regression.', file=sys.stderr)
-            targets = {'full'}
-    print('Local regression — ' + ', '.join(sorted(targets)), flush=True)
-    plan = list(jobs(targets, args.node, find_chrome(args.chrome)))
+        targets = resolve_targets(args.tier, targets)
+    print(f'{args.tier} regression — ' + ', '.join(sorted(targets)), flush=True)
+    plan = list(jobs(targets, args.node, find_chrome(args.chrome), base, args.reliability))
     if args.plan:
         for name, cmd in plan:
             print(name, *cmd)
         return 0
-    return execute(plan, args.verbose)
+    return execute(plan, args.verbose, args.failure_report)
 
 
 if __name__ == '__main__':

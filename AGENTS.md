@@ -14,9 +14,11 @@
 
 ## Regression workflow
 
-Use the [testing tiers and change mapping](docs/TESTING.md#development-and-qualification-tiers). Run `python3 tests/run_regression.py smoke` for quick CLI feedback or `python3 tests/run_regression.py targeted --base HEAD` for working-tree changes. Use the branch base to include committed changes. Inspect `--plan` when needed. Select explicit targets for focused iterations only. Do not duplicate included CLI, trace or browser jobs.
+Use [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). During edits choose smoke or one focused target. For working-tree validation run `python3 tests/run_regression.py` once, or supply `--base` for branch work. Inspect `--plan` for scope. Unknown or empty changes widen to full. Never push to obtain CI without authorization.
 
-Use `python3 tests/run_regression.py full --verbose` for uncertain scope, integration and acceptance. Preserve first failures and all applicable privacy, security, owner and performance checks. Development selections cannot replace either standard mount or any release reliability cell. Follow the [extended protocol](docs/PERFORMANCE.md#disposition-and-bounded-release-gate) separately for qualification. Keep new browser-specific tests in the development selection and verify mappings with [selection checks](tests/test_selection.py).
+Follow the [GitHub Desktop workflow](docs/TESTING.md#084f-github-desktop-verification). Use local checks for unpushed work and documentation-only changes. Eligible pushes to main run CI once. No automatic PR or pages-beta regression job. Reuse successful CI only for the exact SHA, scope and environment. Never dispatch a duplicate or use CI to replace local qualification. Preserve the first failure before investigation. Missing, canceled, skipped or stale checks require separate verification.
+
+Use `python3 tests/run_regression.py full --verbose` for full local integration and acceptance. For an authorized release round on comparable local hardware add `--reliability` to include the standard pair once and all eight unchanged CDP cells. Never schedule pressure testing in CI. Preserve raw logs, exit codes and the [bounded protocol](docs/PERFORMANCE.md#disposition-and-bounded-release-gate). Keep all applicable privacy, security, performance, platform and owner checks. Verify changes to test tooling with [selection](tests/test_selection.py) and [offline orchestration](tests/test_automation.py) checks.
 
 ## Documentation ownership
 

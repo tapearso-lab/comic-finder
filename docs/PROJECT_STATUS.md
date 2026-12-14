@@ -1,10 +1,12 @@
 # Project status
 
-**As of December 13, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 14, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-[#084C selective regression](TESTING.md#084c-bounded-validation) is implemented for development and awaiting owner review. The first root browser smoke process timeout remains unexplained. Full acceptance and release gates are unchanged.
+[#084F regression closeout](REGRESSION_RATIONALIZATION.md#084f-closeout) is ready for owner review. The workflow targets qualifying main pushes from GitHub Desktop with a main-only manual fallback. [First hosted verification](TESTING.md#084f-github-desktop-verification) and account usage remain unverified. Existing release gates remain in force.
+
+[#084D focused reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) recommends retaining all release cells. Two experimental virtual-clock QualityComix failures and the [#084C root development timeout](TESTING.md#084c-bounded-validation) remain unexplained. Selection remains for development only. No replacement or release change is approved.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Seven [beta refinements](ROADMAP.md#beta-refinement-backlog) remain. Production readiness is unchanged.
 

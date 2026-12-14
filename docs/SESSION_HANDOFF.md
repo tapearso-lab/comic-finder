@@ -1,10 +1,22 @@
 # Session handoff
 
-**Last updated:** December 13, 2026 (US Central)
+**Last updated:** December 14, 2026 (US Central)
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
 ## Most recent working session
+
+**#084F ready for owner review.** Preserve pending #084D–F work. [Closeout](REGRESSION_RATIONALIZATION.md#084f-closeout) records measured savings and deferred investigation. Configuration checks only. No regression launch, dispatch, push or deployment. After the next authorized qualifying main push follow [hosted verification](TESTING.md#084f-github-desktop-verification). The PR-only trigger below is superseded. Keep the complete release matrix and unresolved incidents.
+
+### Previous #084E session
+
+**#084E ready for owner review.** Preserve uncommitted #084D–E work. Review [automation and cost controls](TESTING.md#084e-local-and-ci-orchestration). Offline replay preserved the failed #083B output and condensed #083D to five lines. No live release round, hosted CI, account change or deployment occurred. Check the first authorized PR and costs before relying on CI. Retain the full release matrix and unresolved incidents. Await owner direction.
+
+### Previous #084D session
+
+**#084D evaluation complete.** Review the [experiment and recommendation](PERFORMANCE.md#084d-focused-initialization-evaluation). Preserve the standard pair and full eight CDP cells. Two unforced virtual QualityComix failures reached a metadata response followed by cancellation. The timing relative to removal is unknown. [First traces](084D_INITIALIZATION_EVIDENCE.json) are extracted from raw local logs in ignored build/084d. The #084C process deadline remains unexplained. No release round, runtime changes or test tooling changes. Await owner direction on diagnostic correlation or reporting. No substitution approved.
+
+### Prior #084C handoff (subsequently committed at a469744)
 
 **#084C ready for owner review.** Preserve uncommitted #084A–C work. Use the [tiered workflow](TESTING.md#development-and-qualification-tiers). The [bounded validation](TESTING.md#084c-bounded-validation) records one unresolved root development smoke timeout and the separate diagnostic result. Standard and UI pairs passed. Full jobs were checked in groups. No release round or runtime changes. CI, narrower CLI selection and release substitutions remain undecided. Await owner direction.
 

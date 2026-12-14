@@ -1,0 +1,358 @@
+[
+  {
+    "run": "virtual0R",
+    "exit": 1,
+    "sha256": "d8b85bb3c3210de2fb93ec0c849b10addfc97b8a54f2961514fcaa9d012a3fa5",
+    "summary": "Development: 338 filtered. 27 passed, 1 failed, 0 skipped. 61 exact model comparisons, 53 distinct inputs.",
+    "failure": {
+      "label": "QualityComix accepted Batman URL matches Open Search and Copy URL",
+      "width": 390,
+      "frameKey": 12,
+      "frameLoaded": true,
+      "polls": 159,
+      "parentMs": 4000,
+      "readyState": "complete",
+      "controlsDisabled": true,
+      "status": "Loading dealer configuration…",
+      "stages": [
+        [
+          "shell-script",
+          0
+        ],
+        [
+          "search-module",
+          20
+        ],
+        [
+          "registry-constructed",
+          20
+        ],
+        [
+          "app-module",
+          20
+        ],
+        [
+          "controls-defaults-start",
+          20
+        ],
+        [
+          "event-registration-start",
+          20
+        ],
+        [
+          "event-registration-end",
+          20
+        ],
+        [
+          "sync-default-controls",
+          20
+        ],
+        [
+          "initial-directory-start",
+          20
+        ],
+        [
+          "metadata-fetch-start",
+          20
+        ],
+        [
+          "dom-content-loaded",
+          20
+        ],
+        [
+          "window-load",
+          20
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 782,
+        "request": 48,
+        "asset": "app-document"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 783,
+        "request": 48,
+        "asset": "app-document",
+        "status": 200
+      },
+      {
+        "event": "navigation",
+        "frame": 13,
+        "atMs": 791,
+        "asset": "app-document"
+      },
+      {
+        "event": "harness-frame-key",
+        "frame": 13,
+        "atMs": 791,
+        "key": 12
+      },
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 796,
+        "request": 49,
+        "asset": "app-module"
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 13,
+        "atMs": 796,
+        "request": 48,
+        "asset": "app-document",
+        "bytes": 4849
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 796,
+        "request": 49,
+        "asset": "app-module",
+        "status": 200
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 13,
+        "atMs": 797,
+        "request": 49,
+        "asset": "app-module",
+        "bytes": 9364
+      },
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 797,
+        "request": 50,
+        "asset": "search-module"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 799,
+        "request": 50,
+        "asset": "search-module",
+        "status": 200
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 13,
+        "atMs": 799,
+        "request": 50,
+        "asset": "search-module",
+        "bytes": 9201
+      },
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 814,
+        "request": 51,
+        "asset": "runtime-metadata"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 814,
+        "request": 51,
+        "asset": "runtime-metadata",
+        "status": 200
+      },
+      {
+        "event": "loadingFailed",
+        "frame": 13,
+        "atMs": 814,
+        "request": 51,
+        "asset": "runtime-metadata",
+        "canceled": true
+      },
+      {
+        "event": "virtual-budget-expired",
+        "frame": null,
+        "atMs": 1200
+      }
+    ]
+  },
+  {
+    "run": "controlV",
+    "exit": 1,
+    "sha256": "9091368a122cdeecca2c824e98b47fdbf6fe80b856bbbeb8f3214a2407c83189",
+    "summary": "365 passed, 1 failed, 0 skipped. 1848 exact model comparisons, 813 distinct inputs.",
+    "failure": {
+      "label": "QualityComix accepted Batman URL matches Open Search and Copy URL",
+      "width": 390,
+      "frameKey": 12,
+      "frameLoaded": true,
+      "polls": 159,
+      "parentMs": 4000,
+      "readyState": "complete",
+      "controlsDisabled": true,
+      "status": "Loading dealer configuration…",
+      "stages": [
+        [
+          "shell-script",
+          0
+        ],
+        [
+          "search-module",
+          20
+        ],
+        [
+          "registry-constructed",
+          20
+        ],
+        [
+          "app-module",
+          20
+        ],
+        [
+          "controls-defaults-start",
+          20
+        ],
+        [
+          "event-registration-start",
+          20
+        ],
+        [
+          "event-registration-end",
+          20
+        ],
+        [
+          "sync-default-controls",
+          20
+        ],
+        [
+          "initial-directory-start",
+          20
+        ],
+        [
+          "metadata-fetch-start",
+          20
+        ],
+        [
+          "dom-content-loaded",
+          20
+        ],
+        [
+          "window-load",
+          20
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 1764,
+        "request": 48,
+        "asset": "app-document"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 1764,
+        "request": 48,
+        "asset": "app-document",
+        "status": 200
+      },
+      {
+        "event": "navigation",
+        "frame": 13,
+        "atMs": 1764,
+        "asset": "app-document"
+      },
+      {
+        "event": "harness-frame-key",
+        "frame": 13,
+        "atMs": 1764,
+        "key": 12
+      },
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 1764,
+        "request": 49,
+        "asset": "app-module"
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 13,
+        "atMs": 1764,
+        "request": 48,
+        "asset": "app-document",
+        "bytes": 4849
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 1764,
+        "request": 49,
+        "asset": "app-module",
+        "status": 200
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 13,
+        "atMs": 1764,
+        "request": 49,
+        "asset": "app-module",
+        "bytes": 9364
+      },
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 1765,
+        "request": 50,
+        "asset": "search-module"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 1765,
+        "request": 50,
+        "asset": "search-module",
+        "status": 200
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 13,
+        "atMs": 1765,
+        "request": 50,
+        "asset": "search-module",
+        "bytes": 9201
+      },
+      {
+        "event": "request",
+        "frame": 13,
+        "atMs": 1767,
+        "request": 51,
+        "asset": "runtime-metadata"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 13,
+        "atMs": 1767,
+        "request": 51,
+        "asset": "runtime-metadata",
+        "status": 200
+      },
+      {
+        "event": "loadingFailed",
+        "frame": 13,
+        "atMs": 1767,
+        "request": 51,
+        "asset": "runtime-metadata",
+        "canceled": true
+      },
+      {
+        "event": "virtual-budget-expired",
+        "frame": null,
+        "atMs": 3060
+      }
+    ]
+  }
+]

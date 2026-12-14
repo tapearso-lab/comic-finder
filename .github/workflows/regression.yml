@@ -1,0 +1,61 @@
+name: Regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      # Captured dealer options are executable test inputs.
+      - 'docs/research/**/*.json'
+      - 'docs/research/**/*.tsv'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event.deleted != true &&
+      (github.event.repository.visibility == 'public' || vars.REGRESSION_CI_OPT_IN == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Check main revision
+        id: checks
+        env:
+          # A manual clean checkout uses the runner's empty-scope full fallback.
+          BASE_SHA: ${{ github.event.before || github.sha }}
+        run: |
+          printf '{"revision":"%s","job":"checks","status":"incomplete"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/regression.json"
+          python3 --version
+          node --version
+          google-chrome --version
+          if [[ "$BASE_SHA" == 0000000000000000000000000000000000000000 ]]; then
+            BASE_SHA="$GITHUB_SHA"
+          fi
+          echo "Checking $GITHUB_SHA against $BASE_SHA"
+          python3 tests/run_regression.py ci --base "$BASE_SHA" --failure-report "$RUNNER_TEMP/regression.json"
+      - name: Save failure summary
+        if: failure() && steps.checks.outcome == 'failure'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/regression.json
+          retention-days: 1
+          if-no-files-found: warn

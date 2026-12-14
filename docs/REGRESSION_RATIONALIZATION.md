@@ -4,6 +4,20 @@ December 13, 2026 · Analysis for owner review. No change to [acceptance](TESTIN
 
 **Recommendation.** Start by collecting CLI results once, automating routine reporting and separating development feedback from qualification. Keep all unique cases. Defer any release matrix substitution until there is evidence that it preserves exposure to intermittent failures. Browser startup variability makes the payoff of trimming assertions particularly uncertain.
 
+## #084F closeout
+
+December 14, 2026. Regression rationalization is complete for the approved scope, pending owner review and [first hosted verification](TESTING.md#084f-github-desktop-verification). The remaining proposal below records the original analysis. No change to release acceptance.
+
+| Delivered | Measured result | Scope |
+| --- | --- | --- |
+| [#084B single pass](TESTING.md#084b-single-pass-validation) | 688 → 344 executions, 1.937 → 1.216 s, 4,186 → 191 bytes | CLI and evidence report |
+| [#084C focused UI](TESTING.md#084c-bounded-validation) | 1,076 → 400 executions, 7.915 → 4.106 s, 388 → 357 bytes | CLI plus both development mounts |
+| [#084D reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) | 22 ordinary iframe attempts retained per launch. Focused and full results disagreed under pressure. | No replacement adopted |
+| [#084E reporting](PERFORMANCE.md#084e-reliability-reporting) | 279,187 → 539 displayed bytes, five lines. Historical failure returned 1 with complete output. | Offline replay, no browser time saved |
+| #084F automation | One automatic main trigger, manual fallback, no duplicate PR trigger | Hosted timing, cost and supervision savings unmeasured |
+
+These samples overlap and cannot be added. The [incident register](PERFORMANCE.md#browser-results-and-incident-reconciliation) remains open, including the #084C process timeout and two #084D QualityComix failures. HTTP 200 and cancellation do not establish the cause. Preserve the standard pair and all eight full CDP cells. Defer narrower CLI coverage and any reliability substitution. First correlate iframe removal, parent deadlines and network cancellation. Review actual usage, missed checks and human intervention after ten ordinary changes before further optimization.
+
 ## Inventory and evidence
 
 Reviewed [requirements](REQUIREMENTS.md), [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md), [traceability](REGRESSION_TRACEABILITY.md), [testing](TESTING.md) and [performance](PERFORMANCE.md). Files below are relative to [tests](../tests/suite.mjs). Times are wall seconds unless identified as workload metrics. Unknown means no comparable end-to-end measurement was established. Do not add assertion sites, executed assertions, test IDs and scenario counts together.
@@ -50,11 +64,13 @@ No Codex billing or interaction baseline exists. Track supervised launches, minu
 
 Use stable IDs and explicit component tags. Resolve changed files against the merge base including renames and deletions. Dealer changes select exact fixtures, grade matrix, multi-dealer fallback, parity and browser actions. Shared criteria, projection, logging infrastructure, harness, unknown paths or empty selections widen to full. CSS and view changes require responsive, keyboard and disclosure checks. Activity changes include v4, storage, capture and workspace when boundaries overlap. Documentation-only changes still validate links, privacy and traceability, treating captured research inputs as data. Existing only=search-ui excludes favicon and runtime startup. The runner's WTC-only option cannot combine with CDP clock mode. Neither proves qualification. Never count filtered registrations as passes.
 
-**GitHub Actions option.** No workflow is currently present. Seek separate CI approval and confirm zero-cost availability. Begin with a read-only pull-request job using pinned tooling, sufficient Git history for the seed and comparison base, no secrets or deployment permissions, disposable profiles and loopback-only fixtures. Run cheap checks first, then sequential browser mounts. Keep pressure experiments off shared runners for comparative timing. Use a manual qualification job only on comparable hardware. No external dealer navigation. Avoid exposing raw traces, settings, payloads or personal paths in public logs.
+**#084E implementation.** [Local orchestration, CI scope and costs](TESTING.md#084e-local-and-ci-orchestration) cover the workflow and offline validation. #084F superseded the initial PR trigger. [Reporting](PERFORMANCE.md#084e-reliability-reporting) reduces routine output while retaining the original release matrix. Hosted execution remains unverified. Collect the first ten ordinary change results before reconsidering narrower integration coverage.
 
 Emit one short summary per suite with revision, selected/executed/skipped/failed counts, comparisons, path, clock, pressure and wall time. On failure show the first failing ID, stage and sanitized mismatch, retain all failures and restricted diagnostic evidence with short retention. Target at most 15 routine summary lines per job. Fail on missing results, timeouts and unexpected skips. Preserve the first failure even if investigated later. Compare CI against local outcomes for ten changes before relying on selection. Require zero missed failures and explicit owner review before any gate change.
 
 ## Can startup probes replace full repetitions?
+
+**#084D evaluation.** [Measured exposure, controlled faults and timings](PERFORMANCE.md#084d-focused-initialization-evaluation) support keeping the full release matrix. The focused trial preserved 22 ordinary frames per launch but changed their scheduling and disagreed with one full control. Reporting savings can be pursued independently.
 
 **Not yet.** [Incident evidence](PERFORMANCE.md#disposition-and-bounded-release-gate) separates #071E High Grade, #071G ComicConnect and #072 Heritage unknown stages, #077 WTC response without proven activation, #078 WTC missing timing, #079A QualityComix loaded with disabled controls, #079A pressure before any document request, #081A-1 ComicLink at 1024 px and #083B HipComic at 390 px. Missing timing cannot establish a missing request. The corrected blank-tab virtual budget and delayed Long Task reporting are separate diagnostic defects. A clean probe cannot close these incidents.
 
@@ -69,4 +85,4 @@ After separate approval, pair candidate and unchanged controls on the same revis
 - Preserve locked writes without private access, nonextractable keys, tamper and substitution rejection, stale unlock/read/rotation, restart and cross-tab revocation, queue and quota failures, 47-action compact boundary, atomic cascade, independent retention, diagnostic privacy, URL scrubbing, formula/control escaping and lock-time export cancellation. Serializer tests, simulated workspace transfers and native clipboard/download checks detect different failures.
 - Keep real idle and hosted Chrome/Firefox evidence distinct from synthetic timers and local Chromium. The beta-only 2.4 ms submit exception against 2 ms, earlier startup miss and deferred physical-device checks remain open.
 
-**Owner decision requested.** Approve or defer the single-pass reporting prototype and baseline measurement first. Treat CI, selective execution and any qualification change as separate decisions. For the first pilot collect timings from already scheduled runs, preserve all 368 registered IDs across environments and 288 local scenario links, and compare median and tail times by suite without additional release repetitions.
+**Original #084A decision request (historical).** Approve or defer the single-pass reporting prototype and baseline measurement first. Treat CI, selective execution and any qualification change as separate decisions. For the first pilot collect timings from already scheduled runs, preserve all 368 registered IDs across environments and 288 local scenario links, and compare median and tail times by suite without additional release repetitions.

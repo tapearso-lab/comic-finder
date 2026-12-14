@@ -869,6 +869,8 @@ During commissioning, the first virtual CDP policy spent its budget on the blank
 | #079A nested under pressure | Process wall deadline before any Chrome request to the test server, despite a successful server readiness probe. | Pre-navigation browser or harness failure. Exact launch mechanism unresolved. No recurrence in the 12 pressured #079B launches. |
 | #081A-1 nested ComicLink Open/Copy | Standard Chrome first run at 1,024 px. Iframe loaded, document state complete, 159 polls / 4,000 ms parent time, controls disabled, status “Loading dealer configuration…”. Root passed 364 and nested passed 363 with one failure. | Startup stage and cause unresolved. One unchanged-timeout diagnostic confirmation passed 364 checks at both paths. This later incident is outside the #079B matrix. [First failure and confirmation](TESTING.md#081a-1-batch-crypto-verification) |
 | #083B root HipComic Open/Copy | Standard Chrome, 390 px. Frame loaded and document complete, controls disabled at 159 polls and 4,000 ms parent time. Nested passed in the same pair. | Activation stage and cause unresolved. [First failure](TESTING.md#083b-desktop-acceptance) blocked release before CDP. [#083C comparison](TESTING.md#083c-bounded-initialization-comparison) had zero failures in four instrumented launches. Original cause unresolved. The [#083D authorized round](TESTING.md#083d-desktop-beta-acceptance) passed all ten launches. |
+| #084C root smoke-ui | Standard development browser process exceeded 30 seconds without stage detail. | Unresolved. A separate successful diagnostic run cannot locate the first failure. |
+| #084D QualityComix in two experimental launches | Virtual normal root focused and virtual pressured nested full. Metadata response followed by cancellation, no observed activation. | [Frame evidence](#two-unforced-qualitycomix-failures). Cause and ordering relative to frame removal unresolved. |
 
 ### Retention commissioning observation
 
@@ -896,3 +898,89 @@ Continue monitoring application initialization and retained resources. These exp
 At release review, run one unchanged standard root/nested pair and one fixed CDP round of eight path/clock/pressure cells on the intended release revision. Record the outcome of every scheduled launch. Preserve the first frame-scoped trace and stop release sign-off if a failure occurs. Do not widen the matrix or tune timeouts to obtain a pass. Use the earliest proven stage to assign follow-up. A pre-document failure belongs to browser launch or harness investigation. A captured real-clock initialization failure with fetch, validation or activation evidence belongs to the corresponding application or browser integration stage. A virtual-only failure with real-time activation under the same conditions merits targeted harness review.
 
 In Phase 2 verify three hosted cold/warm pairs and representative searches on a physical iPhone. Repeat a single paired retention run after material changes to rendering or state lifetimes. If fixed-input DOM/listener counts fail to return or late post-GC heap trends upward over successive checkpoints, collect targeted heap snapshots before approving remediation. No historical cause was closed by #079B.
+
+## #084D focused initialization evaluation
+
+December 13, 2026 · Local engineering experiment at `a469744`. **Keep the [existing release gate](#disposition-and-bounded-release-gate).** The focused workload reproduced a historical symptom and detected controlled faults, but a full control failed in a cell where the focused workload passed. Neither a failure-rate comparison nor equivalent sensitivity is established. No release sign-off, production remedy or deadline change follows from this experiment.
+
+### Incident review and workload choice
+
+The [incident register](#browser-results-and-incident-reconciliation) separates pre-document failure from loaded frames. #071E High Grade, #071G ComicConnect and #072 Heritage lack stage detail. #077 WTC recorded a response without proof of fetch settlement. #078 WTC, #079A QualityComix, #081A-1 ComicLink and #083B HipComic had disabled controls with incomplete or missing frame-local metadata evidence. #079A also had a separate nested pressure deadline before any browser request. [#084C](TESTING.md#084c-bounded-validation) hit the root 30 s process ceiling without stage evidence. Its successful diagnostic launch leaves the first failure unclassified. Retain independent launch and readiness measurements. The corrected blank-tab virtual clock and Long Task delivery issues do not explain these failures.
+
+Two designs were considered.
+
+- **Repeated readiness only.** Recreate the same frames in sequence, wait for enabled controls and remove each frame. This loses prior search work, event handling, focus, copy and rendering lifetimes. A single cold navigation or two-case startup group removes even more repeated exposure. Reject as a matrix replacement without spending launches on it.
+- **Focused UI sequence, evaluated below.** Keep the 24 browser-only tests and four [shared checks](TESTING.md#development-and-qualification-tiers). Preserve actual form submissions, multiple destinations, Open/Copy checks, teardown and failure recovery. This removes 338 shared test bodies per launch, including substantial planner and serialization work. The complete standard pair would remain mandatory under any future proposal.
+
+### Preselected experiment
+
+Used installed Chrome on an eight-logical-CPU Mac with Node 24.24.0, fresh profiles, loopback fixtures and blocked dealer destinations. No new standard pair. In a disposable test tree linked to the same assets, ran the [existing runner](../tests/run_browser.py) one scheduled mount at a time with diagnostics, timings, startup instrumentation, [CDP](../tests/browser-cdp.mjs), the indicated clock and zero or six existing pressure workers. No retries. Workers restarted for each pressure launch, unlike a continuous two-mount runner invocation. Each mount had its own server and profile. The original 4 s frame, 10 s virtual budget, 16 s suite, 25 s CDP overall bound and 30 s outer process limit were unchanged.
+
+For both arms the scratch suite gave unlabeled withLocalApp snapshots the current active test name, retaining WTC's existing label. In the focused copy only, set the suite's development array to the existing UI group. Full controls executed every browser case. Both arms used the same serve-time [stage marks](../tests/startup_probe.py). Extra trace writes can change scheduling. The repository's development/CDP exclusion remains intact. This was a diagnostic experiment outside the release procedure.
+
+One focused launch per cell, with two unforced full controls to sample opposite conditions and reverse arm order. The table gives execution order and the runner's elapsed seconds, including browser launch, excluding server setup and shutdown. Each row reports passed / attempted. All failures returned 1 and all successes returned 0. No cases skipped within either selected workload.
+
+| Run | Arm | Clock | Workers | Mount | Passed | Seconds | Raw bytes |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: |
+| controlR | Full | Real | 0 | Root | 366/366 | 4.950 | 61,648 |
+| real0R | Focused | Real | 0 | Root | 28/28 | 1.941 | 61,588 |
+| real0N | Focused | Real | 0 | Nested | 28/28 | 1.800 | 61,598 |
+| virtual0R | Focused | Virtual | 0 | Root | **27/28** | 1.285 | 60,704 |
+| virtual0N | Focused | Virtual | 0 | Nested | 28/28 | 1.130 | 60,525 |
+| virtual6R | Focused | Virtual | 6 | Root | 28/28 | 1.342 | 60,692 |
+| virtual6N | Focused | Virtual | 6 | Nested | 28/28 | 1.569 | 60,407 |
+| controlV | Full | Virtual | 6 | Nested | **365/366** | 3.174 | 60,843 |
+| real6R | Focused | Real | 6 | Root | 28/28 | 2.177 | 61,894 |
+| real6N | Focused | Real | 6 | Nested | 28/28 | 2.137 | 61,806 |
+
+**Exposure check.** All ten unforced launches had the same ordered 22 ordinary iframe keys, widths and case labels. Keys 1–21 and 28 included eighteen 390 px, three 1024 px and one 1366 px frame. Keys 22–27 exercised missing metadata, rejected fetch, malformed JSON, incompatible contract, invalid shape and a bad integrity pin via srcdoc before a clean reload. Each launch had 28 frame keys, 24 CDP metadata requests including suite and integrity cases, and one server-side metadata 200. Browser caching matters. Counting server responses alone misses frame activity.
+
+For each ordinary frame, correlated parent key with CDP frame, metadata request, response and completion, fetch settlement, parsed body, contract and directory validation, activation mark and enabled controls. Focused had 175/176 complete chains and controls had 43/44. Successful launches recorded 33 render completions, the two failed launches 32 each. No tracked uncaught exception. These counts preserve repeated attempts but reveal a scheduling difference. First-to-last ordinary app document request spans fell from 2,469 to 1,182 host ms on real root and 2,174 to 753 on pressured virtual nested. Equal frame counts cannot establish equal CPU, allocation, cache or event-loop history.
+
+### Two unforced QualityComix failures
+
+[Frame snapshots and CDP events](084D_INITIALIZATION_EVIDENCE.json) preserve the first focused and full failures with SHA-256 hashes of the raw logs. Per-launch stdout and exit codes were retained locally under ignored build/084d. In both launches the accepted Batman URL Open/Copy case reached frame key 12, 390 px, CDP frame 13. The document loaded, the parent polled 159 times over 4,000 virtual ms, controls stayed disabled and the frame had no metadata resource timing entry. The app reached metadata-fetch-start, DOM ready and window load. It recorded neither fetch resolution nor initialization rejection before the snapshot.
+
+Request 51 for runtime metadata received HTTP 200 followed by loadingFailed with canceled true, without loadingFinished. CDP observed these events at rounded host offsets of 814 ms in virtual0R and 1,767 ms in controlV. Virtual budget expiry was recorded later, at 1,200 and 3,060 host ms respectively. The parent deadline is measured on a different clock. Cancellation may follow removal of a timed-out iframe. The relative cause is unknown. This is stronger evidence than the missing timing entry in #079A, without establishing a common cause, integrity failure, dealer defect or production impact.
+
+The nested virtual pressure comparison is discordant. The focused arm passed before the full failure. There is no corresponding full root virtual normal control. Neither a false-negative rate nor a virtual-only cause can be inferred from these small, unmatched observations.
+
+### Controlled faults
+
+Separate fresh root launches without pressure. Six focused faults and one matched full fault. The launch fault suppressed observation of the DevTools port in the disposable CDP driver. Other faults targeted only HipComic frame key 20 at 390 px. Every injection produced exit 1. Each frame fault identified the intended case and preserved the timeout snapshot. No changes to the served production files on disk.
+
+| Fault and clock | Injection and observed diagnostic | Wall s |
+| --- | --- | ---: |
+| Launch, real | Port lookup always returned null. Server readiness 200, devtools-launch failure, no browser document or metadata. Exercises the 9 s attachment prerequisite, not the unexplained #084C outer timeout. | 9.172 |
+| Parent polling, virtual | Return after marking the load callback, before starting the interval. Zero polls, form active and enabled, parent expired. Distinguishes harness observation loss. | 1.874 |
+| Pending fetch, virtual | Substitute an unresolved promise. Fetch start, no metadata request for this frame, 159 polls, disabled. | 1.155 |
+| Rejected fetch, virtual | Reject with a synthetic TypeError. Initialization rejected, reload message and disabled controls. | 1.133 |
+| Integrity, virtual | Supply a valid-format incorrect SHA-256 pin in the frame. Native request completed with HTTP 200, initialization rejected, no activation. | 0.979 |
+| Activation, real | Suspend immediately before controls enable. Directory assigned, HTTP 200 and transfer complete, controls disabled, no form-active mark. Focused 159 polls, full 160. | 5.725 focused / 7.302 full |
+
+The matched activation fault establishes agreement for that fault only. A stubbed pending fetch omits native request scheduling. The known pin and rejection faults both surface a generic user error. Network events and the controlled inputs distinguish them here. There was no injected recreation of the observed cancellation race, an OS launch hang or physical device pressure.
+
+### Savings and adoption decision
+
+| Measure | Existing eight CDP cells | Focused projection |
+| --- | ---: | ---: |
+| Case attempts | 2,928 | 224 (92.3% fewer) |
+| Exact model comparisons | 14,784 | 488 |
+| Ordinary iframe attempts | 176 | 176 |
+| Total case attempts including two unchanged standard launches | 3,660 | 956 (73.9% fewer) |
+
+The eight focused cells took 13.381 s summed runner time, including the failed cell. For the two comparable cells only, 8.124 s full versus 3.510 s focused saved 4.614 s (56.8%). Different launch costs and the discordant failure confound this estimate. Holding the remaining six cells equal would give an illustrative 17.995 s versus 13.381 s for CDP alone. There is no measured full-round median, tail or demonstrated 20% round saving.
+
+Raw output for the two comparable launches was 122,491 bytes full versus 121,995 focused, only 496 bytes saved. Trace volume largely follows frames. A separate offline formatting trial retained the entire failed output and summarized seven successful cells with run ID, seconds, result, frame count, exception and network failure counts. Visible output fell from 489,214 to 61,847 UTF-8 bytes (87.4%). This estimate uses expanded diagnostic labels. Keep every raw log, first failure and exit status even when summarizing.
+
+**Recommendation.** Retain full reliability runs. Keep focused UI for development. Consider a separate reporting-only improvement first. Before reconsidering substitution, correlate parent deadline, frame removal, request cancellation and last app mark on one timeline. Preserve unknown stages. Resolve or bound discordance, then seek approval for the [matched pilot](REGRESSION_RATIONALIZATION.md) with unchanged pressure lifetime, alternating order, at least five paired rounds, comparable frame and scheduling exposure, controlled fault checks, preserved first traces and at least 20% median round improvement. Five rounds alone cannot validate rare-event sensitivity. No speculative runtime or timeout change is justified.
+
+## #084E reliability reporting
+
+December 14, 2026. The [local wrapper](../tests/run_reliability.py) calls the original browser runner sequentially. The release plan includes the unfiltered standard pair once, then real normal, virtual normal, virtual six workers and real six workers, each root then nested. No focused selection, retries, timeout changes or altered pressure lifetimes. Retain the [bounded release gate](#disposition-and-bounded-release-gate). A summary is not release authorization.
+
+For an authorized combined local run use `python3 tests/run_regression.py full --reliability --verbose`. Where other functional checks have already been coordinated and the entire browser round is outstanding, use `python3 tests/run_reliability.py --run` once instead. Both live entry points reject CI. Do not start either command to regenerate a report.
+
+Each live round uses a new ignored build directory. It records the revision and status, then writes each pair's full merged output and exit code before summarizing. Preserve the original directory locally. A failed pair stops subsequent pairs, returns the child status and prints the raw evidence. Missing, incomplete or inconsistent summaries, mismatched clocks or pressure, absent activation evidence and nonzero skips require review. Review any reported exceptions or network failures in the original logs. No historical log is rewritten.
+
+Use `python3 tests/run_reliability.py --replay build/083d` with an existing local archive, substituting the actual directory. Replay launches no browsers. The original successful #083D archive contained 279,187 bytes across five pair logs. Replay emitted 539 UTF-8 bytes in five lines, a 99.8% reduction in displayed output. The failed #083B archive returned 1 with the original standard log intact. These figures measure presentation only. The same ten scheduled launches and all assertions remain. The [#084D discordance](#two-unforced-qualitycomix-failures) remains open.
