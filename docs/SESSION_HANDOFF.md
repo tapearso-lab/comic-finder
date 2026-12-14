@@ -6,6 +6,10 @@
 
 ## Most recent working session
 
+**#084G pending owner review.** The [hosted investigation](TESTING.md#084g-hosted-browser-investigation) records run 49338406513 at `2cef3b1`, the original output digest, executable ambiguity, reporting omission and limited validation. The first hosted run stopped at the standard browser pair before security and Activity jobs. Keep the failure open. After an authorized push verify the new SHA once. Preserve any failure artifact before expiry. No hosted rerun, publication or release change.
+
+### Previous #084F session
+
 **#084F ready for owner review.** Preserve pending #084D–F work. [Closeout](REGRESSION_RATIONALIZATION.md#084f-closeout) records measured savings and deferred investigation. Configuration checks only. No regression launch, dispatch, push or deployment. After the next authorized qualifying main push follow [hosted verification](TESTING.md#084f-github-desktop-verification). The PR-only trigger below is superseded. Keep the complete release matrix and unresolved incidents.
 
 ### Previous #084E session

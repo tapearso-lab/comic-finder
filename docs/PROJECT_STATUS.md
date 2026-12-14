@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-[#084F regression closeout](REGRESSION_RATIONALIZATION.md#084f-closeout) is ready for owner review. The workflow targets qualifying main pushes from GitHub Desktop with a main-only manual fallback. [First hosted verification](TESTING.md#084f-github-desktop-verification) and account usage remain unverified. Existing release gates remain in force.
+The [first hosted regression](TESTING.md#084g-hosted-browser-investigation) failed on both browser mounts without summaries. The local correction binds CI to the version-reported Google Chrome executable and adds restricted failure evidence. Hosted verification on a new revision remains pending. The underlying cause is unresolved. The [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) is unchanged.
 
 [#084D focused reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) recommends retaining all release cells. Two experimental virtual-clock QualityComix failures and the [#084C root development timeout](TESTING.md#084c-bounded-validation) remain unexplained. Selection remains for development only. No replacement or release change is approved.
 

@@ -19,6 +19,40 @@ from urllib.parse import urlencode
 from startup_probe import instrumented_response
 
 
+# Keep the CI transport limited to fixed labels, numeric fields and known mounts.
+# These are observed stderr signatures, not diagnoses.
+SIGNATURES = {
+    'sandbox': r'no usable sandbox|without --no-sandbox|sandbox helper binary',
+    'namespace': r'failed to move to new namespace|failed to create a user namespace',
+    'library': r'error while loading shared libraries|cannot open shared object file',
+    'display': r'missing x server|cannot open display|failed to initialize the platform',
+    'profile': r'processsingleton|user data directory is already in use',
+    'resources': r'no space left|out of memory|resource temporarily unavailable',
+    'crash': r'received signal|segmentation fault|:fatal:',
+}
+FAILURE_LINE = re.compile(
+    r'^/(?:comic-finder/)?tests/ browser evidence: exit=(?:-?\d+|timeout|os-error) '
+    r'document=\d+ module=\d+ metadata=\d+ dom=(?:empty|other|pending|failed|passed) '
+    r'stdout=\d+ stderr=\d+ signature=(?:none|unknown|' + '|'.join(SIGNATURES) + r')$', re.M)
+
+
+def browser_evidence(server, code, stdout, stderr):
+    out = stdout.encode() if isinstance(stdout, str) else stdout or b''
+    err = stderr.encode() if isinstance(stderr, str) else stderr or b''
+    message = err.decode(errors='replace')
+    signature = next((key for key, pattern in SIGNATURES.items() if re.search(pattern, message, re.I)),
+                     'unknown' if err else 'none')
+    status = re.search(rb'data-test-status="(passed|failed)"', out)
+    dom = 'other' if out else 'empty'
+    if status:
+        dom = status[1].decode()
+    elif b'id="summary"' in out:
+        dom = 'pending'
+    return (f'{server.test_path} browser evidence: exit={code} document={server.document_status} '
+            f'module={server.module_status} metadata={sum(server.metadata_responses.values())} '
+            f'dom={dom} stdout={len(out)} stderr={len(err)} signature={signature}')
+
+
 class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
         if self.server.instrument_startup:
@@ -36,7 +70,10 @@ class Handler(SimpleHTTPRequestHandler):
         path = self.path.split('?', 1)[0]
         if self.server.started is not None:
             if path == self.server.test_path and self.server.first_document is None:
+                self.server.document_status = int(code)
                 self.server.first_document = perf_counter() - self.server.started
+            if path == self.server.test_path + 'suite.mjs':
+                self.server.module_status = int(code)
             if path.endswith('/data/dealers.runtime.json'):
                 self.server.metadata_responses[code] += 1
                 if self.server.first_metadata is None:
@@ -82,13 +119,14 @@ def run(chrome, server, path, options):
         ], capture_output=True, text=True, timeout=30)
     summary = re.search(r'<p id="summary"[^>]*>([^<]+)', completed.stdout)
     print(f'{path} {summary[1] if summary else "No test summary"}', flush=True)
-    if options.development and (not summary or not summary[1].startswith('Development: ')):
-        print('Missing development result', completed.stdout, completed.stderr)
-        return False
+    missing_selection = options.development and (not summary or not summary[1].startswith('Development: '))
     trace = re.search(r'<pre id="startup-trace">([^<]*)', completed.stdout)
     if options.instrument_startup and trace:
         print(f'{path} WTC startup trace {trace[1]}', flush=True)
-    if completed.returncode or 'data-test-status="passed"' not in completed.stdout or not summary:
+    if missing_selection or completed.returncode or 'data-test-status="passed"' not in completed.stdout or not summary:
+        print(browser_evidence(server, completed.returncode, completed.stdout, completed.stderr), flush=True)
+        if missing_selection:
+            print('Missing development result')
         print(completed.stdout, completed.stderr)
         return False
     return True
@@ -175,6 +213,7 @@ def main():
                 server.instrument_startup = options.instrument_startup
                 server.cold_cache = options.cold_cache
                 server.started = server.first_document = server.first_metadata = None
+                server.document_status = server.module_status = 0
                 server.metadata_responses = Counter()
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
@@ -189,8 +228,16 @@ def main():
                     server.started = started
                     try:
                         passed = run(chrome, server, path, options)
-                    except subprocess.TimeoutExpired:
+                    except subprocess.TimeoutExpired as error:
                         print(f'{path} Chrome process exceeded the existing 30 s limit', flush=True)
+                        if not options.cdp_clock:
+                            print(browser_evidence(server, 'timeout', error.stdout, error.stderr), flush=True)
+                        passed = False
+                    except OSError as error:
+                        if options.cdp_clock:
+                            raise
+                        print(browser_evidence(server, 'os-error', '', str(error)), flush=True)
+                        print(error, flush=True)
                         passed = False
                     if options.diagnostics:
                         def seconds(value):

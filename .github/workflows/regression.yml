@@ -45,12 +45,13 @@ jobs:
           printf '{"revision":"%s","job":"checks","status":"incomplete"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/regression.json"
           python3 --version
           node --version
-          google-chrome --version
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
           if [[ "$BASE_SHA" == 0000000000000000000000000000000000000000 ]]; then
             BASE_SHA="$GITHUB_SHA"
           fi
           echo "Checking $GITHUB_SHA against $BASE_SHA"
-          python3 tests/run_regression.py ci --base "$BASE_SHA" --failure-report "$RUNNER_TEMP/regression.json"
+          python3 tests/run_regression.py ci --base "$BASE_SHA" --chrome "$chrome" --failure-report "$RUNNER_TEMP/regression.json"
       - name: Save failure summary
         if: failure() && steps.checks.outcome == 'failure'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

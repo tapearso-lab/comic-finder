@@ -9,7 +9,7 @@ import subprocess
 import sys
 from time import perf_counter
 
-from run_browser import find_chrome
+from run_browser import FAILURE_LINE, find_chrome
 
 ROOT = Path(__file__).resolve().parents[1]
 DEALERS = {'reeces', 'dale-roberts', 'high-grade-comics', 'qualitycomix', 'superworld',
@@ -132,9 +132,14 @@ def failure_report(path, name, result):
         'job': name, 'exit': result.returncode,
         'outputBytes': len(result.stdout), 'sha256': hashlib.sha256(result.stdout).hexdigest(),
         'mounts': re.findall(r'^(/(?:comic-finder/)?tests/) (\d+ passed, \d+ failed, \d+ skipped|Chrome process exceeded|No test summary)', text, re.M),
-        'locations': [f'{file}:{line}' for file, line in locations[:10]],
+        'locations': [f'{file}:{line}' for file, line in locations[:10] if (ROOT / file).is_file()],
         'reproduce': 'python3 tests/run_regression.py full --verbose',
     }
+    if name == 'browser':
+        report['browserEvidence'] = FAILURE_LINE.findall(text)
+        report['reproduce'] = 'python3 tests/run_browser.py --chrome google-chrome --diagnostics --timings'
+        for line in report['browserEvidence']:
+            print(line, file=sys.stderr, flush=True)
     path.write_text(json.dumps(report, indent=2) + '\n')
 
 
