@@ -6,6 +6,10 @@
 
 ## Most recent working session
 
+**#084H pending owner review.** See [hosted lifecycle evidence](TESTING.md#084h-hosted-browser-lifecycle) and the [preserved artifact](084H_HOSTED_FAILURE.json) for run 49343936246. Both snapshots were pending. Controlled probes reproduced the exact lengths and demonstrated the driver mismatch. The hosted delay remains unexplained. One local CDP completion pair passed and the deliberate failure was reported correctly. Verify the new SHA after the next authorized push. No retries, release runs or deployment.
+
+### Previous #084G session
+
 **#084G pending owner review.** The [hosted investigation](TESTING.md#084g-hosted-browser-investigation) records run 49338406513 at `2cef3b1`, the original output digest, executable ambiguity, reporting omission and limited validation. The first hosted run stopped at the standard browser pair before security and Activity jobs. Keep the failure open. After an authorized push verify the new SHA once. Preserve any failure artifact before expiry. No hosted rerun, publication or release change.
 
 ### Previous #084F session

@@ -1,0 +1,14 @@
+{
+  "revision": "83842c958f763ab40b2d28246efcfe3f54a69ad5",
+  "job": "browser",
+  "exit": 1,
+  "outputBytes": 10019,
+  "sha256": "a55fca0ed578b528a8bedc44f123e332af97ad2710ba1b761345d9b9ff1b7088",
+  "mounts": [],
+  "locations": [],
+  "reproduce": "python3 tests/run_browser.py --chrome google-chrome --diagnostics --timings",
+  "browserEvidence": [
+    "/tests/ browser evidence: exit=0 document=200 module=200 metadata=4 dom=pending stdout=479 stderr=4375 signature=unknown",
+    "/comic-finder/tests/ browser evidence: exit=0 document=200 module=200 metadata=1 dom=pending stdout=480 stderr=4375 signature=unknown"
+  ]
+}

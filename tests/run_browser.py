@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from functools import partial
 from http.client import HTTPConnection
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import re
@@ -29,14 +30,59 @@ SIGNATURES = {
     'profile': r'processsingleton|user data directory is already in use',
     'resources': r'no space left|out of memory|resource temporarily unavailable',
     'crash': r'received signal|segmentation fault|:fatal:',
+    'dbus': r'dbus/|org\.freedesktop\.DBus|failed to connect to the bus',
+    'gpu': r'gpu_process|gpu_init|gl_surface|eglInitialize',
+    'background': r'google_apis/|gcm/|registration_request',
+    'network': r'net::ERR_|ssl_client_socket',
 }
 FAILURE_LINE = re.compile(
-    r'^/(?:comic-finder/)?tests/ browser evidence: exit=(?:-?\d+|timeout|os-error) '
+    r'^/(?:comic-finder/)?tests/ browser evidence: (?:exit|driverExit)=(?:-?\d+|timeout|os-error) '
     r'document=\d+ module=\d+ metadata=\d+ dom=(?:empty|other|pending|failed|passed) '
     r'stdout=\d+ stderr=\d+ signature=(?:none|unknown|' + '|'.join(SIGNATURES) + r')$', re.M)
+LIFECYCLE_LINE = re.compile(
+    r'^/(?:comic-finder/)?tests/ lifecycle: stage=(?:devtools-launch|cdp-attach|navigation|suite|deadline|driver) '
+    r'chrome=(?:-?\d+|signal|running|unknown) ready=(?:loading|interactive|complete|unknown) '
+    r'registered=\d+ passed=\d+ failed=\d+ width=\d+ controls=(?:disabled|enabled|unknown) '
+    r'exceptions=\d+ networkFailures=\d+ errors=\d+ warnings=\d+ unclassified=\d+$', re.M)
 
 
-def browser_evidence(server, code, stdout, stderr):
+def completion_result(server, completed):
+    """Require a terminal, unfiltered suite result. Never treat a browser exit as a pass."""
+    try:
+        data = json.loads(completed.stdout)
+    except ValueError:
+        data = {}
+    progress = data.get('progress') or {}
+    summary = data.get('summary') or ''
+    totals = re.fullmatch(r'([1-9]\d*) passed, 0 failed, 0 skipped\. [1-9]\d* exact model comparisons, [1-9]\d* distinct inputs\.', summary)
+    path = server.test_path
+    if (not completed.returncode and data.get('stage') == 'suite' and data.get('status') == 'passed'
+            and not data.get('diagnostic') and not data.get('failures') and totals
+            and progress.get('registered') == progress.get('passed') == int(totals[1])
+            and progress.get('failed') == progress.get('skipped') == 0):
+        print(f'{path} {summary}', flush=True)
+        return True
+
+    print(f'{path} {summary or "No test summary"}', flush=True)
+    status = data.get('status')
+    dom = status if status in ('passed', 'failed') else 'pending' if summary else 'empty'
+    print(browser_evidence(server, completed.returncode, completed.stdout, completed.stderr, dom), flush=True)
+    events = Counter(event['event'] for event in data.get('events', []))
+    controls = {True: 'disabled', False: 'enabled'}.get(progress.get('controls'), 'unknown')
+    stderr = completed.stderr.splitlines()
+    unknown = sum(not any(re.search(pattern, line, re.I) for pattern in SIGNATURES.values()) for line in stderr)
+    print(f"{path} lifecycle: stage={data.get('stage', 'driver')} chrome={data.get('chromeExit', 'unknown')} "
+          f"ready={data.get('ready', 'unknown')} registered={progress.get('registered', 0)} "
+          f"passed={progress.get('passed', 0)} failed={progress.get('failed', 0)} "
+          f"width={progress.get('width', 0)} controls={controls} "
+          f"exceptions={events['exception']} networkFailures={events['loadingFailed']} "
+          f"errors={sum(':ERROR:' in line for line in stderr)} warnings={sum(':WARNING:' in line for line in stderr)} "
+          f"unclassified={unknown}", flush=True)
+    print(completed.stdout, completed.stderr)
+    return False
+
+
+def browser_evidence(server, code, stdout, stderr, cdp_dom=None):
     out = stdout.encode() if isinstance(stdout, str) else stdout or b''
     err = stderr.encode() if isinstance(stderr, str) else stderr or b''
     message = err.decode(errors='replace')
@@ -48,9 +94,10 @@ def browser_evidence(server, code, stdout, stderr):
         dom = status[1].decode()
     elif b'id="summary"' in out:
         dom = 'pending'
-    return (f'{server.test_path} browser evidence: exit={code} document={server.document_status} '
+    exit_label = 'driverExit' if cdp_dom else 'exit'
+    return (f'{server.test_path} browser evidence: {exit_label}={code} document={server.document_status} '
             f'module={server.module_status} metadata={sum(server.metadata_responses.values())} '
-            f'dom={dom} stdout={len(out)} stderr={len(err)} signature={signature}')
+            f'dom={cdp_dom or dom} stdout={len(out)} stderr={len(err)} signature={signature}')
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -88,6 +135,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 def run(chrome, server, path, options):
     query = {}
+    if options.completion:
+        query['completion'] = '1'
     if options.development:
         query["development"] = options.development
     if options.instrument_startup:
@@ -105,6 +154,8 @@ def run(chrome, server, path, options):
                 options.node, str(Path(__file__).with_name('browser-cdp.mjs')),
                 chrome, profile, url, options.cdp_clock,
             ], capture_output=True, text=True, timeout=30)
+            if options.completion:
+                return completion_result(server, completed)
             print(f'{path} CDP {completed.stdout.strip()}', flush=True)
             if completed.stderr and completed.returncode:
                 print(completed.stderr, flush=True)
@@ -180,9 +231,14 @@ def main():
     parser.add_argument('--cold-cache', action='store_true', help='Disable HTTP storage for this diagnostic run')
     parser.add_argument('--warm-wtc', action='store_true', help='Preload the app before the isolated WTC case')
     parser.add_argument('--cdp-clock', choices=('real', 'virtual'), help='Run the full suite via CDP under the selected clock')
+    parser.add_argument('--completion', action='store_true', help='Hosted functional pair using real-clock CDP completion')
     parser.add_argument('--node', default=os.environ.get('BROWSER_NODE') or shutil.which('node'))
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     options = parser.parse_args()
+    if options.completion:
+        if options.cdp_clock or options.instrument_startup or options.pressure_workers or options.cold_cache:
+            parser.error('Hosted completion is separate from reliability diagnostics.')
+        options.cdp_clock = 'real'
     if not 0 <= options.pressure_workers <= (os.cpu_count() or 1):
         parser.error('Pressure worker count must be between zero and the logical CPU count.')
     if options.warm_wtc and (not options.only_wtc or options.cold_cache):
@@ -230,7 +286,9 @@ def main():
                         passed = run(chrome, server, path, options)
                     except subprocess.TimeoutExpired as error:
                         print(f'{path} Chrome process exceeded the existing 30 s limit', flush=True)
-                        if not options.cdp_clock:
+                        if options.completion:
+                            print(browser_evidence(server, 'timeout', error.stdout, error.stderr, 'empty'), flush=True)
+                        elif not options.cdp_clock:
                             print(browser_evidence(server, 'timeout', error.stdout, error.stderr), flush=True)
                         passed = False
                     except OSError as error:

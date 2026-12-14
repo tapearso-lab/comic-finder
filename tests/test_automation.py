@@ -9,7 +9,7 @@ import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from run_browser import FAILURE_LINE, browser_evidence, run
+from run_browser import FAILURE_LINE, LIFECYCLE_LINE, browser_evidence, completion_result, run
 from run_regression import execute, jobs, resolve_targets, scope
 from run_reliability import MOUNTS, PAIRS, command, round_report, summarize
 
@@ -33,7 +33,7 @@ def check_browser_failure(folder):
     plan = dict(jobs({'full'}, 'node', chrome))
     assert plan['browser'][-2:] == ['--chrome', chrome]
     assert all(plan[name][2] == chrome for name in ('storage', 'capture', 'workspace'))
-    options = SimpleNamespace(development=None, instrument_startup=False, only_wtc=False,
+    options = SimpleNamespace(completion=False, development=None, instrument_startup=False, only_wtc=False,
                               warm_wtc=False, cdp_clock=None)
     server = SimpleNamespace(server_port=1234, test_path=MOUNTS[0], document_status=0,
                              module_status=0, metadata_responses={})
@@ -68,6 +68,48 @@ def check_browser_failure(folder):
     assert not FAILURE_LINE.fullmatch(timeout + ' PRIVATE_FIXTURE')
 
 
+def check_completion(folder):
+    hosted = dict(jobs({'full'}, 'node', 'chrome', ci=True))['browser']
+    assert hosted[-3:] == ['--completion', '--node', 'node']
+    assert '--completion' not in dict(jobs({'full'}, 'node', 'chrome'))['browser']
+    server = SimpleNamespace(test_path=MOUNTS[0], document_status=200, module_status=200,
+                             metadata_responses={200: 4})
+    progress = dict(registered=366, passed=366, failed=0, skipped=0, width=0)
+    summary = '366 passed, 0 failed, 0 skipped. 1848 exact model comparisons, 813 distinct inputs.'
+    success = dict(stage='suite', status='passed', summary=summary, progress=progress)
+
+    def check(data):
+        stderr = ':ERROR:dbus/bus.cc PRIVATE_FIXTURE\n:WARNING:PRIVATE_FIXTURE'
+        return completion_result(server, subprocess.CompletedProcess([], 0, json.dumps(data), stderr))
+
+    with redirect_stdout(StringIO()) as output:
+        assert check(success)
+        assert output.getvalue() == f'{MOUNTS[0]} {summary}\n'
+        assert not check(dict(success, progress=dict(progress, registered=367)))
+        assert not check(dict(success, status='failed'))
+        assert not check(dict(success, summary='Running…'))
+        assert not check(dict(success, progress=None))
+    with redirect_stdout(StringIO()) as raw:
+        assert not check(dict(stage='deadline', ready='complete', chromeExit='running', summary='Running…',
+                              progress=dict(registered=81, passed=80, failed=0, width=390, controls=True),
+                              events=[{'event': 'exception'}, {'event': 'loadingFailed'}]))
+    line, = LIFECYCLE_LINE.findall(raw.getvalue())
+    assert 'width=390 controls=disabled' in line and 'exceptions=1 networkFailures=1' in line
+    assert 'errors=1 warnings=1 unclassified=1' in line
+    assert not LIFECYCLE_LINE.fullmatch(line + ' PRIVATE_FIXTURE')
+    report = folder / 'pending.json'
+    errors = TextIOWrapper(BytesIO())
+    with redirect_stderr(errors):
+        child = [sys.executable, '-c', f'print({raw.getvalue()!r}); raise SystemExit(1)']
+        assert execute([('browser', child)], artifact=report) == 1
+    saved = json.loads(report.read_text())
+    assert saved['mounts'] == [[MOUNTS[0], 'Running…']]
+    evidence, lifecycle = saved['browserEvidence']
+    assert 'driverExit=0' in evidence and 'dom=pending' in evidence and 'signature=dbus' in evidence
+    assert lifecycle == line and 'PRIVATE_FIXTURE' not in report.read_text()
+    assert b'PRIVATE_FIXTURE' not in errors.buffer.getvalue()
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Enable assertions')
@@ -100,6 +142,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         check_browser_failure(folder)
+        check_completion(folder)
         calls = []
 
         def fake(pair, output):

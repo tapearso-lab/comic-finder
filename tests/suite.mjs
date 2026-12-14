@@ -38,6 +38,14 @@ const testIds = new Set();
 let passed = 0;
 let skipped = 0;
 const failures = [];
+// Only the hosted completion driver reads these counters. No test inputs or messages.
+if (diagnosticQuery.has('completion')) {
+  globalThis.__cfSuiteProgress = () => ({
+    registered: testIds.size, passed, failed: failures.length, skipped,
+    width: parseInt(document.querySelector('iframe')?.style.width, 10) || 0,
+    controls: document.querySelector('iframe')?.contentDocument?.querySelector('#controls')?.disabled
+  });
+}
 const assert = (condition, message = 'Assertion failed') => { if (!condition) throw new Error(message); };
 const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.stringify(expected),
   `Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);

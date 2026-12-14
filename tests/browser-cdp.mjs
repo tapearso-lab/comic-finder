@@ -7,6 +7,7 @@ import { connect } from './chromium-cdp.mjs';
 
 const [chrome, profile, endpoint, clockMode] = process.argv.slice(2);
 const target = new URL(endpoint);
+const completion = target.searchParams.has('completion');
 if (target.hostname !== '127.0.0.1' || target.protocol !== 'http:' || !target.port ||
     !['/tests/', '/comic-finder/tests/'].includes(target.pathname) || !['real', 'virtual'].includes(clockMode)) {
   throw Error('Use a local regression endpoint and real or virtual clock.');
@@ -18,7 +19,8 @@ const child = spawn(chrome, [
   '--disable-component-update', '--disable-sync', '--no-proxy-server',
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
   `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank',
-], { stdio: 'ignore' });
+], { stdio: completion ? ['ignore', 'ignore', 'pipe'] : 'ignore' });
+if (completion) child.stderr.pipe(process.stderr, { end: false });
 const closed = new Promise(resolve => { child.once('exit', resolve); child.once('error', resolve); });
 let client;
 let stage = 'devtools-launch';
@@ -88,6 +90,7 @@ async function waitFor(predicate, deadline) {
 }
 
 let outcome;
+let latest;
 try {
   const devtoolsFile = await waitFor(async () => {
     if (child.exitCode !== null) throw Error('Chrome exited before CDP was ready');
@@ -120,22 +123,27 @@ try {
   stage = 'suite';
   const summarize = async () => {
     const { result } = await call('Runtime.evaluate', { expression: `({
+      ${completion ? 'ready: document.readyState, progress: globalThis.__cfSuiteProgress?.(),' : ''}
       status: document.body?.dataset.testStatus,
       summary: document.querySelector('#summary')?.textContent,
       failures: document.querySelector('#detail')?.textContent,
       trace: document.querySelector('#startup-trace')?.textContent,
       activeCase: document.body?.dataset.activeTest
     })`, returnByValue: true });
-    return result.value;
+    latest = result.value;
+    return latest;
   };
   const result = await waitFor(async () => {
     const status = await summarize();
     return status?.status || virtualExpired ? status : null;
   }, Math.min(stageTime + 16000, started + 25000));
-  outcome = { ...(result ?? await summarize()), stage: 'suite', virtualExpired };
+  outcome = completion && !result
+    ? { ...latest, stage: 'deadline', diagnostic: 'No terminal suite status' }
+    : { ...(result ?? await summarize()), stage: 'suite', virtualExpired };
 } catch (error) {
-  outcome = { stage, diagnostic: error.message };
+  outcome = { ...(completion ? latest : {}), stage, diagnostic: error.message };
 } finally {
+  if (completion) outcome.chromeExit = child.exitCode ?? (child.signalCode ? 'signal' : 'running');
   client?.close();
   if (child.exitCode === null) child.kill();
   await closed;

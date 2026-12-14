@@ -871,6 +871,7 @@ During commissioning, the first virtual CDP policy spent its budget on the blank
 | #083B root HipComic Open/Copy | Standard Chrome, 390 px. Frame loaded and document complete, controls disabled at 159 polls and 4,000 ms parent time. Nested passed in the same pair. | Activation stage and cause unresolved. [First failure](TESTING.md#083b-desktop-acceptance) blocked release before CDP. [#083C comparison](TESTING.md#083c-bounded-initialization-comparison) had zero failures in four instrumented launches. Original cause unresolved. The [#083D authorized round](TESTING.md#083d-desktop-beta-acceptance) passed all ten launches. |
 | #084C root smoke-ui | Standard development browser process exceeded 30 seconds without stage detail. | Unresolved. A separate successful diagnostic run cannot locate the first failure. |
 | #084D QualityComix in two experimental launches | Virtual normal root focused and virtual pressured nested full. Metadata response followed by cancellation, no observed activation. | [Frame evidence](#two-unforced-qualitycomix-failures). Cause and ordering relative to frame removal unresolved. |
+| #084H hosted root and nested | Successful Chrome dumps captured a pending suite after document and module responses. No frame-specific timing. | [Hosted lifecycle investigation](TESTING.md#084h-hosted-browser-lifecycle). The capture boundary is understood. Do not assign a cause to the underlying delay or replace the standard release pair. |
 
 ### Retention commissioning observation
 
