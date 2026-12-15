@@ -71,7 +71,7 @@ export async function loadDirectory(integrity, report = () => {}) {
     throw new Error('Missing or invalid runtime directory integrity pin.');
   }
   report('fetch');
-  const response = await fetch(new URL('../data/dealers.runtime.json', import.meta.url), { integrity });
+  const response = await fetch(new URL('../data/dealers.runtime.json', import.meta.url), { integrity, cache: 'no-store' });
   report('response');
   if (!response.ok) throw new Error('Could not load the dealer directory.');
   report('integrity');

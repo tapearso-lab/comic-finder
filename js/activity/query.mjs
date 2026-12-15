@@ -12,7 +12,7 @@ function matches(name, row, query) {
   const contains = (text, part) => !part || String(text ?? '').toLowerCase().includes(part.trim().toLowerCase());
   if (name === history) return (!query.state || row.state === query.state) &&
     contains(row.criteria.title, query.title) && contains(row.criteria.issue, query.issue) &&
-    (!query.dealer || row.results.some(result => contains(result.dealerId, query.dealer)));
+    (!query.dealer || row.results.some(result => result.dealerId === query.dealer));
   return (!query.severity || row.severity === query.severity) &&
     contains(row.component, query.component) && contains(row.code, query.code);
 }

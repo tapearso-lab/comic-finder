@@ -45,7 +45,7 @@ export async function connect(log, open = openActivity) {
     diagnostic(event, correlationId) {
       if (!vault.accepts(event.severity)) return;
       const { timestamp: occurredAt, severity, component, code, dealerId, context: facts } = event;
-      vault.enqueue('diagnostics', { occurredAt, severity, component, code, facts, release: '1',
+      vault.enqueue('diagnostics', { occurredAt, severity, component, code, facts, release: 'beta-085',
         ...(dealerId ? { dealerId } : {}), ...(correlationId ? { correlationId } : {}) });
     },
     submission({ submittedAt, correlationId, state, criteria, errors, result, generationMs }) {

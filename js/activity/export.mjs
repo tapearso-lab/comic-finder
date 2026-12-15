@@ -50,11 +50,17 @@ const formats = {
   txt: {
     type: 'text/plain',
     start: (meta, _, options) => meta.format + ' · ' + meta.exportedAt + ' · ' +
-      (options.personal ? 'Personal' : 'Sharing') + ' · ' + JSON.stringify(meta.redaction) + '\n\n',
-    row: item => Object.entries(item).filter(([, value]) => value !== undefined)
-      .map(([key, value]) => (['results', 'actions', 'facts'].includes(key) ? '  ' : '') +
-        key + ' ' + JSON.stringify(value).replace(/[\u007f-\u009f\u2028\u2029]/gu,
-          c => '\\u' + c.charCodeAt().toString(16).padStart(4, '0'))).join('\n') + '\n\n',
+      (options.personal ? 'Personal' : 'Sharing') + '\nCriteria ' +
+      (meta.redaction.criteria ? 'included' : 'excluded') + ' · URLs ' +
+      (meta.redaction.urls ? 'included' : 'excluded') + '\n\n',
+    row: (item, index) => 'Record ' + (index + 1) + '\n' +
+      Object.entries(item).filter(([, value]) => value !== undefined).map(([key, value]) => {
+        const label = key === 'results' ? 'Dealer searches' :
+          key[0].toUpperCase() + key.slice(1).replace(/[A-Z]/g, letter => ' ' + letter.toLowerCase());
+        const text = JSON.stringify(value, null, 2).replace(/[\u007f-\u009f\u2028\u2029]/gu,
+          c => '\\u' + c.charCodeAt().toString(16).padStart(4, '0'));
+        return label + ': ' + text;
+      }).join('\n') + '\n\n',
   },
 };
 
@@ -69,6 +75,8 @@ export function serializer(category, format, options) {
   let count = 0;
   let chunk = '';
   return {
+    filename: [meta.format, options.personal ? 'personal' : 'sharing',
+      meta.exportedAt.replaceAll(':', '-')].join('-') + '.' + format,
     append(row) {
       chunk += codec.row(project(row, options), count++, fields);
       if (chunk.length >= 65536) {
