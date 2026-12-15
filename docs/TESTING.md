@@ -1,5 +1,82 @@
 # Testing and release acceptance
 
+## #085C local acceptance
+
+December 15, 2026. Owner reports **10/10 final local smoke checks passed**, following 9/9 for #085 and 9/9 for #085A. The [owner decision](DECISIONS.md#085c-desktop-beta-authorization) supersedes the earlier publication hold for this beta candidate only. The original failed cell and four deferred cells retain their recorded dispositions. No qualification reruns. [Hosted acceptance](PUBLIC_BETA.md#pending-update-checks-085a) awaits publication.
+
+## #085B-1 bounded follow-up
+
+December 15, 2026. **Hold for owner review.** Matched all 34 runtime hashes to the original local manifest and verified the [#085B failure](085B_FIRST_FAILURE.json) against its original pair log digest. Reused the [qualification below](#085b-owner-acceptance-and-release-qualification), [paired series](PERFORMANCE.md#085b-paired-comparison), [cache-enabled upgrades](#085a-cache-and-persistence) and both 9/9 owner approvals. No repeated suite, reliability cell, pressure launch or performance matrix. The seven outstanding jobs were selected directly from the full [job plan](../tests/run_regression.py) and executed sequentially. Local outputs and individual exit codes are retained in ignored `build/085b-1/`.
+
+| Outstanding job | Result |
+| --- | --- |
+| Security | All four passed. Three record classes, AES-KW/GCM batches, X25519 fragmentation and concurrent readers, HPKE vectors, authentication, password/lock and serializers. |
+| Storage | 2 preparation and 109 execution checks passed including 100 concurrent writes. Compact fixture retained 47 actions under the 25 KiB combined cap. |
+| Chrome capture | 791 passed across 14 methods. 35 measured and warmup submissions saved. [Handler budget warning](PERFORMANCE.md#085b-1-exception-assessment) remains separate. |
+| Chrome workspace | 87 passed including the nested mount, privacy, lock, export and redaction fixtures. |
+| Additional Firefox 162 coverage | Following the [desktop functional procedure](#081e-public-beta-acceptance), 576 capture checks across 14 methods through pending, denied and unsupported crypto frames, then 87 workspace checks passed. Timing and profiling frames excluded. Disposable profiles, simulated clipboard and downloads, no external navigation. |
+
+### Nested cancellation investigation
+
+Source review first. The [HipComic test](../tests/suite.mjs) awaits `withLocalApp` before entering dealer assertions. The parent schedules its 4,000 ms timeout before attaching the frame. After load it polls disabled controls every 25 ms. Rejection captures the snapshot and the finally block removes the frame. In [loadDirectory](../js/search.mjs) the pinned no-store fetch must resolve before the response mark, body read, validation and form activation. There is no application cancellation on that path. The [driver](../tests/browser-cdp.mjs) uses a 10,000 ms virtual budget with `pauseIfNetworkFetchesPending`. CDP event receipt times use the host clock. The parent deadline, suite budget and process limit are separate.
+
+In the original nested failure, frame key 20 maps to CDP frame 21. The 200 response preceded cancellation by four host ms. No loadingFinished, settled fetch, rejection, integrity error or activation was observed for that frame. The suite advanced to later frames before virtual budget expiry. The original driver did not mark removal. Similar [#084D QualityComix incidents](PERFORMANCE.md#two-unforced-qualitycomix-failures) predate these cache changes.
+
+**Bounded mechanism probe.** One nested virtual diagnostic and one matched real-clock control used isolated copies of the existing parent helper, startup probes and Chrome driver at 390 px without workers. No dealer scenario ran. The loopback server sent 8,192 bytes of the unchanged pinned body, held the rest for 350 host ms, then attempted delivery. The original parent timeout, polling and integrity enforcement stayed in place. Added parent-before-remove and CDP detach observations. [Diagnostic traces and raw log digests](085B_1_DIAGNOSTIC.json) are separate from the release record.
+
+- Virtual exit 1. Both frames reached 4,000 virtual ms after 158 polls without fetch settlement. For the first, CDP observed 200 at +982 host ms, the pre-removal marker at +984, then canceled loading and detach at +986. In the second frame the planned injected rejection did not execute before the natural timeout. No forced-rejection marker was observed. This is not a successful forced-fault control. The pre-removal marker again preceded the cancellation event in receipt order. Budget expiry was recorded last.
+- Real exit 0. The same first-frame delay yielded loadingFinished, verified body consumption, validation and activation at 432.5 document ms. The parent observed readiness at 449 ms, then removed the frame normally.
+
+This demonstrates that the virtual deadline can expire while valid bytes remain in flight, with cancellation observed during cleanup. CDP receipt order cannot prove the original cancellation cause. The held response was synthetic. Neither an original 350 ms stall nor a production defect is established. The original failed gate stands. No timeout, clock, integrity or runtime change is justified.
+
+### Remaining gates
+
+The four six-worker cells (real and virtual at root and nested) remain unexecuted. They cannot inherit ordinary-clock results. The failed nested zero-worker virtual cell remains failed. Seek separate authorization for the outstanding pressure pairs under the original protocol if the owner accepts a partial continuation. Otherwise a new bounded round needs explicit authorization. No automatic retry. Preserve first failures. [Owner decisions and publication prerequisites](PUBLIC_BETA.md#085c-owner-publication-steps) remain open.
+
+The current fixtures and prior owner checks do not constitute a new native keyboard/focus, 320–1024 px overflow, actual clipboard/file, real idle-duration or browser-cache plaintext inspection for this candidate. Earlier #081E and #083D evidence remains scoped to those versions. Confirm candidate-specific gaps before release, especially changed Activity controls and download filenames. Hosted warm and fresh profiles remain post-publication checks. Existing Phase 2 deferrals remain intact.
+
+## #085B owner acceptance and release qualification
+
+December 14, 2026. **The owner formally accepted all nine #085 usability checks and all nine #085A cache and persistence checks (18/18).** These are owner-reported results for the combined local candidate. The [#085](#085-local-usability-checks) and [#085A](#085a-cache-and-persistence) records retain the separate automated evidence. The previous beta exception remains scoped to that release.
+
+**Release blocked.** Ran `python3 tests/run_regression.py full --reliability --verbose` once on the uncommitted candidate over `7887407`. The single CLI pass completed 344 tests with 24 intentional browser skips, 1,832 comparisons across 812 inputs, 377 scenarios, 264 referenced tests, 109 fixtures and 288/288 local evidence coverage. Repository, whitespace, selection, offline automation, runtime generation and all 30 module version checks passed.
+
+| Scheduled Chrome launches | Root | Nested |
+| --- | --- | --- |
+| Standard | 366 passed | 366 passed |
+| Real clock, zero workers | 366 passed, 2.983 s | 366 passed, 3.114 s |
+| Virtual clock, zero workers | 366 passed, 2.286 s | 365 passed, 1 failed, 2.253 s |
+| Virtual clock, six workers | Stopped before launch | Stopped before launch |
+| Real clock, six workers | Stopped before launch | Stopped before launch |
+
+Each completed launch reported 1,848 exact comparisons over 813 inputs and zero skips. The first failed pair returned 1. No retries or timeout adjustments. Four pressure cells and the subsequent four security and three Activity jobs were not run. Prior focused passes and [performance-only measurements](PERFORMANCE.md#085b-paired-comparison) cannot complete that gate. No new browser accessibility, hosted or physical-device sign-off.
+
+### First failure
+
+The nested HipComic Open/Copy price-route case timed out before its assertions. The [preserved frame trace](085B_FIRST_FAILURE.json) maps harness key 20 to CDP frame 21. At 390 px the document loaded and completed, but after 159 polls and 4,000 virtual ms the form remained disabled. The last directory milestone was fetch start. Request 83 received HTTP 200 at CDP +1,924 ms and recorded cancellation at +1,928 ms. There is no frame evidence of body completion, integrity rejection, validation or activation. Clock domains differ. Parent teardown could account for cancellation. Neither causality nor a cache or adapter defect is established.
+
+Raw logs and exit codes remain locally in ignored `build/reliability-dh964wtg/` and `build/085b/`. The runtime manifest hashes the shell, stylesheet, icon, runtime JSON, then the two groups of top-level and Activity modules in shell glob order with `shasum -a 256`. Inspect [earlier initialization incidents](PERFORMANCE.md#browser-results-and-incident-reconciliation) alongside this trace. Next investigation should correlate frame removal, response body completion and the parent deadline on a common clock. Preserve the original gate and seek separate authorization for a subsequent round.
+
+## #085A cache and persistence
+
+December 14, 2026. **Owner accepted all nine #085 usability checks.** This records the owner's report separately from [development validation](#085-local-usability-checks). No publication. The owner saw stale Firefox resources and a SHA-256 failure. Local bytes, curl, shell pin and a Firefox no-store fetch agreed. Disabling HTTP caching restored initialization. The original failing response and its cache headers were unavailable. The exact cached object and why it was reused are unknown.
+
+**Investigation.** Before #085A, published `a625aca` and the local #085 candidate had byte-identical HTML and runtime JSON. Their changing modules shared unversioned URLs. Neither tree registers a service worker. Both controlled browsers reported zero registrations in the isolated test origin. This does not inspect the owner's original profile. A controlled warm-cache mismatch reproduced the failure mechanism. It does not attribute the owner's failure to specific historical bytes.
+
+**Focused upgrade regression.** Run `node tests/upgrade.mjs` from the repository root with the published Git objects available. Optional `chrome` or `firefox` arguments narrow the run. Set `CHROME_BINARY` and `FIREFOX_BINARY` if needed. The [runner](../tests/upgrade.mjs) serves the published 34 runtime files from Git, then the working candidate on the same loopback port. The [controller](../tests/upgrade-page.mjs) uses synthetic data in disposable profiles. It prevents navigation on Open Search. Each browser launches three times with the same profile. No browser cache disable flag. Assets use a one-hour freshness lifetime. Root HTML revalidates. Nested HTML stays fresh for an hour.
+
+| Desktop browser | Root | Nested |
+| --- | --- | --- |
+| Chrome 159.0.8154.59 | Passed | Passed |
+| Firefox 162.0 | Passed | Passed |
+
+- Set up the published beta with a synthetic password per mount, URL recording off and 180-day history. Record a search and an intercepted Open action while locked. Check locked reload, original password, decrypted search, action, diagnostic and preferences, then repeat across process restart, live file switch and candidate restart. Compare a digest of the original password descriptor and three original encrypted envelopes across checkpoints. Distinct mount credentials exercise isolation.
+- Prime the metadata HTTP cache with older `b168275` bytes. Confirm ordinary fetch returns stale bytes while integrity rejects them. With the candidate available, root revalidation loads the new shell. The cached nested legacy shell fails initialization as expected. An ordinary reload retrieves the candidate. Both mounts initialize with one version across CSS and observed eager and lazy modules, and expose the accepted dropdown and alphabetical cards. Deliberately returning wrong bytes from the origin still disables search on both mounts. Correct bytes work again after restart.
+- First harness attempt passed Chrome. Firefox recovered Activity but the independent localStorage comparison marker was absent on restart. Moved the synthetic comparison digest and opaque fixture reference to test server memory. Firefox passed and both browsers passed the final expanded retention and cached-shell scenario. Process termination follows completed writes. Crash recovery, quota eviction and private browsing were outside scope.
+- `python3 tests/run_regression.py targeted --target startup --verbose` passed 344 CLI checks, 288/288 traceability, asset freshness and two selected Chrome checks at each mount. Isolated Activity workspace passed 87. Runtime generation, selection, offline orchestration, repository and whitespace checks passed. The selection check caught a new job on the CLI-only smoke path and the privacy check flagged a synthetic URL. Both were corrected. Temporary changes to a lazy module, startup module, CSS, icon and metadata each failed asset freshness until regeneration.
+
+**At #085A closeout.** See [#085B](#085b-owner-acceptance-and-release-qualification) for the subsequent decision. The [generated shell](ARCHITECTURE.md#online-update-consistency) grew from 4,186 to 6,787 bytes. The unchanged 100,972-byte runtime JSON now requires a network fetch on warm starts. Measure actual compressed transfer, startup and the outstanding Activity submit target at #085B with unchanged qualification gates. No hosted, physical-device or full release claim. After separately authorized publication perform the [warm-profile checks](PUBLIC_BETA.md#pending-update-checks-085a).
+
 ## #083F hosted desktop acceptance
 
 December 13, 2026. The owner confirmed **all 15 hosted desktop checks passed in both Chrome and Firefox** on [the #083E release](PUBLIC_BETA.md#desktop-beta-publication-083e). This records the owner's report. No browser runs were repeated for closeout.
@@ -396,7 +473,15 @@ The owner passed nine of nine groups on December 7, 2026, including the expressl
 
 ## Local regression workflow
 
+### #085 local usability checks
+
+December 14, 2026, local candidate on `7887407`. Ran `python3 tests/run_regression.py targeted --target ui --target activity --target docs --verbose`. CLI passed 344 with 24 browser skips and 288/288 local traceability. Chrome passed 28 selected checks at each mount with zero failures or skips. Covered mobile order, desktop row geometry, exact links and identity-based dealer assertions. Historical test IDs retain ordinal wording for traceability. Repository, whitespace, four security jobs, storage (109 plus two setup checks), capture (791) and workspace (84) passed. After adding historical-ID handling, text header refinements and a nested title-free submission, the isolated workspace job passed 86 checks. The final workspace run passed 87 including singular deletion wording. Includes exact filtering, readable details, raw JSON, lock clearing, timestamped downloads and redaction.
+
+Capture fixture paired submit p95 added 3.4 ms (8 of 30 over 2 ms), Open and Copy each added 0.1 ms at p95. The submit target remains missed. This comparison uses the historical baseline and cannot isolate #085 cost. No new performance acceptance, full regression, release round, physical device or hosted verification. No dealer requests.
+
 ### #084E local and CI orchestration
+
+**#084 closeout.** The owner disabled hosted CI and deferred further hosted investigation. Use local selection for development. All hosted procedures below are historical until the owner explicitly resumes CI. Preserve both failures and all release gates.
 
 Use one command for the current need. Run from the repository root. The [runner](../tests/run_regression.py) stops at the first failed job. It preserves local failure output and child status, including the CLI producer and traceability stages. A paired browser job retains both mounts.
 
@@ -404,13 +489,13 @@ Use one command for the current need. Run from the repository root. The [runner]
 | --- | --- |
 | Iterating locally | `python3 tests/run_regression.py smoke` or `targeted --target hipcomic` for a specific change. |
 | Validate uncommitted changes | `python3 tests/run_regression.py` infers scope against HEAD and adds repository privacy, preservation and whitespace checks. Use `--base origin/main` for branch work against a current local reference. Inspect `--plan` first if unsure. Empty or unknown local scope widens to full. |
-| Already pushed to main | Check the [hosted result](#084f-github-desktop-verification) for the exact revision, scope and environment. Reuse matching successful jobs. Run missing checks locally. Never push solely to get CI. |
+| Already pushed to main | Verify locally against a known base or run full integration when scope is uncertain. Do not rely on hosted regression. |
 | Direct work, no usable CI or local integration evidence required | Run `python3 tests/run_regression.py full --verbose` when full coverage is due. A canceled, skipped, failed, stale or docs-only job provides no full pass. Preserve the original failure before a targeted investigation. |
 | Authorized release review | Use `python3 tests/run_regression.py full --reliability --verbose` on comparable local hardware. This substitutes the [bounded round](PERFORMANCE.md#084e-reliability-reporting) for the ordinary browser job so the standard pair runs once. Coordinate already scheduled work. Performance, physical device, hosted, platform and owner procedures remain separate. |
 
 #### Main branch checks and cost
 
-The [workflow](../.github/workflows/regression.yml) follows GitHub Desktop pushes to `main`. One qualifying push, including a multi-commit push or merged PR, schedules one Ubuntu job. The initial PR trigger was removed to avoid duplicate pre-merge and post-merge runs. There is no automatic coverage of unmerged branches. No tag, schedule, `pages-beta` or deployment trigger. Manual dispatch runs the job only on `main`. Push and dispatch share a per-ref concurrency group. A newer run cancels superseded work. Do not dispatch alongside a pending or successful matching run.
+When enabled, the [workflow](../.github/workflows/regression.yml) follows GitHub Desktop pushes to `main`. One qualifying push, including a multi-commit push or merged PR, schedules one Ubuntu job. The initial PR trigger was removed to avoid duplicate pre-merge and post-merge runs. There is no automatic coverage of unmerged branches. No tag, schedule, `pages-beta` or deployment trigger. Manual dispatch runs the job only on `main`. Push and dispatch share a per-ref concurrency group. A newer run cancels superseded work. Do not dispatch alongside a pending or successful matching run.
 
 [Ordered path filters](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) exclude Markdown and the docs tree except JSON and TSV research fixtures. Code, test, workflow and mixed pushes still qualify. Run local documentation checks for skipped changes, including the complete local scope selected for Markdown used by the suite. GitHub diff limits can affect large pushes. Check for the expected run. A skipped or canceled job provides no acceptance evidence.
 
@@ -470,6 +555,8 @@ The workflow printed Google Chrome 158.0.8127.88 but supplied no executable to t
 **Hosted verification.** After the next authorized main push containing this change, follow [GitHub Desktop verification](#084f-github-desktop-verification) on the new SHA. Confirm the same Chrome command supplies the reported version and `--chrome`, both mounts show 366 passes with zero filtered, and all four security and three Activity jobs finish. A successful run verifies that revision only. If it fails, save the first run URL, SHA, image, browser version, failing step and one-day JSON artifact. Compare the mount evidence before any new run. Do not rerun the old SHA to test the change.
 
 ### #084F GitHub Desktop verification
+
+Archived while the owner keeps hosted CI disabled.
 
 1. After the next authorized **Push origin** on `main` that includes code or this workflow, open the repository on GitHub and choose **Actions → Regression**. Check that one push run matches the latest GitHub Desktop commit SHA.
 2. Open **regression → Check main revision**. Confirm the expected SHA and comparison base, `ci regression — full`, both browser paths, security and Activity checks, and a green job. Check billed usage against the zero-cost policy above. Record the run URL, SHA and outcome.

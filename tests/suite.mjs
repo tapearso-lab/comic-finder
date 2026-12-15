@@ -401,6 +401,13 @@ await test('Incompatible currency omits price but preserves meaningful title', (
   equal(new URL(search.url).searchParams.get('price_max'), '');
   assert(search.unenforced.some(note => note.includes('compatible USD')));
 });
+const alphabetical = ['ComicConnect', 'ComicLink', 'Dale Roberts Comics', 'Heritage Auctions',
+  'High Grade Comics', 'HipComic', 'MyComicShop', 'QualityComix', "Reece's Rare Comics",
+  'Superworld Comics', 'Worldwide Comics', 'WTC Comics'];
+function cardFor(root, id) {
+  const name = directory.dealers.find(item => item.id === id).displayName;
+  return [...root.querySelectorAll('article')].find(card => card.querySelector('h3').textContent === name);
+}
 const originalDealers = ['reeces-rare-comics', 'dale-roberts-comics'];
 const order = [...originalDealers, 'high-grade-comics', 'qualitycomix', 'superworld-comics', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic', 'wtc-comics'];
 const highGrade = input => result(input).dealers.find(card => card.dealerId === order[2]);
@@ -597,7 +604,7 @@ for (const width of [1024, 390]) {
       update('title', 'Action Comics');
       update('issue', '520');
       form.requestSubmit();
-      equal(doc.querySelector('#results a').href, link({ title: 'Action Comics', issue: '520' }).url);
+      equal(cardFor(doc, 'reeces-rare-comics').querySelector('a').href, link({ title: 'Action Comics', issue: '520' }).url);
       // Change values without input events to exercise stale-link clearance on submit itself.
       form.elements.priceMin.value = '-1';
       form.elements.priceMax.value = '-2';
@@ -675,7 +682,7 @@ await test('Desktop search controls, link totals, disclosures and edit focus', a
     form.elements.foreign.checked = false;
     form.requestSubmit();
     const expected = result({ ...input, companies, includeForeign: false });
-    const links = expected.dealers.flatMap(dealer => dealer.links);
+    const links = alphabetical.flatMap(name => expected.dealers.find(item => item.dealerName === name).links);
     const destinations = [...doc.querySelectorAll('#results article section')];
     const expand = doc.querySelector('#expand');
     const heading = doc.querySelector('#results-heading');
@@ -684,8 +691,10 @@ await test('Desktop search controls, link totals, disclosures and edit focus', a
     equal(destinations.map(node => node.querySelector('a').href), links.map(link => link.url));
     assert(!doc.querySelector('#results details[open]'));
     assert(doc.querySelector('#result-content').innerText.includes('CGC or CBCS or PSA'));
-    assert(doc.querySelector('#results article').getBoundingClientRect().top ===
-      doc.querySelectorAll('#results article')[1].getBoundingClientRect().top);
+    const grid = [...doc.querySelectorAll('#results article')];
+    equal(grid.map(card => card.querySelector('h3').textContent), alphabetical);
+    const [first, second, third] = grid.map(card => card.getBoundingClientRect());
+    assert(first.top === second.top && first.left < second.left && third.top > first.top && third.left === first.left);
     for (const [index, node] of destinations.entries()) {
       const link = links[index];
       for (const item of [...link.unenforced, ...link.approximate, ...link.incomplete]) {
@@ -742,16 +751,16 @@ await test('Thor partial OR keeps requested intent and copies the exact displaye
     assert(root.textContent.includes('CGC or PSA'), 'Request summary omitted CGC or PSA');
     assert(root.textContent.includes('Unsupported grading companies on this method: PSA.'), 'Missing PSA disclosure');
     assert(root.textContent.includes('This search includes CGC only.'), 'Missing CGC-only disclosure');
-    const cards = [...root.querySelectorAll('article')];
+    const cards = order.map(id => cardFor(root, id));
     assert(cards.slice(0, 7).every(card => !card.textContent.includes('Raw comics may appear.')),
       'Unexpected raw fallback warning on a previously accepted dealer');
     assert(!cards[7].textContent.includes('Raw comics may appear.'));
     assert(cards[7].textContent.includes('Grading company: CGC'));
-    const url = root.querySelector('a').href;
+    const url = cards[0].querySelector('a').href;
     equal(url, scopeFixtures.at(-1)[2]);
     let copied;
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
-    root.querySelector('article button').click();
+    cards[0].querySelector('button').click();
     await new Promise(resolve => setTimeout(resolve, 0));
     equal(copied, url);
     assert(root.textContent.includes('URL copied.'), 'Missing copy confirmation');
@@ -764,9 +773,9 @@ await test('All twelve mobile cards copy their own exact URLs and reset cleanly'
     update('issue', '130');
     form.requestSubmit();
     const cards = [...doc.querySelectorAll('#results article')];
-    equal(cards.map(card => card.querySelector('h3').textContent), ["Reece's Rare Comics", 'Dale Roberts Comics', 'High Grade Comics', 'QualityComix', 'Superworld Comics', 'MyComicShop', 'ComicConnect', 'ComicLink', 'Worldwide Comics', 'Heritage Auctions', 'HipComic', 'WTC Comics']);
-    assert(cards[1].textContent.includes('as keywords'));
-    assert(!cards[0].textContent.includes('as keywords'));
+    equal(cards.map(card => card.querySelector('h3').textContent), alphabetical);
+    assert(cardFor(doc, 'dale-roberts-comics').textContent.includes('as keywords'));
+    assert(!cardFor(doc, 'reeces-rare-comics').textContent.includes('as keywords'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Result cards overflow');
     const writes = [];
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
@@ -957,7 +966,7 @@ await test('Owner T3 Open and Copy use the exact fixture on both cards', async (
     form.requestSubmit();
     const writes = [];
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });
-    const cards = [...doc.querySelectorAll('#results article')].slice(0, originalDealers.length);
+    const cards = originalDealers.map(id => cardFor(doc, id));
     equal(cards.map(card => card.querySelector('a').href), fixture.expected.map(item => item.url));
     for (const card of cards) card.querySelector('button').click();
     await Promise.resolve();
@@ -1112,7 +1121,9 @@ await test('CF-006 app and suite favicons resolve and decode at the mounted path
     for (const page of [doc, document]) {
       const icons = page.querySelectorAll('link[rel="icon"]');
       equal(icons.length, 1);
-      equal(icons[0].href, expected);
+      const iconURL = new URL(icons[0].href);
+      equal(iconURL.origin + iconURL.pathname, expected);
+      equal(iconURL.search, page === doc ? new URL(doc.querySelector('script[type=module]').src).search : '');
       equal(icons[0].type, 'image/svg+xml');
     }
     const response = await fetch(expected, { cache: 'no-store' });
@@ -1281,7 +1292,7 @@ await test('High Grade newly mapped grade renders as sent with incomplete verifi
   const container = document.createElement('div');
   renderResults(container, result({ gradeMode: 'exact', gradeMin: '10.0',
     certification: 'certified', companies: ['CGC'] }));
-  const card = container.querySelectorAll('article')[2];
+  const card = cardFor(container, 'high-grade-comics');
   assert(card.textContent.includes('Sent · filtering not fully verified'));
   assert(card.textContent.includes('Grade: 10.0'));
   const href = card.querySelector('a').href;
@@ -1343,7 +1354,7 @@ await test('High Grade grouped card copies both independent destinations without
     update('certification', 'certified');
     for (const name of ['CGC', 'CBCS', 'Other']) doc.querySelector(`[name="company"][value="${name}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[2];
+    const card = cardFor(doc, 'high-grade-comics');
     equal(card.querySelector('h3').textContent, 'High Grade Comics');
     assert(card.textContent.includes('Unsupported grading companies on this method: Other.'));
     const links = [...card.querySelectorAll('a')];
@@ -1472,7 +1483,7 @@ await test('QualityComix grouped card copies both exact Open URLs and keeps evid
     update('gradeMin', '9.8');
     for (const company of ['CGC', 'CBCS', 'PGX']) doc.querySelector(`[name="company"][value="${company}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[3];
+    const card = cardFor(doc, 'qualitycomix');
     equal(card.querySelector('h3').textContent, 'QualityComix');
     const links = [...card.querySelectorAll('a')];
     equal(links.map(a => new URL(a.href).searchParams.get('grading_company')), ['CGC', 'CBCS']);
@@ -1502,7 +1513,7 @@ await test('QualityComix accepted Batman URL matches Open Search and Copy URL', 
     const fixture = fixtures.find(item => item.id === 'fixture-qc-061-a');
     update('title', fixture.criteria.title);
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[3];
+    const card = cardFor(doc, 'qualitycomix');
     const open = card.querySelector('a');
     equal(open.href, fixture.expected[0].url);
     equal(card.querySelectorAll('a').length, 1);
@@ -1625,7 +1636,7 @@ await test('Superworld fifth card copies separate exact Open URLs and excludes i
     update('certification', 'certified');
     for (const company of ['CGC', 'CBCS', 'Other']) doc.querySelector(`[name="company"][value="${company}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[4];
+    const card = cardFor(doc, 'superworld-comics');
     equal(card.querySelector('h3').textContent, 'Superworld Comics');
     const links = [...card.querySelectorAll('a')];
     equal(links.map(a => new URL(a.href).searchParams.get('tp_grader_id')), ['2', '4']);
@@ -1815,7 +1826,7 @@ await test('MyComicShop sixth card copies the single combined Open URL and exclu
     update('certification', 'certified');
     for (const company of ['CGC', 'CBCS', 'PGX']) doc.querySelector(`[name="company"][value="${company}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[5];
+    const card = cardFor(doc, 'mycomicshop');
     equal(card.querySelector('h3').textContent, 'MyComicShop');
     const links = [...card.querySelectorAll('a')];
     equal(links.map(a => new URL(a.href).searchParams.get('tpg')), ['all']);
@@ -2068,7 +2079,7 @@ await test('ComicConnect seventh card copies exact translated links and excludes
     update('gradeMin', '9.8');
     for (const company of ['CGC', 'CBCS', 'Other']) doc.querySelector(`[name="company"][value="${company}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[6];
+    const card = cardFor(doc, 'comicconnect');
     equal(card.querySelector('h3').textContent, 'ComicConnect');
     const links = [...card.querySelectorAll('a')];
     equal(links.map(a => new URL(a.href).searchParams.get('grader')), ['2', '12']);
@@ -2082,7 +2093,7 @@ await test('ComicConnect seventh card copies exact translated links and excludes
     assert(card.textContent.includes('related series and reprints'));
     update('gradeMin', '9.9');
     form.requestSubmit();
-    const updated = doc.querySelectorAll('#results article')[6];
+    const updated = cardFor(doc, 'comicconnect');
     const terminalLinks = [...updated.querySelectorAll('a')];
     equal(terminalLinks.map(a => gradeBounds({ url: a.href }, ccFields)), [[['9.90'], ['10.00']], [['9.90'], ['10.00']]]);
     writes.length = 0;
@@ -2304,7 +2315,7 @@ await test('ComicLink card labels, discloses and copies both native methods at d
       update('title', 'Batman');
       update('priceMax', '800');
       form.requestSubmit();
-      const card = doc.querySelectorAll('#results article')[7];
+      const card = cardFor(doc, 'comiclink');
       equal(card.querySelector('h3').textContent, 'ComicLink');
       equal([...card.querySelectorAll('section > h4:first-child')].map(heading => heading.textContent), ['Exchange', 'Auctions']);
       const links = [...card.querySelectorAll('a')];
@@ -2628,7 +2639,7 @@ await test('WWC app Open and Copy agree and keep synthetic research private', as
       for (const [field, value] of Object.entries(fields)) update(field, value);
       for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
       form.requestSubmit();
-      const card = doc.querySelectorAll('#results article')[8];
+      const card = cardFor(doc, 'worldwide-comics');
       equal(card.querySelector('h3').textContent, 'Worldwide Comics');
       card.querySelector('button').click();
       await Promise.resolve();
@@ -2644,7 +2655,7 @@ await test('WWC app Open and Copy agree and keep synthetic research private', as
     update('gradeMode', 'exact');
     update('gradeMin', '9.9');
     form.requestSubmit();
-    const unavailable = doc.querySelectorAll('#results article')[8];
+    const unavailable = cardFor(doc, 'worldwide-comics');
     assert(unavailable.textContent.includes('PSA'));
     assert(!unavailable.querySelector('a, button'));
     assert(!unavailable.textContent.includes('For Sale'));
@@ -2810,7 +2821,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     for (const [field, value] of Object.entries(fields)) update(field, value);
     for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[9];
+    const card = cardFor(doc, 'heritage-auctions');
     equal(card.querySelector('h3').textContent, 'Heritage Auctions');
     let copied;
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
@@ -2827,7 +2838,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     for (const [field, value] of Object.entries(rawFields)) update(field, value);
     form.elements.foreign.checked = includeForeign;
     form.requestSubmit();
-    const rawCard = doc.querySelectorAll('#results article')[9];
+    const rawCard = cardFor(doc, 'heritage-auctions');
     equal(rawCard.querySelector('a').href, raw.expected[0].url);
     assert(rawCard.textContent.includes('average grade'));
     assert(rawCard.textContent.includes('Foreign editions may still appear'));
@@ -2837,7 +2848,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     form.querySelector('[name="company"][value="PSA"]').click();
     form.querySelector('[name="company"][value="CBCS"]').click();
     form.requestSubmit();
-    const orCard = doc.querySelectorAll('#results article')[9];
+    const orCard = cardFor(doc, 'heritage-auctions');
     const orFixture = fixtures.find(item => item.id === 'fixture-heritage-ha11');
     orCard.querySelector('button').click();
     await Promise.resolve();
@@ -2849,7 +2860,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     update('gradeMax', '9.8');
     update('priceMax', '1850');
     form.requestSubmit();
-    const integratedCard = doc.querySelectorAll('#results article')[9];
+    const integratedCard = cardFor(doc, 'heritage-auctions');
     const integratedFixture = fixtures.find(item => item.id === 'fixture-heritage-a02');
     integratedCard.querySelector('button').click();
     await Promise.resolve();
@@ -2871,7 +2882,7 @@ await test('HA Open and Copy agree and keep synthetic research private', async (
     assert(!container.textContent.includes(marker));
     const invalid = result({ issue: '181' });
     renderResults(container, invalid);
-    const unavailable = container.querySelectorAll('article')[9];
+    const unavailable = cardFor(container, 'heritage-auctions');
     assert(!unavailable.querySelector('a, button'));
     assert(!unavailable.textContent.includes('Featured content'));
   });
@@ -3036,7 +3047,7 @@ await test('HC Open and Copy match the exact price route and isolate research no
     for (const [field, value] of Object.entries(fields)) update(field, value);
     for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
     form.requestSubmit();
-    const card = doc.querySelectorAll('#results article')[10];
+    const card = cardFor(doc, 'hipcomic');
     equal(card.querySelector('h3').textContent, 'HipComic');
     let copied;
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { copied = url; } } });
@@ -3052,7 +3063,7 @@ await test('HC Open and Copy match the exact price route and isolate research no
     form.querySelector('[name="company"][value="CGC"]').click();
     form.querySelector('[name="company"][value="CBCS"]').click();
     form.requestSubmit();
-    const combinedCard = doc.querySelectorAll('#results article')[10];
+    const combinedCard = cardFor(doc, 'hipcomic');
     const combinedFixture = fixtures.find(item => item.id === 'fixture-hipcomic-a02');
     combinedCard.querySelector('button').click();
     await Promise.resolve();
@@ -3243,7 +3254,7 @@ await test(wtcOpenCopyTest, async () => {
       for (const [field, value] of Object.entries(fields)) update(field, value);
       for (const company of companies) form.querySelector(`[name="company"][value="${company}"]`).click();
       form.requestSubmit();
-      const card = doc.querySelectorAll('#results article')[11];
+      const card = cardFor(doc, 'wtc-comics');
       equal(card.querySelector('h3').textContent, 'WTC Comics');
       card.querySelector('button').click();
       await Promise.resolve();

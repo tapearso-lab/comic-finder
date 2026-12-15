@@ -59,6 +59,8 @@ def main():
     security = {'crypto', 'batches', 'fragmentation', 'hpke'}
     assert security <= plan({'security'}).keys()
     assert security | {'storage', 'workspace', 'capture'} <= plan({'activity'}).keys() <= full.keys()
+    for target in ('full', 'startup', 'ui', 'activity', 'hipcomic'):
+        assert plan({target})['asset versions'] == [args.node, 'tools/version-assets.mjs', '--check']
     assert set(plan({'smoke'})) == {'CLI + trace'}
     assert '--mount' in plan({'smoke-ui'})['browser']
     for option in ['--cdp-clock=real', '--pressure-workers=1', '--only-wtc']:

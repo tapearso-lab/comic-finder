@@ -6,7 +6,7 @@ December 13, 2026 · Analysis for owner review. No change to [acceptance](TESTIN
 
 ## #084F closeout
 
-December 14, 2026. Regression rationalization is complete for the approved scope, pending owner review and [first hosted verification](TESTING.md#084f-github-desktop-verification). The remaining proposal below records the original analysis. No change to release acceptance.
+December 14, 2026. **#084 closed for local development.** The owner disabled hosted regression and deferred further verification. Preserve the [first failure](TESTING.md#084g-hosted-browser-investigation) and [second failure](TESTING.md#084h-hosted-browser-lifecycle). Local completion checks leave Linux compatibility and the hosted delay unresolved. Use [selective local orchestration](TESTING.md#084e-local-and-ci-orchestration). No release gate changed.
 
 | Delivered | Measured result | Scope |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ December 14, 2026. Regression rationalization is complete for the approved scope
 | [#084C focused UI](TESTING.md#084c-bounded-validation) | 1,076 → 400 executions, 7.915 → 4.106 s, 388 → 357 bytes | CLI plus both development mounts |
 | [#084D reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) | 22 ordinary iframe attempts retained per launch. Focused and full results disagreed under pressure. | No replacement adopted |
 | [#084E reporting](PERFORMANCE.md#084e-reliability-reporting) | 279,187 → 539 displayed bytes, five lines. Historical failure returned 1 with complete output. | Offline replay, no browser time saved |
-| #084F automation | One automatic main trigger, manual fallback, no duplicate PR trigger | Hosted timing, cost and supervision savings unmeasured |
+| #084F automation | Disabled by owner after two failed hosted runs | Hosted timing, cost and supervision savings unmeasured |
 
 These samples overlap and cannot be added. The [incident register](PERFORMANCE.md#browser-results-and-incident-reconciliation) remains open, including the #084C process timeout and two #084D QualityComix failures. HTTP 200 and cancellation do not establish the cause. Preserve the standard pair and all eight full CDP cells. Defer narrower CLI coverage and any reliability substitution. First correlate iframe removal, parent deadlines and network cancellation. Review actual usage, missed checks and human intervention after ten ordinary changes before further optimization.
 

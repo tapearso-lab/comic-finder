@@ -985,3 +985,88 @@ For an authorized combined local run use `python3 tests/run_regression.py full -
 Each live round uses a new ignored build directory. It records the revision and status, then writes each pair's full merged output and exit code before summarizing. Preserve the original directory locally. A failed pair stops subsequent pairs, returns the child status and prints the raw evidence. Missing, incomplete or inconsistent summaries, mismatched clocks or pressure, absent activation evidence and nonzero skips require review. Review any reported exceptions or network failures in the original logs. No historical log is rewritten.
 
 Use `python3 tests/run_reliability.py --replay build/083d` with an existing local archive, substituting the actual directory. Replay launches no browsers. The original successful #083D archive contained 279,187 bytes across five pair logs. Replay emitted 539 UTF-8 bytes in five lines, a 99.8% reduction in displayed output. The failed #083B archive returned 1 with the original standard log intact. These figures measure presentation only. The same ten scheduled launches and all assertions remain. The [#084D discordance](#two-unforced-qualitycomix-failures) remains open.
+
+## #085B paired comparison
+
+December 14, 2026. **Hold publication.** These independent real-clock performance measurements do not replace the [failed release gate](TESTING.md#085b-owner-acceptance-and-release-qualification). No exception was granted for this candidate. Use the [Activity budgets](PERSISTENT_LOGGING_DESIGN.md) and [search targets](#budgets-disposition-and-release-gates) unchanged.
+
+### Comparison design
+
+Measured the uncommitted candidate over `7887407` on macOS 15.6.1 arm64, Node 24.24.0, headless Chrome 159.0.8154.59, disposable profiles and loopback. No external navigation. The [first failure record](085B_FIRST_FAILURE.json) identifies the measured runtime manifest. Local raw measurements, status files and disposable benchmark copies are under ignored `build/085b/`.
+
+Used the [#081C-1 procedure](TESTING.md#081c-1-logging-integration-review) with a third arm for the published beta. **Pre** uses `cd5ea5e` pre-capture scripts with the common candidate shell and CSS for readiness, as in the existing [startup runner](../tests/performance.mjs). **Beta** uses the actual `a625aca` published runtime files, including its original shell. **Candidate** uses the working runtime files. Both integrated arms include Activity. The pre comparison retains the historical budget reference. The beta comparison measures the whole release change. Neither isolates encryption or one implementation change.
+
+For each mount and viewport, share a browser process and serve all arms from memory with the same modification-time handling. Alternate pre and candidate order. Insert beta into positions one, two and three in rotating three-block groups. Each arm gets an HTTP-cache cold navigation followed immediately by warm in the same tab. Cycle working, pending and denied database opens equally for the integrated arms with a synthetic vault. Measure form enablement with the existing observer. Desktop is 1024 × 768, narrow is 390 × 844 with 4× CPU throttling. Initial setup excluded. No dropped or replacement samples.
+
+Each row reports 30 matched observations in ms. Δ columns show **median / p95 / count over limit** of individual candidate-minus-reference differences. The nearest-rank p95 is observation 29. A high paired tail can coexist with a lower standalone p95. Position, scheduling and JIT variability remain possible. Negative differences indicate shorter candidate times.
+
+### Form readiness
+
+Limit of 10 ms added p95 relative to pre. Fetch is the runtime JSON resource duration.
+
+| Mount · profile · cache | Pre p95 | Beta p95 | Candidate p95 | Δ pre | Δ beta | Fetch p95 beta / candidate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Root · desktop · cold | 28.1 | 24.8 | 28.6 | -0.2 / 9.7 / 1 | 1.8 / 9.7 / 1 | 2.1 / 1.6 |
+| Root · desktop · warm | 22.3 | 22.0 | 21.7 | -0.5 / 4.2 / 0 | -1.1 / 6.7 / 1 | 1.2 / 1.9 |
+| Root · 390 px 4× · cold | 46.9 | 59.1 | 46.3 | 0.2 / 12.7 / 4 | -0.4 / 14.0 / 3 | 1.5 / 0.9 |
+| Root · 390 px 4× · warm | 39.9 | 37.3 | 37.5 | 1.4 / 8.7 / 1 | 1.5 / 8.8 / 1 | 1.0 / 1.3 |
+| Nested · desktop · cold | 28.8 | 25.8 | 22.5 | 0.2 / 5.4 / 0 | -1.4 / 3.9 / 0 | 2.3 / 1.1 |
+| Nested · desktop · warm | 25.2 | 22.5 | 23.3 | 0.3 / 9.1 / 1 | -0.2 / 10.9 / 2 | 1.2 / 1.9 |
+| Nested · 390 px 4× · cold | 36.3 | 50.3 | 38.4 | -0.3 / 5.3 / 1 | 0.0 / 4.3 / 1 | 1.5 / 0.5 |
+| Nested · 390 px 4× · warm | 31.3 | 31.2 | 36.0 | 0.8 / 7.3 / 0 | 0.6 / 6.3 / 0 | 1.3 / 1.4 |
+
+All 240 matched blocks across the eight conditions completed (720 timed navigations). [Individual samples](085B_PAIRED.csv) include zero-based block, execution order and handler timings. The readiness blocks cycle working, pending and denied opens by block modulo three. Seven of eight comparisons against pre met 10 ms. Root 4× cold missed at **12.7 ms** with four exceedances. Against the published beta the largest paired differences were 14.0 ms root 4× cold and 10.9 ms nested desktop warm. In both cases the paired median was slightly negative. The release difference is variable and cannot be assigned to metadata or versioning alone.
+
+No measured candidate Activity request preceded readiness at timer resolution. No startup Long Tasks were reported in the short observation window. Maximum observed narrow candidate LCP was 52 ms against 2,500 ms. Loopback and CPU throttling cannot establish hosted or physical-device performance.
+
+### Activity handlers
+
+Used the timed part of the [capture fixture](../tests/activity-capture.mjs) with each revision's own shell and scripts, separate synthetic vaults for beta and candidate, recording enabled, 1024 × 768 frames and the same Batman input. Alternate pre and candidate and rotate beta's position each iteration. Keep five warmups, 30 measured comparisons and 40 ms pacing between actions on successive frames. Flush layout before timing submit. Locate Reece's by name after submit. Intercept Open and mock clipboard completion for Copy. Limit of 2 ms added p95 relative to pre.
+
+| Handler | Pre p95 | Beta p95 | Candidate p95 | Δ pre | Δ beta |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Submit | 4.6 | 4.9 | 4.8 | 1.0 / 1.6 / 1 | 0.1 / 0.8 / 0 |
+| Open | 0.1 | 0.1 | 0.1 | 0.0 / 0.1 / 0 | 0.0 / 0.1 / 0 |
+| Copy | 0.1 | 0.2 | 0.2 | 0.1 / 0.2 / 0 | 0.0 / 0.1 / 0 |
+
+Both integrated arms saved 35 submissions. All three candidate paired p95s met the 2 ms limit in this probe. One submit pair exceeded 2 ms. No paced Long Tasks were reported. The published beta measured 1.5 ms added submit p95 against pre in this same sample. The earlier 2.4 ms published exception and 3.4 ms #085 warning remain separate observations. This timed subset does not complete the stopped capture job or authorize an exception.
+
+### Asset and transfer costs
+
+| Uncompressed bytes | Published | Candidate | Change |
+| --- | ---: | ---: | ---: |
+| HTML including generated URLs | 4,186 | 6,787 | +2,601 |
+| Critical set including HTML and runtime JSON | 257,026 | 259,959 | +2,933 |
+| Deferred writer | 52,118 | 52,125 | +7 |
+| Additional workspace modules | 34,778 | 41,597 | +6,819 |
+
+The critical set has 240,041 bytes of headroom below 500,000. Against the historical 239,441-byte pre-integration release, the cumulative increase is 20,518 bytes, above the 10,000-byte added startup allowance. The published release was already 17,585 bytes larger. This cumulative comparison includes unrelated changes and cannot attribute all growth to logging. The release increment alone cannot establish compliance with the original allowance.
+
+In the uncompressed comparison, all 120 warm beta navigations reused cached metadata. All 120 warm candidate navigations transferred the 100,972-byte body (101,272 Resource Timing transfer bytes). Both reused cached JavaScript on every warm navigation. Paired p95 warm metadata duration increases ranged from 0.8 to 1.3 ms locally.
+
+A separate gzip level 6 probe used each mount and CPU profile with a fresh profile, revalidated HTML and one-hour static freshness. Navigate to beta twice, switch files in place and navigate to candidate twice with distinct shell queries and no intervening cache clearing. Excluding the benchmark module, the initial beta and first candidate startup transferred 79,028 and 79,581 compressed body bytes including deferred writer loads. The version change fetched all 26 startup modules once. The next candidate startup reused those modules. Its 12,439 compressed body bytes comprised 1,729 HTML and **10,710 metadata**, versus 1,337 HTML alone on warm beta. Metadata Resource Timing transfer was 11,010 bytes versus zero. These four observations describe local HTTP behavior. Actual hosting compression, network latency and CDN behavior remain unverified.
+
+### Attached search work
+
+| Mount · profile | Plan | Render | Submit | Two frames |
+| --- | ---: | ---: | ---: | ---: |
+| nested · desktop | 0.8 | 0.5 | 4.2 | 34.8 |
+| nested · 390 px 4× | 3.7 | 2.4 | 24.1 | 44.9 |
+| root · desktop | 0.7 | 0.5 | 4.0 | 37.9 |
+| root · 390 px 4× | 4.9 | 3.7 | 30.9 | 58.3 |
+
+Each of the four profiles completed the 13 existing scenarios with 40 samples per scenario for planning, detached rendering and attached submit, and ten for two animation frames. Values are the highest scenario p95s in ms. Planning peaked at 4.9 ms against 50 ms and attached submit at 30.9 ms against 100 ms. Two frames measure an opportunity to paint. No Long Tasks were recorded in the visible-frame windows. The targeted probe excluded unrelated scaling and sustained retention.
+
+**Disposition.** Investigate the nested virtual-clock failure first. Assess the cold-start tail and cumulative startup byte allowance separately. Keep integrity enforcement and existing thresholds. No evidence here clears earlier incidents, the broader retention and physical-device obligations, hosted transfer performance or the stopped release jobs.
+
+## #085B-1 exception assessment
+
+December 15, 2026. **Historical proposals, subsequently approved for this beta only under [#085C](DECISIONS.md#085c-desktop-beta-authorization).** No threshold, production requirement, prior exception or gate changed. Restrict any owner decision to the [manifested desktop beta](PUBLIC_BETA.md#085c-owner-publication-steps) and expire it on a runtime change or the next release review. Keep every original failure and remeasure at the next applicable checkpoint.
+
+| Decision | Evidence and recommendation |
+| --- | --- |
+| Root 390 px 4× cold startup | Consider a beta-only exception for the measured 12.7 ms paired p95 against 10 ms. Four of 30 pairs exceeded 10 ms. Median added time was 0.2 ms. Seven other pre-control series passed. Candidate absolute p95 was 46.3 ms. The separate beta comparisons reached 14.0 ms here and 10.9 ms on warm nested desktop. Require hosted cold/warm observation and retain the physical-device gate. |
+| Cumulative critical assets | Consider a beta-only exception for 20,518 bytes above pre-integration against the 10,000-byte allowance. This spans unrelated changes. The last release already added 17,585 bytes. This update adds 2,933 and totals 259,959 of 500,000 bytes. Retain the aggregate limit, versioning and integrity checks. Monitor the 10,710-byte extra warm metadata body measured with local gzip. |
+| Submit capture | The outstanding standard fixture saved 35 submissions and measured 30 pairs after five warmups. Pre and candidate submit p95 were 3.3 and 5.2 ms. Paired p95 was **2.1 ms against 2 ms**, maximum 2.2 ms, four pairs over. Open and Copy added 0.1 and 0.2 ms. The earlier independent #085B three-arm result was 1.6 ms and #085 recorded 3.4 ms. Keep all observations. Require a fresh explicit beta decision for this miss or remediation. The published 2.4 ms exception does not transfer. |
+
+The [paired evidence](#085b-paired-comparison) remains the controlled release comparison. The [follow-up](TESTING.md#085b-1-bounded-follow-up) adds one outstanding functional fixture with its embedded timing. It does not replace the series or establish performance acceptance. Any actual user-visible initialization failure, integrity failure, privacy breach, or loss of stored data blocks approval independently.

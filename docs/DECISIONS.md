@@ -1,5 +1,17 @@
 # Decisions
 
+## #085C desktop beta authorization
+
+December 15, 2026. The owner confirmed all ten final local smoke checks after the nine #085 and nine #085A checks. Release preparation is authorized for the [exact candidate](PUBLIC_BETA.md#candidate-manifest) only. The owner approved these desktop beta exceptions.
+
+| Measure | Observed | Unchanged requirement |
+| --- | ---: | ---: |
+| Root 4× cold startup added p95 | 12.7 ms | ≤10 ms |
+| Cumulative critical asset increase | 20,518 B | ≤10,000 B |
+| Standard capture submit added p95 | 2.1 ms | ≤2 ms |
+
+The fourth exception covers only the [unresolved nested HipComic zero-worker virtual-clock timeout](TESTING.md#nested-cancellation-investigation). Keep it recorded as failed. Defer the four unexecuted six-worker cells (real and virtual at both mounts). None passed by exception. Preserve [all measurements](PERFORMANCE.md#085b-1-exception-assessment), first failures, timeouts, production requirements and the full matrix for future qualification. No exception covers a new failure, real user impact, privacy, security or data loss. No commit, push or deployment authority accompanies preparation.
+
 ## Approved at initialization
 
 - Use a mobile-first PWA with HTML, CSS and vanilla JavaScript, responsive layouts, and light and dark modes.

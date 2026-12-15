@@ -176,12 +176,15 @@ export async function testCapture() {
     } catch { /* Wait for the writer to finish before inspecting its snapshot. */ }
   }
   const planned = records.find(row => row.state === 'planned');
+  check(planned.results[0].dealerId === 'reeces-rare-comics' &&
+    planned.actions.every(action => planned.results.find(item => item.url === link.href)?.linkKey === action.linkKey),
+    'presentation preserves planner order and action identity');
   check(planned?.generationMs >= 0 && planned.results.some(item => item.url === link.href), 'planned history');
   check(records.some(row => row.state === 'validationRejected' && row.validationCodes.includes('priceMin')), 'rejected');
   check(planned.actions.map(item => item.type).sort().join() === 'copySucceeded,manualCopyOffered,openInvoked', 'actions');
   const events = [];
   for (const key of await keys(diagnostics)) events.push(await vault.get(diagnostics, key));
-  check(events.some(e => e.code === 'search.completed' && e.correlationId === planned.correlationId), 'correlation');
+  check(events.some(e => e.code === 'search.completed' && e.release === 'beta-085' && e.correlationId === planned.correlationId), 'correlation');
   check(!JSON.stringify([records, events]).includes(marker), 'raw input excluded');
   check(events.filter(e => e.code === 'clipboard.unavailable').length === 1, 'one fallback');
   check(events.filter(event => event.code === 'app.exception').length === 1, 'exception deduplication');
@@ -236,9 +239,11 @@ async function handlerChecks(check, keys) {
     form.requestSubmit();
     const submit = performance.now() - start;
     check(doc.querySelectorAll('article').length === 12, 'all rendered');
-    const link = doc.querySelector('article a');
+    const card = [...doc.querySelectorAll('article')].find(item =>
+      item.querySelector('h3').textContent === "Reece's Rare Comics");
+    const link = card.querySelector('a');
     link.addEventListener('click', event => event.preventDefault());
-    const button = doc.querySelector('article button');
+    const button = card.querySelector('button');
     const beginOpen = performance.now();
     link.click();
     const open = performance.now() - beginOpen;

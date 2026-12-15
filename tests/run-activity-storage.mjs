@@ -10,6 +10,7 @@ let result;
 let stage;
 let profiling = false;
 const server = createServer(async (req, res) => {
+  req.url = req.url.split('?')[0];
   res.setHeader('Cache-Control', 'no-store');
   if (stage === 'workspace' && req.url.startsWith('/comic-finder/')) req.url = req.url.slice('/comic-finder'.length);
   if (stage === 'capture' && req.url === '/profile') {

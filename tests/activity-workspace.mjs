@@ -1,3 +1,4 @@
+import { historyRequest, count } from '../js/activity/panels.mjs';
 import { history, diagnostics } from '../js/activity/database.mjs';
 import { serializer } from '../js/activity/export.mjs';
 import { dateRange } from '../js/activity/query.mjs';
@@ -38,6 +39,12 @@ export async function testWorkspace() {
   safeText.append({ ...row, criteria: { title: 'alpha\nbeta\u2028gamma' } });
   const encoded = await safeText.finish().text();
   check(encoded.includes('alpha\\nbeta\\u2028gamma'), 'text line escaping');
+  check(encoded.includes('Record 1') && encoded.includes('Dealer searches: ['), 'text grouping');
+  check(historyRequest({ issue: '0', certification: 'certified', companies: ['CGC'], gradeMode: 'exact',
+    gradeMin: '9.8', priceMin: '0', includeForeign: false }, true) ===
+    'Issue 0 · CGC · Grade 9.8 · Price ≥ $0 USD · Exclude foreign editions', 'title-free summary');
+  check(historyRequest({}, true) === 'No specific criteria' && count(1, 'action') === '1 action' &&
+    count(0, 'search link') === '0 search links', 'incomplete criteria and counts');
   const range = dateRange('2026-12-01','2026-12-01');
   check(new Date(range.start).getDate() === 1 && new Date(range.end).getDate() === 2, 'calendar range');
   const frame = document.createElement('iframe');
@@ -59,7 +66,11 @@ export async function testWorkspace() {
   };
   const idle = () => until(() => $('panel') && !$('panel').inert, 'idle');
   let answer = true;
-  win.confirm = () => answer;
+  let confirmation;
+  win.confirm = message => {
+    confirmation = message;
+    return answer;
+  };
   const realTimeout = win.setTimeout.bind(win);
   let autoLock;
   win.setTimeout = (callback, delay, ...args) => {
@@ -89,9 +100,9 @@ export async function testWorkspace() {
     await idle();
   };
   const resources = () => win.performance.getEntriesByType('resource');
-  await until(() => resources().some(r => r.name.endsWith('/storage.mjs')), 'writer loaded');
+  await until(() => resources().some(r => new URL(r.name).pathname.endsWith('/storage.mjs')), 'writer loaded');
   await pause(150);
-  check(!resources().some(r => r.name.endsWith('/workspace.mjs')), 'deferred');
+  check(!resources().some(r => new URL(r.name).pathname.endsWith('/workspace.mjs')), 'deferred');
   await open();
   check($('auth').elements.searchActivity.checked, 'setup default');
   await login();
@@ -110,6 +121,16 @@ export async function testWorkspace() {
   check($('auth') && !$('rows'), 'wrong password');
   await login();
   check($('rows').textContent.includes(marker), 'locked capture');
+  const dealer = $('filters').elements.dealer;
+  check(dealer.tagName === 'SELECT' && dealer.options.length === 13 &&
+    dealer.options[1].value === 'comicconnect' && dealer.options[1].text === 'ComicConnect', 'dealer choices');
+  check(/\d+\.\d{3}% used · \d+\.\d{3}% free/.test($('usage').textContent), 'storage precision');
+  const details = $('rows').querySelector('details');
+  details.open = true;
+  await until(() => details.querySelector('pre'), 'expanded details');
+  check(details.querySelector('li').textContent.includes("Reece's Rare Comics") &&
+    !details.querySelector('details').open && JSON.parse(details.querySelector('pre').textContent).criteria.title === marker &&
+    !details.querySelector('a') && $('workspace').scrollWidth <= $('workspace').clientWidth + 1, 'readable and raw views');
   const text = () => $('output').querySelector('textarea').value;
   $('pageSelect').click();
   await act('export');
@@ -122,7 +143,8 @@ export async function testWorkspace() {
   await act('copy');
   check(copied === text(), 'clipboard equals preview');
   await act('download');
-  check(downloaded.file.endsWith('.json') && downloaded.url.startsWith('blob:'), 'download handoff');
+  check(downloaded.file === 'comic-finder-search-activity-personal-' +
+    JSON.parse(text()).exportedAt.replaceAll(':', '-') + '.json' && downloaded.url.startsWith('blob:'), 'download handoff');
   const blobUrl = downloaded.url;
   win.navigator.clipboard.writeText = async () => { throw Error('denied'); };
   await act('copy');
@@ -158,6 +180,8 @@ export async function testWorkspace() {
   await act('diagnostics');
   check($('rows').textContent.includes('search.completed'), 'diagnostics');
   check(capacities() === '1000000,5000000', 'validated diagnostic limits');
+  $('rows').querySelector('details').open = true;
+  await until(() => $('rows').querySelector('dl')?.textContent.includes('App releasebeta-085'), 'diagnostic details');
   $('filters').elements.component.value = 'search';
   await act('filters');
   $('export').elements.scope.value = 'filtered';
@@ -176,7 +200,8 @@ export async function testWorkspace() {
   const other = await openActivity('/');
   for (let i = 0; i < 52; i++) {
     const { id, schemaVersion, overflow, actions, ...input } = row;
-    const job = other.enqueue(history, { ...input, criteria: { title: 'test ' + i + 'x'.repeat(5400) }, results: [] });
+    const job = other.enqueue(history, { ...input, criteria: { title: 'test ' + i + 'x'.repeat(5400) },
+      results: i ? [] : [{ dealerId: 'hipcomic-legacy', disposition: 'unavailable' }] });
     if (!job || !await job.done) throw Error('seed');
   }
   await pause(100);
@@ -188,6 +213,14 @@ export async function testWorkspace() {
   check($('rows').children.length === 3, 'second page');
   await act('prev');
   check($('rows').children.length === 50 && $('prev').disabled, 'previous cursor');
+  $('filters').elements.dealer.value = 'hipcomic-legacy';
+  await act('filters');
+  check($('rows').children.length === 1 && $('rows').textContent.includes('0 search links · 0 actions'),
+    'historical ID and unavailable dealer');
+  $('filters').elements.dealer.value = 'hipcomic';
+  await act('filters');
+  check($('rows').children.length === 1 && $('rows').textContent.includes(marker), 'exact dealer identity');
+  await act('refresh');
   await act('allSelect');
   check($('selection').textContent === '53 selected', 'cross-page selection');
   $('export').requestSubmit();
@@ -226,6 +259,7 @@ export async function testWorkspace() {
   await act('export');
   check($('output').hidden && $('notice').textContent.includes('No records'), 'date range');
   await act('disable');
+  check(confirmation.startsWith('Disable recording and delete 1 search and its actions?'), 'singular deletion');
   check(!$('settings').elements.enabled.checked && !$('rows').children.length, 'disable and clear');
   const change = $('change');
   change.elements.old.value = password;
@@ -258,7 +292,7 @@ export async function testWorkspace() {
   const page = nested.contentDocument;
   const get = id => page.getElementById(id);
   await until(() => nested.contentWindow.performance.getEntriesByType('resource')
-    .some(r => r.name.endsWith('/comic-finder/js/activity/storage.mjs')), 'nested storage');
+    .some(r => new URL(r.name).pathname.endsWith('/comic-finder/js/activity/storage.mjs')), 'nested storage');
   await pause(100);
   get('activity').click();
   await until(() => get('auth'), 'nested activity');
@@ -269,6 +303,17 @@ export async function testWorkspace() {
   await until(() => get('rows') && !get('panel').inert, 'nested unlocked');
   get('leave').click();
   check(!get('workspace') && !get('controls').disabled, 'nested close returns to search');
+  const searchForm = get('search');
+  searchForm.elements.priceMax.value = '25';
+  searchForm.requestSubmit();
+  await pause(300);
+  get('activity').click();
+  await until(() => get('auth'), 'nested unlock prompt');
+  get('auth').elements.password.value = password;
+  get('auth').requestSubmit();
+  await until(() => get('rows')?.querySelector('label'), 'nested history');
+  check(get('rows').querySelector('label').textContent.includes('Price ≤ $25 USD · Search planned'),
+    'stored title-free summary');
   nested.remove();
   return { passed };
 }

@@ -37,7 +37,7 @@ export function describeRequest(request) {
   else if (request.gradeMax !== null) parts.push(`Grade ≤ ${request.gradeMax}`);
   if (request.priceMin !== null) parts.push(`Price ≥ $${request.priceMin} USD`);
   if (request.priceMax !== null) parts.push(`Price ≤ $${request.priceMax} USD`);
-  parts.push(request.includeForeign ? 'Include foreign editions' : 'Exclude foreign editions');
+  if (typeof request.includeForeign === 'boolean') parts.push(request.includeForeign ? 'Include foreign editions' : 'Exclude foreign editions');
   return parts.join(' · ');
 }
 
@@ -119,6 +119,8 @@ function showLink(link) {
   return section;
 }
 
+export const compareDealerNames = new Intl.Collator('en', { sensitivity: 'base' }).compare;
+
 export function renderResults(container, result) {
   const summary = element('p');
   summary.append(element('strong', 'Requested '), document.createTextNode(describeRequest(result.requested)));
@@ -126,7 +128,8 @@ export function renderResults(container, result) {
   cards.className = 'dealer-cards';
   container.replaceChildren(summary, cards);
   if (!result.dealers.length) container.append(element('p', 'No enabled search adapter is available.'));
-  for (const dealer of result.dealers) {
+  // Sort a copy so capture order and the original link objects survive rendering.
+  for (const dealer of [...result.dealers].sort((a, b) => compareDealerNames(a.dealerName, b.dealerName))) {
     const card = element('article');
     card.append(element('h3', dealer.dealerName));
     if (dealer.status === 'unavailable') {

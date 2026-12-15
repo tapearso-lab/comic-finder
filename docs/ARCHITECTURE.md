@@ -6,6 +6,12 @@ The [public beta](ROADMAP.md#accelerated-public-beta) is a mobile-first online a
 
 The app will launch searches using native dealer links or external search queries, with evidence-based disclosure for each criterion and will keep dealer-specific behavior in modular adapters. Use project-relative resource and navigation paths so the app can run from the GitHub Pages project subdirectory.
 
+## Online update consistency
+
+The static shell is the release entry point. [Version generation](../tools/version-assets.mjs) hashes sorted module paths and file digests together with the icon, stylesheet and runtime directory. A common 96-bit SHA-256 prefix identifies cache entries. The shell references the entry point, stylesheet and icon directly and maps every local module URL through a relative native import map. This covers transitive imports and delayed Activity imports. A query on the entry point alone would leave relative imports unversioned. Relative resolution preserves both deployment paths. The storage module still derives the same pathname, so the query never enters the vault name or cryptographic context.
+
+The cache token is for freshness only. The metadata request alone uses `cache: 'no-store'` with the original required SHA-256 integrity value, validation and failure behavior. No cache purge, retry with weaker checks, service worker, migration or storage reset. Normal HTTP caching remains available for other resources. An already cached old document can remain active until normal reload or revalidation. Query strings do not retain prior files on a static server. Publish coherent bytes together and verify after propagation. Old open tabs should reload following an update. Cross-release atomic delivery and offline activation remain outside the online beta.
+
 ## Approved dependency policy
 
 Use vanilla HTML, CSS and JavaScript and native browser capabilities wherever practical. Phase 1 currently plans no external runtime dependencies. Introducing one requires explicit product owner approval. Development and testing dependencies are permitted when justified and documented. Distinguish them from dependencies needed by the deployed application.

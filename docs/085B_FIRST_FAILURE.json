@@ -1,0 +1,177 @@
+{
+  "base": "7887407",
+  "workingTree": true,
+  "runtimeManifestSha256": "57b2ea5aa6a40912b1afe62dfe7b222134071a10b04511371347c870e4998d7e",
+  "pair": "virtual-0",
+  "exitCode": 1,
+  "pairLogSha256": "35aa426ad02fbe91ee9dda8e01b21bb37ca239c4216c8aefe63d23d1d3a4cb98",
+  "mount": "/comic-finder/",
+  "summary": "365 passed, 1 failed, 0 skipped. 1848 exact model comparisons, 813 distinct inputs.",
+  "case": "HC Open and Copy match the exact price route and isolate research notes",
+  "timeout": {
+    "width": 390,
+    "frameKey": 20,
+    "frameLoaded": true,
+    "polls": 159,
+    "parentMs": 4000,
+    "readyState": "complete",
+    "controlsDisabled": true,
+    "status": "Loading dealer configuration…",
+    "stages": [
+      [
+        "shell-script",
+        0
+      ],
+      [
+        "search-module",
+        20
+      ],
+      [
+        "registry-constructed",
+        20
+      ],
+      [
+        "app-module",
+        20
+      ],
+      [
+        "controls-defaults-start",
+        20
+      ],
+      [
+        "event-registration-start",
+        20
+      ],
+      [
+        "event-registration-end",
+        20
+      ],
+      [
+        "sync-default-controls",
+        20
+      ],
+      [
+        "initial-directory-start",
+        20
+      ],
+      [
+        "metadata-fetch-start",
+        20
+      ],
+      [
+        "dom-content-loaded",
+        20
+      ],
+      [
+        "window-load",
+        20
+      ]
+    ]
+  },
+  "events": [
+    {
+      "event": "request",
+      "frame": 21,
+      "atMs": 1916,
+      "request": 80,
+      "asset": "app-document"
+    },
+    {
+      "event": "responseReceived",
+      "frame": 21,
+      "atMs": 1917,
+      "request": 80,
+      "asset": "app-document",
+      "status": 200
+    },
+    {
+      "event": "navigation",
+      "frame": 21,
+      "atMs": 1917,
+      "asset": "app-document"
+    },
+    {
+      "event": "harness-frame-key",
+      "frame": 21,
+      "atMs": 1918,
+      "key": 20
+    },
+    {
+      "event": "request",
+      "frame": 21,
+      "atMs": 1919,
+      "request": 81,
+      "asset": "app-module"
+    },
+    {
+      "event": "loadingFinished",
+      "frame": 21,
+      "atMs": 1919,
+      "request": 80,
+      "asset": "app-document",
+      "bytes": 7450
+    },
+    {
+      "event": "responseReceived",
+      "frame": 21,
+      "atMs": 1919,
+      "request": 81,
+      "asset": "app-module",
+      "status": 200
+    },
+    {
+      "event": "loadingFinished",
+      "frame": 21,
+      "atMs": 1920,
+      "request": 81,
+      "asset": "app-module",
+      "bytes": 9384
+    },
+    {
+      "event": "request",
+      "frame": 21,
+      "atMs": 1920,
+      "request": 82,
+      "asset": "search-module"
+    },
+    {
+      "event": "responseReceived",
+      "frame": 21,
+      "atMs": 1921,
+      "request": 82,
+      "asset": "search-module",
+      "status": 200
+    },
+    {
+      "event": "loadingFinished",
+      "frame": 21,
+      "atMs": 1921,
+      "request": 82,
+      "asset": "search-module",
+      "bytes": 9220
+    },
+    {
+      "event": "request",
+      "frame": 21,
+      "atMs": 1924,
+      "request": 83,
+      "asset": "runtime-metadata"
+    },
+    {
+      "event": "responseReceived",
+      "frame": 21,
+      "atMs": 1924,
+      "request": 83,
+      "asset": "runtime-metadata",
+      "status": 200
+    },
+    {
+      "event": "loadingFailed",
+      "frame": 21,
+      "atMs": 1928,
+      "request": 83,
+      "asset": "runtime-metadata",
+      "canceled": true
+    }
+  ]
+}

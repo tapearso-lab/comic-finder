@@ -16,7 +16,7 @@
 
 Use [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). During edits choose smoke or one focused target. For working-tree validation run `python3 tests/run_regression.py` once, or supply `--base` for branch work. Inspect `--plan` for scope. Unknown or empty changes widen to full. Never push to obtain CI without authorization.
 
-Follow the [GitHub Desktop workflow](docs/TESTING.md#084f-github-desktop-verification). Use local checks for unpushed work and documentation-only changes. Eligible pushes to main run CI once. No automatic PR or pages-beta regression job. Reuse successful CI only for the exact SHA, scope and environment. Never dispatch a duplicate or use CI to replace local qualification. Preserve the first failure before investigation. Missing, canceled, skipped or stale checks require separate verification.
+Hosted regression is disabled and deferred by the owner. Use selective local checks during development. Do not dispatch, enable or depend on CI. Preserve the first failure before investigation. The [hosted procedure](docs/TESTING.md#084f-github-desktop-verification) is archived pending explicit owner approval.
 
 Use `python3 tests/run_regression.py full --verbose` for full local integration and acceptance. For an authorized release round on comparable local hardware add `--reliability` to include the standard pair once and all eight unchanged CDP cells. Never schedule pressure testing in CI. Preserve raw logs, exit codes and the [bounded protocol](docs/PERFORMANCE.md#disposition-and-bounded-release-gate). Keep all applicable privacy, security, performance, platform and owner checks. Verify changes to test tooling with [selection](tests/test_selection.py) and [offline orchestration](tests/test_automation.py) checks.
 
@@ -64,6 +64,10 @@ Apply the [Phase 1 native grade coverage decision](docs/DECISIONS.md#058b-phase-
 ## Performance checkpoints
 
 Measure at the current baseline, completion of Batches 2, 3 and 4, Phase 1 release readiness, and after material architecture changes. Use the [performance procedure](docs/PERFORMANCE.md#scope-and-reproduction), record comparable conditions and treat timing deviations as investigation warnings. Keep production behavior and dealer access separate from the benchmark, and run the full applicable functional suite before acceptance. Preserve physical iPhone performance verification for release.
+
+## Versioned application assets
+
+After changing runtime modules, CSS, the icon or generated metadata, run `node tools/version-assets.mjs` after any directory generation and before browser checks. Keep the generated import map and URL changes in `index.html` with their source changes. Verify with `node tools/version-assets.mjs --check`. For changes to caching, deployment paths or vault compatibility, use the [focused upgrade test](docs/TESTING.md#085a-cache-and-persistence) with disposable profiles. Never clear user storage to resolve HTTP cache problems.
 
 ## Generated runtime dealer directory
 

@@ -18,9 +18,9 @@ The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes seque
 
 ### Beta refinement backlog
 
-The [accepted desktop release](PUBLIC_BETA.md#desktop-beta-publication-083e) completed two #083 backlog items. The introduction now counts active dealers dynamically, and search link counts use consistent terminology and singular or plural labels. The seven remaining beta refinements await owner prioritization. [Password-reset notifications](#phase-2-password-reset-notifications) remain separate Phase 2 work.
+The [accepted desktop release](PUBLIC_BETA.md#desktop-beta-publication-083e) completed two #083 backlog items. The introduction now counts active dealers dynamically, and search link counts use consistent terminology and singular or plural labels. #085 implements the seven refinements below locally and sorts dealer cards alphabetically across rows. [Local checks](TESTING.md#085-local-usability-checks) are recorded. The owner accepted all nine #085 and all nine #085A checks. The [#085C owner decision](DECISIONS.md#085c-desktop-beta-authorization) accepts the local candidate for desktop beta preparation. [Password-reset notifications](#phase-2-password-reset-notifications) remain separate Phase 2 work.
 
-| Area | Requested refinement |
+| Area | Local candidate |
 | --- | --- |
 | Export filenames | Include the UTC timestamp with millisecond precision and the selected export profile. |
 | Search history | Give title-free searches meaningful summaries using the submitted criteria. |
@@ -29,6 +29,14 @@ The [accepted desktop release](PUBLIC_BETA.md#desktop-beta-publication-083e) com
 | Text exports | Improve TXT formatting for readability. |
 | Storage | Show utilization and remaining capacity percentages with greater precision. |
 | Diagnostics | Record a meaningful application release identifier. |
+
+### Dealer search result verification feasibility
+
+Future study only. Leave the current link generator unchanged. No probing, automated dealer requests or access approval is implied.
+
+- Define dealer-specific evidence for matching listings and an explicit zero-result state tied to the submitted search. Treat a generated link, a click, HTTP 200 alone, missing markup, loading shells, challenges, errors and ambiguous redirects as unknown. Assess stale responses, ignored filters and pagination with authorized saved fixtures including positive, zero and ambiguous cases.
+- Inventory permitted interfaces, terms, rate limits and required dealer authorization. Review same-origin restrictions and CORS for each approved interface. An opaque response cannot establish zero. Never bypass restrictions or assume that permission to navigate authorizes automation.
+- Assess opt-in consent, minimal disclosure of search criteria, destination visibility, retention, logging and credential protection. Keep personal history local. Compare the existing static client with a separately approved service only if authorized access requires it. Review trust boundaries, secrets, costs and maintenance before any architecture change. Require separate owner approval before live validation or implementation.
 
 ### Dealer metadata milestones
 
@@ -42,6 +50,10 @@ These obligations remain open and do not block the public beta. Keep the origina
 - Investigate the root throttled cold and submit misses, Firefox window timer delays, sustained memory and listener retention, paced Long Tasks, scaling and extended capacity, responsiveness and export performance.
 - Exercise actual quota exhaustion and eviction, independent suspended tabs, delayed policy changes, lock propagation and resumed writes. Retain simulated failures and ordinary multi-tab safety in the beta gate.
 - Complete installation, manifest and service-worker scoping, offline assets and directory consistency, update recovery, offline messaging and cache isolation. Never cache personal Activity content. Check browser privacy on the online beta independently.
+
+### Phase 2 opt-in beta diagnostics
+
+Backlog only. Evaluate centralized beta-user logging and owner diagnostic reporting. Require explicit revocable opt-in, a preview of shared fields, strict minimization, redaction, authenticated owner access, retention and deletion controls, security review and separate approval for infrastructure and costs. Exclude search criteria, URLs, personal history, credentials and vault material. Keep reporting disabled by default. No collection endpoint, transmission or implementation is authorized.
 
 ### Phase 2 password-reset notifications
 

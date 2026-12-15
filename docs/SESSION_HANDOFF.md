@@ -1,12 +1,20 @@
 # Session handoff
 
-**Last updated:** December 14, 2026 (US Central)
+**Last updated:** December 15, 2026 (US Central)
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
 ## Most recent working session
 
-**#084H pending owner review.** See [hosted lifecycle evidence](TESTING.md#084h-hosted-browser-lifecycle) and the [preserved artifact](084H_HOSTED_FAILURE.json) for run 49343936246. Both snapshots were pending. Controlled probes reproduced the exact lengths and demonstrated the driver mismatch. The hosted delay remains unexplained. One local CDP completion pair passed and the deliberate failure was reported correctly. Verify the new SHA after the next authorized push. No retries, release runs or deployment.
+**#085C prepared for owner review.** All 34 runtime hashes and the empty publication marker match the [manifest](085B_PUBLICATION.sha256). Owner confirmed 10/10 final smoke checks and approved the [four limited exceptions](DECISIONS.md#085c-desktop-beta-authorization). Preserve the failed cell, deferred pressure cells and original archives under ignored build directories. No tests repeated.
+
+Owner to commit and push the reviewed working changes on main through GitHub Desktop including `start-server.sh`, then separately authorize [pages-beta publication](PUBLIC_BETA.md#085c-owner-publication-steps). Keep launcher and evidence off the publishing branch. Record source, publication and deployment IDs and hosted smoke outcomes after publication. Rollback checkpoint `a625aca`. No commit, push or deployment performed.
+
+#084 is closed for local use. Hosted CI is disabled by the owner. Defer all earlier hosted verification instructions. Preserve incident evidence and the full eight-cell matrix.
+
+### Previous #084H session
+
+**#084H investigation.** See [hosted lifecycle evidence](TESTING.md#084h-hosted-browser-lifecycle) and the [preserved artifact](084H_HOSTED_FAILURE.json) for run 49343936246. Both snapshots were pending. Controlled probes reproduced the exact lengths and demonstrated the driver mismatch. The hosted delay remains unexplained. One local CDP completion pair passed and the deliberate failure was reported correctly. Verify the new SHA after the next authorized push. No retries, release runs or deployment.
 
 ### Previous #084G session
 

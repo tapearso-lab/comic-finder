@@ -1,5 +1,67 @@
 # Public beta publication and hosted checks
 
+## #085C owner publication steps
+
+December 15, 2026. **Ready for owner review and main commit.** The [owner decision](DECISIONS.md#085c-desktop-beta-authorization) supersedes the #085B-1 hold for these exact bytes. The published checkpoint remains `a625aca`. Preparation has not changed either branch.
+
+1. In GitHub Desktop select **main**. Review and select all candidate changes including new evidence, tools, tests and `start-server.sh`. Exclude generated build output and private files. Use **Commit to main** with summary `Prepare desktop beta usability and cache update (#085C)`, then **Push origin**. Confirm the working tree is clean and copy the full source SHA from History.
+2. After separate publication authorization, confirm GitHub Pages still serves **pages-beta / (root)** at the rollback checkpoint. Seed disposable warm profiles as described [below](#pending-update-checks-085a). From Desktop choose **Repository → Open in Terminal** on main. Use the same terminal for both blocks. The first prepares an isolated worktree. Stop on any error or unexpected diff.
+
+```bash
+prepare_beta_worktree() {
+  test "$(git branch --show-current)" = main && test -z "$(git status --porcelain)" || return 1
+  source_sha=$(git rev-parse HEAD) || return 1
+  checkpoint=a625acaef0612b017aef94d63e2141dc72fca8aa
+  test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$source_sha" || return 1
+  test "$(git ls-remote origin refs/heads/pages-beta | cut -f1)" = "$checkpoint" || return 1
+  test "$(git rev-parse pages-beta)" = "$checkpoint" || return 1
+  manifest="$(git rev-parse --show-toplevel)/docs/085B_PUBLICATION.sha256"
+  test "$(shasum -a 256 "$manifest" | cut -d' ' -f1)" = bdac4819eaedf504f9d80943dafe3049e10ea6f6a37fbdc8d658012458ca74a7 || return 1
+  scratch=$(mktemp -d) || return 1
+  site="$scratch/site"
+  git worktree add "$site" pages-beta || return 1
+  git -C "$site" restore --source="$source_sha" --staged --worktree -- index.html styles.css favicon.svg data/dealers.runtime.json js || return 1
+  git -C "$site" ls-files > "$scratch/paths" || return 1
+  awk '{print $2}' "$manifest" > "$scratch/expected" || return 1
+  diff "$scratch/expected" "$scratch/paths" || return 1
+  (cd "$site" && shasum -a 256 -c "$manifest") || return 1
+  git -C "$site" diff --cached --stat || return 1
+  verified_tree=$(git -C "$site" write-tree) || return 1
+  printf 'Source %s\n' "$source_sha"
+}
+prepare_beta_worktree
+```
+
+3. Confirm the SHA matches Desktop, all 35 entries match and the diff contains only HTML and eight JavaScript files with no mode changes. The empty marker comes from the checkpoint. Only when authorized to publish, run the following. The push triggers Pages. Never merge main into pages-beta or force-push.
+
+```bash
+git -C "$site" commit -m "Publish desktop beta #085C from $source_sha" &&
+test "$(git -C "$site" rev-parse HEAD^{tree})" = "$verified_tree" &&
+git -C "$site" push origin HEAD:refs/heads/pages-beta &&
+git -C "$site" rev-parse HEAD &&
+git worktree remove "$site"
+```
+
+4. Record source and publication SHAs and the Pages deployment URL and outcome. Confirm the serving SHA and decoded runtime responses including versioned URLs. Complete [warm-profile checks](#pending-update-checks-085a) and the [fresh-profile checklist](#reusable-hosted-smoke-checklist). Preserve first failures and follow the [rollback plan](#rollback-checkpoint).
+
+### Candidate manifest
+
+The [SHA-256 manifest](085B_PUBLICATION.sha256) has 35 exact relative paths, 353,681 bytes total, matching the published path set. It contains the 34 runtime files verified against #085B and an empty `.nojekyll`. A temporary local staging copy passed exact inventory, individual digest and embedded metadata pin checks. Manifest SHA-256 is `bdac4819eaedf504f9d80943dafe3049e10ea6f6a37fbdc8d658012458ca74a7`. Source is the uncommitted working candidate over `7887407`. The base commit alone is insufficient. Exclude the manifest itself, launcher, authoritative directory, tests, tools, profiles, build outputs and documentation.
+
+### Rollback checkpoint
+
+Verified the local `pages-beta` tip at `a625acaef0612b017aef94d63e2141dc72fca8aa`, tree `498690cb6edf5f151125f4e182b45d51443f0914`. No remote verification or branch modification in #085B-1. If startup, exact links, integrity, Activity unlock/persistence, privacy or essential smoke checks fail, preserve sanitized evidence and request rollback authority. Recheck the remote tip first. If unchanged since publication, prepare a forward revert on the publishing branch restoring the entire checkpoint tree including the marker. Verify tree identity before any authorized push. Stop on intervening changes. Never force-push or patch an individual cached asset. After rollback verify serving revision and decoded bytes, normal reload with cache enabled, search activation and the original synthetic vault after restart. Keep site data intact. Rollback to the older unversioned shell requires renewed warm-cache verification.
+
+### Local launcher
+
+`start-server.sh` is local only. It contains no personal paths and uses quoted script-relative directory resolution, Bash, Python 3 and IPv4 loopback port 8000. It is currently non-executable. Invoke `bash start-server.sh` from the repository root. Bash syntax and a temporary command-capture fixture invoked from an unrelated working directory with spaces in the script path verified the directory and exact arguments. A separate live bind attempt found port 8000 occupied. No listener was stopped. The launcher prints localhost. Use the same hostname, port and mount as the original Activity vault. Localhost and the numeric loopback address are separate browser origins.
+
+## Pending update checks (#085A)
+
+The published revision remains `a625aca`. The owner approved [#085C exceptions](DECISIONS.md#085c-desktop-beta-authorization) for this candidate only. The following procedures remain conditional on a future release decision. Before any separately authorized publication verify both generated outputs and the complete asset set from the same accepted revision. Preserve the deployment path and the prior rollback checkpoint.
+
+After authorized deployment, use a disposable profile already seeded with synthetic Activity on the prior hosted revision in each desktop browser. Leave HTTP caching enabled. Open the same project URL and reload normally if it still shows the old page. Check the new versioned module requests including Activity, successful metadata initialization and alphabetical cards. Restart at the same URL. Verify locked access, unlock with the original password, then check the old search, action, diagnostics, retention and URL setting. Keep the fresh-profile checklist too. Preserve any first failure with sanitized response status, cache indicators and revision identifiers. Never clear site data or share credentials and record contents.
+
 ## Desktop beta publication (#083E)
 
 Published December 13, 2026. [Open the desktop beta](https://tapearso-lab.github.io&#47;comic-finder/). GitHub reported [successful deployment](https://github.com/tapearso-lab&#47;comic-finder/actions/runs/49142890929) for the new branch tip. At [#083F](TESTING.md#083f-hosted-desktop-acceptance) the owner confirmed all 15 hosted checks passed in both desktop Chrome and Firefox. This closes #083A–#083F.

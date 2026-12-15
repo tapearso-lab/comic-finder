@@ -208,7 +208,7 @@ document.querySelector('#activity').addEventListener('click', async event => {
   button.disabled = true;
   try {
     const { openWorkspace } = await import('./activity/workspace.mjs');
-    openWorkspace(form, button);
+    openWorkspace(form, button, directory?.dealers);
   } catch {
     status.textContent = 'Activity unavailable. Search still works. Reload to retry.';
   } finally { button.disabled = false; }

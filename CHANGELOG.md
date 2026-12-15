@@ -1,5 +1,11 @@
 # Changelog
 
+## #085C desktop beta candidate · December 15, 2026
+
+- Alphabetical cards, clearer Activity history, filtering, record details, export labels and storage usage.
+- Versioned assets and integrity-checked metadata updates preserve local Activity at the same origin and mount. Added a local Bash launcher on main.
+- [Owner accepted](docs/DECISIONS.md#085c-desktop-beta-authorization) for beta preparation. Publication pending.
+
 ## December 13, 2026 · Desktop beta accepted (#083A–#083F)
 
 - Updated the search form, dynamic dealer count and search link labels. Compact cards keep actions and material limitations visible while details are collapsed. Added Edit search criteria and Expand all / Collapse all.

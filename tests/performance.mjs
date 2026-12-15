@@ -189,7 +189,7 @@ async function measureSession(viewport, cpuRate, workloads) {
       const metadata = performance.getEntriesByType('resource').find(entry => entry.name.endsWith('/data/dealers.runtime.json'));
       if (!metadata) throw Error('Missing startup metadata timing');
       const entries = performance.getEntriesByType('resource');
-      const logger = entries.find(e => e.name.endsWith('/js/logger.mjs'));
+      const logger = entries.find(e => new URL(e.name).pathname.endsWith('/js/logger.mjs'));
       const activity = entries.filter(e => e.name.includes('/js/activity/'));
       return { loggerMs: logger?.duration, firstActivity: activity.length ? Math.min(...activity.map(e => e.startTime)) : null,
         dcl: nav.domContentLoadedEventEnd, ready: sample.ready, lcp: sample.lcp,

@@ -79,6 +79,8 @@ def jobs(targets, node, chrome, base="HEAD", reliability=False, ci=False):
         yield 'selection', [python, 'tests/test_selection.py', '--node', node]
         yield 'automation', [python, 'tests/test_automation.py']
         yield 'freshness', [node, 'tools/generate-runtime-directory.mjs', '--check']
+    if targets - {'docs', 'security', 'smoke'}:
+        yield 'asset versions', [node, 'tools/version-assets.mjs', '--check']
     groups = {'original' if d in {'reeces', 'dale-roberts'} else d for d in DEALERS & targets}
     if 'startup' in targets:
         groups.add('startup')

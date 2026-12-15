@@ -1,14 +1,18 @@
 # Project status
 
-**As of December 14, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 15, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-The [second hosted regression](TESTING.md#084h-hosted-browser-lifecycle) captured pending DOM snapshots despite Chrome exit 0. The hosted functional runner now waits for explicit completion using real-clock CDP. Local checks passed. The original asynchronous delay, first hosted failure and Linux verification remain open. The [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) is unchanged.
+**#085C ready for owner commit on main.** All 28 owner checks passed. The [release-specific decision](DECISIONS.md#085c-desktop-beta-authorization) accepts three budget misses and one unresolved virtual-clock failure. Four pressure cells remain deferred and unexecuted. Production requirements remain unchanged. [Publication and rollback instructions](PUBLIC_BETA.md#085c-owner-publication-steps) are prepared. Last published checkpoint remains `a625aca`.
+
+[Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) and [opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remain planning only.
+
+**#084 closed locally.** The owner disabled and deferred hosted CI. The [second hosted regression](TESTING.md#084h-hosted-browser-lifecycle) captured pending DOM snapshots despite Chrome exit 0. The hosted functional runner now waits for explicit completion using real-clock CDP. Local checks passed. The original asynchronous delay, first hosted failure and Linux verification remain open. The [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) is unchanged.
 
 [#084D focused reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) recommends retaining all release cells. Two experimental virtual-clock QualityComix failures and the [#084C root development timeout](TESTING.md#084c-bounded-validation) remain unexplained. Selection remains for development only. No replacement or release change is approved.
 
-**Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Seven [beta refinements](ROADMAP.md#beta-refinement-backlog) remain. Production readiness is unchanged.
+**Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 
 The [#083B initialization timeout](TESTING.md#083b-desktop-acceptance) remains unresolved despite the successful #083C comparison and #083D bounded round. The Activity overhead exception applies only to the public beta.
 

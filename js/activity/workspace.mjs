@@ -1,18 +1,14 @@
 import { activityVault, eventMessage } from '../logger.mjs';
 import { companies, normalizeCriteria } from '../criteria.mjs';
 import { history, diagnostics } from './database.mjs';
-import { shell, auth, panel } from './panels.mjs';
+import { shell, auth, panel, element, count, outcomes, historyRequest, recordDetails } from './panels.mjs';
+import { compareDealerNames } from '../view.mjs';
 import { dateRange, scan } from './query.mjs';
 import { serializer } from './export.mjs';
 
 const pageSize = 50;
 const clipboardLimit = 256 * 1024;
 const values = form => Object.fromEntries(new FormData(form));
-const element = (tag, text) => {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  return node;
-};
 
 function restore(form, record) {
   const input = record.criteria;
@@ -37,7 +33,9 @@ function restore(form, record) {
     (skipped.size ? ' Omitted or unavailable: ' + [...skipped].join(', ') : '');
 }
 
-export function openWorkspace(form, button) {
+export function openWorkspace(form, button, dealers = []) {
+  const dealerNames = new Map(dealers.map(({ id, displayName }) => [id, displayName])
+    .sort((a, b) => compareDealerNames(a[1], b[1])));
   const vault = activityVault();
   if (!vault) {
     document.querySelector('#status').textContent = 'Activity is loading or unavailable. Try again or reload. Search remains available.';
@@ -104,7 +102,7 @@ export function openWorkspace(form, button) {
     if (setup) {
       const prefs = vault.status().preferences;
       for (const key of [history, diagnostics, 'urls']) fields[key].checked = prefs[key];
-      const duration = days => days ? days + ' days' : 'until storage limit';
+      const duration = days => days ? count(days, 'day') : 'until storage limit';
       $('limits').textContent = 'History: ' + duration(prefs.historyDays) + ', ' + prefs.historyMB +
         ' MB. Diagnostics: ' + prefs.threshold + ', ' + duration(prefs.diagnosticDays) +
         ', ' + prefs.diagnosticMB + ' MB. Adjust after unlock.';
@@ -191,15 +189,15 @@ export function openWorkspace(form, button) {
       updateSelection();
     };
     const searches = name === history;
-    const title = searches ? [row.criteria.title || 'Title-free', row.criteria.issue, row.state] :
+    const title = searches ? [historyRequest(row.criteria, true), outcomes[row.state]] :
       [row.severity, row.component, row.code];
-    label.append(box, title.filter(Boolean).join(' · '));
-    const info = document.createElement('details');
-    info.append(element('summary', 'Record details'), element('pre', JSON.stringify(row, null, 2)));
+    label.append(box, title.join(' · '));
     card.append(label, element('small', new Date(row.submittedAt ?? row.occurredAt).toLocaleString()));
     if (searches) {
-      card.append(element('p', row.results.length + ' results · ' + row.actions.length +
-        ' actions · ' + row.overflow + ' actions trimmed'));
+      const links = row.results.filter(item => item.linkKey).length;
+      const totals = [count(links, 'search link'), count(row.actions.length, 'action')];
+      if (row.overflow) totals.push(count(row.overflow, 'action') + ' trimmed');
+      card.append(element('p', totals.join(' · ')));
       const use = element('button', 'Restore criteria');
       use.onclick = () => run(async check => {
         await vault.verify(revision);
@@ -214,7 +212,7 @@ export function openWorkspace(form, button) {
     const remove = element('button', 'Delete record');
     remove.className = 'secondary';
     remove.onclick = () => run(check => erase(check, 'one', row.id));
-    card.append(info, remove);
+    card.append(recordDetails(row, dealerNames), remove);
     return card;
   }
   function showUsage(data) {
@@ -225,13 +223,15 @@ export function openWorkspace(form, button) {
     fields.days.value = policy.days ?? '';
     if (name === history) fields.urls.checked = status.preferences.urls;
     else fields.threshold.value = policy.threshold;
+    const used = 100 * policy.bytes / policy.capacity;
     $('usage').textContent = [
-      policy.enabled ? 'Enabled' : 'Disabled', policy.count + ' records including any actions',
-      policy.bytes.toLocaleString() + ' bytes used', (100 - 100 * policy.bytes / policy.capacity).toFixed(1) + '% free',
+      policy.enabled ? 'Enabled' : 'Disabled', count(policy.count, 'record') + (name === history ? ' including any actions' : ''),
+      policy.bytes.toLocaleString() + (policy.bytes === 1 ? ' byte used' : ' bytes used'),
+      used.toFixed(3) + '% used', (100 - used).toFixed(3) + '% free',
       'Oldest ' + (policy.oldest ? new Date(policy.oldest).toLocaleString() : '—'),
       'Pruned ' + policy.pruned, 'expired ' + (policy.expiry ?? 0), 'capacity ' + (policy.capacityPruned ?? 0),
       'quota ' + (policy.quota ?? 0), 'dropped ' + policy.dropped,
-      'Tab totals: ' + data.pending + ' pending, ' + data.drops + ' drops, ' + data.unreadable + ' unreadable attempts',
+      'Tab totals: ' + data.pending + ' pending, ' + count(data.drops, 'drop') + ', ' + count(data.unreadable, 'unreadable attempt'),
     ].join(' · ');
     $('health').textContent = (data.scrub ? 'Stored URLs hidden until removal completes. ' : '') +
       (status.suspended.includes(name) ? 'Recording suspended. Check storage and retry.' : '');
@@ -252,6 +252,18 @@ export function openWorkspace(form, button) {
     cursors[target + 1] = rows[pageSize]?.id;
     pageExpiry = result.expires;
     showUsage(usage);
+    // Keep older IDs filterable as their records are encountered, even without metadata.
+    if (name === history) {
+      const select = $('filters').elements.dealer;
+      const known = new Set([...select.options].map(option => option.value));
+      for (const row of rows.slice(0, pageSize)) {
+        for (const { dealerId } of row.results) {
+          if (typeof dealerId !== 'string' || known.has(dealerId)) continue;
+          select.add(new Option(dealerId, dealerId));
+          known.add(dealerId);
+        }
+      }
+    }
     $('prev').disabled = page === 0;
     $('next').disabled = rows.length <= pageSize;
     $('rows').replaceChildren(...rows.slice(0, pageSize).map(details));
@@ -269,6 +281,10 @@ export function openWorkspace(form, button) {
     $('lock').hidden = false;
     discard();
     $('panel').innerHTML = panel(name === history);
+    if (name === history) {
+      const fields = $('filters').elements;
+      for (const [id, label] of dealerNames) fields.dealer.add(new Option(label, id));
+    }
     dialog.scrollTop = 0;
     await list(check, 0, message);
   }
@@ -285,10 +301,12 @@ export function openWorkspace(form, button) {
       await scan(vault, name, filter, row => ids.push(row.id), check, progress);
       check();
     }
-    const category = name === history ? 'searches and their actions' : 'diagnostic records';
-    const question = kind === 'scrub' ? 'Remove saved URLs from ' + ids.length + ' searches?' :
+    const searches = count(ids.length, 'search', 'searches');
+    const category = name === history ? searches + (ids.length === 1 ? ' and its actions' : ' and their actions') :
+      count(ids.length, 'diagnostic record');
+    const question = kind === 'scrub' ? 'Remove saved URLs from ' + searches + '?' :
       (kind === 'disable' ? 'Disable recording and delete ' : 'Delete ') +
-        (clearAll ? 'all ' : '') + ids.length + ' ' + category + '?';
+        (clearAll && ids.length > 1 ? 'all ' : '') + category + '?';
     if (!confirm(question + ' Existing files and clipboard copies must be deleted separately.')) {
       notice('No changes made.');
       return;
@@ -330,8 +348,8 @@ export function openWorkspace(form, button) {
     await vault.verify(result.revision);
     check();
     if (result.expires <= Date.now()) return stale();
-    prepared = { ...result, blob, text, format };
-    $('size').textContent = result.count + ' records · ' + blob.size + ' bytes · ' + result.missing +
+    prepared = { ...result, blob, text, filename: file.filename };
+    $('size').textContent = count(result.count, 'record') + ' · ' + count(blob.size, 'byte') + ' · ' + result.missing +
       ' missing, expired or unreadable.' + (blob.size > clipboardLimit ?
         ' Partial preview. Above the 256 KiB clipboard limit. Download the complete file.' : '');
     $('output').querySelector('textarea').value = text;
@@ -364,7 +382,7 @@ export function openWorkspace(form, button) {
       urls.add(url);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'comic-finder-' + name + '.' + item.format;
+      link.download = item.filename;
       link.click();
       setTimeout(() => { URL.revokeObjectURL(url); urls.delete(url); }, 1000);
       notice('Download requested.');

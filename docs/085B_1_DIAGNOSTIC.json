@@ -1,0 +1,360 @@
+{
+  "probe": {
+    "sha256": "dbc210e98c66e102f33b2bbb9b031ef1687599f9efef7b17294b44c3dcb8d0f1",
+    "exit": 1,
+    "clock": "virtual",
+    "traces": [
+      {
+        "label": "delayed-body",
+        "width": 390,
+        "frameKey": 1,
+        "frameLoaded": true,
+        "polls": 158,
+        "parentMs": 4000,
+        "readyState": "complete",
+        "controlsDisabled": true,
+        "status": "Loading dealer configuration…",
+        "stages": [
+          [
+            "shell-script",
+            10.1
+          ],
+          [
+            "search-module",
+            30.1
+          ],
+          [
+            "registry-constructed",
+            30.1
+          ],
+          [
+            "app-module",
+            30.1
+          ],
+          [
+            "controls-defaults-start",
+            30.1
+          ],
+          [
+            "event-registration-start",
+            30.1
+          ],
+          [
+            "event-registration-end",
+            30.1
+          ],
+          [
+            "sync-default-controls",
+            30.1
+          ],
+          [
+            "initial-directory-start",
+            30.1
+          ],
+          [
+            "metadata-fetch-start",
+            30.1
+          ],
+          [
+            "dom-content-loaded",
+            30.1
+          ],
+          [
+            "window-load",
+            30.1
+          ]
+        ]
+      },
+      {
+        "label": "forced-cleanup",
+        "width": 390,
+        "frameKey": 2,
+        "frameLoaded": true,
+        "polls": 158,
+        "parentMs": 4000,
+        "readyState": "complete",
+        "controlsDisabled": true,
+        "status": "Loading dealer configuration…",
+        "stages": [
+          [
+            "shell-script",
+            10
+          ],
+          [
+            "search-module",
+            30
+          ],
+          [
+            "registry-constructed",
+            30
+          ],
+          [
+            "app-module",
+            30
+          ],
+          [
+            "controls-defaults-start",
+            30
+          ],
+          [
+            "event-registration-start",
+            30
+          ],
+          [
+            "event-registration-end",
+            30
+          ],
+          [
+            "sync-default-controls",
+            30
+          ],
+          [
+            "initial-directory-start",
+            30
+          ],
+          [
+            "metadata-fetch-start",
+            30
+          ],
+          [
+            "dom-content-loaded",
+            30
+          ],
+          [
+            "window-load",
+            30
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event": "harness-frame-key",
+        "frame": 2,
+        "atMs": 944,
+        "key": 1
+      },
+      {
+        "event": "request",
+        "frame": 2,
+        "atMs": 976,
+        "request": 5,
+        "asset": "runtime-metadata"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 2,
+        "atMs": 982,
+        "request": 5,
+        "asset": "runtime-metadata",
+        "status": 200
+      },
+      {
+        "event": "before-remove",
+        "frame": null,
+        "atMs": 984,
+        "key": 1
+      },
+      {
+        "event": "loadingFailed",
+        "frame": 2,
+        "atMs": 986,
+        "request": 5,
+        "asset": "runtime-metadata",
+        "canceled": true
+      },
+      {
+        "event": "detached",
+        "frame": 2,
+        "atMs": 986
+      },
+      {
+        "event": "harness-frame-key",
+        "frame": 3,
+        "atMs": 988,
+        "key": 2
+      },
+      {
+        "event": "request",
+        "frame": 3,
+        "atMs": 1006,
+        "request": 9,
+        "asset": "runtime-metadata"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 3,
+        "atMs": 1007,
+        "request": 9,
+        "asset": "runtime-metadata",
+        "status": 200
+      },
+      {
+        "event": "before-remove",
+        "frame": null,
+        "atMs": 1007,
+        "key": 2
+      },
+      {
+        "event": "loadingFailed",
+        "frame": 3,
+        "atMs": 1007,
+        "request": 9,
+        "asset": "runtime-metadata",
+        "canceled": true
+      },
+      {
+        "event": "detached",
+        "frame": 3,
+        "atMs": 1007
+      },
+      {
+        "event": "virtual-budget-expired",
+        "frame": null,
+        "atMs": 1007
+      }
+    ]
+  },
+  "real-control": {
+    "sha256": "761001e9cbcf5c09278a23aa4d46bf34fe0b2a2a5e3011727a0c809ba845d6df",
+    "exit": 0,
+    "clock": "real",
+    "traces": [
+      {
+        "label": "delayed-body",
+        "width": 390,
+        "frameKey": 1,
+        "frameLoaded": true,
+        "polls": 15,
+        "parentMs": 449,
+        "readyState": "complete",
+        "controlsDisabled": false,
+        "metadataStatus": 200,
+        "metadataMs": 356.7999997138977,
+        "metadataResponseEnd": 426.2999997138977,
+        "metadataTransfer": 101272,
+        "status": "",
+        "stages": [
+          [
+            "shell-script",
+            11.9
+          ],
+          [
+            "search-module",
+            58.5
+          ],
+          [
+            "registry-constructed",
+            58.5
+          ],
+          [
+            "app-module",
+            66.6
+          ],
+          [
+            "controls-defaults-start",
+            66.7
+          ],
+          [
+            "event-registration-start",
+            67.8
+          ],
+          [
+            "event-registration-end",
+            67.8
+          ],
+          [
+            "sync-default-controls",
+            67.8
+          ],
+          [
+            "initial-directory-start",
+            68.4
+          ],
+          [
+            "metadata-fetch-start",
+            68.6
+          ],
+          [
+            "dom-content-loaded",
+            69.6
+          ],
+          [
+            "window-load",
+            70.9
+          ],
+          [
+            "metadata-fetch-resolved",
+            427.6
+          ],
+          [
+            "body-json-start",
+            427.6
+          ],
+          [
+            "body-json-end",
+            430.1
+          ],
+          [
+            "contract-validated",
+            430.4
+          ],
+          [
+            "directory-validated",
+            430.9
+          ],
+          [
+            "directory-assigned",
+            431.1
+          ],
+          [
+            "form-active",
+            432.5
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event": "harness-frame-key",
+        "frame": 2,
+        "atMs": 712,
+        "key": 1
+      },
+      {
+        "event": "request",
+        "frame": 2,
+        "atMs": 776,
+        "request": 5,
+        "asset": "runtime-metadata"
+      },
+      {
+        "event": "responseReceived",
+        "frame": 2,
+        "atMs": 776,
+        "request": 5,
+        "asset": "runtime-metadata",
+        "status": 200
+      },
+      {
+        "event": "loadingFinished",
+        "frame": 2,
+        "atMs": 1132,
+        "request": 5,
+        "asset": "runtime-metadata",
+        "bytes": 101120
+      },
+      {
+        "event": "before-remove",
+        "frame": null,
+        "atMs": 1152,
+        "key": 1
+      },
+      {
+        "event": "detached",
+        "frame": 2,
+        "atMs": 1153
+      }
+    ]
+  }
+}
