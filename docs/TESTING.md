@@ -1,5 +1,21 @@
 # Testing and release acceptance
 
+## #087A affiliate acceptance
+
+December 17, 2026. The owner confirmed **4/4 local checks passed** for [MyComicShop attribution](research/dealers/mycomicshop.md#087a-affiliate-attribution). Actual commission attribution remains unverified. [Hosted acceptance](PUBLIC_BETA.md#087a-hosted-acceptance) is pending. The accepted procedure uses a disposable local profile with synthetic Activity and URL recording enabled. Inspect destinations by copying the Open Search link address without navigating.
+
+- [x] Search for `A + B's ⚡ & issue=2`, issue `#007`, other filters blank. Compare Open Search and Copy URL with the first URL below.
+- [x] Clear title and issue. Select certified CGC and CBCS, grade range 9.6–9.8 and minimum USD 41. Both controls should match the second URL.
+- [x] Confirm the commission notice is visible above the MyComicShop controls, existing search limitations remain visible, cards stay alphabetical and other dealers have no affiliate notice or parameter.
+- [x] Compare saved URLs and full personal export with the copied links. A default redacted export should omit URLs and the ID. Any existing pre-update records should retain their original URLs.
+
+```text
+https://www.mycomicshop.com/search?isadvanced=1&q=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2+007&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01
+https://www.mycomicshop.com/search?isadvanced=1&q=&pl=&minyr=&maxyr=&asm=&minprc=41&tpg=all&ss=&ssq=&mingr=96&maxgr=98&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01
+```
+
+**Offline evidence.** Smoke passed 344 CLI tests with 24 browser-only skips, 1,833 planner comparisons over 813 inputs and 288/288 traceability. The targeted MyComicShop, UI and Activity run passed 28 browser checks per mount, all four security groups, 2 storage preparation and 109 storage checks, 905 capture checks over 14 methods and 87 workspace checks. The [capture fixture](../tests/activity-capture.mjs) intercepts Open, checks Copy and encrypted history, rejects duplicate or changed attribution and compares synthetic legacy and new records in personal and redacted JSON, CSV and text. The [suite](../tests/suite.mjs) covers literal parameter-like title text, all shared grade mappings and visible disclosure. The initial sandbox loopback bind failed before Chrome ran. Local logs and exit codes are under ignored `build/087A/`. See the [timing warning](PERFORMANCE.md#087a-local-activity-sample).
+
 ## #085C local acceptance
 
 December 15, 2026. Owner reports **10/10 final local smoke checks passed**, following 9/9 for #085 and 9/9 for #085A. The [owner decision](DECISIONS.md#085c-desktop-beta-authorization) supersedes the earlier publication hold for this beta candidate only. The original failed cell and four deferred cells retain their recorded dispositions. No qualification reruns.

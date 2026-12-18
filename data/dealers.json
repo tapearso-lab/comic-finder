@@ -80,6 +80,10 @@
             }
           ],
           "fixedQuery": {
+            "AffID": {
+              "value": "85464P01",
+              "purpose": "publicAttribution"
+            },
             "isadvanced": {
               "value": "1",
               "purpose": "unknownEffect",

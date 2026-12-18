@@ -2,6 +2,7 @@ import { createLogger } from '../js/logger.mjs';
 import { generateSearch } from '../js/search.mjs';
 import { normalizeCriteria } from '../js/criteria.mjs';
 import { connect } from '../js/activity/capture.mjs';
+import { serializer } from '../js/activity/export.mjs';
 import { destination } from '../js/activity/destinations.mjs';
 import { openActivity } from '../js/activity/storage.mjs';
 import { openDatabase, transaction, request, history, diagnostics } from '../js/activity/database.mjs';
@@ -59,8 +60,15 @@ export async function testCapture() {
         for (const link of dealer.links) {
           const key = dealer.dealerId + '/' + link.methodId;
           methods.add(key);
+          const affiliate = dealer.dealerId === 'mycomicshop';
+          const ids = new URL(link.url).searchParams.getAll('AffID');
+          check(affiliate ? ids.length === 1 && ids[0] === '85464P01' : !ids.length, 'attribution ' + key);
           const clean = url => destination(dealer.dealerId, { ...link, url }, link);
           check(clean(link.url) === link.url, key);
+          if (affiliate) {
+            check(!clean(link.url + '&AffID=85464P01'), 'duplicate attribution');
+            check(!clean(link.url.replace('85464P01', marker)), 'changed attribution');
+          }
           check(clean(link.url + '&token=' + marker + '#private') === link.url, 'strip ' + key);
           check(!clean(link.url.replace('https://', 'https://user:pass@')), 'credentials');
           check(!clean(link.url.replace('?', '/other?')), 'path');
@@ -154,9 +162,9 @@ export async function testCapture() {
   form.requestSubmit();
   form.elements.priceMin.value = '';
   form.requestSubmit();
-  const link = doc.querySelector('article a');
+  const link = doc.querySelector('article a[href^="https://www.mycomicshop.com/search?"]');
   link.addEventListener('click', event => event.preventDefault());
-  const copy = doc.querySelector('article button');
+  const copy = link.closest('article').querySelector('button');
   link.click();
   let fail = false;
   Object.defineProperty(win.navigator, 'clipboard', { value: { async writeText(url) {
@@ -176,6 +184,24 @@ export async function testCapture() {
     } catch { /* Wait for the writer to finish before inspecting its snapshot. */ }
   }
   const planned = records.find(row => row.state === 'planned');
+  const saved = planned.results.find(item => item.dealerId === 'mycomicshop');
+  check(saved.url === link.href && saved.url.endsWith('&AffID=85464P01'), 'attributed history');
+  const legacy = structuredClone(planned);
+  const old = legacy.results.find(item => item.dealerId === 'mycomicshop');
+  old.url = old.url.split('&AffID=')[0];
+  old.disclosures = old.disclosures.filter(code => code !== 'mycomicshop-affiliate');
+  const before = JSON.stringify(legacy);
+  for (const format of ['json', 'csv', 'txt']) {
+    for (const personal of [true, false]) {
+      const writer = serializer(history, format, { personal, criteria: personal, urls: personal });
+      writer.append(legacy);
+      writer.append(planned);
+      const text = await writer.finish().text();
+      check(personal ? text.split(saved.url).length === 2 && text.split(old.url).length === 3 :
+        !/85464P01|AffID|mycomicshop.com|Batman/.test(text), format + ' affiliate export');
+    }
+  }
+  check(JSON.stringify(legacy) === before, 'historical record unchanged');
   check(planned.results[0].dealerId === 'reeces-rare-comics' &&
     planned.actions.every(action => planned.results.find(item => item.url === link.href)?.linkKey === action.linkKey),
     'presentation preserves planner order and action identity');

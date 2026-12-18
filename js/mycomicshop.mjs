@@ -26,14 +26,16 @@ function reviewedMethod(method) {
       return binding?.input === input && binding.whenUnset === 'literal' &&
         binding.unsetValue === '' && binding.valueMap === valueMap && !binding.encoding;
     }) &&
-    Object.keys(method.fixedQuery ?? {}).length === 1 &&
+    Object.keys(method.fixedQuery ?? {}).length === 2 &&
+    method.fixedQuery.AffID?.purpose === 'publicAttribution' &&
+    /^[A-Z0-9]{8}$/.test(method.fixedQuery.AffID.value) &&
     method.fixedQuery.isadvanced?.value === '1' && method.fixedQuery.isadvanced.purpose === 'unknownEffect' &&
     Object.entries({ graders, grades }).every(([map, values]) =>
       Object.keys(method.valueMaps?.[map] ?? {}).length === Object.keys(values).length &&
       Object.entries(values).every(([key, value]) => method.valueMaps[map][key] === value));
 }
 
-// These cases match the entire outgoing query, including the fixed fields serialized below.
+// These cases match search fields only. Public attribution was absent from the historical requests.
 const scoped = [
   ['grade-minimum-80', 'observed', ['amazing spider-man 129', '80', '', '', '']],
   ['grade-maximum-80', 'observed', ['amazing spider-man 129', '', '80', '', '']],
@@ -74,7 +76,7 @@ export function myComicShop(criteria, dealer, planCompanyLinks, onInvalidConfigu
   }
 
   const approximate = [];
-  const codes = ['mycomicshop-advanced-default'];
+  const codes = ['mycomicshop-affiliate', 'mycomicshop-advanced-default'];
   if (title) approximate.push(`Title: ${title}. MyComicShop searches it as keywords.`);
   if (issue) approximate.push(`Issue: ${issue}. MyComicShop searches it as a keyword.`);
   if (query) codes.push('mycomicshop-broadening');
@@ -101,6 +103,7 @@ export function myComicShop(criteria, dealer, planCompanyLinks, onInvalidConfigu
     const values = { query, gradeMin, gradeMax, priceMin, grader };
     const url = new URL(method.endpoint);
     for (const [parameter, fallback, input] of fields) url.searchParams.append(parameter, values[input] ?? fallback);
+    url.searchParams.set('AffID', method.fixedQuery.AffID.value);
     const outgoing = [query, gradeMin ?? '', gradeMax ?? '', priceMin ?? '', grader];
     const scope = scoped.find(([, , expected]) => expected.every((value, index) => value === outgoing[index]));
     const record = scope && dealer.evidence[scope[0]];

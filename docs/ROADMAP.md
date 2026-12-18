@@ -17,7 +17,7 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 ### #087A MyComicShop affiliate links
 
-Next implementation priority. Verify official MyComicShop affiliate URL syntax before applying affiliate ID `85464P01`. Preserve search semantics, disclosures, alphabetical dealer ordering and historical Activity records.
+Implemented locally using the [reviewed linking syntax](research/dealers/mycomicshop.md#087a-affiliate-attribution). [Owner acceptance](TESTING.md#087a-affiliate-acceptance) complete. [Publication](PUBLIC_BETA.md#087a-p-publication) pending.
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 

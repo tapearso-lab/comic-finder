@@ -141,7 +141,11 @@ for d in dealers+examples+archives:
    if 'valueMap' in b:assert b['valueMap'] in m['valueMaps']
   assert len(targets)==len(set(targets))
   for v in m.get('valueMaps',{}).values():assert all(isinstance(x,str) for x in v.values())
-  for fixed in m.get('fixedQuery',{}).values():
+  for parameter,fixed in m.get('fixedQuery',{}).items():
+   if fixed['purpose']=='publicAttribution' or parameter.lower()=='affid':
+    assert (d['id'],mid,parameter)==('mycomicshop','advanced','AffID')
+    assert fixed=={'purpose':'publicAttribution','value':'85464P01'}
+    continue
    enum(fixed['purpose'],'requiredTechnical unrestrictedDefault unavoidableRestriction optionalRestriction unknownEffect')
    shape(fixed,'purpose value'+(' warning' if fixed['purpose'] in {'unknownEffect','unavoidableRestriction'} else ''))
    assert isinstance(fixed['value'],str)

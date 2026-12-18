@@ -2360,7 +2360,7 @@
     "expected": [
       {
         "dealer": "mycomicshop",
-        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=80&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=80&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01",
         "approximate": [
           "Title:",
           "Issue:"
@@ -2383,7 +2383,7 @@
     "expected": [
       {
         "dealer": "mycomicshop",
-        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=80&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=80&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01",
         "approximate": [
           "Title:",
           "Issue:"
@@ -2405,7 +2405,7 @@
     "expected": [
       {
         "dealer": "mycomicshop",
-        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=2250&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=2250&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01",
         "approximate": [
           "Title:",
           "Issue:"
@@ -2434,7 +2434,7 @@
     "expected": [
       {
         "dealer": "mycomicshop",
-        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=2725&tpg=CGC&ss=&ssq=&mingr=80&maxgr=96&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=",
+        "url": "https://www.mycomicshop.com/search?isadvanced=1&q=amazing+spider-man+129&pl=&minyr=&maxyr=&asm=&minprc=2725&tpg=CGC&ss=&ssq=&mingr=80&maxgr=96&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01",
         "approximate": [
           "Title:",
           "Issue:"

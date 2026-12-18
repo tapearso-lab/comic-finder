@@ -6,9 +6,13 @@
 
 ## Most recent working session
 
+**#087A-P prepared December 17.** [Owner acceptance](TESTING.md#087a-affiliate-acceptance) complete. Use the [controlled publication steps](PUBLIC_BETA.md#087a-p-publication) after authorization. The source candidate is uncommitted on main over `842f7d2`. Local, remote and hosted rollback checks passed. No runtime edits or regression reruns during preparation. No commit, push or deployment. Record source and publication IDs, deployment evidence and hosted outcomes after publication. Keep [performance and reliability obligations](DECISIONS.md#087a-p-beta-exception) open. Commission credit remains unverified.
+
+### Previous documentation session
+
 **#085D / #086A documentation closeout.** Recorded [#085C publication and checksum gap](PUBLIC_BETA.md#085c-owner-publication-steps), [owner acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) and [local feasibility findings](ROADMAP.md#dealer-search-result-verification-feasibility). Preserve the original failure archives and [production qualification requirements](DECISIONS.md#085c-desktop-beta-authorization). No regression run, dealer requests, provisioning or deployment this session.
 
-Start [#087A](ROADMAP.md#087a-mycomicshop-affiliate-links) by verifying official affiliate URL syntax. This remains unverified. Leave gateway work gated by [#086B](DECISIONS.md#086b-gateway-direction). See [environment status](PROJECT_STATUS.md#current-engineering-milestone).
+Leave gateway work gated by [#086B](DECISIONS.md#086b-gateway-direction). See [environment status](PROJECT_STATUS.md#current-engineering-milestone).
 
 #084 is closed for local use. Hosted CI is disabled by the owner. Defer all earlier hosted verification instructions. Preserve incident evidence and the full eight-cell matrix.
 

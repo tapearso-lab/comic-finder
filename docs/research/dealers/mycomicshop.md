@@ -97,3 +97,9 @@ MCS-grade-vocabulary now links both independent captured bounds to 75 determinis
 ## #065 scoped owner acceptance
 
 The owner accepted the #064–#064A advanced method in scope using the prior research, selector capture and automated results. Its method is available with scoped passing acceptance. The capture and historical URLs retain their original evidence roles. No additional owner-assisted search, replay, capture or demonstration was required. [Acceptance record](../../TESTING.md#mycomicshop-owner-review)
+
+## #087A affiliate attribution
+
+The owner supplied prior ChatGPT verification of the [official linking instructions](https://www.mycomicshop.com/affiliateprogram/howtolink) for direct search results and the case-sensitive `AffID` parameter. No dealer requests were made during implementation. Commission credit and dealer-side handling have not been tested.
+
+The advanced method’s `fixedQuery.AffID` is public attribution, neither a credential nor a user identifier. The adapter sets it once after the existing search fields. Historical evidence above applies to those search fields only. No new filtering or inventory claim follows from attribution. The shared disclosure catalog supplies the visible commission notice beside Open and Copy. Activity accepts this key only on the reviewed route when the rebuilt URL matches the planner. Export uses saved destinations without adding attribution to old records. [Offline checks and owner review](../../TESTING.md#087a-affiliate-acceptance)

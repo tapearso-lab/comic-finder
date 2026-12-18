@@ -6,7 +6,9 @@
 
 **#085C closed.** See [owner acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) and [publication evidence](PUBLIC_BETA.md#085c-owner-publication-steps). The [beta-only exceptions](DECISIONS.md#085c-desktop-beta-authorization) leave production qualification outstanding, including the failed virtual-clock cell and four deferred pressure cells.
 
-**Next is [#087A MyComicShop affiliate links](ROADMAP.md#087a-mycomicshop-affiliate-links).** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. [#086B implementation gates](DECISIONS.md#086b-gateway-direction) remain open.
+**#087A-P ready for owner publication review.** [Local acceptance passed](TESTING.md#087a-affiliate-acceptance) with a [beta-only submit exception](DECISIONS.md#087a-p-beta-exception). [Manifest, verified #085C rollback baseline and owner steps](PUBLIC_BETA.md#087a-p-publication) are prepared. Publication and hosted acceptance remain pending. Actual commission attribution is unverified.
+
+**#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. [#086B implementation gates](DECISIONS.md#086b-gateway-direction) remain open.
 
 [Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) has reached local feasibility research. [Opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remains planning only.
 

@@ -1070,3 +1070,9 @@ December 15, 2026. **Historical proposals, subsequently approved for this beta o
 | Submit capture | The outstanding standard fixture saved 35 submissions and measured 30 pairs after five warmups. Pre and candidate submit p95 were 3.3 and 5.2 ms. Paired p95 was **2.1 ms against 2 ms**, maximum 2.2 ms, four pairs over. Open and Copy added 0.1 and 0.2 ms. The earlier independent #085B three-arm result was 1.6 ms and #085 recorded 3.4 ms. Keep all observations. Require a fresh explicit beta decision for this miss or remediation. The published 2.4 ms exception does not transfer. |
 
 The [paired evidence](#085b-paired-comparison) remains the controlled release comparison. The [follow-up](TESTING.md#085b-1-bounded-follow-up) adds one outstanding functional fixture with its embedded timing. It does not replace the series or establish performance acceptance. Any actual user-visible initialization failure, integrity failure, privacy breach, or loss of stored data blocks approval independently.
+
+## #087A local Activity sample
+
+December 17, 2026. The runtime directory grew from 100,972 to 101,031 bytes. Changed JavaScript added 613 bytes in total. Shell size was unchanged, for 672 additional uncompressed bytes across the runtime files. Each eligible URL adds 15 ASCII bytes. No added requests.
+
+The [targeted capture fixture](../tests/activity-capture.mjs) saved 35 submissions. After five warmups the 30 paired samples showed submit p95 of 3.1 ms at the fixture baseline and 5.4 ms with capture. Paired p95 was **2.8 ms** against 2 ms, with four pairs over budget. Open and Copy paired p95 were 0.1 and 0.3 ms. This warning compares against the fixture’s historical baseline and cannot measure attribution alone. Preserve the miss for production qualification under the [#087A-P beta-only exception](DECISIONS.md#087a-p-beta-exception). The #085C exception applies only to that earlier release. No release or pressure round ran.

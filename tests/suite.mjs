@@ -1674,6 +1674,7 @@ for (const [mode, min, max, suffix] of [
     equal(mcsGrades.map(mapping => mapping.size), [25, 25]);
     for (const [grade] of grades) {
       const [item] = myComicShopCard({ title: 'Fixture Series', gradeMode: mode, gradeMin: grade, gradeMax: grade }).links;
+      equal(new URL(item.url).searchParams.getAll('AffID'), ['85464P01']);
       equal(gradeBounds(item, mcsBounds), [[min ? mcsGrades[0].get(grade) : ''], [max ? mcsGrades[1].get(grade) : '']]);
       assert(item.incomplete.includes(`Grade: ${grade}${suffix}`));
       assert(!item.unenforced.some(note => /documented.*mappings?/i.test(note)));
@@ -1718,7 +1719,7 @@ await test('MyComicShop preserves exact historical defaults and MCS-17 year dist
       original.searchParams.set('maxyr', '');
       equal([link.applied, link.observed, link.evidenceIds], [[], [], []]);
     }
-    equal(link.url, original.href);
+    equal(link.url, original.href + '&AffID=85464P01');
   }
   const fixture = fixtures.find(item => item.id === 'fixture-mcs-13');
   const [changed] = myComicShopCard({ ...fixture.criteria, title: 'Amazing Spider-Man' }).links;
@@ -1728,7 +1729,12 @@ await test('MyComicShop preserves exact historical defaults and MCS-17 year dist
 
 await test('MyComicShop encodes combined keywords without adding edition or year restrictions', () => {
   const [item] = myComicShopCard({ title: "A + B's ⚡ & issue=2", issue: '#007', includeForeign: false }).links;
-  equal(item.url, 'https://www.mycomicshop.com/search?isadvanced=1&q=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2+007&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=');
+  equal(item.url, 'https://www.mycomicshop.com/search?isadvanced=1&q=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2+007&pl=&minyr=&maxyr=&asm=&minprc=&tpg=&ss=&ssq=&mingr=&maxgr=&ped=&TVGroupID=&TVGroupID=&TVGroupID=&TVGroupID=&diamondid=&AffID=85464P01');
+  const title = 'Batman &AffID=other';
+  const [embedded] = myComicShopCard({ title }).links;
+  const params = new URL(embedded.url).searchParams;
+  equal(params.get('q'), title);
+  equal(params.getAll('AffID'), ['85464P01']);
   equal(item.approximate.length, 2);
   assert(item.unenforced.some(note => note.includes('Foreign-edition exclusion')));
   assert(operationalNotes(item).some(note => note.includes('Reprints and variants')));
@@ -1752,6 +1758,7 @@ await test('MyComicShop uses the native pair and preserves individual and omitte
     equal(card.companyCoverage.omitted, omitted);
     const [link] = card.links;
     const params = new URL(link.url).searchParams;
+    equal(params.getAll('AffID'), ['85464P01']);
     equal(params.getAll('tpg'), [value]);
     equal([params.get('q'), params.get('mingr'), params.get('maxgr'), params.get('minprc')],
       ['Batman 73', '96', '96', '41']);
@@ -1804,6 +1811,8 @@ await test('MyComicShop invalid configuration is logged privately and other deal
   equal([planned.code, planned.context], ['adapter.planned', { linkCount: 1, omittedCompanyCount: 1 }]);
   for (const change of [
     method => { method.endpoint = 'https://example.test/search'; },
+    method => { delete method.fixedQuery.AffID; },
+    method => { method.fixedQuery.AffID.value = '85464P01&AffID=other'; },
     method => { method.fixedQuery.isadvanced.value = '0'; },
     method => { method.valueMaps.grades['9.6'] = '95'; },
     method => { method.valueMaps.graders.CGC = 'all'; },
@@ -1829,6 +1838,10 @@ await test('MyComicShop sixth card copies the single combined Open URL and exclu
     const card = cardFor(doc, 'mycomicshop');
     equal(card.querySelector('h3').textContent, 'MyComicShop');
     const links = [...card.querySelectorAll('a')];
+    const notice = 'Affiliate link: Comic Finder may earn a commission from qualifying purchases made through MyComicShop.';
+    equal(doc.body.innerText.split(notice).length, 2);
+    assert(links[0].closest('section').innerText.includes(notice));
+    equal(new URL(links[0].href).searchParams.getAll('AffID'), ['85464P01']);
     equal(links.map(a => new URL(a.href).searchParams.get('tpg')), ['all']);
     const writes = [];
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async url => { writes.push(url); } } });

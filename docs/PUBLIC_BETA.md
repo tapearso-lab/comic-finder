@@ -1,8 +1,121 @@
 # Public beta publication and hosted checks
 
+## #087A-P publication
+
+December 17, 2026. **Prepared for owner operation.** [Local acceptance](TESTING.md#087a-affiliate-acceptance) and the [beta exception](DECISIONS.md#087a-p-beta-exception) are recorded. The working candidate over main `842f7d249ddc7cbfec2e6cf13d24989fd2fb7d09` has no source commit yet. Do not publish the base commit.
+
+**Current release and rollback target for this update.** Local and remote pages-beta matched `ade8fac3263949480a55dcdb405f4fe82df7613c`, tree `d57a3d89a6f29a64689fec7d3ea7cc7e7e558e23`. The local tree matched the [#085C manifest](085B_PUBLICATION.sha256). Independent HTTPS checks on December 17 matched all 34 decoded runtime responses including versioned assets and the root HTML. The marker was checked in Git. This establishes the served content at preparation time. Recheck the deployment revision in Pages before publishing.
+
+**Candidate.** [087A_PUBLICATION.sha256](087A_PUBLICATION.sha256) covers 35 paths totaling 354,353 bytes (+672). SHA-256 `e589b3890ceaa264b043532a5c0e23738ce191514663f7f5c42b9b6594e5a9bb`. A disposable staging copy passed exact path, digest, empty marker and embedded directory pin checks. Both generator freshness checks passed. Predicted Git tree `029f91e3d2e94d4a06e6d84023eb8ea2af426ff3` uses regular 100644 files. Only `index.html`, `data/dealers.runtime.json`, `js/activity/destinations.mjs`, `js/disclosures.mjs`, `js/mycomicshop.mjs` and `js/view.mjs` differ. Keep the manifest, authoritative directory, documentation, tools, tests, launcher and private files off pages-beta.
+
+### Owner commands
+
+After separate authorization, start in the repository root on main. Use one Bash session. Stop on any unexpected result. Review the source changes and manifest first. The following stages only the 22 candidate files. GitHub Desktop can commit and push the same selection instead.
+
+```bash
+git status --short --branch
+git diff --stat
+git add -- data/dealers{,.runtime}.json index.html js/activity/destinations.mjs \
+  js/{disclosures,mycomicshop,view}.mjs tests/{activity-capture.mjs,dealer-fixtures.json,suite.mjs,validate_repository.py} \
+  docs/{087A_PUBLICATION.sha256,DECISIONS.md,PERFORMANCE.md,PROJECT_STATUS.md,REGRESSION_TRACEABILITY.md,ROADMAP.md,SESSION_HANDOFF.md,TESTING.md,PUBLIC_BETA.md} \
+  docs/research/{DEALER_METADATA_SCHEMA.md,dealers/mycomicshop.md}
+git diff --cached --check && git diff --cached --stat
+```
+
+Confirm the staged selection and clean unstaged diff. Only with source commit and push approval run
+
+```bash
+test "$(git branch --show-current)" = main &&
+test "$(git rev-parse HEAD)" = 842f7d249ddc7cbfec2e6cf13d24989fd2fb7d09 &&
+git diff --quiet && git diff --cached --check &&
+git commit -m "Add MyComicShop affiliate links and prepare beta (#087A-P)" &&
+git push origin main:main && git rev-parse HEAD
+```
+
+Confirm Pages still serves pages-beta at its root and the deployment matches the rollback target. In a disposable warm profile on the current site, save a synthetic search with URL recording enabled. Check that the old MyComicShop destination lacks attribution. Retain the origin, path, vault and cache. Prepare the isolated publication worktree.
+
+```bash
+prepare_affiliate_beta() {
+  test "$(git branch --show-current)" = main && test -z "$(git status --porcelain)" || return 1
+  source_sha=$(git rev-parse HEAD) || return 1
+  checkpoint=ade8fac3263949480a55dcdb405f4fe82df7613c
+  expected_tree=029f91e3d2e94d4a06e6d84023eb8ea2af426ff3
+  test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$source_sha" || return 1
+  test "$(git ls-remote origin refs/heads/pages-beta | cut -f1)" = "$checkpoint" || return 1
+  test "$(git rev-parse pages-beta)" = "$checkpoint" || return 1
+  manifest="$(git rev-parse --show-toplevel)/docs/087A_PUBLICATION.sha256"
+  test "$(shasum -a 256 "$manifest" | cut -d' ' -f1)" = e589b3890ceaa264b043532a5c0e23738ce191514663f7f5c42b9b6594e5a9bb || return 1
+  scratch=$(mktemp -d) || return 1
+  site="$scratch/site"
+  git worktree add "$site" pages-beta || return 1
+  git -C "$site" restore --source="$source_sha" --staged --worktree -- index.html styles.css favicon.svg data/dealers.runtime.json js || return 1
+  git -C "$site" ls-files > "$scratch/paths" || return 1
+  awk '{print $2}' "$manifest" > "$scratch/expected" || return 1
+  diff "$scratch/expected" "$scratch/paths" || return 1
+  (cd "$site" && shasum -a 256 -c "$manifest") || return 1
+  test "$(git -C "$site" write-tree)" = "$expected_tree" || return 1
+  git -C "$site" diff --cached --stat || return 1
+  printf 'Source %s\n' "$source_sha"
+}
+prepare_affiliate_beta
+```
+
+Confirm the source SHA, 35 matches and six changed paths above. Only with publication approval run the following. The push triggers Pages.
+
+```bash
+test "$(git -C "$site" rev-parse HEAD)" = "$checkpoint" &&
+test "$(git -C "$site" write-tree)" = "$expected_tree" &&
+test "$(git ls-remote origin refs/heads/pages-beta | cut -f1)" = "$checkpoint" &&
+git -C "$site" commit -m "Publish affiliate beta #087A from $source_sha" &&
+test "$(git -C "$site" rev-parse 'HEAD^{tree}')" = "$expected_tree" &&
+git -C "$site" push origin HEAD:refs/heads/pages-beta &&
+git -C "$site" rev-parse HEAD &&
+git worktree remove "$site"
+```
+
+### #087A hosted acceptance
+
+Record the source and publication SHAs, Pages deployment URL, revision and outcome. Once deployed, run from main to verify served bytes without executing scripts.
+
+```bash
+python3 - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+from subprocess import check_output
+import re
+from html import unescape
+base = unescape(re.search(r'\[Open the Comic Finder public beta\]\((https://[^)]+)\)',
+                          Path('README.md').read_text()).group(1))
+def get(path):
+    return check_output(['curl', '--fail', '--silent', '--show-error', '--compressed',
+                         '--max-time', '20', base + path])
+html = get('index.html')
+version, = set(re.findall(rb'\?v=([a-f0-9]{24})', html))
+for row in Path('docs/087A_PUBLICATION.sha256').read_text().splitlines():
+    digest, name = row.split()
+    if name == '.nojekyll':
+        continue
+    if name.endswith(('.mjs', '.css', '.svg')):
+        name += '?v=' + version.decode()
+    data = html if name == 'index.html' else get(name)
+    if sha256(data).hexdigest() != digest:
+        raise SystemExit('Checksum mismatch: ' + name)
+if get('') != html:
+    raise SystemExit('Root differs from index.html')
+print('34 runtime checksums and root HTML match')
+PY
+```
+
+- [ ] Confirm the deployment SHA and all hosted checksums. Keep the first mismatch for investigation.
+- [ ] With cache enabled in the warm profile, reload normally if stale. Confirm version `6a87769295d67417d1843f6a`, search activation and all 12 dealers. Restart and unlock the original Activity vault. Verify the old URL remains unchanged.
+- [ ] In a fresh profile and the warm profile, use the [two accepted searches and exact URLs](TESTING.md#087a-affiliate-acceptance). Compare the Open link address and Copy without navigating. Check the visible commission disclosure, one attribution parameter, search caveats, alphabetical order and unaffected other dealers.
+- [ ] With URL recording enabled, verify the new saved link and personal export match. Confirm default redaction excludes the URL and ID. Actual commission attribution remains unverified.
+
+If integrity, startup, search, privacy or Activity compatibility fails, preserve sanitized evidence and request rollback authorization. Stop if the remote tip changed. Restore the entire **#085C** tree above through a forward revert of the new publication commit, verify the tree before pushing and repeat hosted verification with the #085C manifest. Never force-push or clear site data. The older checkpoint below belongs only to the preceding release.
+
 ## #085C owner publication steps
 
-**#085D closeout.** The owner reported publication from main `11baa0eee17d38f7f38668afcacfe7039d3c4717` to pages-beta `ade8fac3263949480a55dcdb405f4fe82df7613c` and completed [manual acceptance](TESTING.md#085c-local-acceptance) on December 15, 2026. Retain the [rollback checkpoint](#rollback-checkpoint). Independent hosted checksum verification has not been recorded. The manifest checks below cover local staging only.
+**#085D closeout.** The owner reported publication from main `11baa0eee17d38f7f38668afcacfe7039d3c4717` to pages-beta `ade8fac3263949480a55dcdb405f4fe82df7613c` and completed [manual acceptance](TESTING.md#085c-local-acceptance) on December 15, 2026. Retain the [rollback checkpoint](#rollback-checkpoint). Independent hosted checksums were outstanding at closeout and [verified December 17](#087a-p-publication). The manifest checks below cover local staging only.
 
 ### Archived publication procedure
 

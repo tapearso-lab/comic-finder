@@ -1,5 +1,9 @@
 # Decisions
 
+## #087A-P beta exception
+
+December 17, 2026. Following [owner acceptance](TESTING.md#087a-affiliate-acceptance), the owner approved the [2.8 ms paired p95 Activity submit overhead](PERFORMANCE.md#087a-local-activity-sample) for the [affiliate beta candidate](PUBLIC_BETA.md#087a-p-publication) only. Production still requires ≤2 ms. Causation has not been established. Retain the [#085C exceptions and unresolved reliability dispositions](#085c-desktop-beta-authorization) in their original scope. No new failure is waived and all production qualification requirements remain in force. Publication requires separate authorization.
+
 ## #086B gateway direction
 
 The owner selected Cloudflare Workers Free for a future verification gateway, with AWS Lambda as fallback. Retain the GitHub Pages frontend. Target zero recurring infrastructure cost and at least 90% portable application code. Option B accepts structured search criteria. An arbitrary URL proxy is excluded.

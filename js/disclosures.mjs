@@ -94,6 +94,11 @@ const highlights = new Map([
   ['wtc-market-switch', 'Changing markets can remove grade or price filters.'],
 ]);
 
+const affiliateCode = 'mycomicshop-affiliate';
+export const affiliateNotice = link => link.disclosureCodes?.includes(affiliateCode)
+  ? 'Affiliate link: Comic Finder may earn a commission from qualifying purchases made through MyComicShop.'
+  : '';
+
 function notesFor(link, compact) {
   const notes = [];
   for (const code of link.disclosureCodes ?? []) {
@@ -109,4 +114,4 @@ function notesFor(link, compact) {
 export const operationalNotes = link => notesFor(link, false);
 export const operationalHighlights = link => notesFor(link, true);
 
-export const knownDisclosure = code => code === 'partial-companies' || messages.has(code);
+export const knownDisclosure = code => code === affiliateCode || code === 'partial-companies' || messages.has(code);

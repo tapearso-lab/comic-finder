@@ -69,6 +69,7 @@ Each `fixedQuery` entry requires string `value` and `purpose` from the table. Re
 
 | Purpose | Emission and disclosure |
 | --- | --- |
+| `publicAttribution` | Reviewed public affiliate parameter for MyComicShop advanced links only. Require visible commission disclosure. |
 | `requiredTechnical` | Emit only when required for the reviewed route. |
 | `unrestrictedDefault` | Emit the documented neutral value. A broadening toggle does not prove comprehensive coverage. |
 | `unavoidableRestriction` | Emit the required value and disclose its inventory effect. |

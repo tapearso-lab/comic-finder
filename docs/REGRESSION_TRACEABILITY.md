@@ -93,7 +93,7 @@ The saved form drives 75 grade URL cases across three registered tests. Sixteen 
 
 The sixth local adapter is `implemented` and passed scoped owner acceptance in #065. MCS-grade-vocabulary now compares both selectors independently against the full saved capture. It covers 75 grade cases across three registered tests, 62 more than #064 and 450 across all six dealers. Full-scale range tests send both documented bounds. The captured combined company label drives dedicated tests for pair, partial and any-certified searches.
 
-The exact one-sided 8.0, MCS-06 replay and MCS-13 minimum-price parameters produce three exact outgoing URLs. MCS-17 has a fourth fixture verifying the sole year-bound difference of the corresponding app request. Title-free 9.9, 10.0 and bounded controls keep their limited historical findings. The isolated headline observations behind MCS-07–09 stay insufficient where settings or attribution are missing. Historical year filtering and alternate routes remain deferred. [Scope and case details](research/dealers/mycomicshop.md#064-historical-url-reconciliation)
+The four [#087A](research/dealers/mycomicshop.md#087a-affiliate-attribution) fixtures compare the historical GETs with one appended attribution parameter. The minimum 8.0, MCS-06 and MCS-13 search fields match exactly. MCS-17 also clears both historical year bounds. Title-free 9.9, 10.0 and bounded controls keep their limited historical findings. The isolated headline observations behind MCS-07–09 stay insufficient where settings or attribution are missing. Historical year filtering and alternate routes remain deferred. [Scope and case details](research/dealers/mycomicshop.md#064-historical-url-reconciliation)
 
 ## ComicConnect scenario reconciliation
 
