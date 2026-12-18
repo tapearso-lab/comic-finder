@@ -2,7 +2,7 @@
 
 ## #086D gateway baseline
 
-Owner-approved design, consolidated in #086D-3 for documentation review. This decision authorizes neither implementation nor service activation. Apply these priorities in descending order.
+The owner closed #086D on December 17, 2026, approving the [authorization body limits](ARCHITECTURE.md#initial-operating-budgets) of 8 KiB request and 2 KiB response. This decision authorizes neither implementation nor service activation. Apply these priorities in descending order.
 
 1. Security, privacy and dealer restrictions.
 2. Zero recurring operating cost.
@@ -14,7 +14,7 @@ Owner-approved design, consolidated in #086D-3 for documentation review. This de
 
 The original browser-only, no-backend rule continues for ordinary search. The narrow exception is a separate [V1/V2 gateway](ARCHITECTURE.md#portable-verification-gateway) with temporary enforcement state. Listing retrieval and consolidation remain deferred. Cloudflare Workers Free is primary. AWS is a deferred migration option only if justified and approved. Do not provision or implement it. Paid services, payment methods, automatic upgrades and provider failover require explicit owner approval. There is no automatic fallback.
 
-[Automatic per-link verification](REQUIREMENTS.md#dealer-result-verification) supersedes opt-in and one-dealer-per-invocation proposals. Explicit zero changes status only, superseding the #086A hiding rule. Separate opt-in diagnostic reporting and local Activity consent are unchanged. Both portability measurements are mandatory. [Readiness gates](IMPLEMENTATION_READINESS.md#gateway-readiness) distinguish design approval from technical qualification and dealer permission. The [regression transition](TESTING.md#gateway-qualification) requires owner-approved reactivation.
+[Automatic per-link verification](REQUIREMENTS.md#dealer-result-verification) supersedes opt-in and one-dealer-per-invocation proposals. Explicit zero changes status only, superseding the #086A hiding rule. Separate opt-in diagnostic reporting and local Activity consent are unchanged. Both portability measurements are mandatory. [Readiness gates](IMPLEMENTATION_READINESS.md#gateway-readiness) distinguish design approval from technical qualification and dealer permission. The owner approved permanent [hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) under #084I.
 
 ## #087A-P beta exception
 

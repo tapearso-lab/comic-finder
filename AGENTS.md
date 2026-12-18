@@ -16,7 +16,7 @@
 
 Use [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). During edits choose smoke or one focused target. For working-tree validation run `python3 tests/run_regression.py` once, or supply `--base` for branch work. Inspect `--plan` for scope. Unknown or empty changes widen to full. Never push to obtain CI without authorization.
 
-Hosted regression is disabled and deferred by the owner. Use selective local checks during development. Do not dispatch, enable or depend on CI. Preserve the first failure before investigation. The [hosted procedure](docs/TESTING.md#084f-github-desktop-verification) is archived pending explicit owner approval.
+The owner permanently reactivated [hosted Regression](docs/TESTING.md#084i-hosted-regression-closeout). Use focused local checks during development and [verify hosted results](docs/TESTING.md#084f-github-desktop-verification) for authorized changes. Reuse passing evidence for the same revision and scope. Preserve the first failure before investigation.
 
 Use `python3 tests/run_regression.py full --verbose` for full local integration and acceptance. For an authorized release round on comparable local hardware add `--reliability` to include the standard pair once and all eight unchanged CDP cells. Never schedule pressure testing in CI. Preserve raw logs, exit codes and the [bounded protocol](docs/PERFORMANCE.md#disposition-and-bounded-release-gate). Keep all applicable privacy, security, performance, platform and owner checks. Verify changes to test tooling with [selection](tests/test_selection.py) and [offline orchestration](tests/test_automation.py) checks.
 

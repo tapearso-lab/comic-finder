@@ -111,9 +111,10 @@ Maintain explicit dealer permission independently of navigation capability metad
 | CPU per verification | Preferred 5 ms, hard 10 ms |
 | Verification elapsed time including redirects | Preferred 5 seconds, hard 10 seconds |
 | Dealer response, transferred and decoded independently | Preferred 250 KiB, hard 1 MiB for each |
-| Verification request / response bodies | 4 KiB / 2 KiB maximum |
+| `/v1/verify` request / response bodies | 4 KiB / 2 KiB maximum |
+| `/v1/authorize` request / response bodies | 8 KiB / 2 KiB maximum |
 
-Authorization requires its own enforced request and response byte ceilings, bounded canonical criteria, challenge token, dealer and link counts and a bounded grant size. Reject oversized input before expensive work. Set and qualify numeric ceilings separately before implementation. Thresholds are configuration, adjustable without code changes only on operational evidence and owner approval. Stricter dealer restrictions prevail.
+Enforce the approved UTF-8 body limits and bound canonical criteria, challenge token, dealer and link counts and grant size. Reject oversized input before expensive work. Thresholds are configuration, adjustable without code changes only on operational evidence and owner approval. Stricter dealer restrictions prevail.
 
 ### Quotas and suspension
 

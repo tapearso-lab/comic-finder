@@ -2,7 +2,7 @@
 
 ## Gateway qualification
 
-**Planned evidence, no gateway passes recorded.** Use the existing [regression workflow](#084e-local-and-ci-orchestration), Node fixtures and focused static responses. No dedicated simulation infrastructure or live dealer requests in automated regression. Codex runs smoke and targeted checks. Hosted CI remains disabled. After #086D review, #084I timeboxes targeted diagnosis of the [hosted lifecycle failures](#084h-hosted-browser-lifecycle), preserving first failures. Only explicit owner approval reactivates Actions. Then GitHub Actions handles broad, cross-browser and release regression. Reuse successful CI evidence for the same revision and scope. Keep pressure testing local, preserve physical-device and owner checks, and never deploy from regression.
+**Planned evidence, no gateway passes recorded.** Use the existing [regression workflow](#084e-local-and-ci-orchestration), Node fixtures and focused static responses. No dedicated simulation infrastructure or live dealer requests in automated regression. Codex runs smoke and targeted checks. [Hosted Regression is active](#084i-hosted-regression-closeout). The gateway plan assigns broad, cross-browser and release regression to Actions. The current Chrome run covers only its recorded scope. Reuse successful CI evidence for the same revision and scope. Keep pressure testing local, preserve physical-device and owner checks, and never deploy from regression.
 
 Record revision, environment, configuration, limits, observed values and first failure for each gate. Distinguish local fixtures from separately authorized TEST exercises and dealer evidence. Use [approved budgets](ARCHITECTURE.md#initial-operating-budgets) and [recovery targets](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery).
 
@@ -522,7 +522,7 @@ Capture fixture paired submit p95 added 3.4 ms (8 of 30 over 2 ms), Open and Cop
 
 ### #084E local and CI orchestration
 
-**#084 closeout.** The owner disabled hosted CI. [#084I](#gateway-qualification) is planned after documentation review. Use local selection for development. All hosted procedures below are historical until the owner explicitly resumes CI. Preserve both failures and all release gates.
+**#084I closed.** The [owner-approved reactivation](#084i-hosted-regression-closeout) supersedes the #084 suspension. Use local selection during development.
 
 Use one command for the current need. Run from the repository root. The [runner](../tests/run_regression.py) stops at the first failed job. It preserves local failure output and child status, including the CLI producer and traceability stages. A paired browser job retains both mounts.
 
@@ -530,7 +530,7 @@ Use one command for the current need. Run from the repository root. The [runner]
 | --- | --- |
 | Iterating locally | `python3 tests/run_regression.py smoke` or `targeted --target hipcomic` for a specific change. |
 | Validate uncommitted changes | `python3 tests/run_regression.py` infers scope against HEAD and adds repository privacy, preservation and whitespace checks. Use `--base origin/main` for branch work against a current local reference. Inspect `--plan` first if unsure. Empty or unknown local scope widens to full. |
-| Already pushed to main | Verify locally against a known base or run full integration when scope is uncertain. Do not rely on hosted regression. |
+| Already pushed to main | [Verify Actions](#084f-github-desktop-verification) and reuse successful evidence for the same revision and scope. Check uncovered requirements separately. |
 | Direct work, no usable CI or local integration evidence required | Run `python3 tests/run_regression.py full --verbose` when full coverage is due. A canceled, skipped, failed, stale or docs-only job provides no full pass. Preserve the original failure before a targeted investigation. |
 | Authorized release review | Use `python3 tests/run_regression.py full --reliability --verbose` on comparable local hardware. This substitutes the [bounded round](PERFORMANCE.md#084e-reliability-reporting) for the ordinary browser job so the standard pair runs once. Coordinate already scheduled work. Performance, physical device, hosted, platform and owner procedures remain separate. |
 
@@ -551,6 +551,19 @@ Standard public repository hosted compute is free under [GitHub billing](https:/
 #### Bounded verification
 
 December 14, 2026. [Offline tests](../tests/test_automation.py) cover scope, command ordering, release isolation, mixed totals, invalid and missing traces, first failure, exact exit propagation and artifact redaction. Verified plan selection, a missing Node failure in CI mode, CI rejection of release commands, local YAML structure, action pins, shell syntax and [historical log replay](PERFORMANCE.md#084e-reliability-reporting). The combined live release command and hosted workflow have not run. Verify the first qualifying main push using the procedure below. No deployment access is needed.
+
+### #084I hosted regression closeout
+
+December 17, 2026 (US Central). The owner approved permanent reactivation of **Regression** after the ordinary hosted run passed and waived the separate diagnostic pair. The downloaded Actions log (`logs_135721246442.zip`, `0_regression.txt`, December 18 at 03:34 UTC) identifies two distinct commits.
+
+| Log evidence | Revision |
+| --- | --- |
+| Runner Image Provisioner, Hosted Compute Agent 20261111.635 | `b8a594ea514ff44cadb5342986c68b1eac6e22ed` |
+| Comic Finder checkout HEAD and Check main revision, also the comparison base | `b23648ccacc75fa83e9114da793611991975e74f` (#084I-2A) |
+
+The log shows `STARTUP_ONLY: false`, `ci regression — full` and Chrome 158.0.8127.88. CLI passed 344 with 24 browser-only skips and traceability 288/288. Root and nested each passed 366/366 with zero filtered. Crypto, batches, fragmentation, HPKE, storage, capture and workspace all passed.
+
+Earlier run 49346095916 at `7887407` failed at root DevTools launch before document loading. Nested passed 366 checks. The intermittent startup failure did not recur and remains unexplained. Preserve the [earlier incidents](#084h-hosted-browser-lifecycle) and retain the #084I-2A instrumentation. The optional manual startup diagnostic observes up to 15 seconds while retaining failure at nine seconds. Ordinary discovery still has nine seconds. A diagnostic pair cannot replace full regression. This hosted pass leaves the [local reliability protocol](PERFORMANCE.md#disposition-and-bounded-release-gate) and all production gates unchanged.
 
 ### #084H hosted browser lifecycle
 
@@ -597,7 +610,7 @@ The workflow printed Google Chrome 158.0.8127.88 but supplied no executable to t
 
 ### #084F GitHub Desktop verification
 
-Archived while the owner keeps hosted CI disabled.
+Active after [#084I](#084i-hosted-regression-closeout). Leave the startup diagnostic unchecked for ordinary full regression.
 
 1. After the next authorized **Push origin** on `main` that includes code or this workflow, open the repository on GitHub and choose **Actions → Regression**. Check that one push run matches the latest GitHub Desktop commit SHA.
 2. Open **regression → Check main revision**. Confirm the expected SHA and comparison base, `ci regression — full`, both browser paths, security and Activity checks, and a green job. Check billed usage against the zero-cost policy above. Record the run URL, SHA and outcome.

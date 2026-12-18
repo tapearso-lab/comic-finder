@@ -23,11 +23,11 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability assessment. The [delivery plan](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery) is gated by [readiness and dealer permission](IMPLEMENTATION_READINESS.md#gateway-readiness).
 
-| Order | Next milestone |
+| Order | Milestone and status |
 | --- | --- |
-| #086D | Close documentation only after owner review |
-| #084I | Timebox targeted GitHub Actions diagnosis and restore hosted regression only with owner-approved reactivation |
-| #087B | Gateway foundation after readiness and at least one authorized useful integration, unless separately authorized for offline proof |
+| #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
+| #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
+| **#087B** | **Next, gated.** Gateway foundation after readiness and at least one authorized useful integration, unless separately authorized for offline proof |
 | #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |

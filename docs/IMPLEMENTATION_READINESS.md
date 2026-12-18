@@ -2,7 +2,7 @@
 
 ## Gateway readiness
 
-**#086D-3 is ready for documentation review only.** The [approved architecture](ARCHITECTURE.md#portable-verification-gateway) has no deployed or practically qualified gateway. Before #087B, confirm readiness and at least one useful integration with explicit operational authorization. Only separate owner authorization permits an offline proof ahead of that gate. Never enable a dealer before both permission and qualification. Preserve the [delivery order](ROADMAP.md#086b-3-portable-gateway-architecture).
+**#086D design review closed. #087B remains gated.** The [approved architecture](ARCHITECTURE.md#portable-verification-gateway) has no deployed or practically qualified gateway. Before #087B, confirm readiness and at least one useful integration with explicit operational authorization. Only separate owner authorization permits an offline proof ahead of that gate. Never enable a dealer before both permission and qualification. Preserve the [delivery order](ROADMAP.md#086b-3-portable-gateway-architecture).
 
 | Evidence class | Finding and remaining work |
 | --- | --- |
@@ -12,7 +12,7 @@
 | Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability percentages, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
 | Open interface details | Specify canonical byte serialization, planner revision identity, link ordering and digest scope, grant lifetime and use count, replay keys and expiry. Define suspension signaling, safe reset timing and quota accounting for rejected requests and provider overhead. |
 
-**Authorization sizing proposal for review, outside the approved numeric baseline.** Trial ceilings of 8 KiB request and 2 KiB response for `/v1/authorize`, measured as UTF-8 bodies. Bound each field and collection, including the Turnstile token, before allocation or validation. Reconstruct permitted links on the server and return a compact grant. Confirm worst-case encoded criteria, token and link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links. Obtain owner agreement before adopting these figures.
+**Authorization sizing qualification.** Verify the [approved body limits](ARCHITECTURE.md#initial-operating-budgets) at and above each boundary. Confirm worst-case encoded criteria, token and permitted link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links.
 
 ### Dealer authorization queue
 

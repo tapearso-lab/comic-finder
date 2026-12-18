@@ -1,9 +1,10 @@
 # Changelog
 
-## #086D-3 · Gateway design consolidated for review
+## December 17, 2026 · Hosted Regression restored and gateway design approved (#084I, #086D)
 
 - Recorded the [approved verification design](docs/DECISIONS.md#086d-gateway-baseline), including automatic checks per link, visible dealer cards and independent browser search.
-- Documented [qualification and authorization gates](docs/IMPLEMENTATION_READINESS.md#gateway-readiness), cost controls and [release recovery](docs/IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery). The published beta is unchanged. Hosted regression remains disabled pending #084I.
+- Documented [qualification and authorization gates](docs/IMPLEMENTATION_READINESS.md#gateway-readiness), cost controls and [release recovery](docs/IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery). The published beta is unchanged. The owner approved the [authorization limits](docs/ARCHITECTURE.md#initial-operating-budgets). #087B remains gated.
+- Permanently restored [hosted Regression](docs/TESTING.md#084i-hosted-regression-closeout) with owner approval after an ordinary full pass. The startup failure remains unexplained.
 
 ## December 17, 2026 · MyComicShop affiliate beta published (#087A)
 

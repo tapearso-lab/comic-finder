@@ -6,9 +6,9 @@
 
 ## Most recent working session
 
-**#086D-3 documentation consolidated. Stop for owner review.** Review the [approved baseline](DECISIONS.md#086d-gateway-baseline), [authorization sizing proposal and blockers](IMPLEMENTATION_READINESS.md#gateway-readiness) and [qualification plan](TESTING.md#gateway-qualification). Only documentation changed. Whitespace, local references, baseline consistency and repository privacy and portability checks passed. No implementation or provider qualification took place. Keep verification disabled.
+**#084I and #086D closed.** [Ordinary hosted Regression passed](TESTING.md#084i-hosted-regression-closeout). The owner approved permanent reactivation and waived the diagnostic pair. Retain startup instrumentation, the nine-second deadline and unresolved failure history. [Gateway body limits](ARCHITECTURE.md#initial-operating-budgets) are approved.
 
-After owner review, close #086D and proceed to [#084I](ROADMAP.md#086b-3-portable-gateway-architecture). Preserve both hosted failures. Timebox diagnosis and obtain owner approval before reactivating Actions. #087B remains gated by readiness and an authorized useful integration unless the owner separately authorizes offline proof.
+**Next is #087B, gateway foundation.** Confirm [readiness and at least one authorized useful integration](IMPLEMENTATION_READINESS.md#gateway-readiness) before implementation unless the owner separately authorizes offline proof. Keep verification disabled. Documentation-only closeout with no new regression or cloud operations.
 
 ### Previous release closeout
 
@@ -18,7 +18,7 @@ After owner review, close #086D and proceed to [#084I](ROADMAP.md#086b-3-portabl
 
 **#085D / #086A documentation closeout.** Recorded [#085C publication and checksum gap](PUBLIC_BETA.md#085c-owner-publication-steps), [owner acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) and [local feasibility findings](ROADMAP.md#dealer-search-result-verification-feasibility). Preserve the original failure archives and [production qualification requirements](DECISIONS.md#085c-desktop-beta-authorization). No regression run, dealer requests, provisioning or deployment this session.
 
-#084 is closed for local use. Hosted CI is disabled by the owner. Defer all earlier hosted verification instructions. Preserve incident evidence and the full eight-cell matrix.
+The earlier #084 hosted suspension was superseded by [#084I](TESTING.md#084i-hosted-regression-closeout). Preserve incident evidence and the full eight-cell matrix.
 
 ### Previous #084H session
 

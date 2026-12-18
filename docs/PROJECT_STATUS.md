@@ -8,13 +8,13 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#086D-3 awaits owner review.** The [gateway design](DECISIONS.md#086d-gateway-baseline) is approved. The beta still generates links locally. No verification is enabled. [Technical qualification and dealer authorization](IMPLEMENTATION_READINESS.md#gateway-readiness) remain open. After review and #086D closeout, [#084I](ROADMAP.md#086b-3-portable-gateway-architecture) is next. Hosted Actions remain disabled pending owner-approved reactivation.
+**#086D closed.** The owner approved the [final gateway design and authorization limits](DECISIONS.md#086d-gateway-baseline). **Next is #087B, gateway foundation**, subject to [readiness and operational authorization](IMPLEMENTATION_READINESS.md#gateway-readiness). The beta still generates links locally. No verification is enabled.
 
 **#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. AWS migration is deferred.
 
 [Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) has local feasibility evidence only. [Opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remains planning only.
 
-**#084 closed locally.** The owner disabled and deferred hosted CI. The [second hosted regression](TESTING.md#084h-hosted-browser-lifecycle) captured pending DOM snapshots despite Chrome exit 0. The hosted functional runner now waits for explicit completion using real-clock CDP. Local checks passed. The original asynchronous delay, first hosted failure and Linux verification remain open. The [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) is unchanged.
+**#084I closed.** The owner approved permanent [hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) after the ordinary full run passed. The intermittent startup failure remains unexplained. Preserve prior failures and the [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate).
 
 [#084D focused reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) recommends retaining all release cells. Two experimental virtual-clock QualityComix failures and the [#084C root development timeout](TESTING.md#084c-bounded-validation) remain unexplained. Selection remains for development only. No replacement or release change is approved.
 
