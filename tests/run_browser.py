@@ -46,7 +46,41 @@ LIFECYCLE_LINE = re.compile(
     r'exceptions=\d+ networkFailures=\d+ errors=\d+ warnings=\d+ unclassified=\d+$', re.M)
 
 
-def completion_result(server, completed):
+STARTUP_SIGNATURES = {
+    **SIGNATURES,
+    'bind': r'address already in use|bind\(\) failed|failed to bind|cannot assign requested address',
+    'portFile': r'DevToolsActivePort',
+}
+STARTUP_FIELDS = ('spawnMs', 'listeningMs', 'portMs', 'discoveryEndMs', 'polls', 'missing',
+                  'denied', 'empty', 'other', 'attachedMs', 'navigateMs', 'navigateReplyMs',
+                  'cleanupMs', 'exitMs', 'processError')
+STARTUP_LINE = re.compile(
+    r'^/(?:comic-finder/)?tests/ startup: discovery=(?:within|late|absent)'
+    + ''.join(fr' {field}=(?:[0-9]{{1,8}}|-)' for field in STARTUP_FIELDS)
+    + r' before=(?:-?[0-9]+|running|signal|unknown) final=(?:-?[0-9]+|signal|unknown)'
+    + ''.join(fr' {key}=[01]' for key in STARTUP_SIGNATURES) + r'$', re.M)
+
+
+def startup_evidence(path, data, stderr):
+    """Only fixed labels, relative milliseconds, counters and process states leave the runner."""
+    stats = data.get('startup') or {}
+    port = stats.get('portMs')
+    state = 'absent' if port is None else 'within' if type(port) is int and 0 <= port < 9000 else 'late'
+    line = f'{path} startup: discovery={state}'
+    for key in STARTUP_FIELDS:
+        value = stats.get(key)
+        line += f" {key}={value if type(value) is int else '-'}"
+    line += f" before={data.get('chromeExit', 'unknown')} final={stats.get('finalExit', 'unknown')}"
+    startup_stderr = '\n'.join(stderr.splitlines()[:stats.get('stderrLines', 0)])
+    for key, pattern in STARTUP_SIGNATURES.items():
+        line += f' {key}={int(bool(re.search(pattern, startup_stderr, re.I)))}'
+    if not STARTUP_LINE.fullmatch(line):
+        return False
+    print(line, flush=True)
+    return state == 'within'
+
+
+def completion_result(server, completed, observe=False):
     """Require a terminal, unfiltered suite result. Never treat a browser exit as a pass."""
     try:
         data = json.loads(completed.stdout)
@@ -56,16 +90,19 @@ def completion_result(server, completed):
     summary = data.get('summary') or ''
     totals = re.fullmatch(r'([1-9]\d*) passed, 0 failed, 0 skipped\. [1-9]\d* exact model comparisons, [1-9]\d* distinct inputs\.', summary)
     path = server.test_path
-    if (not completed.returncode and data.get('stage') == 'suite' and data.get('status') == 'passed'
+    on_time = not observe or startup_evidence(path, data, completed.stderr)
+    if (on_time and not completed.returncode and data.get('stage') == 'suite' and data.get('status') == 'passed'
             and not data.get('diagnostic') and not data.get('failures') and totals
             and progress.get('registered') == progress.get('passed') == int(totals[1])
             and progress.get('failed') == progress.get('skipped') == 0):
         print(f'{path} {summary}', flush=True)
         return True
 
-    print(f'{path} {summary or "No test summary"}', flush=True)
     status = data.get('status')
     dom = status if status in ('passed', 'failed') else 'pending' if summary else 'empty'
+    if observe and not totals:
+        summary = 'Running…' if summary == 'Running…' else ''
+    print(f'{path} {summary or "No test summary"}', flush=True)
     print(browser_evidence(server, completed.returncode, completed.stdout, completed.stderr, dom), flush=True)
     events = Counter(event['event'] for event in data.get('events', []))
     controls = {True: 'disabled', False: 'enabled'}.get(progress.get('controls'), 'unknown')
@@ -78,7 +115,8 @@ def completion_result(server, completed):
           f"exceptions={events['exception']} networkFailures={events['loadingFailed']} "
           f"errors={sum(':ERROR:' in line for line in stderr)} warnings={sum(':WARNING:' in line for line in stderr)} "
           f"unclassified={unknown}", flush=True)
-    print(completed.stdout, completed.stderr)
+    if not observe:
+        print(completed.stdout, completed.stderr)
     return False
 
 
@@ -150,12 +188,14 @@ def run(chrome, server, path, options):
         url += '?' + urlencode(query, doseq=True)
     with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
         if options.cdp_clock:
+            observe = options.devtools_startup
             completed = subprocess.run([
                 options.node, str(Path(__file__).with_name('browser-cdp.mjs')),
                 chrome, profile, url, options.cdp_clock,
-            ], capture_output=True, text=True, timeout=30)
+                *(['--devtools-startup'] if observe else []),
+            ], capture_output=True, text=True, timeout=36 if observe else 30)
             if options.completion:
-                return completion_result(server, completed)
+                return completion_result(server, completed, observe)
             print(f'{path} CDP {completed.stdout.strip()}', flush=True)
             if completed.stderr and completed.returncode:
                 print(completed.stderr, flush=True)
@@ -232,9 +272,12 @@ def main():
     parser.add_argument('--warm-wtc', action='store_true', help='Preload the app before the isolated WTC case')
     parser.add_argument('--cdp-clock', choices=('real', 'virtual'), help='Run the full suite via CDP under the selected clock')
     parser.add_argument('--completion', action='store_true', help='Hosted functional pair using real-clock CDP completion')
+    parser.add_argument('--devtools-startup', action='store_true', help='Observe discovery to 15 s, still fail at 9 s')
     parser.add_argument('--node', default=os.environ.get('BROWSER_NODE') or shutil.which('node'))
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     options = parser.parse_args()
+    if options.devtools_startup and not options.completion:
+        parser.error('Startup observation requires --completion.')
     if options.completion:
         if options.cdp_clock or options.instrument_startup or options.pressure_workers or options.cold_cache:
             parser.error('Hosted completion is separate from reliability diagnostics.')
@@ -285,7 +328,7 @@ def main():
                     try:
                         passed = run(chrome, server, path, options)
                     except subprocess.TimeoutExpired as error:
-                        print(f'{path} Chrome process exceeded the existing 30 s limit', flush=True)
+                        print(f'{path} Chrome process exceeded the existing {error.timeout} s limit', flush=True)
                         if options.completion:
                             print(browser_evidence(server, 'timeout', error.stdout, error.stderr, 'empty'), flush=True)
                         elif not options.cdp_clock:

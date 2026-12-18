@@ -11,6 +11,11 @@ on:
       - 'docs/research/**/*.json'
       - 'docs/research/**/*.tsv'
   workflow_dispatch:
+    inputs:
+      devtools_startup:
+        description: 'Diagnostic only: one real-clock root/nested pair (9 s failure, 15 s observation)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -41,6 +46,7 @@ jobs:
         env:
           # A manual clean checkout uses the runner's empty-scope full fallback.
           BASE_SHA: ${{ github.event.before || github.sha }}
+          STARTUP_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.devtools_startup }}
         run: |
           printf '{"revision":"%s","job":"checks","status":"incomplete"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/regression.json"
           python3 --version
@@ -51,7 +57,11 @@ jobs:
             BASE_SHA="$GITHUB_SHA"
           fi
           echo "Checking $GITHUB_SHA against $BASE_SHA"
-          python3 tests/run_regression.py ci --base "$BASE_SHA" --chrome "$chrome" --failure-report "$RUNNER_TEMP/regression.json"
+          extra=()
+          if [[ "$STARTUP_ONLY" == true ]]; then
+            extra+=(--devtools-startup)
+          fi
+          python3 tests/run_regression.py ci --base "$BASE_SHA" --chrome "$chrome" --failure-report "$RUNNER_TEMP/regression.json" "${extra[@]}"
       - name: Save failure summary
         if: failure() && steps.checks.outcome == 'failure'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

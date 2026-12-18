@@ -9,7 +9,7 @@ import subprocess
 import sys
 from time import perf_counter
 
-from run_browser import FAILURE_LINE, LIFECYCLE_LINE, find_chrome
+from run_browser import FAILURE_LINE, LIFECYCLE_LINE, STARTUP_LINE, find_chrome
 
 ROOT = Path(__file__).resolve().parents[1]
 DEALERS = {'reeces', 'dale-roberts', 'high-grade-comics', 'qualitycomix', 'superworld',
@@ -142,6 +142,9 @@ def failure_report(path, name, result):
     if name == 'browser':
         report['browserEvidence'] = FAILURE_LINE.findall(text) + LIFECYCLE_LINE.findall(text)
         report['reproduce'] = 'python3 tests/run_browser.py --chrome google-chrome --completion --timings'
+        if '--devtools-startup' in result.args:
+            report['browserEvidence'].extend(STARTUP_LINE.findall(text))
+            report['reproduce'] += ' --devtools-startup'
         for line in report['browserEvidence']:
             print(line, file=sys.stderr, flush=True)
     path.write_text(json.dumps(report, indent=2) + '\n')
@@ -175,6 +178,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tier', nargs='?', default='auto', choices=('auto', 'smoke', 'targeted', 'full', 'ci'))
     parser.add_argument('--reliability', action='store_true', help='Full local release review only')
+    parser.add_argument('--devtools-startup', action='store_true', help='CI diagnostic only: one real-clock pair')
     parser.add_argument('--failure-report', type=Path, help='CI-only shareable failure metadata')
     parser.add_argument('--target', action='append', default=[], help=', '.join(sorted(TARGETS)))
     parser.add_argument('--base', help='Infer targets from merge base and current working tree')
@@ -183,6 +187,8 @@ def main():
     parser.add_argument('--node', default='node')
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BINARY'))
     args = parser.parse_args()
+    if args.devtools_startup and args.tier != 'ci':
+        parser.error('Startup observation requires ci')
     if args.target and args.tier != 'targeted':
         parser.error('Explicit targets require targeted')
     if args.base is not None and args.tier not in ('auto', 'targeted', 'ci'):
@@ -210,8 +216,13 @@ def main():
                 print('Cannot resolve changed paths. Using full regression.', file=sys.stderr)
                 targets.add('full')
         targets = resolve_targets(args.tier, targets)
-    print(f'{args.tier} regression — ' + ', '.join(sorted(targets)), flush=True)
-    plan = list(jobs(targets, args.node, find_chrome(args.chrome), base, args.reliability, ci=args.tier == 'ci'))
+    if args.devtools_startup:
+        print('DevTools startup diagnostic only — one root/nested pair', flush=True)
+        browser = dict(jobs({'full'}, args.node, find_chrome(args.chrome), base, ci=True))['browser']
+        plan = [('browser', [*browser, '--devtools-startup', '--timings'])]
+    else:
+        print(f'{args.tier} regression — ' + ', '.join(sorted(targets)), flush=True)
+        plan = list(jobs(targets, args.node, find_chrome(args.chrome), base, args.reliability, ci=args.tier == 'ci'))
     if args.plan:
         for name, cmd in plan:
             print(name, *cmd)

@@ -5,15 +5,23 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { connect } from './chromium-cdp.mjs';
 
-const [chrome, profile, endpoint, clockMode] = process.argv.slice(2);
+const [chrome, profile, endpoint, clockMode, option] = process.argv.slice(2);
 const target = new URL(endpoint);
 const completion = target.searchParams.has('completion');
+const observe = option === '--devtools-startup';
+if (option !== undefined && (!observe || !completion || clockMode !== 'real')) {
+  throw Error('Startup observation requires real-clock completion.');
+}
 if (target.hostname !== '127.0.0.1' || target.protocol !== 'http:' || !target.port ||
     !['/tests/', '/comic-finder/tests/'].includes(target.pathname) || !['real', 'virtual'].includes(clockMode)) {
   throw Error('Use a local regression endpoint and real or virtual clock.');
 }
 
+const startup = observe ? {
+  polls: 0, missing: 0, denied: 0, empty: 0, other: 0, processError: 0, stderrLines: 0,
+} : null;
 const started = performance.now();
+const elapsed = () => Math.floor(performance.now() - started);
 const child = spawn(chrome, [
   '--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
   '--disable-component-update', '--disable-sync', '--no-proxy-server',
@@ -21,6 +29,23 @@ const child = spawn(chrome, [
   `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank',
 ], { stdio: completion ? ['ignore', 'ignore', 'pipe'] : 'ignore' });
 if (completion) child.stderr.pipe(process.stderr, { end: false });
+if (observe) {
+  child.once('spawn', () => { startup.spawnMs = elapsed(); });
+  child.once('error', () => { startup.processError = 1; });
+  child.once('exit', () => { startup.exitMs = elapsed(); });
+  // Match across pipe chunks without recording the debugging URL.
+  const marker = 'DevTools listening on ';
+  let tail = '';
+  child.stderr.on('data', chunk => {
+    // Keep pre-navigation signatures separate from suite and shutdown noise.
+    if (startup.navigateMs !== undefined || startup.cleanupMs !== undefined) return;
+    const part = chunk.toString();
+    const text = tail + part;
+    startup.stderrLines += part.split('\n').length - 1;
+    if (text.includes(marker)) startup.listeningMs ??= elapsed();
+    tail = text.slice(1 - marker.length);
+  });
+}
 const closed = new Promise(resolve => { child.once('exit', resolve); child.once('error', resolve); });
 let client;
 let stage = 'devtools-launch';
@@ -91,16 +116,40 @@ async function waitFor(predicate, deadline) {
 
 let outcome;
 let latest;
+let late = false;
 try {
   const devtoolsFile = await waitFor(async () => {
     if (child.exitCode !== null) throw Error('Chrome exited before CDP was ready');
-    return readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => null);
-  }, started + 9000);
+    const path = join(profile, 'DevToolsActivePort');
+    if (!observe) return readFile(path, 'utf8').catch(() => null);
+    if (child.signalCode || startup.processError) throw Error('Chrome unavailable');
+    startup.polls++;
+    try {
+      const text = await readFile(path, 'utf8');
+      if (!text) startup.empty++;
+      return text;
+    } catch (error) {
+      if (error.code === 'ENOENT') startup.missing++;
+      else if (['EACCES', 'EPERM'].includes(error.code)) startup.denied++;
+      else startup.other++;
+      return null;
+    }
+  }, started + (observe ? 15000 : 9000));
+  if (observe) {
+    startup.discoveryEndMs = elapsed();
+    if (devtoolsFile && startup.discoveryEndMs < 15000) {
+      startup.portMs = startup.discoveryEndMs;
+      late = startup.portMs >= 9000;
+    } else {
+      throw Error('Chrome did not expose CDP within observation window');
+    }
+  }
   if (!devtoolsFile) throw Error('Chrome did not expose CDP');
   stage = 'cdp-attach';
   const port = Number(devtoolsFile.split('\n')[0]);
   const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json();
   client = await connect(pages.find(page => page.type === 'page').webSocketDebuggerUrl, { timeout: 3000, onEvent });
+  if (observe) startup.attachedMs = elapsed();
   const { call } = client;
   await call('Page.enable');
   await call('Runtime.enable');
@@ -115,7 +164,9 @@ try {
   }
   stage = 'navigation';
   stageTime = performance.now();
+  if (observe) startup.navigateMs = Math.floor(stageTime - started);
   const navigation = await call('Page.navigate', { url: target.href });
+  if (observe) startup.navigateReplyMs = elapsed();
   if (navigation.errorText) throw Error('Test document navigation failed');
   if (clockMode === 'virtual') {
     await call('Emulation.setVirtualTimePolicy', { policy: 'pauseIfNetworkFetchesPending', budget: 10000 });
@@ -136,17 +187,25 @@ try {
   const result = await waitFor(async () => {
     const status = await summarize();
     return status?.status || virtualExpired ? status : null;
-  }, Math.min(stageTime + 16000, started + 25000));
+  // Only an already-failed late launch gets the extra observation allowance.
+  }, Math.min(stageTime + 16000, started + (late ? 31000 : 25000)));
   outcome = completion && !result
     ? { ...latest, stage: 'deadline', diagnostic: 'No terminal suite status' }
     : { ...(result ?? await summarize()), stage: 'suite', virtualExpired };
 } catch (error) {
   outcome = { ...(completion ? latest : {}), stage, diagnostic: error.message };
 } finally {
+  if (observe) {
+    startup.discoveryEndMs ??= elapsed();
+    startup.cleanupMs = elapsed();
+    outcome.startup = startup;
+    if (late) outcome.diagnostic ??= 'DevTools discovery exceeded 9 seconds';
+  }
   if (completion) outcome.chromeExit = child.exitCode ?? (child.signalCode ? 'signal' : 'running');
   client?.close();
   if (child.exitCode === null) child.kill();
   await closed;
+  if (observe) startup.finalExit = child.exitCode ?? (child.signalCode ? 'signal' : 'unknown');
 }
 process.stdout.write(JSON.stringify({ clockMode, ...outcome, events }) + '\n');
-process.exitCode = outcome.status === 'passed' ? 0 : 1;
+process.exitCode = outcome.status === 'passed' && !late ? 0 : 1;
