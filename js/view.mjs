@@ -1,5 +1,5 @@
 import { recordAction } from './logger.mjs';
-import { operationalNotes, operationalHighlights } from './disclosures.mjs';
+import { affiliateNotice, operationalNotes, operationalHighlights } from './disclosures.mjs';
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -54,6 +54,8 @@ export async function copyExact(url, clipboard = globalThis.navigator?.clipboard
 function showLink(link) {
   const section = element('section');
   section.append(element('h4', link.label), element('p', 'Native dealer search'));
+  const notice = affiliateNotice(link);
+  if (notice) section.append(element('p', notice));
   const open = element('a', 'Open Search');
   open.className = 'button';
   open.href = link.url;

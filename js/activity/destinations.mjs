@@ -11,7 +11,7 @@ const routes = new Map([
   ['superworld-comics/custom', ['https://www.superworldcomics.com/book-results/',
     'title_starts_with title_contains issue_numbers publisher_id genre_id age_id tp_grader_id min_grade_index max_grade_index submit']],
   ['mycomicshop/advanced', ['https://www.mycomicshop.com/search',
-    'isadvanced q pl minyr maxyr asm minprc tpg ss ssq mingr maxgr ped TVGroupID diamondid']],
+    'isadvanced q pl minyr maxyr asm minprc tpg ss ssq mingr maxgr ped TVGroupID diamondid AffID']],
   ['comicconnect/advanced', ['https://www.comicconnect.com/browse/',
     'filtertype title issue comments publisher_id genre creator pedigree min_grade max_grade listing_type grader button advanced_search_on']],
   ['comiclink/exchange', ['https://clinkexchange.com/search_adv.asp',
