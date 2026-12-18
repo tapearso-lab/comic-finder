@@ -1,8 +1,12 @@
 # Decisions
 
+## #087B-1 gateway implementation authorization
+
+December 18, 2026. The owner authorized verification gateway development independently of direct dealer API integration. This supersedes the #087B prerequisite for an authorized useful integration or separate offline proof. The outstanding HipCommerce API inquiry for HipComic does not block development. This step covers shared planning only. Retain all dealer access restrictions. Require explicit operational authorization for live dealer access and [qualification](TESTING.md#gateway-qualification) before enabling verification. No deployment authority is implied.
+
 ## #086D gateway baseline
 
-The owner closed #086D on December 17, 2026, approving the [authorization body limits](ARCHITECTURE.md#initial-operating-budgets) of 8 KiB request and 2 KiB response. This decision authorizes neither implementation nor service activation. Apply these priorities in descending order.
+The owner closed #086D on December 17, 2026, approving the [authorization body limits](ARCHITECTURE.md#initial-operating-budgets) of 8 KiB request and 2 KiB response. The design approval alone granted no implementation or service activation authority. See the [subsequent development authorization](#087b-1-gateway-implementation-authorization). Apply these priorities in descending order.
 
 1. Security, privacy and dealer restrictions.
 2. Zero recurring operating cost.

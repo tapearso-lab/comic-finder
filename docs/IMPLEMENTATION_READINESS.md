@@ -2,11 +2,11 @@
 
 ## Gateway readiness
 
-**#086D design review closed. #087B remains gated.** The [approved architecture](ARCHITECTURE.md#portable-verification-gateway) has no deployed or practically qualified gateway. Before #087B, confirm readiness and at least one useful integration with explicit operational authorization. Only separate owner authorization permits an offline proof ahead of that gate. Never enable a dealer before both permission and qualification. Preserve the [delivery order](ROADMAP.md#086b-3-portable-gateway-architecture).
+**#087B development authorized.** [Owner decision](DECISIONS.md#087b-1-gateway-implementation-authorization). The HipCommerce API inquiry does not block gateway work. #087B-1 is ready for hosted regression after owner commit and push. [Firefox upgrade validation](TESTING.md#087b-1-planner-parity) remains open. Before #087B-2, review the open interface details below. No gateway is deployed or practically qualified. Keep dealer access restricted and verification disabled until the applicable [authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) gates pass.
 
 | Evidence class | Finding and remaining work |
 | --- | --- |
-| Repository observation | [Planner](../js/search.mjs) accepts injected diagnostics and registry. Its logger can dynamically import Activity. Extract the browser boundary and preserve the default registry’s planned-destination binding. [Existing fixtures](../tests/dealer-fixtures.json) establish link behavior, not dealer response classification. |
+| Repository observation | [Shared planning](ARCHITECTURE.md#shared-planning-and-api) runs without the frontend logger or Activity. [Fixture parity](TESTING.md#087b-1-planner-parity) covers existing searches only. Dealer response classification remains unqualified. |
 | Documented provider capabilities | [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) list 10 ms Free HTTP CPU. [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) describes SQLite on Free and potential failures after quota exhaustion. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) documents a seven-day maximum. Confirm actual settings, access, costs and failure modes before reliance. |
 | Security capability | [Turnstile Free](https://developers.cloudflare.com/turnstile/plans/) and [server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) document a token limit of 2,048 characters and eventual convergence of redemption state. Demonstrate independent atomic replay prevention under concurrent authorization attempts. |
 | Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability percentages, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
@@ -23,7 +23,7 @@ The [owner’s local #086A observations](ROADMAP.md#dealer-search-result-verific
 3. Superworld Comics
 4. Dale Roberts Comics, including separate redirect permission
 
-Record permitted interface, methods, restrictions, volume, evidence and continuing permission in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. HipComic’s API inquiry remains pending. No new access follows from this assessment.
+Record permitted interface, methods, restrictions, volume, evidence and continuing permission in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. The HipCommerce API inquiry for HipComic remains pending. No new access follows from this assessment.
 
 ## Historical Phase 1 assessment
 

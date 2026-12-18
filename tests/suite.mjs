@@ -2,7 +2,8 @@ import { validateRuntimeContract } from '../js/runtime-directory.mjs';
 import { createLogger, logger } from '../js/logger.mjs';
 import { operationalNotes } from '../js/disclosures.mjs';
 import { grades, normalizeCriteria, normalizeGrade, overlapsGrade } from '../js/criteria.mjs';
-import { generateSearch as planSearch, planCompanyLinks, validateDirectory } from '../js/search.mjs';
+import { generateSearch as planCore } from '../js/planner-core.mjs';
+import { generateSearch as planSearch, plannedDestination, planCompanyLinks, validateDirectory } from '../js/search.mjs';
 import { copyExact, describeCoverage, renderResults } from '../js/view.mjs';
 
 const browser = typeof document !== 'undefined';
@@ -917,6 +918,17 @@ for (const fixture of fixtures) {
   await test(fixture.id, () => {
     const model = result(fixture.criteria);
     const second = result(fixture.criteria);
+    const portable = planCore(criteria(fixture.criteria), runtimeDirectory);
+    equal(portable, model);
+    equal(portable.dealers.map(card => card.dealerId), order);
+    for (const { dealerId, links } of portable.dealers) {
+      for (const item of links) equal(plannedDestination(item, dealerId), undefined);
+    }
+    for (const { dealerId, links } of model.dealers) {
+      for (const item of links) {
+        equal(plannedDestination(item, dealerId), { dealerId, methodId: item.methodId, url: item.url });
+      }
+    }
     for (const expected of fixture.expected) {
       const card = model.dealers.find(item => item.dealerId === expected.dealer);
       equal(card.status, expected.status ?? 'generated');
@@ -1083,7 +1095,7 @@ await test('Throwing or unsafe adapters are isolated and logged with search corr
   for (const [run, code] of failures) {
     const diagnostics = createLogger({ level: 'DEBUG', sink: () => {} });
     const input = criteria({ title: 'Batman' });
-    const expected = dale(input);
+    const expected = structuredClone(dale(input));
     const registry = new Map([
       ['reeces-rare-comics', { run, host: 'reececomics.com' }],
       ['dale-roberts-comics', { run: () => expected, host: 'www.dalerobertscomics.com' }],
@@ -1092,6 +1104,7 @@ await test('Throwing or unsafe adapters are isolated and logged with search corr
     equal(model.dealers.map(card => card.status), ['unavailable', 'generated']);
     equal(model.dealers[0].links, []);
     equal(model.dealers[1].links[0].url, expected.links[0].url);
+    equal(plannedDestination(model.dealers[1].links[0], order[1]), undefined);
     const events = diagnostics.entries();
     equal(events.map(item => [item.code, item.searchId]), [['search.started', 1], [code, 1], ['adapter.planned', 1], ['search.completed', 1]]);
     equal(events[1].dealerId, 'reeces-rare-comics');

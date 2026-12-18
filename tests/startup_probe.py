@@ -48,10 +48,13 @@ def diagnostic_source(request_path, file):
         source = insert(source, '  renderResults(content, result);', suffix='\n' + mark('render-complete'))
         source = insert(source, "function syncControls() {", suffix='\n' + mark('sync-default-controls'))
         return source, 'text/javascript'
-    if request_path.endswith('/js/search.mjs'):
+    if request_path.endswith('/js/planner-core.mjs'):
         source = file.read_text()
         source = insert(source, 'const adapters = new Map([', prefix=mark('search-module') + '\n')
         source = insert(source, 'const record = value', prefix=mark('registry-constructed') + '\n')
+        return source, 'text/javascript'
+    if request_path.endswith('/js/search.mjs'):
+        source = file.read_text()
         source = insert(source, '  const response = await fetch', prefix=mark('metadata-fetch-start') + '\n')
         source = insert(source, '  if (!response.ok)', prefix=mark('metadata-fetch-resolved') + '\n')
         source = insert(source, '  const body = await response.text();', prefix=mark('body-json-start') + '\n')

@@ -1,14 +1,20 @@
 # Session handoff
 
-**Last updated:** December 17, 2026 (US Central)
+**Last updated:** December 18, 2026 (US Central)
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
 ## Most recent working session
 
+**#087B-1 complete locally.** Review [planner boundaries](ARCHITECTURE.md#shared-planning-and-api) and [parity evidence](TESTING.md#087b-1-planner-parity). Include the new `js/planner-core.mjs`, generated directory and shell together in the owner commit. After the owner pushes, verify full hosted Regression for that SHA. Any future publication needs a new manifest including the added module. The published beta is unchanged. Chrome upgrade passed. Firefox upgrade remains open after a seed timeout and a separate early restart exit before the candidate loaded. Keep both records and use an isolated Firefox environment for the remaining check.
+
+For #087B-2 review the [open interface decisions](IMPLEMENTATION_READINESS.md#gateway-readiness). Development can proceed independently of the HipCommerce API inquiry. Live access still requires dealer permission and enablement requires operational qualification. No endpoints, cloud work, commit or push in this session.
+
+### Previous documentation closeout
+
 **#084I and #086D closed.** [Ordinary hosted Regression passed](TESTING.md#084i-hosted-regression-closeout). The owner approved permanent reactivation and waived the diagnostic pair. Retain startup instrumentation, the nine-second deadline and unresolved failure history. [Gateway body limits](ARCHITECTURE.md#initial-operating-budgets) are approved.
 
-**Next is #087B, gateway foundation.** Confirm [readiness and at least one authorized useful integration](IMPLEMENTATION_READINESS.md#gateway-readiness) before implementation unless the owner separately authorizes offline proof. Keep verification disabled. Documentation-only closeout with no new regression or cloud operations.
+At that closeout, #087B still required separate approval. The [subsequent decision](DECISIONS.md#087b-1-gateway-implementation-authorization) supersedes that prerequisite.
 
 ### Previous release closeout
 

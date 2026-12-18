@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, renameSync, writeFileSync, unlinkSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { validateDirectory } from '../js/search.mjs';
+import { validateDirectory } from '../js/planner-core.mjs';
 import { runtimeSchemaVersion } from '../js/runtime-directory.mjs';
 
 const hash = (content, encoding = 'hex') => createHash('sha256').update(content).digest(encoding);

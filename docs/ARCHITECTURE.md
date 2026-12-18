@@ -83,7 +83,11 @@ Pass the checkbox state as one search criterion. Keep dealer-specific edition ru
 
 ### Shared planning and API
 
-Extract the portable parts of [search.mjs](../js/search.mjs) including company planning, result checks and directory validation. Reuse [criteria normalization](../js/criteria.mjs), the same dealer adapters and generated [runtime projection](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract). Never reimplement dealer URLs. Keep browser loading, planned destination identity, Activity capture and DOM rendering in the browser wrapper. Inject request-local diagnostics. Package verified directory bytes with the gateway, checking SHA-256 against the trusted release digest before schema and directory validation. Fingerprint format alone cannot prove integrity.
+[planner-core.mjs](../js/planner-core.mjs) owns the ordered registry, company planning, adapter execution, result and destination safety checks, and directory shape validation. Call `generateSearch` with [normalized criteria](../js/criteria.mjs) and validated data. Optional diagnostics are injected per call. The core imports all 12 existing dealer adapters. Five import the shared grade vocabulary from criteria. No browser, logger, Activity, storage, network or provider imports are required.
+
+[search.mjs](../js/search.mjs) preserves the browser API, fetch integrity, [runtime contract](../js/runtime-directory.mjs) checks and default logger. It binds immutable destination snapshots only for the built-in registry. Activity and rendering stay in the frontend. The [generator](../tools/generate-runtime-directory.mjs) uses the same core validator. [Authoritative metadata](../data/dealers.json) remains the sole source for the [runtime projection](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract).
+
+Future gateway packaging must verify exact directory bytes against the trusted release digest before contract and shape validation. Fingerprint format alone cannot establish integrity. Reuse the same planner and adapters. Browser destination checks alone cannot grant server-side access.
 
 | Endpoint | Contract boundary |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 ## Gateway implementation and recovery
 
-Follow the [current sequence](ROADMAP.md#086b-3-portable-gateway-architecture) and [readiness gate](IMPLEMENTATION_READINESS.md#gateway-readiness). The original dealer batches below are historical. #087B isolates shared planning and builds provider-neutral request, security, quota and transport contracts with the Cloudflare implementation. Preserve frontend behavior and verify planner parity. #087C adds the first permitted classifier under dealer-specific controls. #087D integrates the asynchronous [verification behavior](REQUIREMENTS.md#dealer-result-verification) after qualification. No AWS work is scheduled.
+Follow the [current sequence](ROADMAP.md#086b-3-portable-gateway-architecture) and [development and operational boundaries](IMPLEMENTATION_READINESS.md#gateway-readiness). The original dealer batches below are historical. [#087B-1](TESTING.md#087b-1-planner-parity) isolates shared planning. Subsequent foundation work covers provider-neutral request, security, quota and transport contracts and the Cloudflare implementation. #087C adds the first permitted classifier under dealer-specific controls. #087D integrates the asynchronous [verification behavior](REQUIREMENTS.md#dealer-result-verification) after qualification. No AWS work is scheduled.
 
 | Environment | Boundary |
 | --- | --- |

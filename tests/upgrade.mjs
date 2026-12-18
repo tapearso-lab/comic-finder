@@ -12,7 +12,8 @@ const git = (...args) => execFileSync('git', args);
 const paths = git('ls-tree', '-r', '--name-only', published).toString().trim().split('\n')
   .filter(path => path !== '.nojekyll');
 const beta = new Map(paths.map(path => [path, git('show', published + ':' + path)]));
-const current = new Map(paths.map(path => [path, readFileSync(path)]));
+// The published fixture predates the shared planner module.
+const current = new Map([...paths, 'js/planner-core.mjs'].map(path => [path, readFileSync(path)]));
 const directory = 'data/dealers.runtime.json';
 const stale = git('show', 'b16827575055afa2065cca94276e3dadc5e85113:' + directory);
 const types = { css: 'text/css', mjs: 'text/javascript', html: 'text/html',

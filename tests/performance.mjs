@@ -17,7 +17,7 @@ const resources = new Map([
   ['index.html', 'text/html'], ['styles.css', 'text/css'], ['favicon.svg', 'image/svg+xml'],
   ['data/dealers.runtime.json', 'application/json'], ['tests/performance-page.mjs', 'text/javascript'],
   ...['app', 'activity/capture', 'activity/destinations', 'activity/storage', 'activity/database',
-    'activity/hpke', 'activity/recipient', 'activity/records', 'runtime-directory', 'criteria', 'disclosures', 'logger', 'search', 'view', 'reeces', 'dale-roberts',
+    'activity/hpke', 'activity/recipient', 'activity/records', 'runtime-directory', 'criteria', 'disclosures', 'logger', 'search', 'planner-core', 'view', 'reeces', 'dale-roberts',
     'high-grade-comics', 'qualitycomix', 'superworld', 'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics', 'heritage-auctions', 'hipcomic', 'wtc-comics'].map(name => [`js/${name}.mjs`, 'text/javascript']),
 ]);
 const captureMode = process.argv[2] === '--capture';
@@ -28,6 +28,8 @@ if (captureMode) {
   for (const name of resources.keys()) {
     if (!name.startsWith('js/') || name.includes('activity/')) continue;
     candidate.set(name, await readFile(new URL(name, root)));
+    // The historical search module still contains its planner.
+    if (name === 'js/planner-core.mjs') continue;
     baseline.set(name, execFileSync('git', ['show', 'cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907:' + name]));
   }
 }

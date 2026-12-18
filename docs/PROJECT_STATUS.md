@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 17, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 18, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#086D closed.** The owner approved the [final gateway design and authorization limits](DECISIONS.md#086d-gateway-baseline). **Next is #087B, gateway foundation**, subject to [readiness and operational authorization](IMPLEMENTATION_READINESS.md#gateway-readiness). The beta still generates links locally. No verification is enabled.
+**#087B-1 shared planner extracted locally.** [Exact parity and targeted regression](TESTING.md#087b-1-planner-parity) passed. Chrome upgrade passed. Firefox exited before the candidate upgrade could be checked. [Owner authorization](DECISIONS.md#087b-1-gateway-implementation-authorization) separates development from API access. Hosted regression awaits owner commit and push. #087B-2 is next for review. No gateway or live verification is enabled.
 
 **#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. AWS migration is deferred.
 
