@@ -1,8 +1,19 @@
 # Decisions
 
+## #087B-2 verification policy
+
+December 18, 2026. Owner decisions based on the [HipCommerce response and outstanding evidence](research/dealers/hipcomic.md#hipcommerce-access). These govern future integrations. No dealer is enabled.
+
+- **D1–D2.** Prefer authorized, qualified official APIs. Use one provider-independent contract for API and HTML verification.
+- **D3.** Prefer exact multi-value filtering once qualified. Retain the 60% grade coverage threshold when individual grade requests are necessary. Meeting the threshold alone cannot establish full coverage or an empty result.
+- **D4–D6.** Cap HipComic provisionally at 60 outbound API calls across one user search, shared by all invocations. Configure limits per dealer and method. Use qualified remaining-quota feedback to tighten local budgets. See [limits](ARCHITECTURE.md#initial-operating-budgets).
+- **D7.** Use header authentication, allowlisted read-only requests, no method overrides and no authenticated redirects.
+- **D8.** Keep method, fidelity and count completeness independent. See [coverage semantics](REQUIREMENTS.md#dealer-result-verification).
+- **D9–D10.** Implement required browser attribution in a separate focused change. Defer complex batching until multi-value filtering is qualified.
+
 ## #087B-1 gateway implementation authorization
 
-December 18, 2026. The owner authorized verification gateway development independently of direct dealer API integration. This supersedes the #087B prerequisite for an authorized useful integration or separate offline proof. The outstanding HipCommerce API inquiry for HipComic does not block development. This step covers shared planning only. Retain all dealer access restrictions. Require explicit operational authorization for live dealer access and [qualification](TESTING.md#gateway-qualification) before enabling verification. No deployment authority is implied.
+December 18, 2026. The owner authorized verification gateway development independently of direct dealer API integration. This supersedes the #087B prerequisite for an authorized useful integration or separate offline proof. HipCommerce access does not block development. This step covers shared planning only. Retain all dealer access restrictions. Require explicit operational authorization for live dealer access and [qualification](TESTING.md#gateway-qualification) before enabling verification. No deployment authority is implied.
 
 ## #086D gateway baseline
 

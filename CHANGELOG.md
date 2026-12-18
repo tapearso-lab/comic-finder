@@ -1,5 +1,9 @@
 # Changelog
 
+## December 18, 2026 · Offline verification core (#087B-2)
+
+- Added [gateway contracts](docs/ARCHITECTURE.md#offline-gateway-contracts) and [offline tests](docs/TESTING.md#087b-2-offline-core). Recorded [API and HTML policy](docs/DECISIONS.md#087b-2-verification-policy). No live verification or browser changes.
+
 ## December 18, 2026 · Shared search planner extracted (#087B-1)
 
 - Reused the [same planner](docs/ARCHITECTURE.md#shared-planning-and-api) in Node and the browser with [exact fixture parity](docs/TESTING.md#087b-1-planner-parity). Activity stays local. No verification is enabled.

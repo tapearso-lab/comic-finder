@@ -1,5 +1,11 @@
 # HipComic
 
+## HipCommerce access
+
+**Provider-confirmed via owner-reported email, December 18, 2026.** HipCommerce offers free read-only server-side API access with 10,000 calls per day and no access fees or licensing requirements. An account-linked key is pending. The provider confirmed structured certification, exact-grade and listing-type filters, a total matching count through ordinary pagination and no native numeric grade-range filter. Browser destinations require `utm_source=comicfinder`. Current links remain unchanged pending the separate attribution task.
+
+**Qualification still required.** Public documentation is research evidence only. Independently verify request syntax, filter and pagination behavior, minimum page size, multi-value semantics, every applicable grade mapping, quota headers, burst limits and equivalence to native searches. No such live verification was performed here. Clarify commercial use before integration. Model the possible extra calls for mixed raw and certified searches against the [owner policy](../../DECISIONS.md#087b-2-verification-policy) before choosing coverage or batching. Existing browser acceptance and scraping restrictions remain in force.
+
 **Checked 2026-11-29 (US Central).** Direct access blocked. Capabilities below come from official public documentation where available.
 
 - [Directory homepage](https://www.hipcomic.com)

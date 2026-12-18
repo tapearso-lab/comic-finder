@@ -1,5 +1,19 @@
 # Testing and release acceptance
 
+## #087B-2 offline core
+
+December 18, 2026. Working tree based on `4eca742ba7e2e5564f79b4e39117566c0015ea65`. The owner reports #087B-1 acceptance and hosted regression passed. Firefox upgrade remains outstanding and was excluded here.
+
+`node --test tests/gateway.test.mjs` passed 12/12 in Node 24.24.0. [Fixtures](../tests/gateway.test.mjs) exercise pinned metadata, all four contracts, UTF-8 body limits, eligibility and destination checks, static API and HTML responses, redirects, quotas, deadlines, privacy, independent coverage and counts, and two planner links sharing a search budget. Revision selection uses two labels on the same planner. Actual dual-version packaging remains unqualified. The full regression runner includes these offline tests. No live requests, provider adapters, authorization service or persistent counters were exercised.
+
+Smoke passed 344 CLI checks with 24 browser skips, 1,833 exact model comparisons over 813 inputs and 288/288 traceability. Selection, offline orchestration, generated directory and version checks passed. Hosted regression awaits owner commit and push.
+
+**Portability inventory.** Walked static imports from `gateway/core.mjs` once per module and excluded blank and comment-only lines. All reachable application lines are provider independent. Gateway-only 254/254 (100%) and including inherited modules 2,111/2,111 (100%). Provider-specific lines 0. These source ratios will change as provider code lands.
+
+- Gateway modules in lines — core 79, contracts 65, dispatch 67, results 43.
+- Inherited shared modules — planner-core 139, criteria 103, runtime-directory 9.
+- Inherited adapters — high-grade-comics 177, dale-roberts 154, qualitycomix 127, reeces 146, mycomicshop 127, comicconnect 141, comiclink 151, superworld 118, wtc-comics 118, hipcomic 124, heritage-auctions 132, worldwide-comics 91.
+
 ## #087B-1 planner parity
 
 December 18, 2026. Captured the original [frontend planner](../js/search.mjs) at `0768b60fbac462d8fa910bf4797f8d640a9a346e` before extraction. In Node 24.24.0, normalized all 109 [fixtures](../tests/dealer-fixtures.json) in file order. Compared the complete serialized results for the original, the [core](../js/planner-core.mjs) and the updated wrapper using both authoritative and runtime metadata. No differences across 1,308 dealer results (all 12 per fixture) and 1,443 links, including ordering, filters, repeated keys, caveats, evidence IDs and affiliate attribution. The UTF-8 `JSON.stringify` of the array of `{id, model}` entries without trailing newline was 1,143,007 bytes, SHA-256 `b34f44c1f6b33b381b4a99aa75979aeb41b3cada64667fcf5f5321cd7749cc65`.
@@ -12,7 +26,7 @@ The isolated comparison removed browser, storage, networking and timing globals 
 
 ## Gateway qualification
 
-**Planned evidence, no gateway passes recorded.** Use the existing [regression workflow](#084e-local-and-ci-orchestration), Node fixtures and focused static responses. No dedicated simulation infrastructure or live dealer requests in automated regression. Codex runs smoke and targeted checks. [Hosted Regression is active](#084i-hosted-regression-closeout). The gateway plan assigns broad, cross-browser and release regression to Actions. The current Chrome run covers only its recorded scope. Reuse successful CI evidence for the same revision and scope. Keep pressure testing local, preserve physical-device and owner checks, and never deploy from regression.
+**Operational qualification remains outstanding.** Use the existing [regression workflow](#084e-local-and-ci-orchestration), Node fixtures and focused static responses. No dedicated simulation infrastructure or live dealer requests in automated regression. Codex runs smoke and targeted checks. [Hosted Regression is active](#084i-hosted-regression-closeout). The gateway plan assigns broad, cross-browser and release regression to Actions. The current Chrome run covers only its recorded scope. Reuse successful CI evidence for the same revision and scope. Keep pressure testing local, preserve physical-device and owner checks, and never deploy from regression.
 
 Record revision, environment, configuration, limits, observed values and first failure for each gate. Distinguish local fixtures from separately authorized TEST exercises and dealer evidence. Use [approved budgets](ARCHITECTURE.md#initial-operating-budgets) and [recovery targets](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery).
 

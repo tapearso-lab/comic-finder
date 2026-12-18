@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-1 shared planner extracted locally.** [Exact parity and targeted regression](TESTING.md#087b-1-planner-parity) passed. Chrome upgrade passed. Firefox exited before the candidate upgrade could be checked. [Owner authorization](DECISIONS.md#087b-1-gateway-implementation-authorization) separates development from API access. Hosted regression awaits owner commit and push. #087B-2 is next for review. No gateway or live verification is enabled.
+**#087B-2 ready for owner review.** The owner reports #087B-1 acceptance and hosted regression passed. Firefox upgrade qualification remains open. The [offline gateway](ARCHITECTURE.md#offline-gateway-contracts) passed [targeted checks](TESTING.md#087b-2-offline-core). No dealer verification is active. [HipCommerce findings](research/dealers/hipcomic.md#hipcommerce-access) leave browser attribution and live integration for separate work.
 
 **#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. AWS migration is deferred.
 

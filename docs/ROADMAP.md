@@ -27,7 +27,7 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 | --- | --- |
 | #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
-| **#087B** | Gateway foundation authorized independently of direct API integration. [#087B-1 shared planning](TESTING.md#087b-1-planner-parity) passed focused local checks. #087B-2 is next for review. |
+| **#087B** | Owner reports shared planning accepted and hosted regression passed. [Offline core](TESTING.md#087b-2-offline-core) awaits owner review and hosted regression. Scope #087B-3 separately. |
 | #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |

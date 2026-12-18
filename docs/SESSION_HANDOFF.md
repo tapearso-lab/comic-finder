@@ -6,9 +6,9 @@
 
 ## Most recent working session
 
-**#087B-1 complete locally.** Review [planner boundaries](ARCHITECTURE.md#shared-planning-and-api) and [parity evidence](TESTING.md#087b-1-planner-parity). Include the new `js/planner-core.mjs`, generated directory and shell together in the owner commit. After the owner pushes, verify full hosted Regression for that SHA. Any future publication needs a new manifest including the added module. The published beta is unchanged. Chrome upgrade passed. Firefox upgrade remains open after a seed timeout and a separate early restart exit before the candidate loaded. Keep both records and use an isolated Firefox environment for the remaining check.
+**#087B-2 offline core ready for review.** Baseline `4eca742ba7e2e5564f79b4e39117566c0015ea65`. Review [contracts](ARCHITECTURE.md#offline-gateway-contracts), [policy](DECISIONS.md#087b-2-verification-policy) and [evidence](TESTING.md#087b-2-offline-core). Include all four new gateway modules and the new test with the runner and documentation in the owner commit. Owner push and hosted regression remain outstanding. Review [open decisions](IMPLEMENTATION_READINESS.md#gateway-readiness) before authorizing #087B-3.
 
-For #087B-2 review the [open interface decisions](IMPLEMENTATION_READINESS.md#gateway-readiness). Development can proceed independently of the HipCommerce API inquiry. Live access still requires dealer permission and enablement requires operational qualification. No endpoints, cloud work, commit or push in this session.
+The owner reports #087B-1 accepted and hosted regression passed. Retain [Firefox evidence](TESTING.md#087b-1-planner-parity) for isolated upgrade qualification before release. A future frontend publication must include the shared planner and exclude gateway code. No beta, Activity, dealer acceptance or production gate changes.
 
 ### Previous documentation closeout
 

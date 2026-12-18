@@ -2,15 +2,15 @@
 
 ## Gateway readiness
 
-**#087B development authorized.** [Owner decision](DECISIONS.md#087b-1-gateway-implementation-authorization). The HipCommerce API inquiry does not block gateway work. #087B-1 is ready for hosted regression after owner commit and push. [Firefox upgrade validation](TESTING.md#087b-1-planner-parity) remains open. Before #087B-2, review the open interface details below. No gateway is deployed or practically qualified. Keep dealer access restricted and verification disabled until the applicable [authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) gates pass.
+**#087B development authorized.** The owner reports #087B-1 accepted and hosted regression passed. [Firefox upgrade validation](TESTING.md#087b-1-planner-parity) remains open. [#087B-2 offline checks](TESTING.md#087b-2-offline-core) support owner review only. No gateway is deployed. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
 
 | Evidence class | Finding and remaining work |
 | --- | --- |
 | Repository observation | [Shared planning](ARCHITECTURE.md#shared-planning-and-api) runs without the frontend logger or Activity. [Fixture parity](TESTING.md#087b-1-planner-parity) covers existing searches only. Dealer response classification remains unqualified. |
 | Documented provider capabilities | [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) list 10 ms Free HTTP CPU. [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) describes SQLite on Free and potential failures after quota exhaustion. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) documents a seven-day maximum. Confirm actual settings, access, costs and failure modes before reliance. |
 | Security capability | [Turnstile Free](https://developers.cloudflare.com/turnstile/plans/) and [server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) document a token limit of 2,048 characters and eventual convergence of redemption state. Demonstrate independent atomic replay prevention under concurrent authorization attempts. |
-| Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability percentages, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
-| Open interface details | Specify canonical byte serialization, planner revision identity, link ordering and digest scope, grant lifetime and use count, replay keys and expiry. Define suspension signaling, safe reset timing and quota accounting for rejected requests and provider overhead. |
+| Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability after provider integration, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
+| Open interface details | Review [wire choices and field bounds](ARCHITECTURE.md#offline-gateway-contracts), revision packaging, grant lifetime and use count, replay keys and expiry. Define suspension signaling, safe reset timing and quota accounting for rejected requests and provider overhead. |
 
 **Authorization sizing qualification.** Verify the [approved body limits](ARCHITECTURE.md#initial-operating-budgets) at and above each boundary. Confirm worst-case encoded criteria, token and permitted link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links.
 
@@ -23,7 +23,7 @@ The [owner’s local #086A observations](ROADMAP.md#dealer-search-result-verific
 3. Superworld Comics
 4. Dale Roberts Comics, including separate redirect permission
 
-Record permitted interface, methods, restrictions, volume, evidence and continuing permission in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. The HipCommerce API inquiry for HipComic remains pending. No new access follows from this assessment.
+Record permitted interface, methods, restrictions, volume, evidence and continuing permission in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. HipCommerce confirmed [read-only access terms](research/dealers/hipcomic.md#hipcommerce-access). Key issuance, commercial-use clarification and operational qualification remain open. No new access follows from this assessment.
 
 ## Historical Phase 1 assessment
 

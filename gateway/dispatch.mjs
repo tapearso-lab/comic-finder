@@ -1,0 +1,73 @@
+import { bytes, identifier } from './contracts.mjs';
+import { normalizeResult, unknown } from './results.mjs';
+
+const maxBytes = 1024 * 1024;
+const htmlLimits = { minute: 10, day: 500 };
+const forbidden = /method|override|token|auth|credential|secret|password|key|signature$|cookie|redirect|url|callback/i;
+
+export function eligible(policy) {
+  const { method, dealerId, methodId, limits } = policy;
+  return policy.authorized === true && policy.qualified === true &&
+    identifier(dealerId) && identifier(methodId) && ['html', 'api'].includes(method) &&
+    limits && ['minute', 'day', 'search'].every(key => Object.hasOwn(limits, key)) &&
+    Object.entries(limits).every(([key, n]) => ['second', 'minute', 'day', 'search'].includes(key) &&
+      Number.isSafeInteger(n) && n > 0) &&
+    (method !== 'html' || (limits.minute <= htmlLimits.minute && limits.day <= htmlLimits.day));
+}
+
+// Exact serialized HTTPS endpoint and a closed query vocabulary. Values are data only.
+export function allowed(raw, endpoint, parameters) {
+  if (typeof raw !== 'string' || raw.length > 8192 || /[\s#\\]|%(?![\da-f]{2})/i.test(raw)) return false;
+  let url;
+  try { url = new URL(raw); } catch { return false; }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+      url.origin + url.pathname !== endpoint || raw !== endpoint + url.search) return false;
+  const counts = new Map();
+  for (const [key, value] of url.searchParams) {
+    if (!Object.hasOwn(parameters, key) || forbidden.test(key) || !/^[a-zA-Z0-9_-]+$/.test(key) ||
+        /[\u0000-\u001f\u007f\ufffd]/.test(value)) return false;
+    const rule = parameters[key];
+    const n = (counts.get(key) ?? 0) + 1;
+    if ((n > 1 && rule.repeat !== true) || rule.accept(value) !== true) return false;
+    counts.set(key, n);
+  }
+  return Object.entries(parameters).every(([name, rule]) => rule.optional === true || counts.has(name));
+}
+
+export async function dispatch(policy, link, criteria, scope, ports, deadline) {
+  const { method, dealerId, limits, parameters, endpoint } = policy;
+  const fail = reason => unknown(method, reason);
+  if (policy.quotaQualified === true && typeof ports.budget.feedback !== 'function') return fail('quota');
+  const api = method === 'api';
+  let url = api ? endpoint + '?' + new URLSearchParams(policy.parametersFor(criteria, link)) : link.url;
+  const charge = { dealerId, method, searchId: scope.searchId, limits, deadline };
+  for (let hop = 0; hop <= 1; hop++) {
+    if (!allowed(url, hop ? policy.redirectEndpoint : endpoint, parameters)) return fail('destination');
+    if (ports.now() >= deadline) return fail('timeout');
+    if (await ports.budget.reserve(charge) !== true) return fail('budget');
+    if (ports.now() >= deadline) return fail('timeout');
+    // The transport must disable automatic redirects and retries, and enforce streaming limits.
+    const response = await ports.sendOnce({
+      dealerId, url, method: 'GET', authentication: api ? 'header' : 'none',
+      redirect: 'manual', credentials: 'omit', deadline, maxBytes,
+    });
+    if (policy.quotaQualified === true && response.remaining !== undefined) {
+      if (!Number.isSafeInteger(response.remaining) || response.remaining < 0 ||
+          await ports.budget.feedback({ dealerId, method, remaining: response.remaining }) !== true)
+        return fail('quota');
+    }
+    if (ports.now() >= deadline) return fail('timeout');
+    if (![response.transferred, response.decoded].every(n => Number.isSafeInteger(n) && n >= 0 && n <= maxBytes) ||
+        response.complete !== true) return fail('incomplete');
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      if (api || hop || !policy.redirectEndpoint ||
+          response.location !== policy.redirectEndpoint + new URL(url).search) return fail('redirect');
+      url = response.location;
+      continue;
+    }
+    if (response.status !== 200) return fail('restricted-or-failed');
+    if (typeof response.body !== 'string' || bytes(response.body) !== response.decoded) return fail('incomplete');
+    const facts = policy.classify(response.body, criteria, link);
+    return normalizeResult(method, facts, policy.supersetQualified);
+  }
+}

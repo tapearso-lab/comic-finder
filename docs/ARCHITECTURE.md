@@ -87,7 +87,7 @@ Pass the checkbox state as one search criterion. Keep dealer-specific edition ru
 
 [search.mjs](../js/search.mjs) preserves the browser API, fetch integrity, [runtime contract](../js/runtime-directory.mjs) checks and default logger. It binds immutable destination snapshots only for the built-in registry. Activity and rendering stay in the frontend. The [generator](../tools/generate-runtime-directory.mjs) uses the same core validator. [Authoritative metadata](../data/dealers.json) remains the sole source for the [runtime projection](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract).
 
-Future gateway packaging must verify exact directory bytes against the trusted release digest before contract and shape validation. Fingerprint format alone cannot establish integrity. Reuse the same planner and adapters. Browser destination checks alone cannot grant server-side access.
+The offline loader verifies exact directory bytes against the supplied release digest before contract and shape validation. Future packaging must supply a trusted pin for each revision. Fingerprint format alone cannot establish integrity. Reuse the same planner and adapters. Browser destination checks alone cannot grant server-side access.
 
 | Endpoint | Contract boundary |
 | --- | --- |
@@ -97,6 +97,20 @@ Future gateway packaging must verify exact directory bytes against the trusted r
 | `POST /v1/verify` | Reconstruct and verify exactly one generated link, checking the authorized dealer, link index and digest |
 
 Version the API contract, planner revision and gateway release independently. Target current and previous planner compatibility subject to resource qualification. Incompatibility disables verification gracefully. Accept only structured canonical criteria. Strictly validate schema, types, byte lengths, versions and permitted fields before normalization. Regenerate the ordered plan server-side using the matching revision. Reject missing, ambiguous or mismatched link identities before dispatch. Never accept destinations from clients.
+
+### Offline gateway contracts
+
+[Core](../gateway/core.mjs) accepts only an in-memory `{method, path, body}` envelope and returns `{status, body}`. Bodies are UTF-8 JSON strings, empty for GET requests. Health returns only `ok`. Capabilities expose release, API version, planner revisions, suspension and eligible dealer/method IDs with verification methods. There are no installed policies, network listeners or transports.
+
+[Contract validation](../gateway/contracts.mjs) rejects unknown and duplicate members. Both POSTs require `apiVersion: 1`, `plannerRevision` and the complete canonical criteria object including null bounds. Authorization adds a challenge and unique dealer IDs. It returns an opaque grant. Verification adds that grant, dealer ID, zero-based link index and lowercase SHA-256 hex digest of the exact UTF-8 planned URL. Only a matching packaged revision may regenerate the link. Allow the current revision plus one explicitly qualified previous package. Never substitute revisions.
+
+Local implementation bounds pending sizing review are 12 dealers, 64 link bindings, 64 ASCII characters per identifier, 2,048 printable non-space ASCII characters per challenge and 1,024 per grant. Canonical criteria allow 2 KiB of serialized JSON, 512 bytes for title and 64 for other scalar strings. Reject invalid requests, incompatible revisions, denied grants and unavailable services with fixed reasons and 400, 409, 403 and 503 respectively. Cap every response at 2 KiB.
+
+The grant interface issues against permitted bindings and consumes one binding for a shared search ID and absolute deadline in milliseconds. Each binding hashes the UTF-8 JSON array of API version, planner revision, normalized criteria in shared field order, dealer ID, index, URL digest and verification method. The future coordinator owns replay, global and IP safeguards, expiration, suspension and consistent search identity across invocations.
+
+[Dispatch](../gateway/dispatch.mjs) requires separate permission and qualification for a dealer and native method. Prefer qualified API mappings over HTML without retry or failure fallback. Validate exact HTTPS endpoint, required keys, multiplicity and values. The transport receives only a single GET instruction, manual redirects, no cookies and an authentication mode. It alone may add a secret header. An HTML redirect requires an approved second endpoint and unchanged query. Reserve each hop before sending against the shared search and method limits. Qualified numeric remaining quota, including zero, goes to the budget interface. Never let feedback increase the approved ceilings.
+
+[Results](../gateway/results.mjs) project binding, method, outcome, fidelity, omitted fields, coverage completeness, nullable count, count completeness and fixed reason. Aggregate against all expected bindings from the current dealer plan, including unresolved links. Ignore stale searches at the caller. No raw responses or exceptions enter diagnostics. Handler deadline checks reject late results. A future transport must abort at the supplied deadline, enforce streaming byte caps and provide accurate transferred and decoded sizes.
 
 ### Authorization and transport
 
@@ -110,7 +124,8 @@ Maintain explicit dealer permission independently of navigation capability metad
 | --- | --- |
 | Verification per IP | 20/minute and 120/hour |
 | Global verification | 5,000/day |
-| Outbound per dealer, including redirects | 10/minute and 500/day |
+| HTML outbound per dealer, including redirects | 10/minute and 500/day. Proposed 5/search |
+| HipComic API outbound, provisional and inactive | 5/second, 120/minute, 5,000/day, 60/user search across all invocations, zero retries |
 | Browser scheduling | Two concurrent verifications, 30 seconds overall per search |
 | CPU per verification | Preferred 5 ms, hard 10 ms |
 | Verification elapsed time including redirects | Preferred 5 seconds, hard 10 seconds |

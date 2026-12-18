@@ -26,10 +26,12 @@ V1 recognizes a valid dealer search response. V2 distinguishes positive results 
 
 | Evidence for the dealer | Display meaning |
 | --- | --- |
-| At least one positive | Positive, retaining partial coverage if other links remain unverified |
-| At least one generated link and every link explicitly empty | Confirmed zero for the generated searches |
+| At least one positive | Exact match only for exact fidelity. Otherwise report a potential match. Retain incomplete coverage when other links remain unverified. |
+| At least one generated link and every link explicitly empty | Confirmed zero only for exact scope or a proven superset on every link |
 | Empty plus any unresolved link, or only some links checked | Partial or unverified, never confirmed zero |
 | No links, V1 alone, unsupported, expired or failed checks | Unverified inventory |
+
+Report verification method, search fidelity, omitted criteria, count completeness and reason separately. A complete count describes the verified scope only. Never sum overlapping link counts. Partial grade coverage and incomplete or ambiguous responses cannot prove absence. Preserve ordinary search through any [verification policy](DECISIONS.md#087b-2-verification-policy) failure.
 
 BETA and PROD verification are anonymous, with no accounts, passwords or persistent user identities. This excludes the independent local Activity password. Confirm mandatory interim privacy disclosures before public verification. See [data handling and service limits](ARCHITECTURE.md#portable-verification-gateway).
 
