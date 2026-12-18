@@ -6,7 +6,9 @@
 
 **#085C closed.** See [owner acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) and [publication evidence](PUBLIC_BETA.md#085c-owner-publication-steps). The [beta-only exceptions](DECISIONS.md#085c-desktop-beta-authorization) leave production qualification outstanding, including the failed virtual-clock cell and four deferred pressure cells.
 
-**#087A-P ready for owner publication review.** [Local acceptance passed](TESTING.md#087a-affiliate-acceptance) with a [beta-only submit exception](DECISIONS.md#087a-p-beta-exception). [Manifest, verified #085C rollback baseline and owner steps](PUBLIC_BETA.md#087a-p-publication) are prepared. Publication and hosted acceptance remain pending. Actual commission attribution is unverified.
+**#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
+
+**Next is [#086B-3 portable gateway architecture](ROADMAP.md#086b-3-portable-gateway-architecture).**
 
 **#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. [#086B implementation gates](DECISIONS.md#086b-gateway-direction) remain open.
 

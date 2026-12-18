@@ -1,10 +1,15 @@
 # Changelog
 
-## #085C desktop beta candidate · December 15, 2026
+## December 17, 2026 · MyComicShop affiliate beta published (#087A)
+
+- New MyComicShop searches include affiliate attribution and a visible commission disclosure. Open, Copy and saved URLs agree. Historical URLs and default export redaction are preserved.
+- The owner passed [all eight local and hosted checks](docs/TESTING.md#087a-affiliate-acceptance). [Publication details](docs/PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified.
+
+## #085C desktop beta · December 15, 2026
 
 - Alphabetical cards, clearer Activity history, filtering, record details, export labels and storage usage.
 - Versioned assets and integrity-checked metadata updates preserve local Activity at the same origin and mount. Added a local Bash launcher on main.
-- [Owner accepted](docs/DECISIONS.md#085c-desktop-beta-authorization) for beta preparation. Publication pending.
+- [Published and accepted](docs/PUBLIC_BETA.md#085c-owner-publication-steps) with [beta-only exceptions](docs/DECISIONS.md#085c-desktop-beta-authorization).
 
 ## December 13, 2026 · Desktop beta accepted (#083A–#083F)
 

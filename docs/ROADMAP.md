@@ -17,7 +17,11 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 ### #087A MyComicShop affiliate links
 
-Implemented locally using the [reviewed linking syntax](research/dealers/mycomicshop.md#087a-affiliate-attribution). [Owner acceptance](TESTING.md#087a-affiliate-acceptance) complete. [Publication](PUBLIC_BETA.md#087a-p-publication) pending.
+[Published](PUBLIC_BETA.md#087a-p-publication) and [accepted](TESTING.md#087a-affiliate-acceptance) December 17, 2026. Actual commission attribution remains unverified.
+
+### #086B-3 portable gateway architecture
+
+Next task. Design the portable gateway around structured search criteria under the [approved direction](DECISIONS.md#086b-gateway-direction). Implementation remains gated on approved design and at least one authorized useful integration.
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 

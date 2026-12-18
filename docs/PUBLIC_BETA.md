@@ -2,13 +2,15 @@
 
 ## #087A-P publication
 
-December 17, 2026. **Prepared for owner operation.** [Local acceptance](TESTING.md#087a-affiliate-acceptance) and the [beta exception](DECISIONS.md#087a-p-beta-exception) are recorded. The working candidate over main `842f7d249ddc7cbfec2e6cf13d24989fd2fb7d09` has no source commit yet. Do not publish the base commit.
+**#087A-C closed December 17, 2026.** The owner confirmed publication from main `e650abaaf7f65c11b748c7c46219a7f9abfed0f1` to pages-beta `18b708b5eab6b2ad01cf48ebdb8dce80a2c8541f`. All 35 manifest entries passed and the owner removed the publication worktree. Local Git history confirms both revisions, the expected publication tree and its rollback parent. Only the main worktree remains. See [acceptance totals](TESTING.md#087a-affiliate-acceptance) and the [beta-only exception](DECISIONS.md#087a-p-beta-exception).
 
-**Current release and rollback target for this update.** Local and remote pages-beta matched `ade8fac3263949480a55dcdb405f4fe82df7613c`, tree `d57a3d89a6f29a64689fec7d3ea7cc7e7e558e23`. The local tree matched the [#085C manifest](085B_PUBLICATION.sha256). Independent HTTPS checks on December 17 matched all 34 decoded runtime responses including versioned assets and the root HTML. The marker was checked in Git. This establishes the served content at preparation time. Recheck the deployment revision in Pages before publishing.
+**Rollback checkpoint (#085C).** Before publication, local and remote pages-beta matched `ade8fac3263949480a55dcdb405f4fe82df7613c`, tree `d57a3d89a6f29a64689fec7d3ea7cc7e7e558e23`. The local tree matched the [#085C manifest](085B_PUBLICATION.sha256). Independent HTTPS checks on December 17 matched all 34 decoded runtime responses including versioned assets and the root HTML. The marker was checked in Git. This establishes the served content at preparation time.
 
-**Candidate.** [087A_PUBLICATION.sha256](087A_PUBLICATION.sha256) covers 35 paths totaling 354,353 bytes (+672). SHA-256 `e589b3890ceaa264b043532a5c0e23738ce191514663f7f5c42b9b6594e5a9bb`. A disposable staging copy passed exact path, digest, empty marker and embedded directory pin checks. Both generator freshness checks passed. Predicted Git tree `029f91e3d2e94d4a06e6d84023eb8ea2af426ff3` uses regular 100644 files. Only `index.html`, `data/dealers.runtime.json`, `js/activity/destinations.mjs`, `js/disclosures.mjs`, `js/mycomicshop.mjs` and `js/view.mjs` differ. Keep the manifest, authoritative directory, documentation, tools, tests, launcher and private files off pages-beta.
+**Published manifest.** [087A_PUBLICATION.sha256](087A_PUBLICATION.sha256) covers 35 paths totaling 354,353 bytes (+672). SHA-256 `e589b3890ceaa264b043532a5c0e23738ce191514663f7f5c42b9b6594e5a9bb`. A disposable staging copy passed exact path, digest, empty marker and embedded directory pin checks. Both generator freshness checks passed. Published Git tree `029f91e3d2e94d4a06e6d84023eb8ea2af426ff3` uses regular 100644 files. Only `index.html`, `data/dealers.runtime.json`, `js/activity/destinations.mjs`, `js/disclosures.mjs`, `js/mycomicshop.mjs` and `js/view.mjs` differ. Keep the manifest, authoritative directory, documentation, tools, tests, launcher and private files off pages-beta.
 
-### Owner commands
+### Archived owner commands
+
+The publication is complete. These preparation commands are retained for reference only.
 
 After separate authorization, start in the repository root on main. Use one Bash session. Stop on any unexpected result. Review the source changes and manifest first. The following stages only the 22 candidate files. GitHub Desktop can commit and push the same selection instead.
 
@@ -75,7 +77,7 @@ git worktree remove "$site"
 
 ### #087A hosted acceptance
 
-Record the source and publication SHAs, Pages deployment URL, revision and outcome. Once deployed, run from main to verify served bytes without executing scripts.
+December 17, 2026. The owner confirmed **4/4 hosted checks passed**, including the deployment revision, all 34 hosted runtime checksums and root HTML, warm-cache compatibility, affiliate links and Activity/export privacy. The following verifier is retained for reference.
 
 ```bash
 python3 - <<'PY'
@@ -106,10 +108,10 @@ print('34 runtime checksums and root HTML match')
 PY
 ```
 
-- [ ] Confirm the deployment SHA and all hosted checksums. Keep the first mismatch for investigation.
-- [ ] With cache enabled in the warm profile, reload normally if stale. Confirm version `6a87769295d67417d1843f6a`, search activation and all 12 dealers. Restart and unlock the original Activity vault. Verify the old URL remains unchanged.
-- [ ] In a fresh profile and the warm profile, use the [two accepted searches and exact URLs](TESTING.md#087a-affiliate-acceptance). Compare the Open link address and Copy without navigating. Check the visible commission disclosure, one attribution parameter, search caveats, alphabetical order and unaffected other dealers.
-- [ ] With URL recording enabled, verify the new saved link and personal export match. Confirm default redaction excludes the URL and ID. Actual commission attribution remains unverified.
+- [x] Confirm the deployment SHA and all hosted checksums. Keep the first mismatch for investigation.
+- [x] With cache enabled in the warm profile, reload normally if stale. Confirm version `6a87769295d67417d1843f6a`, search activation and all 12 dealers. Restart and unlock the original Activity vault. Verify the old URL remains unchanged.
+- [x] In a fresh profile and the warm profile, use the [two accepted searches and exact URLs](TESTING.md#087a-affiliate-acceptance). Compare the Open link address and Copy without navigating. Check the visible commission disclosure, one attribution parameter, search caveats, alphabetical order and unaffected other dealers.
+- [x] With URL recording enabled, verify the new saved link and personal export match. Confirm default redaction excludes the URL and ID. Actual commission attribution remains unverified.
 
 If integrity, startup, search, privacy or Activity compatibility fails, preserve sanitized evidence and request rollback authorization. Stop if the remote tip changed. Restore the entire **#085C** tree above through a forward revert of the new publication commit, verify the tree before pushing and repeat hosted verification with the #085C manifest. Never force-push or clear site data. The older checkpoint below belongs only to the preceding release.
 

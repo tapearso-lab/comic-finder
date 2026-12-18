@@ -2,7 +2,7 @@
 
 ## #087A affiliate acceptance
 
-December 17, 2026. The owner confirmed **4/4 local checks passed** for [MyComicShop attribution](research/dealers/mycomicshop.md#087a-affiliate-attribution). Actual commission attribution remains unverified. [Hosted acceptance](PUBLIC_BETA.md#087a-hosted-acceptance) is pending. The accepted procedure uses a disposable local profile with synthetic Activity and URL recording enabled. Inspect destinations by copying the Open Search link address without navigating.
+December 17, 2026. The owner confirmed **4/4 local checks passed** for [MyComicShop attribution](research/dealers/mycomicshop.md#087a-affiliate-attribution). Actual commission attribution remains unverified. The owner also confirmed [4/4 hosted checks](PUBLIC_BETA.md#087a-hosted-acceptance), completing **8/8 manual checks** for #087A. The accepted procedure uses a disposable local profile with synthetic Activity and URL recording enabled. Inspect destinations by copying the Open Search link address without navigating.
 
 - [x] Search for `A + B's ⚡ & issue=2`, issue `#007`, other filters blank. Compare Open Search and Copy URL with the first URL below.
 - [x] Clear title and issue. Select certified CGC and CBCS, grade range 9.6–9.8 and minimum USD 41. Both controls should match the second URL.
