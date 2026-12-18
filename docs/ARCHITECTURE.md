@@ -98,6 +98,10 @@ The offline loader verifies exact directory bytes against the supplied release d
 
 Version the API contract, planner revision and gateway release independently. Target current and previous planner compatibility subject to resource qualification. Incompatibility disables verification gracefully. Accept only structured canonical criteria. Strictly validate schema, types, byte lengths, versions and permitted fields before normalization. Regenerate the ordered plan server-side using the matching revision. Reject missing, ambiguous or mismatched link identities before dispatch. Never accept destinations from clients.
 
+### Coordination design
+
+[Owner decisions D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) govern the next contract revision. The [#087B-3A design](GATEWAY_COORDINATION.md) specifies deterministic v1 identity and proposes subset authorization, atomic enforcement and compact wire changes for review. **#087B-3B and #087B-3BR-1 offline implementation.** See [closed authority schemas and dispatch checks](GATEWAY_COORDINATION.md#offline-enforcement). [Scope planning](../gateway/scope.mjs) implements the [compact contract](GATEWAY_COORDINATION.md#scope-and-wire-format). Fake authority ports supply start, grant and remaining time. Static policy flags model suspension and exhaustion. The decoder checks advertised masks and retains method-bound slots and null exclusions. Future frontend consumers must use the shared response validator before trusting counts or aggregating. Broadened coverage requires a synchronous provesSuperset predicate on criteria, native link, actual URL, method and classified facts. No production predicate is installed. The following describes the historical #087B-2 implementation.
+
 ### Offline gateway contracts
 
 [Core](../gateway/core.mjs) accepts only an in-memory `{method, path, body}` envelope and returns `{status, body}`. Bodies are UTF-8 JSON strings, empty for GET requests. Health returns only `ok`. Capabilities expose release, API version, planner revisions, suspension and eligible dealer/method IDs with verification methods. There are no installed policies, network listeners or transports.

@@ -6,7 +6,11 @@
 
 ## Most recent working session
 
-**#087B-2 offline core ready for review.** Baseline `4eca742ba7e2e5564f79b4e39117566c0015ea65`. Review [contracts](ARCHITECTURE.md#offline-gateway-contracts), [policy](DECISIONS.md#087b-2-verification-policy) and [evidence](TESTING.md#087b-2-offline-core). Include all four new gateway modules and the new test with the runner and documentation in the owner commit. Owner push and hosted regression remain outstanding. Review [open decisions](IMPLEMENTATION_READINESS.md#gateway-readiness) before authorizing #087B-3.
+**#087B-3BR-1 pending owner acceptance.** Preserved both untracked files and combined changes at `275d2ae`. [Focused validation](TESTING.md#087b-3br-1-contract-hardening) passed after reproducing B1, B2, S1–S3 and M1. Review [offline boundaries](GATEWAY_COORDINATION.md#offline-enforcement) and [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy). Commit, push and comprehensive hosted validation remain owner gates. Keep #087B-3C and #087B-3D separate. No live operations.
+
+**Previous #087B-3B checkpoint.** Built on the uncommitted #087B-3A documentation at `275d2ae`. See [offline evidence](TESTING.md#087b-3b-portable-scope). Include both new files, gateway/scope.mjs and docs/GATEWAY_COORDINATION.md. No commits or deployment. Keep verification inactive. Await separate approval for #087B-3C lifecycle work and #087B-3D accounting.
+
+**#087B-3A documentation only.** Clean starting main `275d2ae512ec657b5a6a7584fdc48f3286a71173`. Owner reports #087B-2 accepted, committed, pushed and hosted regression passed. #087B-2R is complete. Review [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas), [wire changes](GATEWAY_COORDINATION.md#scope-and-wire-format), [capacity assumptions](GATEWAY_COORDINATION.md#free-tier-gate) and [owner choices](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates) for the original #087B-3B scope. Include the new design document with linked documentation. No implementation or cloud work in this session.
 
 The owner reports #087B-1 accepted and hosted regression passed. Retain [Firefox evidence](TESTING.md#087b-1-planner-parity) for isolated upgrade qualification before release. A future frontend publication must include the shared planner and exclude gateway code. No beta, Activity, dealer acceptance or production gate changes.
 

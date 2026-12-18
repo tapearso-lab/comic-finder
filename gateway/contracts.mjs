@@ -6,7 +6,7 @@ const utf8 = new TextEncoder();
 export const bytes = text => utf8.encode(text).length;
 export const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value);
 export const fields = Object.freeze(Object.keys(normalizeCriteria({}).criteria));
-const exact = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj) &&
+export const exact = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj) &&
   Object.keys(obj).length === keys.length && keys.every(key => Object.hasOwn(obj, key));
 const token = (value, max) => typeof value === 'string' && value.length <= max && /^[!-~]+$/.test(value);
 
@@ -27,7 +27,7 @@ export async function loadPlanner(revision, data, pin) {
   return { revision, plan: criteria => generateSearch(criteria, directory) };
 }
 
-function canonical(input) {
+export function canonical(input) {
   if (!exact(input, fields) || bytes(JSON.stringify(input)) > 2048 ||
       typeof input.includeForeign !== 'boolean' || !Array.isArray(input.companies) ||
       input.companies.length > 5 || !input.companies.every(v => typeof v === 'string')) return;
@@ -43,7 +43,14 @@ function canonical(input) {
       criteria.priceMin !== null || criteria.priceMax !== null || !criteria.includeForeign) return criteria;
 }
 
-export function parseRequest(request) {
+export const maxDealers = 12;
+
+export function dealerCeiling(value = maxDealers) {
+  if (!Number.isInteger(value) || value < 1 || value > maxDealers) throw new Error('dealer-limit');
+  return value;
+}
+
+export function parseRequest(request, dealerLimit) {
   if (!exact(request, ['method', 'path', 'body'])) return;
   const { method, path, body } = request;
   if (method === 'GET' && body === '' && ['/health', '/v1/capabilities'].includes(path)) return { path };
@@ -54,7 +61,7 @@ export function parseRequest(request) {
   try {
     value = JSON.parse(body);
   } catch { return; }
-  const keys = issue ? ['challenge', 'dealerIds'] : ['grant', 'dealerId', 'linkIndex', 'linkDigest'];
+  const keys = issue ? ['challenge', 'dealerIds', 'start'] : ['grant', 'dealerId', 'linkIndex', 'linkDigest'];
   if (!exact(value, ['apiVersion', 'plannerRevision', 'criteria', ...keys]) ||
       value.apiVersion !== 1 || !identifier(value.plannerRevision)) return;
   const criteria = canonical(value.criteria);
@@ -63,7 +70,7 @@ export function parseRequest(request) {
   if (!criteria || members?.length !== fields.length + keys.length + 3) return;
   if (issue) {
     const ids = value.dealerIds;
-    if (!token(value.challenge, 2048) || !Array.isArray(ids) || ids.length < 1 || ids.length > 12 ||
+    if (!handleToken(value.start) || !token(value.challenge, 2048) || !Array.isArray(ids) || ids.length < 1 || ids.length > dealerCeiling(dealerLimit) ||
         !ids.every(identifier) || new Set(ids).size !== ids.length) return;
   } else if (!validGrant(value.grant) || !identifier(value.dealerId) ||
       !Number.isSafeInteger(value.linkIndex) || value.linkIndex < 0 || value.linkIndex >= 64 ||
@@ -72,3 +79,5 @@ export function parseRequest(request) {
 }
 
 export const validGrant = value => token(value, 1024);
+
+export const handleToken = value => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value);

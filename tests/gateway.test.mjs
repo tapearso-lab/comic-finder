@@ -1,3 +1,4 @@
+import { decodeScope, identity } from '../gateway/scope.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -5,7 +6,7 @@ import { normalizeCriteria } from '../js/criteria.mjs';
 import { createGateway } from '../gateway/core.mjs';
 import { digest, loadPlanner, parseRequest } from '../gateway/contracts.mjs';
 import { allowed } from '../gateway/dispatch.mjs';
-import { aggregate, normalizeResult } from '../gateway/results.mjs';
+import { aggregate, normalizeResult, validVerification } from '../gateway/results.mjs';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url));
 const shell = read('index.html').toString();
@@ -17,8 +18,8 @@ const plan = planner.plan(criteria);
 const dealerId = 'reeces-rare-comics';
 const [link] = plan.dealers.find(d => d.dealerId === dealerId).links;
 const base = { criteria, plannerRevision: planner.revision, apiVersion: 1 };
-const issue = { ...base, dealerIds: [dealerId], challenge: 'fixture-challenge' };
-const verify = { ...base, dealerId, linkIndex: 0, linkDigest: await digest(link.url), grant: 'fixture-grant' };
+const issue = { ...base, start: 'S'.repeat(43), dealerIds: [dealerId], challenge: 'fixture-challenge' };
+const verify = { ...base, dealerId, linkIndex: 0, linkDigest: await digest(link.url), grant: 'G'.repeat(43) };
 const post = (value, path = '/v1/verify') => ({ method: 'POST', path, body: JSON.stringify(value) });
 const get = path => ({ method: 'GET', path, body: '' });
 const auth = post(issue, '/v1/authorize');
@@ -45,10 +46,11 @@ function fixture(policies = [html], responses = [staticResponse], overrides = {}
   const handle = createGateway({
     release: 'fixture', planners: [planner], policies, now: () => 100,
     authority: {
-      available: () => true,
-      issue(input) { bindings = input.bindings; return verify.grant; },
-      consume: input => input.grant === verify.grant && bindings?.includes(input.binding) &&
-        { searchId: 'one', deadline: 30100 },
+      available: ({ path }) => path === '/v1/capabilities' ? { suspended: false, start: issue.start } : { suspended: false },
+      issue(input) { bindings = input.bindings; return bindings.length ? { grant: verify.grant, remainingMs: 30000 } :
+        { grant: null, remainingMs: 0 }; },
+      consume: input => input.grant === verify.grant && bindings?.includes(input.binding) ?
+        { searchId: 'one', deadline: 30100 } : { reason: 'denied' },
     },
     budget: {
       reserve(charge) { charges.push(charge); return charges.length <= charge.limits.search; },
@@ -171,17 +173,17 @@ test('explicit evidence, independent count completeness and qualified supersets'
 });
 
 test('no zero on missing, stale, duplicate or partial links and no count summation', () => {
-  const a = { binding: 'a', ...normalizeResult('api', empty) };
-  const b = { ...a, binding: 'b' };
-  const combine = (...values) => aggregate(['a', 'b'], values);
+  const a = { binding: 'a'.repeat(64), ...normalizeResult('api', empty) };
+  const b = { ...a, binding: 'b'.repeat(64) };
+  const combine = (...values) => aggregate([a, b].map(({ binding, method }) => ({ binding, method })), values);
   assert.equal(combine(a, b).outcome, 'confirmed-zero');
   const broad = { ...exact, fidelity: 'broadened', omitted: ['gradeMin'] };
-  const potential = { binding: 'a', ...normalizeResult('api', broad, true) };
+  const potential = { binding: 'a'.repeat(64), ...normalizeResult('api', broad, true) };
   assert.deepEqual(combine(potential, b), { outcome: 'potential-positive', partial: false });
   assert.equal(combine({ ...a, coverageComplete: false }, b).outcome, 'partial');
   for (const values of [[], [a], [a, a], [a, { ...b, binding: 'old' }], [a, { ...b, outcome: 'partial' }]])
     assert.notEqual(combine(...values).outcome, 'confirmed-zero');
-  assert.deepEqual(combine({ ...a, outcome: 'exact-positive', count: 2 }), { outcome: 'exact-positive', partial: true });
+  assert.deepEqual(combine({ ...a, outcome: 'exact-positive', reason: 'match', count: 2 }), { outcome: 'exact-positive', partial: true });
 });
 
 test('fail closed on interruption, quota failure, late responses and private errors', async () => {
@@ -206,10 +208,10 @@ test('fail closed on interruption, quota failure, late responses and private err
 test('capability projection stays bounded and excludes policy internals', async () => {
   const request = get('/v1/capabilities');
   const caps = await fixture([api]).handle(request);
-  assert.deepEqual(JSON.parse(caps.body).methods, [{ dealerId, methodId: 'advanced', method: 'api' }]);
+  assert.deepEqual(JSON.parse(caps.body).dealers, [[dealerId, 2, 2]]);
   const many = Array.from({ length: 60 }, (_, i) => ({ ...html, methodId: 'fixture-' + i }));
   const response = await fixture(many).handle(request);
-  assert.equal(response.status, 503);
+  assert.equal(response.status, 200);
   assert.ok(Buffer.byteLength(response.body) <= 2048);
 });
 
@@ -235,7 +237,374 @@ test('two generated links share one search budget and reject swapped digests', a
   assert.equal(first.outcome, 'confirmed-zero');
   assert.equal(second.reason, 'budget');
   assert.notEqual(first.binding, second.binding);
-  assert.equal(aggregate([first.binding, second.binding], [first, second]).outcome, 'partial');
+  assert.equal(aggregate([first, second].map(({ binding, method }) => ({ binding, method })), [first, second]).outcome, 'partial');
   assert.deepEqual(f.charges.map(c => c.searchId), ['one', 'one']);
   assert.equal(f.calls.length, 1);
+});
+
+const synthetic = dealers => [{ revision: 'current', plan: () => ({ dealers }) }];
+
+test('ordered mixed scope, local exclusions, no false zero and strict decoding', async () => {
+  const links = ['missing', 'advanced', 'off', 'pause', 'spent', 'advanced', 'duplicate']
+    .map(methodId => ({ ...link, methodId }));
+  const dealers = [{ dealerId, links }, { dealerId: 'empty', links: [] }];
+  const duplicate = { ...html, methodId: 'duplicate' };
+  const f = fixture([html, api, { ...html, methodId: 'off', qualified: false },
+    { ...api, methodId: 'pause', suspended: true }, { ...api, methodId: 'spent', exhausted: true },
+    duplicate, duplicate], [], { planners: synthetic(dealers) });
+  const request = { ...issue, dealerIds: ['unknown', dealerId, 'empty'] };
+  const data = JSON.parse((await f.handle(post(request, auth.path))).body);
+  assert.deepEqual(data.scope, ['!', 'xapsqax', '-']);
+  const [, slots] = await decodeScope(dealers, request, data, mask);
+  const results = slots.filter(Boolean).map(({ binding }) => ({ binding, ...normalizeResult('api', empty) }));
+  assert.equal(aggregate(slots, results).outcome, 'partial');
+  assert.equal(aggregate(slots, [{ ...results[0], binding: null }]).outcome, 'unverified');
+  for (const row of ['xapsqa', 'xapsqax+', 'xapsqaz', 'bapsqax', '-------'])
+    assert.equal(await decodeScope(dealers, request, { ...data, scope: ['!', row, '-'] }, mask), undefined);
+  const excluded = await f.handle(post({ ...issue, dealerIds: ['unknown', 'empty'] }, auth.path));
+  assert.equal(excluded.status, 200);
+  assert.deepEqual(JSON.parse(excluded.body), { scope: ['!', '-'], grant: null, remainingMs: 0 });
+  assert.equal(f.calls.length, 0);
+});
+
+test('maximal compact rows, 64 bindings across dealers, 65th index excluded', async () => {
+  const ids = Array.from({ length: 12 }, (_, i) => String(i).padStart(64, 'd'));
+  const dealers = ids.map(dealerId => ({ dealerId, links: Array(65).fill(link) }));
+  const f = fixture(ids.map(dealerId => ({ ...html, dealerId })), [], { planners: synthetic(dealers) });
+  const request = { ...issue, dealerIds: ids, challenge: '"'.repeat(2048) };
+  const response = await f.handle(post(request, auth.path));
+  assert.equal(Buffer.byteLength(response.body), 901);
+  const data = JSON.parse(response.body);
+  assert.deepEqual(data.scope, ['h'.repeat(64) + '+', ...Array(11).fill('b'.repeat(64) + '+')]);
+  const masks = ids.map(id => [id, 1, 1]);
+  const expected = await decodeScope(dealers, request, data, masks);
+  assert.equal(expected.flat().filter(Boolean).length, 64);
+  assert.equal(expected[0][64], null);
+  data.scope[1] = 'h' + data.scope[1].slice(1);
+  assert.equal(await decodeScope(dealers, request, data, masks), undefined);
+  assert.ok(Buffer.byteLength((await f.handle(get('/v1/capabilities'))).body) <= 1208);
+});
+
+test('v1 vector retains repeated URL fields and canonicalizes reversed criteria keys', async () => {
+  const reversed = Object.fromEntries(Object.entries(criteria).reverse());
+  const request = parseRequest(post({ ...issue, criteria: reversed }, auth.path));
+  const target = { url: 'https://fixture.invalid/?q=a&q=%20' };
+  const { binding } = await identity(request, 'd', 0, target, 'api');
+  assert.equal(binding, 'a6d0410ef878faa7deab6377a484a184889cedeccf98ee83ecd3ff7a5844e82d');
+  assert.notEqual((await identity(request, 'd', 0, target, 'html')).binding, binding);
+});
+
+test('wire errors never dispatch or mutate native plans', async () => {
+  const f = fixture();
+  for (const [request, limit] of [[auth, 8192], [post(verify), 4096]])
+    assert.equal((await f.handle({ ...request, body: ' '.repeat(limit - 1) + 'é' })).status, 413);
+  for (const patch of [{ start: undefined }, { start: 'short' }, { plannerRevision: undefined }])
+    assert.equal((await f.handle(post({ ...issue, ...patch }, auth.path))).status, 400);
+  assert.equal((await f.handle(post({ ...issue, plannerRevision: 'unknown' }, auth.path))).status, 409);
+  for (const [reason, status] of [['denied', 403], ['rate-limited', 429], ['private', 503]]) {
+    const authority = { available: () => ({ suspended: false }), issue: () => ({ reason }), consume() {} };
+    const response = await fixture([api], [], { authority }).handle(auth);
+    assert.equal(response.status, status);
+    assert.doesNotMatch(response.body, /private/);
+  }
+  assert.deepEqual(planner.plan(criteria), plan);
+  assert.equal(f.calls.length, 0);
+});
+
+test('broadened zero requires proof for this search and actual route', async () => {
+  const policy = { ...api, supersetQualified: true,
+    classify: () => ({ ...empty, fidelity: 'broadened', omitted: ['issue'] }) };
+  assert.equal((await fixture([policy]).run()).outcome, 'partial');
+  for (const title of ['Batman', 'Other']) {
+    const provesSuperset = input => input.criteria.title === title && input.link.url === link.url &&
+      input.url === api.endpoint + '?q=Batman' && input.facts.omitted.join() === 'issue';
+    assert.equal((await fixture([{ ...policy, provesSuperset }]).run()).outcome,
+      title === 'Batman' ? 'confirmed-zero' : 'partial');
+  }
+});
+
+// #087B-3BR-1. Each case runs through the same in-memory ports as hosted regression.
+function authorityForReview() {
+  let permitted = [];
+  return {
+    available: ({ path }) => path === '/v1/capabilities' ? { suspended: false, start: issue.start } : { suspended: false },
+    issue({ bindings }) {
+      permitted = bindings;
+      return { grant: verify.grant, remainingMs: 30000 };
+    },
+    consume: ({ binding }) => permitted.includes(binding) ? { searchId: 'one', deadline: 30100 } : { reason: 'denied' },
+  };
+}
+
+for (const [name, source, mutate] of [
+  ['API to HTML', api, p => { p.method = 'html'; }],
+  ['HTML to API', html, p => { p.method = 'api'; }],
+  ['suspended', api, p => { p.suspended = true; }],
+  ['generation', api, p => { p.generation++; }],
+  ['nested rule', api, p => { p.parameters.q.accept = () => true; }],
+  ['nested limit', api, p => { p.limits.search++; }],
+  ['endpoint', api, p => { p.endpoint = 'https://other.invalid/items'; }],
+]) test('B1 rejects policy mutation during consume — ' + name, async () => {
+  const policy = { ...source, generation: 1, limits: { ...source.limits },
+    parameters: Object.fromEntries(Object.entries(source.parameters).map(([k, v]) => [k, { ...v }])) };
+  const authority = authorityForReview();
+  const consume = authority.consume;
+  authority.consume = async input => {
+    const result = await consume(input);
+    mutate(policy);
+    return result;
+  };
+  const f = fixture([policy], [staticResponse], { authority });
+  assert.equal((await f.handle(auth)).status, 200);
+  const response = await f.handle(post(verify));
+  assert.equal(f.calls.length, 0);
+  assert.equal(f.charges.length, 0);
+  assert.equal(response.status, 503);
+});
+
+test('B1 global suspension during consume and policy changes during reserve stop dispatch', async () => {
+  for (const during of ['consume', 'reserve']) {
+    let suspended = false;
+    const policy = { ...api, generation: 1 };
+    const authority = authorityForReview();
+    authority.available = () => ({ suspended });
+    authority.consume = () => {
+      suspended = during === 'consume';
+      return { searchId: 'one', deadline: 30100 };
+    };
+    const budget = { reserve() { policy.generation++; return true; }, feedback: () => true };
+    const f = fixture([policy], [staticResponse], { authority, budget });
+    assert.equal((await f.handle(auth)).status, 200);
+    const response = await f.handle(post(verify));
+    assert.equal(f.calls.length, 0);
+    if (during === 'consume') assert.equal(response.status, 503);
+    else assert.equal(JSON.parse(response.body).outcome, 'unverified');
+  }
+});
+
+test('B1 unchanged selection dispatches once and suspended API cannot redeem as HTML', async () => {
+  const policy = { ...api };
+  const f = fixture([policy, html], [staticResponse], { authority: authorityForReview() });
+  assert.equal((await f.run()).method, 'api');
+  assert.equal(f.calls[0].authentication, 'header');
+  policy.suspended = true;
+  assert.equal((await f.handle(post(verify))).status, 403);
+  assert.equal(f.calls.length, 1);
+});
+
+const unavailable = { status: 503, body: '{"reason":"unavailable"}' };
+async function authorityReply(port, value) {
+  const authority = { ...authorityForReview(), [port]: () => value };
+  const f = fixture([api], [staticResponse], { authority });
+  if (port === 'consume') assert.equal((await f.handle(auth)).status, 200);
+  const response = await f.handle(port === 'available' ? get('/v1/capabilities') : port === 'issue' ? auth : post(verify));
+  assert.equal(f.calls.length, 0);
+  return response;
+}
+
+for (const port of ['available', 'issue', 'consume']) {
+  const success = {
+    available: { suspended: false, start: issue.start },
+    issue: { grant: verify.grant, remainingMs: 30000 },
+    consume: { searchId: 'one', deadline: 30100 },
+  }[port];
+  for (const [name, value] of [
+    ['extra', { ...success, private: true }], ['contradiction', { ...success, reason: 'denied' }],
+    ['array reason', { reason: ['denied'] }], ['false success', { ...success, ok: false, reason: '', suspended: true }],
+  ]) test('B2 ' + port + ' rejects ' + name, async () => {
+    assert.deepEqual(await authorityReply(port, value), unavailable);
+  });
+  test('B2 ' + port + ' validates closed denial schema', async () => {
+    for (const [reason, status] of Object.entries({ denied: 403, 'rate-limited': 429, suspended: 503, unavailable: 503 }))
+      assert.deepEqual(await authorityReply(port, { reason }), { status, body: JSON.stringify({ reason }) });
+    for (const value of [null, false, {}, { reason: {} }, { reason: 'private' }, { reason: 'denied', extra: true }])
+      assert.deepEqual(await authorityReply(port, value), unavailable);
+  });
+}
+
+test('B2 rejects unexpected authority scope narrowing', async () => {
+  assert.deepEqual(await authorityReply('issue', { grant: verify.grant, remainingMs: 30000, scope: ['s'] }), unavailable);
+});
+
+test('B2 authority handle, identifier and time boundaries', async () => {
+  for (const n of [42, 43, 44]) {
+    const token = 'X'.repeat(n);
+    assert.equal((await authorityReply('available', { suspended: false, start: token })).status, n === 43 ? 200 : 503);
+    assert.equal((await authorityReply('issue', { grant: token, remainingMs: 1 })).status, n === 43 ? 200 : 503);
+  }
+  for (const remainingMs of [0, 1, 2, 29999, 30000, 30001, 1.5, '1'])
+    assert.equal((await authorityReply('issue', { grant: verify.grant, remainingMs })).status,
+      [1, 2, 29999, 30000].includes(remainingMs) ? 200 : 503);
+  for (const deadline of [99, 100, 30101, 100.5, '101'])
+    assert.deepEqual(await authorityReply('consume', { searchId: 'one', deadline }), unavailable);
+  for (const searchId of ['', 'x'.repeat(65), ['one'], 'invalid id'])
+    assert.deepEqual(await authorityReply('consume', { searchId, deadline: 101 }), unavailable);
+  assert.deepEqual(await authorityReply('available', { suspended: true, start: issue.start }), unavailable);
+});
+
+const mask = [[dealerId, 3, 3]];
+const issuedScope = { grant: verify.grant, remainingMs: 30000, scope: ['a'] };
+const decodeOne = (request = issue, rows = mask, data = issuedScope) => decodeScope(plan.dealers, request, data, rows);
+
+test('S1 decodeScope canonicalizes insertion order and preserves the ordered v1 vector', async () => {
+  const reversed = Object.fromEntries(Object.entries(criteria).reverse());
+  assert.deepEqual(await decodeOne({ ...issue, criteria: reversed }), await decodeOne());
+  const target = { url: 'https://fixture.invalid/?q=a&q=%20' };
+  assert.equal((await identity({ ...issue, criteria: reversed }, 'd', 0, target, 'api')).binding,
+    'a6d0410ef878faa7deab6377a484a184889cedeccf98ee83ecd3ff7a5844e82d');
+  const selected = { ...criteria, certification: 'certified', companies: ['CGC', 'CBCS'] };
+  const first = await identity({ ...issue, criteria: selected }, 'd', 0, target, 'api');
+  const other = { ...selected, companies: [...selected.companies].reverse() };
+  assert.notEqual(first.binding, (await identity({ ...issue, criteria: other }, 'd', 0, target, 'api')).binding);
+});
+
+test('S3 enforce independently advertised configured and available methods', async () => {
+  for (const rows of [[], [[dealerId, 3, 1]], [[dealerId, 1, 2]], [[dealerId, 2, 0]], [[dealerId, 4, 4]],
+    [[dealerId, 3, '3']], [...mask, ...mask], [[dealerId, 3, 3, 0]]])
+    assert.equal(await decodeOne(issue, rows), undefined);
+  assert.equal(await decodeOne(issue, [[dealerId, 2, 2]], { ...issuedScope, scope: ['h'] }), undefined);
+  assert.ok(await decodeOne(issue, [[dealerId, 2, 2]]));
+});
+
+const authorized = await identity(issue, dealerId, 0, link, 'api');
+const zero = { binding: authorized.binding, ...normalizeResult('api', empty) };
+for (const [name, patch] of [
+  ['positive count', { count: 5 }], ['partial fidelity', { fidelity: 'partial' }],
+  ['unknown fidelity', { fidelity: 'unknown' }], ['negative count', { count: -1 }],
+  ['fractional count', { count: 0.5 }], ['unsafe count', { count: Number.MAX_SAFE_INTEGER + 1 }],
+  ['incomplete count contract', { count: null, countComplete: true }], ['reason', { reason: 'match' }],
+  ['count flag type', { countComplete: 1 }], ['unexpected field', { extra: 1 }],
+  ['omitted criterion', { omitted: ['issue'] }], ['S3 method mismatch', { method: 'html' }],
+  ['review contradiction', { fidelity: 'partial', count: 5, method: 'html' }],
+]) test('S2 reject zero with ' + name, async () => {
+  const [slots] = await decodeOne();
+  assert.equal(aggregate(slots, [{ ...zero, ...patch }]).outcome, 'unverified');
+});
+
+test('S2 accept only complete exact or proven broad zero and retain unresolved exclusions', async () => {
+  const [slots] = await decodeOne();
+  const broad = { ...zero, fidelity: 'broadened', omitted: ['issue'] };
+  for (const valid of [zero, broad, { ...zero, count: null, countComplete: false }]) {
+    assert.equal(aggregate(slots, [valid]).outcome, 'confirmed-zero');
+    assert.equal(aggregate([null, ...slots, null], [valid]).outcome, 'partial');
+  }
+  for (const invalid of [{ ...broad, coverageComplete: false }, { ...zero, binding: undefined },
+    { ...zero, binding: 'b'.repeat(64) }, { ...broad, omitted: ['issue', 'issue'] },
+    { ...broad, omitted: ['unknown'] }, { ...zero, count: '0' }, null])
+    assert.equal(aggregate(slots, [invalid]).outcome, 'unverified');
+  for (const results of [[], [zero, zero]]) assert.equal(aggregate(slots, results).outcome, 'unverified');
+});
+
+test('M1 configurable request and capability limits share 1–12 boundaries', async () => {
+  for (const dealerLimit of [0, 13, 1.5, '1']) assert.throws(() => fixture([api], [], { dealerLimit }));
+  for (const dealerLimit of [1, 2, 11, 12]) {
+    for (const n of [dealerLimit - 1, dealerLimit, dealerLimit + 1]) {
+      const ids = Array.from({ length: n }, (_, i) => 'd' + i);
+      const req = post({ ...issue, dealerIds: ids }, auth.path);
+      assert.equal(Boolean(parseRequest(req, dealerLimit)), n >= 1 && n <= dealerLimit);
+      const f = fixture(ids.map(dealerId => ({ ...api, dealerId })), [], { dealerLimit });
+      assert.equal((await f.handle(get('/v1/capabilities'))).status, n > dealerLimit ? 503 : 200);
+      assert.equal((await f.handle(req)).status, n >= 1 && n <= dealerLimit ? 200 : 400);
+    }
+  }
+});
+
+test('M2 capabilities are advisory for ambiguous routes', async () => {
+  const f = fixture([api, api]);
+  assert.deepEqual(JSON.parse((await f.handle(get('/v1/capabilities'))).body).dealers, [[dealerId, 2, 2]]);
+  assert.deepEqual(JSON.parse((await f.handle(auth)).body), { grant: null, remainingMs: 0, scope: ['x'] });
+});
+
+test('B1 fail closed across generations between issue and verify', async () => {
+  const policy = { ...api, generation: 4 };
+  const f = fixture([policy]);
+  assert.equal((await f.handle(auth)).status, 200);
+  policy.generation++;
+  assert.deepEqual(await f.handle(post(verify)), unavailable);
+  assert.equal(f.charges.length + f.calls.length, 0);
+});
+
+test('B1 recheck before redirect reservation and preserve the frozen restrictions', async () => {
+  const policy = { ...html };
+  const location = html.redirectEndpoint + new URL(link.url).search;
+  let sends = 0;
+  const f = fixture([policy], [], { sendOnce() {
+    sends++;
+    policy.suspended = true;
+    return { ...staticResponse, status: 302, location };
+  } });
+  assert.equal((await f.run()).outcome, 'unverified');
+  assert.equal(sends, 1);
+  assert.equal(f.charges.length, 1);
+  assert.ok(Object.isFrozen(f.charges[0].limits));
+  assert.equal(Object.isFrozen(policy.limits), false);
+});
+
+test('B2 consume success bounds and closed post-consumption availability', async () => {
+  for (const [n, deadline] of [[1, 101], [2, 102], [63, 30099], [64, 30100]]) {
+    const authority = authorityForReview();
+    authority.consume = () => ({ searchId: 'x'.repeat(n), deadline });
+    const f = fixture([html], [staticResponse], { authority });
+    assert.equal((await f.run()).outcome, 'exact-positive');
+    assert.equal(f.calls[0].deadline, Math.min(deadline, 10100));
+  }
+  const authority = authorityForReview();
+  let consumed = false;
+  authority.available = () => consumed ? { suspended: false, start: issue.start } : { suspended: false };
+  authority.consume = () => {
+    consumed = true;
+    return { searchId: 'one', deadline: 30100 };
+  };
+  const f = fixture([html], [], { authority });
+  assert.equal((await f.handle(auth)).status, 200);
+  assert.deepEqual(await f.handle(post(verify)), unavailable);
+  assert.equal(f.calls.length + f.charges.length, 0);
+});
+
+test('B2 all-excluded scope cannot receive usable authority and scope arrays are immutable', async () => {
+  const authority = authorityForReview();
+  let received;
+  authority.issue = ({ scope, bindings }) => {
+    received = { scope, bindings };
+    return { grant: verify.grant, remainingMs: 1 };
+  };
+  const f = fixture([html], [], { authority });
+  assert.deepEqual(await f.handle(post({ ...issue, dealerIds: ['missing'] }, auth.path)), unavailable);
+  assert.deepEqual(received.scope, ['!']);
+  assert.ok(Object.isFrozen(received.scope) && Object.isFrozen(received.bindings));
+  assert.equal(f.calls.length, 0);
+});
+
+test('S1 reject noncanonical criteria at identity and decoding boundaries', async () => {
+  const request = { ...issue, criteria: { ...criteria, title: ' Batman' } };
+  await assert.rejects(identity(request, dealerId, 0, link, 'html'), /invalid-criteria/);
+  assert.equal(await decodeOne(request), undefined);
+});
+
+test('S2/S3 closed result validator covers normalized successes and failures', async () => {
+  const [[slot]] = await decodeOne();
+  for (const facts of [exact, empty, null, { ...exact, fidelity: 'partial' },
+    { ...empty, fidelity: 'broadened', omitted: ['priceMax'] }]) {
+    const record = { binding: slot.binding, ...normalizeResult(slot.method, facts) };
+    assert.equal(validVerification(slot, record), true);
+    for (const patch of [{ reason: 'private' }, { binding: 'stale' }, { method: 'html' },
+      { outcome: 'invalid' }, { coverageComplete: 1 }, { omitted: null }, { count: NaN }])
+      assert.equal(validVerification(slot, { ...record, ...patch }), false);
+  }
+  assert.equal(validVerification(slot, { ...zero, count: Number.MAX_SAFE_INTEGER }), false);
+  for (const count of [1, Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER + 1])
+    assert.equal(validVerification(slot, { ...zero, outcome: 'exact-positive', reason: 'match', count }),
+      Number.isSafeInteger(count));
+  assert.equal(aggregate([slot, slot], [zero]).outcome, 'unverified');
+  assert.equal(aggregate([null, null], []).outcome, 'unverified');
+});
+
+test('M1/D20 maximum-width release, revision and dealer capability fields', async () => {
+  const ids = Array.from({ length: 12 }, (_, i) => String(i).padStart(64, 'd'));
+  const f = fixture(ids.flatMap(dealerId => [{ ...api, dealerId }, { ...html, dealerId }]), [], {
+    release: 'r'.repeat(64), planners: ids.slice(0, 2).map(revision => ({ ...planner, revision })),
+  });
+  const caps = await f.handle(get('/v1/capabilities'));
+  assert.equal(Buffer.byteLength(caps.body), 1208);
+  assert.deepEqual(JSON.parse(caps.body).dealers, ids.map(id => [id, 3, 3]));
 });

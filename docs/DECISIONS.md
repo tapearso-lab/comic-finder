@@ -1,5 +1,42 @@
 # Decisions
 
+## Project-wide engineering and regression policy
+
+Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder, starting with #087B-3BR-1. See [execution and evidence](TESTING.md#engineering-policy) and [agent instructions](../AGENTS.md#regression-workflow).
+
+| ID | Mandatory policy |
+| --- | --- |
+| T1 | Accompany every new executable behavior with automated tests. |
+| T2 | Wherever practical reproduce each defect in a failing automated test before correction and show it passing afterward. |
+| T3 | Retain defect-specific tests permanently in the appropriate regression suite. |
+| T4 | Exercise malformed input, rejected operations, invalid state and failures alongside success. |
+| T5 | Test immediately below, at and above numerical thresholds. |
+| T6 | Exercise applicable races, asynchronous state changes, replay and transaction conflicts. |
+| T7 | Never weaken, remove, bypass or silently skip assertions to make an implementation pass. |
+| T8 | Associate new tests with applicable requirements, architectural decisions, assignments or defect IDs. |
+| T9 | Integrate automatic discovery and execution into appropriate local and hosted regression suites. |
+| T10 | For behavior that cannot reasonably be automated, document the limitation, propose alternative evidence and obtain explicit owner approval. |
+| T11 | In every implementation report identify new and changed tests, defect coverage, results, suite integration and remaining gaps. |
+
+Maintain comprehensive test coverage. Use focused checks during development and remediation. Preserve comprehensive hosted regression at acceptance milestones. Repeat unaffected comprehensive suites only when governance or a specific documented risk requires it.
+
+## #087B-3A authorization and quotas
+
+Owner approved December 18, 2026. These decisions extend [D1–D10](#087b-2-verification-policy). The linked design proposes implementation details for review. The #087B-3B working tree updates the offline wire contracts only.
+
+| Decision | Approved rule | Design trace |
+| --- | --- | --- |
+| D11 | Authorize eligible links independently. Return explicit authorized and excluded scope with reasons. Preserve every native link. | [Scope](GATEWAY_COORDINATION.md#scope-and-wire-format) |
+| D12 | Short-lived opaque grants with at least 128 random bits, preferably 256. One atomic redemption per binding. Honor current suspensions and the original 30 seconds without extension. Retain 64 bindings provisionally, two concurrent browser requests, zero automatic retries and no persistent search history. | [Lifecycle](GATEWAY_COORDINATION.md#authorization-lifecycle) |
+| D13 | Local ceilings always apply. Qualified lower allowances constrain reservations. Exhaustion blocks subsequent requests. Stale feedback cannot restore capacity. Malformed feedback fails the affected check. Qualify missing data per dealer and require trustworthy resets. | [Feedback](GATEWAY_COORDINATION.md#dealer-feedback) |
+| D14 | Retain complete canonical criteria with explicit defaults. | [Identity](GATEWAY_COORDINATION.md#identity-and-compatibility) |
+| D15 | Retain provisional field and request bounds. Qualify worst-case inputs and Turnstile compatibility. Configure dealer counts within reviewed limits. Keep binding and outbound limits independent. | [Sizing](GATEWAY_COORDINATION.md#scope-and-wire-format) |
+| D16 | Immutable integrity-verified packages. Separate API, planner and gateway versions. Aim for current and immediately preceding qualified revisions where practical. Defer dual packaging. | [Identity](GATEWAY_COORDINATION.md#identity-and-compatibility) |
+| D17 | Retain SHA-256 hexadecimal URL digests and deterministic ordered JSON v1 bindings. | [Serialization](GATEWAY_COORDINATION.md#identity-and-compatibility) |
+| D18 | Require search-specific superset proof when fidelity varies. Broadened positives remain potential. Only genuine supersets can establish broadened zero. | [Classification](GATEWAY_COORDINATION.md#identity-and-compatibility) |
+| D19 | Completed attempts including unverified return 200. Define 400, 403, 409, 413, 429 and 503. Support trustworthy Retry-After without automatic retries. Errors never establish zero. | [HTTP](GATEWAY_COORDINATION.md#http-and-ports) |
+| D20 | Retain provisional 2 KiB responses. Evaluate worst cases and prefer compact dealer and link-index descriptors. Increase individual limits only if needed. | [Sizing](GATEWAY_COORDINATION.md#scope-and-wire-format) |
+
 ## #087B-2 verification policy
 
 December 18, 2026. Owner decisions based on the [HipCommerce response and outstanding evidence](research/dealers/hipcomic.md#hipcommerce-access). These govern future integrations. No dealer is enabled.

@@ -14,7 +14,14 @@
 
 ## Regression workflow
 
-Use [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). During edits choose smoke or one focused target. For working-tree validation run `python3 tests/run_regression.py` once, or supply `--base` for branch work. Inspect `--plan` for scope. Unknown or empty changes widen to full. Never push to obtain CI without authorization.
+Follow the permanent [owner-approved T1–T11 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
+
+- T1–T3. Test every new executable behavior alongside implementation. Reproduce defects with failing automated tests before fixing wherever practical, demonstrate passing results afterward and retain those tests permanently.
+- T4–T6. Include success and rejection, malformed input, invalid state and failures. Exercise immediately below, at and above numerical limits. Test applicable races, asynchronous changes, replay and transaction conflicts.
+- T7–T9. Never weaken, remove, bypass or silently skip assertions to obtain a pass. Trace tests to requirements, decisions, assignments or defects. Ensure automatic discovery and execution by applicable local and hosted suites.
+- T10–T11. Document automation limitations, propose alternative evidence and obtain explicit owner approval for exceptions. Report new and modified tests, defect coverage, results, regression integration and remaining gaps.
+
+Use [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). Choose focused tests during implementation and remediation. Inspect `python3 tests/run_regression.py --plan` for inferred scope, with `--base` for branch work. Empty or unknown changes widen to full. Preserve comprehensive hosted regression at acceptance milestones. Avoid repeating unaffected comprehensive suites unless governance or a specific documented risk requires it. Never push to obtain CI without authorization.
 
 The owner permanently reactivated [hosted Regression](docs/TESTING.md#084i-hosted-regression-closeout). Use focused local checks during development and [verify hosted results](docs/TESTING.md#084f-github-desktop-verification) for authorized changes. Reuse passing evidence for the same revision and scope. Preserve the first failure before investigation.
 

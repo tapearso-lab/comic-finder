@@ -1,12 +1,52 @@
 # Testing and release acceptance
 
+## Engineering policy
+
+Apply the owner-approved [T1–T11 engineering policy](DECISIONS.md#project-wide-engineering-and-regression-policy) to every implementation, including test infrastructure. Maintain comprehensive coverage while selecting focused executions during remediation. Preserve comprehensive hosted checks at acceptance milestones. Record the specific risk or governance reason before repeating an unaffected full suite.
+
+- **T1–T3.** Write automated tests alongside every new behavior. For defects, capture a failing run before correction wherever practical, record the passing rerun and retain each reproducer permanently.
+- **T4–T6.** Exercise valid cases, malformed inputs, denied operations, invalid state and failure propagation. Check numerical thresholds immediately below, at and above. Use deterministic interleaving and clocks for applicable races, asynchronous changes, replay and transaction conflicts.
+- **T7–T9.** Preserve existing assertions and failure visibility. Never weaken, bypass, silently skip or delete checks to pass. Identify relevant requirements, decisions, assignments or defects in tests. Inspect [regression selection](#084e-local-and-ci-orchestration) and ensure automatic inclusion in applicable local and hosted suites.
+- **T10–T11.** If automation is impractical, document why, propose alternative evidence and obtain explicit owner approval. Each completion report must identify tests added or changed, defect coverage, results, automatic regression integration and remaining gaps.
+
+[Executable code coverage](ROADMAP.md#automated-code-coverage-evaluation) remains a separate future evaluation. Traceability totals do not measure lines or branches executed.
+
+## #087B-3BR-1 contract hardening
+
+December 18, 2026. Based on the combined uncommitted #087B-3A and #087B-3B work at `275d2ae`. [Permanent gateway fixtures](../tests/gateway.test.mjs) ran with Node 24.24.0. First run before executable changes exited 1 with 42 failures, 19 passes and zero skips. The same 61 cases passed after correction and fixture protocol migration. Seven additional boundary and lifecycle controls brought the final focused run to 68/68, zero skipped. Against the 17-test input, 51 new, four existing test bodies adapted, none removed. Shared fake authority ports now use closed replies. Existing aggregation, two-link, mixed scope and maximal scope cases use method-bound slots, valid normalized evidence and independent masks.
+
+| Test prefix | Before correction | Final passing cases | Evidence |
+| --- | --- | ---: | --- |
+| B1 | 8 failed, 1 passed | 11 | Both method swaps, suspension, generation, nested limit and rule, endpoint, reservation and redirect interleavings, unchanged selection |
+| B2 | 17 failed | 19 | All authority ports, array reasons, extra fields, conflicting success, narrowing, denial status, time and handle boundaries, excluded scope |
+| S1 | 1 failed | 2 | Reordered criteria, repeated-field vector, grader order and noncanonical rejection |
+| S2 | 14 failed | 14 | Malformed counts, fidelity, omission, completeness, method, binding, multiple exclusions and valid empty results |
+| S3 | 1 failed | 1 | Independent configured and available mask consistency |
+| S2/S3 | Additional control | 1 | Closed result validator, method and binding agreement for valid and invalid outcomes |
+| M1 | 1 failed | 1 | Configured dealer count and request/capability boundaries |
+| M1/D20 | Additional control | 1 | Maximum-width capabilities 1,208 bytes. Existing authorization fixture retains 901 bytes |
+| M2 | 1 passed | 1 | Ambiguity remains advisory until authorization |
+| M3 | Documentation review | — | [Offline mechanisms and future operations](GATEWAY_COORDINATION.md#offline-enforcement) reconciled |
+
+The full local and CI plans both include `node --test tests/gateway.test.mjs` through [runner jobs](../tests/run_regression.py). The [hosted workflow](../.github/workflows/regression.yml) passes changed gateway and test files into full CI selection. Verified both plans locally. Hosted execution awaits owner push. Smoke passed 344 CLI checks with 24 browser-only skips, 1,833 exact comparisons over 813 inputs and 288/288 traceability. Runtime projection and asset freshness passed. No comprehensive rerun or testing exceptions.
+
+**Portable source.** Static imports from core, counted once excluding blank and comment-only lines. Contracts 71, core 117, dispatch 86, results 72 and scope 103. Gateway 449/449 and with the same 1,857 inherited lines below 2,306/2,306, both 100% with zero provider-specific lines. No real challenge, persistent state, live predicate, frontend integration or provider qualification tested.
+
+## #087B-3B portable scope
+
+Working tree based on `275d2ae`. Node 24.24.0 passed 17/17 [offline fixtures](../tests/gateway.test.mjs). Mixed exclusions, null coverage, a fixed repeated-field binding vector, UTF-8 ceilings, admission errors and route-specific proof use fake ports. Twelve 65-character scope rows with 64 total bindings measured 901 bytes. No challenge, durable state, quota enforcement or provider qualification is claimed.
+
+Portable lines excluding blanks and comments — contracts 66, core 83, dispatch 69, results 43, scope 85. Gateway 346/346 and with unchanged 1,857 inherited lines below 2,203/2,203 (both 100%). Provider-specific lines 0.
+
+First auto run stopped at repository validation because an edit truncated the historical #084F anchor. Restored the affected section and verified the diff. Full local auto rerun exited 0. CLI 344 passed, 24 skipped. Traceability 288/288. Chrome 366 passed at each mount. Repository, whitespace, selection, automation, gateway, freshness, asset versions, security, storage, capture and workspace checks passed. Hosted checks pending.
+
 ## #087B-2 offline core
 
 December 18, 2026. Working tree based on `4eca742ba7e2e5564f79b4e39117566c0015ea65`. The owner reports #087B-1 acceptance and hosted regression passed. Firefox upgrade remains outstanding and was excluded here.
 
 `node --test tests/gateway.test.mjs` passed 12/12 in Node 24.24.0. [Fixtures](../tests/gateway.test.mjs) exercise pinned metadata, all four contracts, UTF-8 body limits, eligibility and destination checks, static API and HTML responses, redirects, quotas, deadlines, privacy, independent coverage and counts, and two planner links sharing a search budget. Revision selection uses two labels on the same planner. Actual dual-version packaging remains unqualified. The full regression runner includes these offline tests. No live requests, provider adapters, authorization service or persistent counters were exercised.
 
-Smoke passed 344 CLI checks with 24 browser skips, 1,833 exact model comparisons over 813 inputs and 288/288 traceability. Selection, offline orchestration, generated directory and version checks passed. Hosted regression awaits owner commit and push.
+Smoke passed 344 CLI checks with 24 browser skips, 1,833 exact model comparisons over 813 inputs and 288/288 traceability. Selection, offline orchestration, generated directory and version checks passed. Owner reports acceptance, commit, push and hosted regression complete for #087B-2 at `275d2ae512ec657b5a6a7584fdc48f3286a71173`. The [coordination test plan](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates) remains prospective.
 
 **Portability inventory.** Walked static imports from `gateway/core.mjs` once per module and excluded blank and comment-only lines. All reachable application lines are provider independent. Gateway-only 254/254 (100%) and including inherited modules 2,111/2,111 (100%). Provider-specific lines 0. These source ratios will change as provider code lands.
 
@@ -553,7 +593,7 @@ Use one command for the current need. Run from the repository root. The [runner]
 | Situation | Action |
 | --- | --- |
 | Iterating locally | `python3 tests/run_regression.py smoke` or `targeted --target hipcomic` for a specific change. |
-| Validate uncommitted changes | `python3 tests/run_regression.py` infers scope against HEAD and adds repository privacy, preservation and whitespace checks. Use `--base origin/main` for branch work against a current local reference. Inspect `--plan` first if unsure. Empty or unknown local scope widens to full. |
+| Validate uncommitted changes | Inspect `python3 tests/run_regression.py --plan` against HEAD, or add `--base origin/main` for branch work. Empty or unknown scope widens to full. During focused remediation use the affected tests plus repository privacy, preservation and whitespace checks when auto would repeat an unaffected full run. |
 | Already pushed to main | [Verify Actions](#084f-github-desktop-verification) and reuse successful evidence for the same revision and scope. Check uncovered requirements separately. |
 | Direct work, no usable CI or local integration evidence required | Run `python3 tests/run_regression.py full --verbose` when full coverage is due. A canceled, skipped, failed, stale or docs-only job provides no full pass. Preserve the original failure before a targeted investigation. |
 | Authorized release review | Use `python3 tests/run_regression.py full --reliability --verbose` on comparable local hardware. This substitutes the [bounded round](PERFORMANCE.md#084e-reliability-reporting) for the ordinary browser job so the standard pair runs once. Coordinate already scheduled work. Performance, physical device, hosted, platform and owner procedures remain separate. |

@@ -1,4 +1,4 @@
-import { fields } from './contracts.mjs';
+import { exact, fields } from './contracts.mjs';
 
 export function unknown(method, reason) {
   return { method, outcome: 'unverified', reason, fidelity: 'unknown', omitted: [],
@@ -24,21 +24,55 @@ export function normalizeResult(method, facts, supersetQualified = false) {
     reason: positive ? 'match' : complete ? 'explicit-empty' : 'incomplete-coverage' };
 }
 
+const failures = new Set(['ambiguous', 'destination', 'timeout', 'budget', 'quota', 'incomplete',
+  'redirect', 'restricted-or-failed', 'unavailable']);
+const resultKeys = ['binding', ...Object.keys(unknown('api', 'ambiguous'))];
+
+function validSlot(slot) {
+  return exact(slot, ['binding', 'method']) && typeof slot.binding === 'string' &&
+    /^[a-f0-9]{64}$/.test(slot.binding) && ['api', 'html'].includes(slot.method);
+}
+
+// Validate the closed wire representation against the independently decoded slot.
+// Superset proof stays on the server. A broad zero must carry its complete coverage flag.
+export function validVerification(slot, result) {
+  if (!validSlot(slot) || !exact(result, resultKeys) || result.binding !== slot.binding ||
+      result.method !== slot.method || !Array.isArray(result.omitted)) return false;
+  const { method, outcome, reason, fidelity, omitted, count, countComplete, coverageComplete } = result;
+  if (outcome === 'unverified') return failures.has(reason) && fidelity === 'unknown' &&
+    !omitted.length && count === null && countComplete === false && coverageComplete === false;
+  const evidence = reason === 'match' ? 'positive' : 'empty';
+  const normalized = normalizeResult(method, { evidence, fidelity, omitted, count, countComplete }, coverageComplete);
+  return normalized.outcome !== 'unverified' && normalized.outcome === outcome &&
+    normalized.reason === reason && normalized.coverageComplete === coverageComplete &&
+    normalized.count === count && normalized.countComplete === countComplete;
+}
+
 // Expected identities come from one current dealer plan. Never sum overlapping populations.
 export function aggregate(expected, results) {
-  const keys = new Set(expected);
+  const unresolved = { outcome: 'unverified', partial: true };
+  if (!Array.isArray(expected) || !Array.isArray(results)) return unresolved;
+  const slots = new Map();
+  for (const slot of expected) {
+    if (slot === null) continue;
+    if (!validSlot(slot) || slots.has(slot.binding)) return unresolved;
+    slots.set(slot.binding, slot);
+  }
+  if (!slots.size) return unresolved;
   const seen = new Set();
   const matches = [];
-  const unresolved = { outcome: 'unverified', partial: true };
-  if (!keys.size || keys.size !== expected.length) return unresolved;
+  let partial = results.length !== expected.length;
   for (const result of results) {
-    if (!keys.has(result.binding) || seen.has(result.binding)) return unresolved;
-    seen.add(result.binding);
+    const slot = slots.get(result?.binding);
+    if (!slot || seen.has(slot.binding)) return unresolved;
+    seen.add(slot.binding);
+    if (!validVerification(slot, result)) {
+      partial = true;
+      continue;
+    }
     matches.push(result.outcome);
+    if (!result.coverageComplete) partial = true;
   }
-  const partial = seen.size !== keys.size || results.some(result =>
-    result.coverageComplete !== true ||
-    !['confirmed-zero', 'exact-positive', 'potential-positive'].includes(result.outcome));
   for (const outcome of ['exact-positive', 'potential-positive']) {
     if (matches.includes(outcome)) return { outcome, partial };
   }

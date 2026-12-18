@@ -34,18 +34,39 @@ export function allowed(raw, endpoint, parameters) {
   return Object.entries(parameters).every(([name, rule]) => rule.optional === true || counts.has(name));
 }
 
+// Snapshot trusted plain policy data without freezing caller-owned objects.
+// Reviewed predicate functions are immutable code references, never serialized.
+export function snapshot(value) {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return Object.freeze(value.map(snapshot));
+  return Object.freeze(Object.fromEntries(Object.entries(value).map(([k, v]) => [k, snapshot(v)])));
+}
+
+export function unchanged(live, saved) {
+  if (live === saved) return true;
+  if (!live || !saved || typeof live !== 'object' || typeof saved !== 'object' ||
+      Array.isArray(live) !== Array.isArray(saved)) return false;
+  const keys = Object.keys(saved);
+  return Object.keys(live).length === keys.length &&
+    keys.every(k => Object.hasOwn(live, k) && unchanged(live[k], saved[k]));
+}
+
 export async function dispatch(policy, link, criteria, scope, ports, deadline) {
   const { method, dealerId, limits, parameters, endpoint } = policy;
   const fail = reason => unknown(method, reason);
   if (policy.quotaQualified === true && typeof ports.budget.feedback !== 'function') return fail('quota');
+  if (method !== scope.method) return fail('unavailable');
   const api = method === 'api';
   let url = api ? endpoint + '?' + new URLSearchParams(policy.parametersFor(criteria, link)) : link.url;
-  const charge = { dealerId, method, searchId: scope.searchId, limits, deadline };
+  const charge = Object.freeze({ dealerId, method, searchId: scope.searchId, limits, deadline });
   for (let hop = 0; hop <= 1; hop++) {
     if (!allowed(url, hop ? policy.redirectEndpoint : endpoint, parameters)) return fail('destination');
     if (ports.now() >= deadline) return fail('timeout');
+    if (hop && !await ports.available()) return fail('unavailable');
+    if (!ports.current()) return fail('unavailable');
     if (await ports.budget.reserve(charge) !== true) return fail('budget');
     if (ports.now() >= deadline) return fail('timeout');
+    if (!ports.current()) return fail('unavailable');
     // The transport must disable automatic redirects and retries, and enforce streaming limits.
     const response = await ports.sendOnce({
       dealerId, url, method: 'GET', authentication: api ? 'header' : 'none',
@@ -68,6 +89,8 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
     if (response.status !== 200) return fail('restricted-or-failed');
     if (typeof response.body !== 'string' || bytes(response.body) !== response.decoded) return fail('incomplete');
     const facts = policy.classify(response.body, criteria, link);
-    return normalizeResult(method, facts, policy.supersetQualified);
+    const proven = facts?.fidelity === 'broadened' &&
+      policy.provesSuperset?.({ criteria, link, url, facts, method }) === true;
+    return normalizeResult(method, facts, proven);
   }
 }

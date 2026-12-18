@@ -27,7 +27,7 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 | --- | --- |
 | #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
-| **#087B** | Owner reports shared planning accepted and hosted regression passed. [Offline core](TESTING.md#087b-2-offline-core) awaits owner review and hosted regression. Scope #087B-3 separately. |
+| **#087B** | Shared planning and offline gateway accepted. [#087B-3A coordination design](GATEWAY_COORDINATION.md) and [#087B-3BR-1 hardening](TESTING.md#087b-3br-1-contract-hardening) await owner acceptance. |
 | #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |
@@ -38,6 +38,10 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 **Full website backlog.** Add a privacy disclosure page and footer link. Determine mandatory interim disclosures before public verification.
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
+
+### Automated code coverage evaluation
+
+Separate future assignment under [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy). Evaluate statement, branch, function and line coverage with emphasis on security-sensitive and correctness-critical gateway decisions, including authorization, dispatch restrictions and false-zero prevention. Requirements traceability measures links to evidence. Executable coverage measures code exercised. Review tooling, implementation and any numerical acceptance thresholds with the owner separately. No tool or target selected.
 
 ### Beta refinement backlog
 

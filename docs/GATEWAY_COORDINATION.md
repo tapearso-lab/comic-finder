@@ -1,0 +1,221 @@
+# Gateway authorization and quota coordination
+
+**#087B-3A design baseline, December 18, 2026.** Baseline `275d2ae512ec657b5a6a7584fdc48f3286a71173`. [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) are approved. The [offline implementation](#offline-enforcement) covers the #087B-3B wire subset and #087B-3BR-1 hardening. The lifecycle, operational ports, storage topology and capacity estimates remain proposals. No deployment, dealer permission or provider qualification follows from this design.
+
+## Identity and compatibility
+
+Retain [canonical criteria](../gateway/contracts.mjs) and [shared normalization](../js/criteria.mjs). All ten keys required. Reject coercions, aliases, duplicates and inactive non-null bounds. Accept any input key order. Serialize the normalized object in this order:
+
+`title, issue, certification, companies, gradeMode, gradeMin, gradeMax, priceMin, priceMax, includeForeign`
+
+Preserve company array order, strings including decimal precision, explicit nulls and booleans. Use ECMAScript JSON.stringify with no whitespace, replacer, Unicode normalization or trailing newline. Hash UTF-8 bytes. The link digest is lowercase 64-hex SHA-256 of the exact generated URL including encoding, ordering, repetition and attribution. The binding is the same digest algorithm over the serialized array:
+
+`[1, plannerRevision, criteria, dealerId, linkIndex, linkDigest, verificationMethod]`
+
+Index from zero within each ordered dealer plan. Method is `api` or `html`. Bind to the native generated link even for API verification. Never accept a URL, method override or API credential from the caller. Reconstruct and recompute at both endpoints using the same revision. Keep environment, search ID and policy generation in the grant record outside the v1 digest. A digest conveys no authority.
+
+Pin each immutable revision to a trusted release manifest covering normalization, planner, adapters, contract and directory bytes. Verify module artifact integrity at packaging/load and directory pin before parsing. Reject mismatches. Advertise only loaded, qualified revisions. Keep API version 1, revision and gateway release independent. Never relabel current code as previous. Actual previous-package loading awaits resource and rollback qualification.
+
+[Dispatch](../gateway/dispatch.mjs) requires a search-specific proof predicate for broadened coverage. A static policy flag cannot establish it. Future dealer qualification must review each predicate. Compare actual route, filters, omitted criteria, grade/company coverage, listing type and inventory scope with that specific planned link. Require complete evidence and a proven inclusion relationship for broadened zero. Unknown mappings, subset sampling or the 60% grade threshold alone cannot qualify. Broadened positives remain potential. Keep [aggregation](../gateway/results.mjs) over the entire generated set, including excluded and missing links. Never sum overlapping counts or infer zero from errors.
+
+## Authorization lifecycle
+
+1. **Start.** Browser renders native links immediately and starts a monotonic 30-second timer on submit. If verification is available, propose one uncached capabilities request per search. At trusted ingress record the first receipt time. Return a random one-use start handle only after cheap client, environment, suspension and capacity checks. Store its keyed digest, environment, creation and absolute expiry. Bound outstanding starts per client and globally before allocation. Skip challenge scripts when suspended. No polling.
+2. **Claim before external validation.** Validate envelope, bounds, exact revision and canonical plan. Partition links independently. If none qualify, return excluded scope without a grant or dealer call. Otherwise atomically check the unexpired start, current controls, issuance throttles and provider capacity. Spend the start and insert a unique keyed digest of the challenge across every environment sharing its validation scope. Reject duplicates, including simultaneous pending claims. Reserve validation cost before contacting Turnstile.
+3. **Validate once.** Outside the transaction, the trusted adapter performs one bounded server-side validation with the correct environment secret. Require success, expected hostname, action, expected environment/site configuration and acceptable issuance age. Bind challenge context to this start where qualified. Confirm field and token semantics before use. On denial, timeout, malformed reply or uncertain completion, spend the claim without issuing a grant. Never retry. No credential reaches planning or logging.
+4. **Issue.** In a new transaction check claim ownership, expiry, validation result, current suspensions and policy generation again. Narrow scope as needed. Generate independent 256-bit random grant and search ID using a secure random source. Return only the opaque grant, compact scope and remaining time. Persist only a keyed grant digest and transient search record with environment, expiry, permitted keyed binding digests, spent bits and counters. No raw grant, challenge, criteria, URL, reversible plan or durable history. Lost responses do not permit reissuance.
+5. **Redeem.** Reconstruct the selected binding. Atomically require the correct environment, valid grant, permitted unused binding, eligible unchanged method, unexpired search, current switches and client/global verification capacity. Mark spent and charge verification together. Return a private dispatch context limited to that binding, search, route, policy and deadline. Two contenders for one binding produce at most one winner. Distinct bindings may proceed concurrently. A failed or uncertain attempt never refunds a committed redemption. No automatic fallback or retry.
+6. **Finish.** Each send needs a separate reservation. Close exhausted grants to new redemptions while retaining outstanding dispatch context and counters through expiry. Fresh manual or automatic disables block further sends even for outstanding grants. Cancel in-flight work where possible and discard late responses. A sent request cannot be recalled.
+
+**Transitions.** Start absent → open → claimed or expired. Challenge absent → claimed → spent-success or spent-failure → expired. An abandoned claim remains spent through the complete provider acceptance horizon plus bounded skew, independent of grant expiry. Validate that horizon before enabling issuance. Grant absent → active → partially spent → exhausted, revoked or expired. Binding unused → spent once. A disabled dealer loses its affected scope without invalidating unrelated dealers. Never reactivate revoked scope. Compare expiry on every operation even when cleanup lags. Delete expired rows using indexed bounded batches plus a scheduled sweep for idle periods. Bound sweep lag and pending state. Stop admission on backlog or unavailable storage. Keep individual client state only through its enforcement window. Qualify provider backups and deletion behavior.
+
+**Time boundary.** Fix server expiry at first ingress plus 30 seconds. Include challenge time. Never reset it at issuance or redemption. Each verification ends at the earlier of that expiry and verify ingress plus 10 seconds. Use trusted absolute time across invocations with monotonic local elapsed guards. Browser stops at the earlier of its original deadline and the server allowance, subtracting transport time conservatively. Ignore stale searches. Server cannot attest time before first contact. Two concurrent browser verifications are a scheduling rule only. Attackers can ignore it. Atomic grants, throttles and reservations protect the server. Fail closed on unsafe clock jumps, skew or rollback. Never use client time to restore capacity.
+
+**Client privacy.** Derive short-lived keyed rate identifiers from normalized trusted ingress IPs. Ignore caller forwarding headers. Share the enforcement key scope where limits span environments. Rotate with overlapping lookups for the longest active window so rotation cannot double allowances. Keep clear addresses out of coordinator storage, telemetry and responses. No persistent identity. Review NAT fairness and IPv6 grouping before launch.
+
+## Scope and wire format
+
+Offline contract examples use synthetic, shortened opaque handles. All four endpoint paths stay unchanged. Health and verify success retain their [existing shapes](ARCHITECTURE.md#offline-gateway-contracts). Use no-store for dynamic responses. Do not log bodies, query strings or tokens.
+
+**Capabilities** replaces unbounded method tuples with advisory dealer rows. Each row contains dealer ID, configured method mask and currently available subset mask (1 HTML, 2 API, 3 both, 0 none). Omit start when globally suspended. Reconstruct exact native method eligibility during authorization.
+
+```json
+{"release":"r1","apiVersion":1,"plannerRevisions":["p2","p1"],"suspended":false,"dealers":[["dealer-a",3,3],["dealer-b",1,0]],"start":"example-start"}
+```
+
+**Authorize** adds the start handle to the existing complete request. Preserve unique dealer ID order. Independently select the preferred eligible policy per native link. Exclude missing, unsupported, ambiguous, disabled or over-capacity links locally. Continue after exclusions. Structural errors such as duplicate IDs still reject the request.
+
+```json
+{"apiVersion":1,"plannerRevision":"p2","criteria":{"title":"Batman","issue":"","certification":"any","companies":[],"gradeMode":"any","gradeMin":null,"gradeMax":null,"priceMin":null,"priceMax":null,"includeForeign":true},"dealerIds":["dealer-a","dealer-b"],"challenge":"example-challenge","start":"example-start"}
+```
+
+```json
+{"grant":"example-grant","remainingMs":21500,"scope":["ahx","s"]}
+```
+
+One scope string per requested dealer. Character position equals zero-based link index. Here dealer A links 0 and 1 are authorized via API and HTML, link 2 is unsupported, dealer B link 0 is suspended. Proposed codes:
+
+| Code | Meaning |
+| --- | --- |
+| a / h | Authorized API / HTML |
+| x / p | Unsupported or ambiguous / permission or qualification absent |
+| s / q | Suspended / insufficient quota |
+| b | Binding ceiling reached |
+| ! / - | Whole row only, unknown dealer / no generated links |
+| + | Final suffix excludes every remaining index from 64 onward under the index bound |
+
+Allocate at most 64 eligible bindings total in request then planner order. Exclusions consume no binding slots. Reserve no outbound capacity until dispatch. Use the returned method and local plan to recompute expected bindings. Retain placeholders for excluded links. Reject malformed lengths, codes, mismatched plans or inconsistent counts. If no eligible links remain for ordinary scope reasons, return 200 with `{"grant":null,"remainingMs":0,"scope":["p","-"]}`. Whole-request denials use the error contract. No omitted rows or truncation.
+
+**Offline size arithmetic.** Compact UTF-8 JSON with maximum ASCII identifiers, two revisions, 12 dealers and single-digit masks. The former 12 full method tuples can require 2,366 bytes before any extra routes. Compact capabilities with a 43-character unpadded Base64URL start require at most 1,208 bytes. Authorization with twelve 65-character rows, 30,000 ms and a 43-character grant requires 901 bytes. Even 1,024 unescaped grant characters fit at 1,882 bytes. Arbitrary quotes or backslashes could exceed the ceiling, so issue only the constrained 43-character format while retaining the existing input bound. Sixty-four bare hex bindings alone need 4,096 bytes. Keep all responses at 2 KiB and check actual serialized bytes.
+
+Retain the [field limits](ARCHITECTURE.md#offline-gateway-contracts) and configure dealer count from 1 through 12. With a full 2,048-byte criteria allowance, twelve 64-character IDs, a 64-character revision, 43-character start and a 2,048-character challenge requiring two bytes per escaped character, compact authorize is bounded by 7,144 bytes. Verify with 43-character grant and maximal fields fits 2,388 bytes. Extra whitespace or alternate escapes count toward raw 8/4 KiB ceilings. Validate actual Turnstile length, alphabet and encoding. Never truncate.
+
+**Migration.** The #087B-2 baseline rejects unknown keys and any ineligible requested link. The new start, nullable grant, compact rows and masks break existing fixture consumers. No deployed verification client exists. The offline fixtures and strict schemas now use the compact format and retain the deterministic v1 vector. Reject mixed contracts. If independent clients ship first, negotiate a new version before rollout. No permissive fallback.
+
+## HTTP and ports
+
+| Status | Proposed reason and action |
+| --- | --- |
+| 200 | Health, capabilities, explicit authorization scope or completed verification including unverified |
+| 400 | `invalid-request`, `invalid-link` for malformed envelopes, schema or digest/index mismatch |
+| 403 | `denied` for invalid, spent, expired or unauthorized authority. Do not distinguish token existence |
+| 409 | `incompatible-planner` for unsupported revisions or incompatible released plans |
+| 413 | `request-too-large` on raw body ceiling, including streamed bodies. Enforce before expensive parsing |
+| 429 | `rate-limited` for trustworthy exhausted admission windows |
+| 503 | `suspended`, `unavailable` for service disables, uncertain enforcement, dependencies or oversized output |
+
+Example admission response at a known reset:
+
+```json
+{"reason":"rate-limited"}
+```
+
+The HTTP adapter may emit `Retry-After: 42` with 429 or temporary 503 only when a reliable upper bound on the blocking wait is known. Round up to positive seconds across all blockers. Omit for manual disables, untrusted resets and mixed uncertainty. Never echo upstream values blindly. No automatic retries. After redemption, failed dealer checks including budget exhaustion return 200 with existing unverified reasons. No error implies inventory absence.
+
+Future operational ports may add reviewed fields and trusted retry delays through an explicit schema change. The current offline schemas below reject additional fields. Trusted context comes from the adapter, never the request JSON.
+
+| Port | Proposed input and result |
+| --- | --- |
+| authority.available | Environment, client key, ingress time and release → switches, dealer masks, policy generation and optional one-use start |
+| authority.issue | Context, start, challenge, ordered candidates and exclusions → scoped grant, remaining milliseconds and rows. Split internal claim and finalize transactions around injected challenge validation |
+| authority.consume | Context, grant and one reconstructed binding → private spent-binding context with search ID, route, immutable ceilings, expiry and generation |
+| budget.reserve | Private context, reviewed dealer, method, hop, operation identity and deadline → single-send reservation with sequence and reset epoch. Resolve limits from trusted configuration |
+| budget.feedback | Reservation, shared allowance ID, window, sequence, observation time, presence/validity and remaining → applied, ignored-stale or blocked |
+| Provider adapter | Trusted ingress, bounded UTF-8 reader, safe headers, clock, secure randomness, keyed digests, transaction store, challenge validation, metrics and operator controls |
+| sendOnce | Reserved reviewed GET, deadline, manual redirect and byte caps → status, bounded body, completeness, transferred/decoded bytes, optional reviewed location and parsed quota facts |
+
+The transport alone supplies allowlisted header authentication. No authenticated redirects, credentials in URLs, session cookies, method overrides or automatic retries. Enforce [destination validation](../gateway/dispatch.mjs) again for the one permitted HTML redirect, identical query and approved endpoint. Never hold a database transaction across external I/O. Abort on elapsed or streaming limits. Qualify enforcement of both byte measures before live use.
+
+## Offline enforcement
+
+[Core](../gateway/core.mjs) accepts only plain authority records with exactly the fields below. All successes and denials are mutually exclusive.
+
+| Port | Exact offline success fields |
+| --- | --- |
+| available | Unsuspended capabilities require `{suspended:false,start}`. Suspended capabilities require `{suspended:true}`. For every POST check supply only `{suspended}` with a boolean. |
+| issue | `{grant,remainingMs}`. Nonempty grants require an integer 1–30,000 ms. Empty scope requires null and zero. |
+| consume | `{searchId,deadline}`. ID is 1–64 ASCII letters, digits, dot, underscore or hyphen. Absolute millisecond deadline is a safe integer strictly after validation time and at most 30,000 ms ahead. |
+
+Start and issued grant use 43 Base64URL alphabet characters. Wire shape alone cannot establish entropy. Each denial contains only `reason` with a primitive string from `denied` (403), `rate-limited` (429), `suspended` or `unavailable` (503). Malformed replies, including unexpected scope changes, return sanitized 503 unavailable. Frozen bindings and scope are fixed at partition. If eligibility changes, deny issuance. Future transactional scope negotiation requires separate schema review.
+
+**B1 and B2.** Gateway construction snapshots trusted plain policy configuration recursively, including nested rules, ceilings, generation and reviewed function references. Functions must be pure and independent of mutable external state. Replace the gateway configuration for a new generation. Selection identifies a candidate only. The authority must redeem exactly the method-bound digest. There is no second attempt. After consumption, recheck global availability and compare the selected live policy with its frozen configuration. Check the live selection before and after every reservation, including redirects. Abort on drift. Dispatch uses the frozen method, native link, criteria, destination rules and authentication mode. A reservation may remain charged after cancellation. These checks cannot make switches and counters atomic across requests. #087B-3C must bind generation and expiry to grant state. #087B-3D must recheck both alongside switches in each atomic reservation.
+
+**S1–S3, M1–M2.** [Identity](../gateway/scope.mjs) validates and normalizes all ten criteria before hashing. `dealerLimit` is a shared integer from 1 to 12, default 12, for request and capability bounds. Advisory masks may include an ambiguous or otherwise ineligible route. The server alone authorizes each link and redeems the grant. Pass independently received capability rows to `decodeScope`. A requested method must be configured and available. Each decoded slot retains the authorized method and recomputed binding, or null for an exclusion.
+
+Future frontend integration must use [validVerification](../gateway/results.mjs) on each closed response before using counts and pass the full decoded slots to `aggregate`. The validator matches method and binding, checks allowed failures and reconstructs the normalized classification to check evidence consistency. Broadened zero requires the server's complete coverage assertion backed by its specific proof. The client cannot independently prove dealer semantics. Invalid records are unresolved. Missing and excluded links prevent complete coverage. Duplicate or foreign bindings invalidate aggregation. Keep search-generation cancellation separate to reject late responses for identical searches.
+
+## Atomic accounting
+
+Use one logical SQLite-backed Durable Object for all environments drawing on shared allowances. Bind environments to it through trusted service configuration. Namespace grant and configuration state per environment. Key shared counters by actual allowance owner, dealer and method independently of deployment name, policy revision and secret rotation. If cross-environment routing cannot guarantee one writer, block activation. DEV fixtures remain isolated.
+
+Propose exact rolling second, minute and hour windows using indexed expiry events or conservative time buckets rounded outward. Use rolling 24 hours absent verified daily resets, plus any stricter provider-defined windows. Store aggregates and expiry boundaries with bounded pruning. No reset on process restart. Each transaction reads current time, switches, applicable windows and projected provider usage, then commits all affected increments or none. Serialize check-and-update with rollback on any error. A rejected operation still consumes infrastructure resources. Account for these separately from admitted work.
+
+| Operation | Atomic charges and guards |
+| --- | --- |
+| Start and challenge | Client abuse throttle and outstanding state caps, ingress, coordinator, storage and validation headroom before expensive work |
+| Consume | One per accepted binding, client 20/minute and 120/hour, global 5,000 verifications/day, all active switches and grant checks |
+| Reserve | One unit per actual outbound HTTP send across search, dealer/method time windows, any shared account pools and applicable provider resources |
+| Feedback | Apply stricter qualified dealer balance before admitting further work. Never refund on transport, parsing or classification failure |
+
+[Approved limits](ARCHITECTURE.md#initial-operating-budgets) apply together. HipComic API provisionally 5/second, 120/minute, 5,000/day, 60 per user search, zero retries. Key the latter by stable search ID and HipComic API pool, shared across every invocation, route, link and future grade or raw/certified expansion. No fresh allowance for a new binding. HTML retains 10/minute and 500/day per dealer including redirects. **5 HTML requests per dealer per search remains proposed.** API and HTML counters are distinct unless a shared upstream pool also applies. Global verification counts redemptions, outbound counts sends. Never multiply an allowance by environments or the 64-binding limit.
+
+Require a fresh reservation immediately before each send. Only the trusted single-send adapter can consume it. Duplicate operation IDs, stale grants, switch changes and expired dispatch contexts cannot produce additional sends. On an uncertain commit, lost reply or intervening timeout, abandon the send and keep any charge. No refunds. Reservations bound admissions. Delivery timing can bunch at a dealer, so qualify pacing with margin for scheduling and latency. Do not queue past the original deadline.
+
+### Dealer feedback
+
+Maintain a trusted profile per allowance owner, method and quota window. Qualify header source, units, whether the observed send is included, ordering, scope, missing-value policy and reset evidence. [HipCommerce](research/dealers/hipcomic.md#hipcommerce-access) has no qualified header semantics. Ignore unqualified data. Use local ceilings throughout.
+
+- Assign a sequence and epoch at reservation. Mark uncertain in-flight costs conservatively. Reconcile only to the minimum of remaining local capacity, prior constrained balance and qualified reported capacity minus any charges not demonstrably reflected. Decrement that balance on subsequent reservations. Never credit an ordinary higher observation.
+- Within the same epoch, delayed lower reports can tighten capacity. Never let stale or reordered reports raise it. Ignore proven prior-epoch observations. On ambiguous epochs block the affected pool until reconciled. Store aggregate state without raw headers. Zero latches exhaustion for subsequent reservations, even on a failed response. Already sent requests cannot be recalled.
+- Missing required feedback or malformed feedback fails the affected verification. Hold the pool when safety depends on this evidence. Optional absence may continue under local and previously tightened limits only if explicitly qualified. Missing required feedback interface prevents dispatch. Uncertain feedback writes suspend affected work. For strict profiles serialize pending observations or block further reservations until resolved.
+- Reopen only after a trusted reset boundary plus skew margin and any required new evidence. Recheck all local windows and manual switches. Without safe reset semantics require operator reconciliation. Never probe a restricted dealer to discover reset time.
+
+## Storage and capacity
+
+**Recommendation.** One writer makes global, per-client, search and dealer checks atomic without distributed commits. Keep transactions small, indexed and free of network I/O. Persist transient keyed claims, grants with compact spent flags, quota windows, feedback watermarks and independent manual switches. Aggregate counters separately from expiring identifiers. Keep schema and policy generations compatible through rollback. Measure lock queues, cold starts, regional latency, busy errors and expiry backlog. One hot dealer or attack can stall unrelated work. Cap queue depth and shed load before deadlines.
+
+| Alternative | Trade-off |
+| --- | --- |
+| Separate object per dealer or environment | More parallelism, but fragmented shared limits and multi-object commit ambiguity. Revisit only with proven conservative preallocated budgets |
+| Worker memory or eventually consistent key/value state | Useful for advisory disable caching. Eviction or concurrent writers cannot safely enforce single use |
+| Shared transactional database | Potential alternative if conditional multi-row atomicity, latency, availability, billing and cleanup qualify. More infrastructure to verify |
+
+Keep coordinator operations and transaction semantics portable. A future AWS Lambda Function URL adapter would need a separately approved transactional store with conditional writes and explicit expiry checks. Prove equivalent race, recovery, cost and privacy behavior before migration. No automatic provider failover or independent second writer.
+
+### Illustrative daily demand
+
+These are design estimates, not measured performance or billing units. Assume S successful searches each with one capabilities/start, one authorization and one challenge validation. V is redeemed links, O is outbound dealer sends including redirects, F is feedback transactions. Estimate Worker requests as 2S + V and coordinator calls as 3S + V + O + F (start, claim, finalize, consume, reserve, feedback). External network operations add S + O. No separate availability RPC on every verification. Assume five logical row mutations per search, three per redemption, five per send and one per report. Illustrative reads at six per coordinator call. Index changes, sweeps, retries by infrastructure, security denials, monitoring and storage internals are extra.
+
+| Scenario | S / V / O / F | Worker requests | Coordinator calls | Reads | Mutations |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Low | 25 / 50 / 50 / 0 | 100 | 175 | 1,050 | 525 |
+| Moderate | 250 / 1,000 / 1,200 / 200 | 1,500 | 2,950 | 17,700 | 10,450 |
+| High | 1,000 / 5,000 / 5,000 / 5,000 | 7,000 | 18,000 | 108,000 | 50,000 |
+| Future single-search expansion stress | 1 / 1 / 60 / 60 | 3 | 124 | 744 | 368 |
+
+At 5 requests/second, 60 calls require roughly 12 seconds of capacity even without network delay. One 10-second verification cannot be assumed to fit this expansion. The last row models demand only. Stop on earlier limits. With one authorized link per search at the global ceiling and one API send/report per link, 5,000 searches imply 15,000 Worker requests, 30,000 coordinator calls and 70,000 mutations. Two HTML sends per verification could imply 10,000 sends before tighter dealer limits. A single HTML dealer caps at 500/day. There is no finite abuse bound from successful redemption limits alone. For example 10,000 abandoned accepted starts add 10,000 Worker requests, coordinator calls, start inserts and eventual deletes. Pre-admission rejection still costs ingress.
+
+At an assumed 2 ms of coordinator work per call, high demand implies 36 seconds of serial work/day, 500 calls/second theoretical service before overhead and 200 ms for 100 queued operations. This is a sensitivity calculation only. At 20 ms those figures become 360 seconds, 50/second and 2 seconds. Waiting time, billing duration and CPU differ. Peak races matter more than averages. At 64 raw 32-byte keyed digests plus 8 spent-flag bytes and an assumed 256 bytes of metadata, one full grant takes about 2,312 bytes before indexes. A burst of 1,000 such grants is about 2.31 MB. Three expiring start/claim/grant rows per search add up to 3,000 deletes at high demand, plus window events and client cleanup. At 100 rows per batch that is 30 full batches for those rows alone. Measure actual index and write amplification.
+
+### Free-tier gate
+
+[Repository evidence](IMPLEMENTATION_READINESS.md#gateway-readiness) records Workers Free HTTP CPU of 10 ms, SQLite availability on Free, potential exhaustion failures, seven-day maximum native log retention and a documented 2,048-character Turnstile limit. No current online verification was performed. No zero-cost capacity conclusion is justified yet.
+
+Before TEST validate exact account-wide Worker daily requests, CPU and memory, subrequests, bundle and concurrency limits, Durable Object invocation and duration units, CPU, object throughput, storage bytes, row reads/writes including indexes, alarm and deletion charges, reset zones, free cross-environment routing and transactional guarantees. Also verify Turnstile token lifetime, validation and widget allowances, TEST restriction costs, log/event limits, metrics lag, alert delivery and free hard-stop behavior. Confirm no billing method, paid upgrade or overage path is required. Block rollout if any dependency fails.
+
+For each dimension compare observed plus reserved and projected unreported usage against its verified allowance. Warn at 70%, suspend before reaching 80%, including headroom for lag, denied traffic, alerts and cleanup. For illustration 18,000 coordinator calls require more than 22,500 available units at one unit per call before margin. Local configured application ceilings remain separate from these provider thresholds. Use native metrics and conservative internal counters. An application cannot prevent untrusted traffic reaching provider ingress. Require a free provider backstop. Fail closed when financial safety or usage visibility is uncertain. Restore only after trusted reconciliation. Manual global and dealer disables survive restart and automatic recovery.
+
+## Failure analysis
+
+| Threat or failure | Containment and residual risk |
+| --- | --- |
+| Guessing, theft or replay | High entropy, HTTPS, memory-only client grants, no-store, environment scoping, short expiry and atomic spent flags. A stolen bearer can still win a first-use race. Review client binding versus mobile address changes |
+| Concurrent challenge reuse | Unique claim before validation, retain failures through replay horizon. No retry on uncertain completion |
+| Quota races or environment bypass | Single trusted writer, atomic multi-window commits and shared pool IDs. Reject inconsistent routing or limits |
+| Destination expansion | Pinned plan, exact index, digest, selected method and reviewed parameter rules. Reject changed policies or attempts to add scope |
+| Stale feedback or clock changes | Monotone lower allowances, trusted epochs, skew guards and operator hold on ambiguity |
+| Coordinator timeout, restart or state loss | No local permissive fallback. Keep ambiguous charges. Restore switches and counters first. Quarantine old grants and wait out replay and quota windows or reconcile from trusted evidence before reopening |
+| Resource exhaustion | Validate sizes before parsing, bound outstanding state, challenge attempts and queues. Protect administrative shutdown capacity. Measure abuse before admission |
+| Sensitive retention | Fixed diagnostic codes and aggregate counts only. Exclude addresses, tokens, handles, bindings, criteria, URLs, headers, bodies and raw exceptions from logs, traces, backups and exports. Audit automatic provider captures and transient storage retention |
+
+In every case leave ordinary alphabetical links, Open, Copy, disclosures, affiliate behavior, local Activity, vault and exports independent. Never hide a dealer or report zero because verification failed.
+
+## Proposed work and owner gates
+
+Overall complexity is high because state races and resource accounting cross several boundaries. Split into independently reviewed assignments. No assignment below is authorized by this design alone.
+
+| Assignment | Scope and evidence |
+| --- | --- |
+| #087B-3B and #087B-3BR-1 | Implemented offline, pending owner acceptance. Fixture-driven scope partitioning, deterministic bindings, new status mapping, specific superset proof and compact size boundaries. Fake ports only |
+| #087B-3C, high | Portable authorization transitions with transactional in-memory substitute, fake challenge validation, deterministic clocks and synthetic entropy. Prove one winner and expiry behavior |
+| #087B-3D, high | Portable atomic ledger, switches, provider projections and feedback. Simulate competing environments, failures and recovery offline |
+| Subsequent provider assignment, high | After renewed owner approval and free-tier evidence, isolate Cloudflare ingress, validation, SQLite storage, alarms, native monitoring and transport bindings. Preserve both 90% portability gates |
+| Separate qualification | Restricted TEST only with explicit approval, synthetic upstream responses, reduced quotas, deployment and recovery evidence. Dealer integration and frontend work retain their own gates |
+
+**Offline acceptance.** See [recorded results](TESTING.md#087b-3br-1-contract-hardening). Maintain [gateway fixtures](../tests/gateway.test.mjs) for exact UTF-8 and one-byte-over body cases, escaped challenge values, maximal rows, missing and mismatched revisions, canonical ordering, repeated URL fields, excluded first/middle/final links, all excluded, 64/65 boundaries, wrong methods, stale results and variable supersets. Check request and response ceilings separately. Assert every error preserves native behavior.
+
+Race duplicate starts, challenge claims, redemptions, distinct bindings and last-unit reservations with forced interleaving and failure before and after commit. Test 29,999/30,000 ms, 10-second cutoff, expiry during validation, rotation overlap, daylight/UTC boundaries, clock jumps, replay after cleanup and restart. Exercise exact limits and one over for every window, 59/60/61 across multiple links and expansions, rejected redirects, no refunds, concurrent feedback, absent/invalid/zero/reset reports, manual disable precedence and 70/80% transitions. Inject private markers and inspect responses, storage expiry, diagnostics and artifacts. Recount portable source and run focused smoke when implementation changes.
+
+**Deferred runtime evidence.** Validate actual Turnstile token bounds, duplicate behavior, provider timestamps, transaction isolation under concurrency and faults, latency percentiles, CPU, transferred and decoded caps, abort behavior, cold starts, retention, counter drift, alert lag, real operation billing units and kill-switch recovery. Preserve [existing qualification gates](TESTING.md#gateway-qualification).
+
+**Owner choices before operational work.** Review the start handle and its extra state versus starting the server clock only at authorization, compact mask/row encoding and all-excluded 200, grant representation, proposed subdivision and single-writer topology. Set start/issuance throttles, outstanding caps, privacy rotation and grouping, skew tolerance, cleanup bounds and admission safety margins before operational use. Confirm the proposed HTML 5/search cap separately. Qualify each dealer feedback profile and reset rule before activation. Existing limits, dealer restrictions and production exceptions stand.
