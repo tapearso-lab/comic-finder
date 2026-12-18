@@ -1,12 +1,14 @@
 # Project status
 
-**As of December 15, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 17, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**#085C ready for owner commit on main.** All 28 owner checks passed. The [release-specific decision](DECISIONS.md#085c-desktop-beta-authorization) accepts three budget misses and one unresolved virtual-clock failure. Four pressure cells remain deferred and unexecuted. Production requirements remain unchanged. [Publication and rollback instructions](PUBLIC_BETA.md#085c-owner-publication-steps) are prepared. Last published checkpoint remains `a625aca`.
+**#085C closed.** See [owner acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) and [publication evidence](PUBLIC_BETA.md#085c-owner-publication-steps). The [beta-only exceptions](DECISIONS.md#085c-desktop-beta-authorization) leave production qualification outstanding, including the failed virtual-clock cell and four deferred pressure cells.
 
-[Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) and [opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remain planning only.
+**Next is [#087A MyComicShop affiliate links](ROADMAP.md#087a-mycomicshop-affiliate-links).** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. [#086B implementation gates](DECISIONS.md#086b-gateway-direction) remain open.
+
+[Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) has reached local feasibility research. [Opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remains planning only.
 
 **#084 closed locally.** The owner disabled and deferred hosted CI. The [second hosted regression](TESTING.md#084h-hosted-browser-lifecycle) captured pending DOM snapshots despite Chrome exit 0. The hosted functional runner now waits for explicit completion using real-clock CDP. Local checks passed. The original asynchronous delay, first hosted failure and Linux verification remain open. The [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) is unchanged.
 

@@ -2,7 +2,11 @@
 
 ## #085C local acceptance
 
-December 15, 2026. Owner reports **10/10 final local smoke checks passed**, following 9/9 for #085 and 9/9 for #085A. The [owner decision](DECISIONS.md#085c-desktop-beta-authorization) supersedes the earlier publication hold for this beta candidate only. The original failed cell and four deferred cells retain their recorded dispositions. No qualification reruns. [Hosted acceptance](PUBLIC_BETA.md#pending-update-checks-085a) awaits publication.
+December 15, 2026. Owner reports **10/10 final local smoke checks passed**, following 9/9 for #085 and 9/9 for #085A. The [owner decision](DECISIONS.md#085c-desktop-beta-authorization) supersedes the earlier publication hold for this beta candidate only. The original failed cell and four deferred cells retain their recorded dispositions. No qualification reruns.
+
+### Hosted acceptance and #085D closeout
+
+On December 15, 2026 the owner reported **13/13 hosted checks passed**, bringing manual acceptance to **41/41** including the 28 local checks. Initially stale HTML refreshed on ordinary reload. This closes #085C for the desktop beta. See the [publication record and verification limits](PUBLIC_BETA.md#085c-owner-publication-steps).
 
 ## #085B-1 bounded follow-up
 
@@ -75,7 +79,7 @@ December 14, 2026. **Owner accepted all nine #085 usability checks.** This recor
 - First harness attempt passed Chrome. Firefox recovered Activity but the independent localStorage comparison marker was absent on restart. Moved the synthetic comparison digest and opaque fixture reference to test server memory. Firefox passed and both browsers passed the final expanded retention and cached-shell scenario. Process termination follows completed writes. Crash recovery, quota eviction and private browsing were outside scope.
 - `python3 tests/run_regression.py targeted --target startup --verbose` passed 344 CLI checks, 288/288 traceability, asset freshness and two selected Chrome checks at each mount. Isolated Activity workspace passed 87. Runtime generation, selection, offline orchestration, repository and whitespace checks passed. The selection check caught a new job on the CLI-only smoke path and the privacy check flagged a synthetic URL. Both were corrected. Temporary changes to a lazy module, startup module, CSS, icon and metadata each failed asset freshness until regeneration.
 
-**At #085A closeout.** See [#085B](#085b-owner-acceptance-and-release-qualification) for the subsequent decision. The [generated shell](ARCHITECTURE.md#online-update-consistency) grew from 4,186 to 6,787 bytes. The unchanged 100,972-byte runtime JSON now requires a network fetch on warm starts. Measure actual compressed transfer, startup and the outstanding Activity submit target at #085B with unchanged qualification gates. No hosted, physical-device or full release claim. After separately authorized publication perform the [warm-profile checks](PUBLIC_BETA.md#pending-update-checks-085a).
+**At #085A closeout.** See [#085B](#085b-owner-acceptance-and-release-qualification) for the subsequent decision. The [generated shell](ARCHITECTURE.md#online-update-consistency) grew from 4,186 to 6,787 bytes. The unchanged 100,972-byte runtime JSON now requires a network fetch on warm starts. Measure actual compressed transfer, startup and the outstanding Activity submit target at #085B with unchanged qualification gates. No hosted, physical-device or full release claim. After separately authorized publication perform the [warm-profile checks](PUBLIC_BETA.md#warm-profile-procedure-085a).
 
 ## #083F hosted desktop acceptance
 

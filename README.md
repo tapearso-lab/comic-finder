@@ -1,12 +1,12 @@
 # Comic Finder
 
-**[Open the Comic Finder public beta](https://tapearso-lab.github.io&#47;comic-finder/)** · Published December 13, 2026
+**[Open the Comic Finder public beta](https://tapearso-lab.github.io&#47;comic-finder/)** · Launched December 13, 2026
 
 Build searches across 12 comic dealers, review which filters each dealer supports and open or copy the generated links. Comic Finder requires an internet connection. Check inventory and prices on the dealer’s site.
 
 All 12 active dealers passed scoped acceptance. Five other candidates are archived or deferred. The owner confirmed [hosted desktop beta acceptance](docs/TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox. Safari, physical mobile verification and full offline support remain [Phase 2 work](docs/ROADMAP.md#phase-2-verification-and-offline-work). [Release record](docs/PUBLIC_BETA.md) · [Dealer directory](data/dealers.json) · [Shortboxed deferral](docs/research/dealers/shortboxed.md#078-phase-1-deferral)
 
-**#085C desktop beta candidate** passed all 28 owner checks with [release-specific exceptions](docs/DECISIONS.md#085c-desktop-beta-authorization). Dealer cards read alphabetically across rows. In Search history, use the Dealer dropdown to find saved searches, including those where a dealer generated no link. Title-free entries show criteria. Expand **Record details** for readable fields and **Raw JSON** for the saved data. Search links and actions do not confirm inventory.
+The owner accepted the [#085C desktop beta](docs/TESTING.md#085c-local-acceptance) on December 15, 2026 with [release-specific exceptions](docs/DECISIONS.md#085c-desktop-beta-authorization). Dealer cards read alphabetically across rows. In Search history, use the Dealer dropdown to find saved searches, including those where a dealer generated no link. Title-free entries show criteria. Expand **Record details** for readable fields and **Raw JSON** for the saved data. Search links and actions do not confirm inventory.
 
 ## Using Activity
 

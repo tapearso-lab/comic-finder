@@ -2,10 +2,14 @@
 
 ## #085C owner publication steps
 
-December 15, 2026. **Ready for owner review and main commit.** The [owner decision](DECISIONS.md#085c-desktop-beta-authorization) supersedes the #085B-1 hold for these exact bytes. The published checkpoint remains `a625aca`. Preparation has not changed either branch.
+**#085D closeout.** The owner reported publication from main `11baa0eee17d38f7f38668afcacfe7039d3c4717` to pages-beta `ade8fac3263949480a55dcdb405f4fe82df7613c` and completed [manual acceptance](TESTING.md#085c-local-acceptance) on December 15, 2026. Retain the [rollback checkpoint](#rollback-checkpoint). Independent hosted checksum verification has not been recorded. The manifest checks below cover local staging only.
+
+### Archived publication procedure
+
+The [beta authorization](DECISIONS.md#085c-desktop-beta-authorization) superseded the #085B-1 hold for this candidate only. These steps describe the pre-publication state.
 
 1. In GitHub Desktop select **main**. Review and select all candidate changes including new evidence, tools, tests and `start-server.sh`. Exclude generated build output and private files. Use **Commit to main** with summary `Prepare desktop beta usability and cache update (#085C)`, then **Push origin**. Confirm the working tree is clean and copy the full source SHA from History.
-2. After separate publication authorization, confirm GitHub Pages still serves **pages-beta / (root)** at the rollback checkpoint. Seed disposable warm profiles as described [below](#pending-update-checks-085a). From Desktop choose **Repository → Open in Terminal** on main. Use the same terminal for both blocks. The first prepares an isolated worktree. Stop on any error or unexpected diff.
+2. After separate publication authorization, confirm GitHub Pages still serves **pages-beta / (root)** at the rollback checkpoint. Seed disposable warm profiles as described [below](#warm-profile-procedure-085a). From Desktop choose **Repository → Open in Terminal** on main. Use the same terminal for both blocks. The first prepares an isolated worktree. Stop on any error or unexpected diff.
 
 ```bash
 prepare_beta_worktree() {
@@ -42,11 +46,11 @@ git -C "$site" rev-parse HEAD &&
 git worktree remove "$site"
 ```
 
-4. Record source and publication SHAs and the Pages deployment URL and outcome. Confirm the serving SHA and decoded runtime responses including versioned URLs. Complete [warm-profile checks](#pending-update-checks-085a) and the [fresh-profile checklist](#reusable-hosted-smoke-checklist). Preserve first failures and follow the [rollback plan](#rollback-checkpoint).
+4. Record source and publication SHAs and the Pages deployment URL and outcome. Confirm the serving SHA and decoded runtime responses including versioned URLs. Complete [warm-profile checks](#warm-profile-procedure-085a) and the [fresh-profile checklist](#reusable-hosted-smoke-checklist). Preserve first failures and follow the [rollback plan](#rollback-checkpoint).
 
 ### Candidate manifest
 
-The [SHA-256 manifest](085B_PUBLICATION.sha256) has 35 exact relative paths, 353,681 bytes total, matching the published path set. It contains the 34 runtime files verified against #085B and an empty `.nojekyll`. A temporary local staging copy passed exact inventory, individual digest and embedded metadata pin checks. Manifest SHA-256 is `bdac4819eaedf504f9d80943dafe3049e10ea6f6a37fbdc8d658012458ca74a7`. Source is the uncommitted working candidate over `7887407`. The base commit alone is insufficient. Exclude the manifest itself, launcher, authoritative directory, tests, tools, profiles, build outputs and documentation.
+The [SHA-256 manifest](085B_PUBLICATION.sha256) has 35 exact relative paths, 353,681 bytes total, matching the published path set. It contains the 34 runtime files verified against #085B and an empty `.nojekyll`. A temporary local staging copy passed exact inventory, individual digest and embedded metadata pin checks. Manifest SHA-256 is `bdac4819eaedf504f9d80943dafe3049e10ea6f6a37fbdc8d658012458ca74a7`. The manifest was prepared from the uncommitted working candidate over `7887407`. The base commit alone is insufficient. Exclude the manifest itself, launcher, authoritative directory, tests, tools, profiles, build outputs and documentation.
 
 ### Rollback checkpoint
 
@@ -56,9 +60,9 @@ Verified the local `pages-beta` tip at `a625acaef0612b017aef94d63e2141dc72fca8aa
 
 `start-server.sh` is local only. It contains no personal paths and uses quoted script-relative directory resolution, Bash, Python 3 and IPv4 loopback port 8000. It is currently non-executable. Invoke `bash start-server.sh` from the repository root. Bash syntax and a temporary command-capture fixture invoked from an unrelated working directory with spaces in the script path verified the directory and exact arguments. A separate live bind attempt found port 8000 occupied. No listener was stopped. The launcher prints localhost. Use the same hostname, port and mount as the original Activity vault. Localhost and the numeric loopback address are separate browser origins.
 
-## Pending update checks (#085A)
+## Warm-profile procedure (#085A)
 
-The published revision remains `a625aca`. The owner approved [#085C exceptions](DECISIONS.md#085c-desktop-beta-authorization) for this candidate only. The following procedures remain conditional on a future release decision. Before any separately authorized publication verify both generated outputs and the complete asset set from the same accepted revision. Preserve the deployment path and the prior rollback checkpoint.
+Reusable warm-profile procedure originally prepared for #085C. Before any separately authorized publication verify both generated outputs and the complete asset set from the same accepted revision. Preserve the deployment path and the prior rollback checkpoint.
 
 After authorized deployment, use a disposable profile already seeded with synthetic Activity on the prior hosted revision in each desktop browser. Leave HTTP caching enabled. Open the same project URL and reload normally if it still shows the old page. Check the new versioned module requests including Activity, successful metadata initialization and alphabetical cards. Restart at the same URL. Verify locked access, unlock with the original password, then check the old search, action, diagnostics, retention and URL setting. Keep the fresh-profile checklist too. Preserve any first failure with sanitized response status, cache indicators and revision identifiers. Never clear site data or share credentials and record contents.
 

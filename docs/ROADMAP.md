@@ -13,6 +13,11 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 | 3 | #081E essential acceptance complete | [Integrated evidence](TESTING.md#081e-public-beta-acceptance) supports owner review for online publication. |
 | 4 | #082 publishing branch and #083 public beta closeout complete | [Owner hosted acceptance passed](TESTING.md#083-hosted-owner-acceptance). No release blockers identified in scope. |
 | 5 | #083A–#083F desktop beta complete | [All 15 hosted checks passed](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox. |
+| 6 | #085C desktop beta closed | [Owner manual acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) |
+
+### #087A MyComicShop affiliate links
+
+Next implementation priority. Verify official MyComicShop affiliate URL syntax before applying affiliate ID `85464P01`. Preserve search semantics, disclosures, alphabetical dealer ordering and historical Activity records.
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 
@@ -32,7 +37,20 @@ The [accepted desktop release](PUBLIC_BETA.md#desktop-beta-publication-083e) com
 
 ### Dealer search result verification feasibility
 
-Future study only. Leave the current link generator unchanged. No probing, automated dealer requests or access approval is implied.
+**#086A research.** V0 generates links only (current beta). V1 recognizes a valid search response. V2 reliably distinguishes positive results from explicit empty responses. V3 provides individual listing summaries. V4 normalizes inventory.
+
+Owner-executed local HTTP tests identified four technically feasible V2 candidates. These reported means have not been independently reproduced and establish neither production authorization nor cloud compatibility.
+
+| Dealer | Mean observed elapsed time |
+| --- | ---: |
+| Reece’s | 0.736 s |
+| Dale Roberts | 0.898 s including redirect |
+| High Grade | 1.459 s |
+| Superworld | 3.273 s |
+
+The owner deferred QualityComix after HTTP 403 with no retry or bypass. We The Collectors awaits Shopify API authentication and search-fidelity research. The HipComic API access inquiry remains pending.
+
+For future verification, hide a dealer only if it generated at least one link and **every generated link is explicitly confirmed empty**. Keep dealers visible for positive, mixed or unknown outcomes. Preserve all search-fidelity caveats, including unsupported or approximated criteria. [Gateway direction and approval gates](DECISIONS.md#086b-gateway-direction) apply.
 
 - Define dealer-specific evidence for matching listings and an explicit zero-result state tied to the submitted search. Treat a generated link, a click, HTTP 200 alone, missing markup, loading shells, challenges, errors and ambiguous redirects as unknown. Assess stale responses, ignored filters and pagination with authorized saved fixtures including positive, zero and ambiguous cases.
 - Inventory permitted interfaces, terms, rate limits and required dealer authorization. Review same-origin restrictions and CORS for each approved interface. An opaque response cannot establish zero. Never bypass restrictions or assume that permission to navigate authorizes automation.

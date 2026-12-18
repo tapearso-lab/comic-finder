@@ -1,5 +1,11 @@
 # Decisions
 
+## #086B gateway direction
+
+The owner selected Cloudflare Workers Free for a future verification gateway, with AWS Lambda as fallback. Retain the GitHub Pages frontend. Target zero recurring infrastructure cost and at least 90% portable application code. Option B accepts structured search criteria. An arbitrary URL proxy is excluded.
+
+The current beta remains static. Detailed interface, architecture, security and operational design await approval. Implementation requires that approval and at least one useful integration with authorized access. [#086A feasibility findings](ROADMAP.md#dealer-search-result-verification-feasibility) alone cannot satisfy this gate.
+
 ## #085C desktop beta authorization
 
 December 15, 2026. The owner confirmed all ten final local smoke checks after the nine #085 and nine #085A checks. Release preparation is authorized for the [exact candidate](PUBLIC_BETA.md#candidate-manifest) only. The owner approved these desktop beta exceptions.

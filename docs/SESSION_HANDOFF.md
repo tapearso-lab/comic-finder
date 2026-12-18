@@ -1,14 +1,14 @@
 # Session handoff
 
-**Last updated:** December 15, 2026 (US Central)
+**Last updated:** December 17, 2026 (US Central)
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
 ## Most recent working session
 
-**#085C prepared for owner review.** All 34 runtime hashes and the empty publication marker match the [manifest](085B_PUBLICATION.sha256). Owner confirmed 10/10 final smoke checks and approved the [four limited exceptions](DECISIONS.md#085c-desktop-beta-authorization). Preserve the failed cell, deferred pressure cells and original archives under ignored build directories. No tests repeated.
+**#085D / #086A documentation closeout.** Recorded [#085C publication and checksum gap](PUBLIC_BETA.md#085c-owner-publication-steps), [owner acceptance](TESTING.md#hosted-acceptance-and-085d-closeout) and [local feasibility findings](ROADMAP.md#dealer-search-result-verification-feasibility). Preserve the original failure archives and [production qualification requirements](DECISIONS.md#085c-desktop-beta-authorization). No regression run, dealer requests, provisioning or deployment this session.
 
-Owner to commit and push the reviewed working changes on main through GitHub Desktop including `start-server.sh`, then separately authorize [pages-beta publication](PUBLIC_BETA.md#085c-owner-publication-steps). Keep launcher and evidence off the publishing branch. Record source, publication and deployment IDs and hosted smoke outcomes after publication. Rollback checkpoint `a625aca`. No commit, push or deployment performed.
+Start [#087A](ROADMAP.md#087a-mycomicshop-affiliate-links) by verifying official affiliate URL syntax. This remains unverified. Leave gateway work gated by [#086B](DECISIONS.md#086b-gateway-direction). See [environment status](PROJECT_STATUS.md#current-engineering-milestone).
 
 #084 is closed for local use. Hosted CI is disabled by the owner. Defer all earlier hosted verification instructions. Preserve incident evidence and the full eight-cell matrix.
 
