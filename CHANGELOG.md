@@ -1,5 +1,10 @@
 # Changelog
 
+## #086D-3 · Gateway design consolidated for review
+
+- Recorded the [approved verification design](docs/DECISIONS.md#086d-gateway-baseline), including automatic checks per link, visible dealer cards and independent browser search.
+- Documented [qualification and authorization gates](docs/IMPLEMENTATION_READINESS.md#gateway-readiness), cost controls and [release recovery](docs/IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery). The published beta is unchanged. Hosted regression remains disabled pending #084I.
+
 ## December 17, 2026 · MyComicShop affiliate beta published (#087A)
 
 - New MyComicShop searches include affiliate attribution and a visible commission disclosure. Open, Copy and saved URLs agree. Historical URLs and default export redaction are preserved.

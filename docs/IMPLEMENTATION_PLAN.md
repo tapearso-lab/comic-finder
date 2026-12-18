@@ -1,5 +1,24 @@
 # Proposed Phase 1 implementation plan
 
+## Gateway implementation and recovery
+
+Follow the [current sequence](ROADMAP.md#086b-3-portable-gateway-architecture) and [readiness gate](IMPLEMENTATION_READINESS.md#gateway-readiness). The original dealer batches below are historical. #087B isolates shared planning and builds provider-neutral request, security, quota and transport contracts with the Cloudflare implementation. Preserve frontend behavior and verify planner parity. #087C adds the first permitted classifier under dealer-specific controls. #087D integrates the asynchronous [verification behavior](REQUIREMENTS.md#dealer-result-verification) after qualification. No AWS work is scheduled.
+
+| Environment | Boundary |
+| --- | --- |
+| DEV | Local, offline fixtures |
+| TEST | Cloud, authorized testers only, reduced limits for qualification |
+| BETA | Anonymous public early access |
+| PROD | Future separate anonymous production environment |
+
+Separate configuration, secrets and access controls by environment while sharing aggregate enforcement as specified in [architecture](ARCHITECTURE.md#quotas-and-suspension). Build each component once, promote identical application artifacts and independently validate each environment’s nonsecret configuration and secret bindings. Release and roll back the frontend and gateway independently. Never deploy automatically on push. Each deployment, promotion and rollback requires explicit owner authorization. The existing Pages publishing-branch push triggers deployment. Keep this historical procedure separate from the future release design and never treat a source or CI push as authorization. Qualify the future controlled release path before use.
+
+Maintain a local versioned ZIP for each component release containing exact deployable artifacts, source snapshot, nonsecret configuration templates, manifest and checksums, qualification evidence, release notes and recovery instructions. Exclude secrets, private exports and personal data. Index component versions, revisions, artifact hashes, environment deployments and rollback designations. Retain the latest ten qualified releases per component plus deployed and designated rollback releases. Preserve major milestone archives and release history permanently. No automatic deletion.
+
+Recovery targets are five minutes for global or dealer disablement, 15 minutes for gateway rollback, 30 minutes for frontend rollback and four hours for development-machine recovery. [Demonstrate recovery](TESTING.md#gateway-qualification) before relying on these targets.
+
+## Original Phase 1 sequence
+
 Sequence approved in #049. The foundational contracts were approved in #050. Implementation remains separately authorized. Begin foundation work after explicit development authorization. Follow the [approved contracts](DECISIONS.md#approved-phase-1-foundational-contracts). Keep the static PWA, $0 objective and no planned runtime dependencies.
 
 | Milestone | Work and exit criteria |

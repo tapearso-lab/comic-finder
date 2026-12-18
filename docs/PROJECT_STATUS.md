@@ -8,11 +8,11 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**Next is [#086B-3 portable gateway architecture](ROADMAP.md#086b-3-portable-gateway-architecture).**
+**#086D-3 awaits owner review.** The [gateway design](DECISIONS.md#086d-gateway-baseline) is approved. The beta still generates links locally. No verification is enabled. [Technical qualification and dealer authorization](IMPLEMENTATION_READINESS.md#gateway-readiness) remain open. After review and #086D closeout, [#084I](ROADMAP.md#086b-3-portable-gateway-architecture) is next. Hosted Actions remain disabled pending owner-approved reactivation.
 
-**#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. [#086B implementation gates](DECISIONS.md#086b-gateway-direction) remain open.
+**#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. AWS migration is deferred.
 
-[Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) has reached local feasibility research. [Opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remains planning only.
+[Cache-enabled upgrades](TESTING.md#085a-cache-and-persistence) passed locally in Chrome and Firefox at both mounts. The original Firefox response remains unknown. [Dealer result verification](ROADMAP.md#dealer-search-result-verification-feasibility) has local feasibility evidence only. [Opt-in reporting](ROADMAP.md#phase-2-opt-in-beta-diagnostics) remains planning only.
 
 **#084 closed locally.** The owner disabled and deferred hosted CI. The [second hosted regression](TESTING.md#084h-hosted-browser-lifecycle) captured pending DOM snapshots despite Chrome exit 0. The hosted functional runner now waits for explicit completion using real-clock CDP. Local checks passed. The original asynchronous delay, first hosted failure and Linux verification remain open. The [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) is unchanged.
 
@@ -32,7 +32,7 @@ Build a personal, iPhone-first comic search and market research tool with second
 
 The beta is a static HTML, CSS, vanilla JavaScript and JSON application targeting GitHub Pages under `/comic-finder/`. Search needs no account or backend. Activity uses local IndexedDB and password-protected v4 encryption. Keep the $0 budget and approved dependency policy. Full PWA and offline work moves to Phase 2.
 
-The continuity session used a local macOS Git checkout with zsh. Keep desktop Firefox functional and responsive layout checks for beta. Safari and physical phone checks move to Phase 2. The proposed coordinator, shared URL-template adapter, custom adapter registry, grading representation and manifest/service-worker details are design guidance. Python, FastAPI, PostgreSQL and Supabase are provisional later-phase options. [Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md)
+The continuity session used a local macOS Git checkout with zsh. Keep desktop Firefox functional and responsive layout checks for beta. Safari and physical phone checks remain release obligations under [#090](ROADMAP.md#086b-3-portable-gateway-architecture). The proposed coordinator, shared URL-template adapter, custom adapter registry, grading representation and manifest/service-worker details are design guidance. Python, FastAPI, PostgreSQL and Supabase are provisional later-phase options. [Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md)
 
 ## Approved functional requirements
 

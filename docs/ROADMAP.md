@@ -21,7 +21,21 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 ### #086B-3 portable gateway architecture
 
-Next task. Design the portable gateway around structured search criteria under the [approved direction](DECISIONS.md#086b-gateway-direction). Implementation remains gated on approved design and at least one authorized useful integration.
+The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability assessment. The [delivery plan](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery) is gated by [readiness and dealer permission](IMPLEMENTATION_READINESS.md#gateway-readiness).
+
+| Order | Next milestone |
+| --- | --- |
+| #086D | Close documentation only after owner review |
+| #084I | Timebox targeted GitHub Actions diagnosis and restore hosted regression only with owner-approved reactivation |
+| #087B | Gateway foundation after readiness and at least one authorized useful integration, unless separately authorized for offline proof |
+| #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
+| #087D | Frontend verification integration |
+| #088 | Dealer selection, bulk copy and visit tracking |
+| #089 | Saved searches and favorites |
+| #090 | Mobile qualification, retaining Safari and physical iPhone obligations |
+| #091 | Release qualification and publication |
+
+**Full website backlog.** Add a privacy disclosure page and footer link. Determine mandatory interim disclosures before public verification.
 
 The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes sequencing. It does not establish production readiness.
 
@@ -52,13 +66,13 @@ Owner-executed local HTTP tests identified four technically feasible V2 candidat
 | High Grade | 1.459 s |
 | Superworld | 3.273 s |
 
-The owner deferred QualityComix after HTTP 403 with no retry or bypass. We The Collectors awaits Shopify API authentication and search-fidelity research. The HipComic API access inquiry remains pending.
+The owner stopped after QualityComix returned HTTP 403, without retry or bypass. Shopify authentication and search fidelity remain research questions for We The Collectors. See [current access dispositions](IMPLEMENTATION_READINESS.md#dealer-authorization-queue).
 
-For future verification, hide a dealer only if it generated at least one link and **every generated link is explicitly confirmed empty**. Keep dealers visible for positive, mixed or unknown outcomes. Preserve all search-fidelity caveats, including unsupported or approximated criteria. [Gateway direction and approval gates](DECISIONS.md#086b-gateway-direction) apply.
+The [approved verification rules](REQUIREMENTS.md#dealer-result-verification) supersede the earlier proposal to hide empty dealers. Preserve unsupported and approximated criteria disclosures.
 
 - Define dealer-specific evidence for matching listings and an explicit zero-result state tied to the submitted search. Treat a generated link, a click, HTTP 200 alone, missing markup, loading shells, challenges, errors and ambiguous redirects as unknown. Assess stale responses, ignored filters and pagination with authorized saved fixtures including positive, zero and ambiguous cases.
 - Inventory permitted interfaces, terms, rate limits and required dealer authorization. Review same-origin restrictions and CORS for each approved interface. An opaque response cannot establish zero. Never bypass restrictions or assume that permission to navigate authorizes automation.
-- Assess opt-in consent, minimal disclosure of search criteria, destination visibility, retention, logging and credential protection. Keep personal history local. Compare the existing static client with a separately approved service only if authorized access requires it. Review trust boundaries, secrets, costs and maintenance before any architecture change. Require separate owner approval before live validation or implementation.
+- Apply [gateway privacy controls](ARCHITECTURE.md#data-minimization). Automatic verification is separate from [optional diagnostic reporting](#phase-2-opt-in-beta-diagnostics).
 
 ### Dealer metadata milestones
 

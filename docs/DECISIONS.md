@@ -1,5 +1,21 @@
 # Decisions
 
+## #086D gateway baseline
+
+Owner-approved design, consolidated in #086D-3 for documentation review. This decision authorizes neither implementation nor service activation. Apply these priorities in descending order.
+
+1. Security, privacy and dealer restrictions.
+2. Zero recurring operating cost.
+3. Uninterrupted standard search.
+4. Verification accuracy.
+5. User experience and performance.
+6. Portability.
+7. Operational convenience.
+
+The original browser-only, no-backend rule continues for ordinary search. The narrow exception is a separate [V1/V2 gateway](ARCHITECTURE.md#portable-verification-gateway) with temporary enforcement state. Listing retrieval and consolidation remain deferred. Cloudflare Workers Free is primary. AWS is a deferred migration option only if justified and approved. Do not provision or implement it. Paid services, payment methods, automatic upgrades and provider failover require explicit owner approval. There is no automatic fallback.
+
+[Automatic per-link verification](REQUIREMENTS.md#dealer-result-verification) supersedes opt-in and one-dealer-per-invocation proposals. Explicit zero changes status only, superseding the #086A hiding rule. Separate opt-in diagnostic reporting and local Activity consent are unchanged. Both portability measurements are mandatory. [Readiness gates](IMPLEMENTATION_READINESS.md#gateway-readiness) distinguish design approval from technical qualification and dealer permission. The [regression transition](TESTING.md#gateway-qualification) requires owner-approved reactivation.
+
 ## #087A-P beta exception
 
 December 17, 2026. Following [owner acceptance](TESTING.md#087a-affiliate-acceptance), the owner approved the [2.8 ms paired p95 Activity submit overhead](PERFORMANCE.md#087a-local-activity-sample) for the [affiliate beta candidate](PUBLIC_BETA.md#087a-p-publication) only. Production still requires ≤2 ms. Causation has not been established. Retain the [#085C exceptions and unresolved reliability dispositions](#085c-desktop-beta-authorization) in their original scope. No new failure is waived and all production qualification requirements remain in force. Publication requires separate authorization.
@@ -8,7 +24,7 @@ December 17, 2026. Following [owner acceptance](TESTING.md#087a-affiliate-accept
 
 The owner selected Cloudflare Workers Free for a future verification gateway, with AWS Lambda as fallback. Retain the GitHub Pages frontend. Target zero recurring infrastructure cost and at least 90% portable application code. Option B accepts structured search criteria. An arbitrary URL proxy is excluded.
 
-The current beta remains static. Detailed interface, architecture, security and operational design await approval. Implementation requires that approval and at least one useful integration with authorized access. [#086A feasibility findings](ROADMAP.md#dealer-search-result-verification-feasibility) alone cannot satisfy this gate.
+This was the preliminary direction. [#086D](#086d-gateway-baseline) resolves the design choices and supersedes the fallback and pending-design language. [#086A feasibility](ROADMAP.md#dealer-search-result-verification-feasibility) alone confers no access rights.
 
 ## #085C desktop beta authorization
 
@@ -23,6 +39,8 @@ December 15, 2026. The owner confirmed all ten final local smoke checks after th
 The fourth exception covers only the [unresolved nested HipComic zero-worker virtual-clock timeout](TESTING.md#nested-cancellation-investigation). Keep it recorded as failed. Defer the four unexecuted six-worker cells (real and virtual at both mounts). None passed by exception. Preserve [all measurements](PERFORMANCE.md#085b-1-exception-assessment), first failures, timeouts, production requirements and the full matrix for future qualification. No exception covers a new failure, real user impact, privacy, security or data loss. No commit, push or deployment authority accompanies preparation.
 
 ## Approved at initialization
+
+Historical baseline. The [#086D exception](#086d-gateway-baseline) applies only to supplemental verification.
 
 - Use a mobile-first PWA with HTML, CSS and vanilla JavaScript, responsive layouts, and light and dark modes.
 - Use GitHub for source control and GitHub Pages for initial static hosting. Support the project subdirectory.

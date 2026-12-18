@@ -6,9 +6,13 @@
 
 ## Most recent working session
 
-**#087A-C closed December 17.** Recorded [publication and rollback evidence](PUBLIC_BETA.md#087a-p-publication) and [owner acceptance](TESTING.md#087a-affiliate-acceptance). Actual commission attribution remains unverified. Preserve the [beta exception and production qualification obligations](DECISIONS.md#087a-p-beta-exception). Documentation only, with local Git, whitespace, privacy and portability checks.
+**#086D-3 documentation consolidated. Stop for owner review.** Review the [approved baseline](DECISIONS.md#086d-gateway-baseline), [authorization sizing proposal and blockers](IMPLEMENTATION_READINESS.md#gateway-readiness) and [qualification plan](TESTING.md#gateway-qualification). Only documentation changed. Whitespace, local references, baseline consistency and repository privacy and portability checks passed. No implementation or provider qualification took place. Keep verification disabled.
 
-**Next task — [#086B-3 portable gateway architecture](ROADMAP.md#086b-3-portable-gateway-architecture).** Prepare the design for approval under the [gateway decision](DECISIONS.md#086b-gateway-direction). Implementation still requires an authorized useful integration. See [environment status](PROJECT_STATUS.md#current-engineering-milestone).
+After owner review, close #086D and proceed to [#084I](ROADMAP.md#086b-3-portable-gateway-architecture). Preserve both hosted failures. Timebox diagnosis and obtain owner approval before reactivating Actions. #087B remains gated by readiness and an authorized useful integration unless the owner separately authorizes offline proof.
+
+### Previous release closeout
+
+**#087A-C closed December 17.** Recorded [publication and rollback evidence](PUBLIC_BETA.md#087a-p-publication) and [owner acceptance](TESTING.md#087a-affiliate-acceptance). Actual commission attribution remains unverified. Preserve the [beta exception and production qualification obligations](DECISIONS.md#087a-p-beta-exception). Documentation only, with local Git, whitespace, privacy and portability checks.
 
 ### Previous documentation session
 

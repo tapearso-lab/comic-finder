@@ -14,7 +14,24 @@ The [accelerated public beta](ROADMAP.md#accelerated-public-beta) is an online r
 - Provide responsive desktop and mobile layouts and light and dark modes. Move iPhone installation to Phase 2.
 - Provide accessible controls and keyboard navigation. Support Safari and Firefox and work under the GitHub Pages `/comic-finder/` subdirectory.
 
-Phase 1 launches searches. Retrieval, consolidation and inventory verification belong to Phase 2. Deduplication and comprehensive market analysis belong to Phase 4.
+Phase 1 launches searches and includes the approved [verification extension](#dealer-result-verification). Listing retrieval and consolidation remain Phase 2 work. Deduplication and comprehensive market analysis belong to Phase 4.
+
+## Dealer result verification
+
+Approved future behavior under [#086D](DECISIONS.md#086d-gateway-baseline). The deployed browser search remains independent. Render ordinary links immediately. Keep every selected card visible in alphabetical order, with Open and Copy available for every generated link through pending, empty, suspended and failed states. Preserve link bytes, existing criterion assessments and search-fidelity caveats.
+
+Automatically verify authorized, qualified dealers asynchronously. No opt-in, toggle, new settings menu or first-use dialog. Cancel queued and outstanding work on a new search and ignore stale responses. Stop sending verification requests during suspension, avoid repeated availability polling and skip third-party security scripts when verification is known to be disabled. A gateway outage, denial, timeout or version mismatch must leave search and encrypted local Activity fully usable, with existing retention and exports unchanged.
+
+V1 recognizes a valid dealer search response. V2 distinguishes positive results from an explicit zero tied to that search. Neither proves the dealer applied the requested filters correctly.
+
+| Evidence for the dealer | Display meaning |
+| --- | --- |
+| At least one positive | Positive, retaining partial coverage if other links remain unverified |
+| At least one generated link and every link explicitly empty | Confirmed zero for the generated searches |
+| Empty plus any unresolved link, or only some links checked | Partial or unverified, never confirmed zero |
+| No links, V1 alone, unsupported, expired or failed checks | Unverified inventory |
+
+BETA and PROD verification are anonymous, with no accounts, passwords or persistent user identities. This excludes the independent local Activity password. Confirm mandatory interim privacy disclosures before public verification. See [data handling and service limits](ARCHITECTURE.md#portable-verification-gateway).
 
 ## Grading criteria
 

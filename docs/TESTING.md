@@ -1,5 +1,26 @@
 # Testing and release acceptance
 
+## Gateway qualification
+
+**Planned evidence, no gateway passes recorded.** Use the existing [regression workflow](#084e-local-and-ci-orchestration), Node fixtures and focused static responses. No dedicated simulation infrastructure or live dealer requests in automated regression. Codex runs smoke and targeted checks. Hosted CI remains disabled. After #086D review, #084I timeboxes targeted diagnosis of the [hosted lifecycle failures](#084h-hosted-browser-lifecycle), preserving first failures. Only explicit owner approval reactivates Actions. Then GitHub Actions handles broad, cross-browser and release regression. Reuse successful CI evidence for the same revision and scope. Keep pressure testing local, preserve physical-device and owner checks, and never deploy from regression.
+
+Record revision, environment, configuration, limits, observed values and first failure for each gate. Distinguish local fixtures from separately authorized TEST exercises and dealer evidence. Use [approved budgets](ARCHITECTURE.md#initial-operating-budgets) and [recovery targets](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery).
+
+| Gate | Evidence required |
+| --- | --- |
+| Planner and integrity | Compare exact URLs, repeated fields, ordering, grader combinations, criteria limitations and disclosures against existing fixtures at both frontend mounts. Verify metadata digests and schema rejection. Exercise current and previous revisions within resource limits, mismatches and independent rollback. |
+| API and security | Exercise all four endpoints, malformed and oversized bodies, version mismatches, link index and digest substitution, unauthorized routes, redirect restrictions and no retries. Demonstrate one Turnstile validation per search, expired grants, atomic concurrent replay rejection at both endpoints, bounded use and restricted TEST access. |
+| Classification | Authorized static positive, explicit empty, ambiguous, challenge, redirected, truncated, oversized and failed responses. Prove V1 alone never confirms zero. Cover all-empty, mixed, missing, partial, unsupported and stale links. |
+| Quotas and cost | Exhaust reduced TEST thresholds without consuming real allowances. Race shared counters across environments, account for redirects and overlapping windows, and test 70% warnings, 80% suspension, safe recovery, manual kill precedence and unavailable state. Measure monitoring lag, counter accuracy and abuse reaching upstream services before application rejection. Verify every supporting service’s free allowance, overage behavior, notification availability and no paid transition. |
+| Runtime | Measure CPU separately from network elapsed time. Exercise preferred and hard thresholds, timeouts across redirects, transferred and decoded size limits independently including compressed and streamed responses, and authorization and verification body ceilings. Establish whether the provider exposes enough information to enforce each limit. |
+| Browser and fallback | Test supported browsers, keyboard and mobile behavior, two-request concurrency, overall deadline, cancellation, stale responses, outage, suspension without polling, disabled scripts and recovery. Preserve immediate alphabetical cards, Open/Copy, affiliate links, local Activity, privacy and exports. |
+| Privacy | Review interim disclosure obligations before public verification. Inspect provider defaults and sanitized logs, errors, storage and expiry with synthetic markers. Demonstrate no sensitive retention, bounded pseudonymized IP state and native retention policy. |
+| Release and recovery | Verify identical promoted bytes, isolated configuration, backup coverage, separate secret recovery and timed restoration from indexed archives. Exercise independent component rollback with compatible quota, replay and manual switch state, and preserve local vault and cache compatibility. |
+
+**Portability gate.** Inventory reachable handwritten executable source lines by module, counting shared code once. Exclude blank and comment-only lines, test code, documentation, generated data, bundles, unused frontend code and nonexecutable configuration. Count provider-specific executable logic anywhere, including adapters. Report independent lines divided by total lines for (1) all gateway application code including shared planning and (2) gateway-only code removing inherited planner code from both numerator and denominator. Each must reach **at least 90%**. Record classifications and raw counts. Check core imports and portable interfaces with offline substitutes. These checks do not establish AWS compatibility.
+
+A gateway-wide security or financial failure blocks verification globally. A dealer-specific failure blocks only that dealer. Record unresolved limits and keep affected verification disabled. Preserve existing [beta exceptions and production gates](DECISIONS.md#087a-p-beta-exception).
+
 ## #087A affiliate acceptance
 
 December 17, 2026. The owner confirmed **4/4 local checks passed** for [MyComicShop attribution](research/dealers/mycomicshop.md#087a-affiliate-attribution). Actual commission attribution remains unverified. The owner also confirmed [4/4 hosted checks](PUBLIC_BETA.md#087a-hosted-acceptance), completing **8/8 manual checks** for #087A. The accepted procedure uses a disposable local profile with synthetic Activity and URL recording enabled. Inspect destinations by copying the Open Search link address without navigating.
@@ -501,7 +522,7 @@ Capture fixture paired submit p95 added 3.4 ms (8 of 30 over 2 ms), Open and Cop
 
 ### #084E local and CI orchestration
 
-**#084 closeout.** The owner disabled hosted CI and deferred further hosted investigation. Use local selection for development. All hosted procedures below are historical until the owner explicitly resumes CI. Preserve both failures and all release gates.
+**#084 closeout.** The owner disabled hosted CI. [#084I](#gateway-qualification) is planned after documentation review. Use local selection for development. All hosted procedures below are historical until the owner explicitly resumes CI. Preserve both failures and all release gates.
 
 Use one command for the current need. Run from the repository root. The [runner](../tests/run_regression.py) stops at the first failed job. It preserves local failure output and child status, including the CLI producer and traceability stages. A paired browser job retains both mounts.
 

@@ -1,5 +1,32 @@
 # Phase 1 implementation readiness
 
+## Gateway readiness
+
+**#086D-3 is ready for documentation review only.** The [approved architecture](ARCHITECTURE.md#portable-verification-gateway) has no deployed or practically qualified gateway. Before #087B, confirm readiness and at least one useful integration with explicit operational authorization. Only separate owner authorization permits an offline proof ahead of that gate. Never enable a dealer before both permission and qualification. Preserve the [delivery order](ROADMAP.md#086b-3-portable-gateway-architecture).
+
+| Evidence class | Finding and remaining work |
+| --- | --- |
+| Repository observation | [Planner](../js/search.mjs) accepts injected diagnostics and registry. Its logger can dynamically import Activity. Extract the browser boundary and preserve the default registry’s planned-destination binding. [Existing fixtures](../tests/dealer-fixtures.json) establish link behavior, not dealer response classification. |
+| Documented provider capabilities | [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) list 10 ms Free HTTP CPU. [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) describes SQLite on Free and potential failures after quota exhaustion. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) documents a seven-day maximum. Confirm actual settings, access, costs and failure modes before reliance. |
+| Security capability | [Turnstile Free](https://developers.cloudflare.com/turnstile/plans/) and [server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) document a token limit of 2,048 characters and eventual convergence of redemption state. Demonstrate independent atomic replay prevention under concurrent authorization attempts. |
+| Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability percentages, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
+| Open interface details | Specify canonical byte serialization, planner revision identity, link ordering and digest scope, grant lifetime and use count, replay keys and expiry. Define suspension signaling, safe reset timing and quota accounting for rejected requests and provider overhead. |
+
+**Authorization sizing proposal for review, outside the approved numeric baseline.** Trial ceilings of 8 KiB request and 2 KiB response for `/v1/authorize`, measured as UTF-8 bodies. Bound each field and collection, including the Turnstile token, before allocation or validation. Reconstruct permitted links on the server and return a compact grant. Confirm worst-case encoded criteria, token and link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links. Obtain owner agreement before adopting these figures.
+
+### Dealer authorization queue
+
+The [owner’s local #086A observations](ROADMAP.md#dealer-search-result-verification-feasibility) establish technical feasibility only. Operational authorization remains outstanding for all four, in priority order.
+
+1. Reece’s Rare Comics
+2. High Grade Comics
+3. Superworld Comics
+4. Dale Roberts Comics, including separate redirect permission
+
+Record permitted interface, methods, restrictions, volume, evidence and continuing permission in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. HipComic’s API inquiry remains pending. No new access follows from this assessment.
+
+## Historical Phase 1 assessment
+
 **Assessment for owner review · December 6, 2026 · Prompt #048**
 
 **Batch 1 is implemented and accepted in scope.** The Batch 1 closeout is committed. QualityComix is implemented and accepted in scope. Keep method-specific uncertainties scoped to acceptance and feature gates. [Decision register](IMPLEMENTATION_DECISIONS.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)

@@ -14,11 +14,11 @@ The cache token is for freshness only. The metadata request alone uses `cache: '
 
 ## Approved dependency policy
 
-Use vanilla HTML, CSS and JavaScript and native browser capabilities wherever practical. Phase 1 currently plans no external runtime dependencies. Introducing one requires explicit product owner approval. Development and testing dependencies are permitted when justified and documented. Distinguish them from dependencies needed by the deployed application.
+Use vanilla HTML, CSS and JavaScript and native browser capabilities wherever practical. Ordinary browser search must remain independent of external runtime dependencies. Turnstile Free is the approved initial security mechanism for gateway verification only. Any additional runtime dependency requires explicit owner approval. Development and testing dependencies are permitted when justified and documented. Distinguish them from dependencies needed by the deployed application.
 
 Prefer established, actively maintained, appropriately licensed libraries and local bundles over CDN hosting. For every introduced dependency, record purpose, version, license, security implications, cost, alternatives considered, and whether it is runtime or development-only. Paid APIs, subscriptions, infrastructure and other paid services require separate product owner approval. The Phase 1 operating cost target is $0.
 
-Future phases may use external dependencies justified by approved requirements. Backend platforms, databases, automation tools and commercial services remain unselected.
+Future phases may use external dependencies justified by approved requirements. The [verification gateway](#portable-verification-gateway) has a scoped provider and quota store. Other backend, database, automation and commercial service choices remain open.
 
 ## Proposed module boundaries
 
@@ -76,6 +76,54 @@ Translate canonical criteria using documented dealer-specific mappings. Distingu
 ### Foreign-edition capabilities
 
 Pass the checkbox state as one search criterion. Keep dealer-specific edition rules in adapters. Record by search method whether foreign editions can be included or excluded through verified native behavior, approximated by keywords, or left unrestricted because the method cannot enforce the requested behavior. Preserve broad discovery without requiring market, language or edition inputs. Surface any coverage limits or unsupported exclusion in the method’s criterion disclosure. Phase 1 applies these rules when preparing search launches.
+
+## Portable verification gateway
+
+[Approved design](DECISIONS.md#086d-gateway-baseline), pending [qualification](TESTING.md#gateway-qualification). GitHub Pages owns local link generation and Activity. Verification runs separately on Workers Free. Keep gateway-only code outside the frontend asset and publication graph. Apply the [two 90% portability gates](TESTING.md#gateway-qualification) to the whole application scope of the gateway and separately to gateway-only source. Isolate provider transport, security including Turnstile, quota storage, secrets and monitoring behind provider-independent interfaces.
+
+### Shared planning and API
+
+Extract the portable parts of [search.mjs](../js/search.mjs) including company planning, result checks and directory validation. Reuse [criteria normalization](../js/criteria.mjs), the same dealer adapters and generated [runtime projection](RUNTIME_METADATA_PROJECTION_DESIGN.md#implemented-runtime-contract). Never reimplement dealer URLs. Keep browser loading, planned destination identity, Activity capture and DOM rendering in the browser wrapper. Inject request-local diagnostics. Package verified directory bytes with the gateway, checking SHA-256 against the trusted release digest before schema and directory validation. Fingerprint format alone cannot prove integrity.
+
+| Endpoint | Contract boundary |
+| --- | --- |
+| `GET /health` | Minimal service health without dealer probes or sensitive configuration |
+| `GET /v1/capabilities` | Supported versions, eligible verification scope and suspension status |
+| `POST /v1/authorize` | Validate Turnstile once per search and issue bounded, short-lived authority for that search and permitted links |
+| `POST /v1/verify` | Reconstruct and verify exactly one generated link, checking the authorized dealer, link index and digest |
+
+Version the API contract, planner revision and gateway release independently. Target current and previous planner compatibility subject to resource qualification. Incompatibility disables verification gracefully. Accept only structured canonical criteria. Strictly validate schema, types, byte lengths, versions and permitted fields before normalization. Regenerate the ordered plan server-side using the matching revision. Reject missing, ambiguous or mismatched link identities before dispatch. Never accept destinations from clients.
+
+### Authorization and transport
+
+Turnstile Free is the initial abuse control. Validate server-side and keep private credentials out of the frontend. CORS, origin checks and application IDs cannot authenticate a caller. Bind authorization to the search and permitted link set, enforce expiry and bounded use, and atomically prevent replay at issuance and redemption. Keep only transient enforcement identifiers and counters. Never persist tokens or criteria. Restrict TEST to authorized testers. Cloudflare Access remains a candidate pending free-tier qualification.
+
+Maintain explicit dealer permission independently of navigation capability metadata. Permit only exact reviewed HTTPS hosts, paths and methods. Allow at most one explicitly authorized redirect, validating and charging the next hop before following it. No automatic retries, secondary inventory requests, dealer session cookies or access-control bypass. Stop on restrictions. Return minimal classification and coverage information.
+
+### Initial operating budgets
+
+| Scope | Limit |
+| --- | --- |
+| Verification per IP | 20/minute and 120/hour |
+| Global verification | 5,000/day |
+| Outbound per dealer, including redirects | 10/minute and 500/day |
+| Browser scheduling | Two concurrent verifications, 30 seconds overall per search |
+| CPU per verification | Preferred 5 ms, hard 10 ms |
+| Verification elapsed time including redirects | Preferred 5 seconds, hard 10 seconds |
+| Dealer response, transferred and decoded independently | Preferred 250 KiB, hard 1 MiB for each |
+| Verification request / response bodies | 4 KiB / 2 KiB maximum |
+
+Authorization requires its own enforced request and response byte ceilings, bounded canonical criteria, challenge token, dealer and link counts and a bounded grant size. Reject oversized input before expensive work. Set and qualify numeric ceilings separately before implementation. Thresholds are configuration, adjustable without code changes only on operational evidence and owner approval. Stricter dealer restrictions prevail.
+
+### Quotas and suspension
+
+Use a small SQLite-backed Durable Object quota coordinator for atomic shared counters, temporary authorization state and kill switches. Aggregate dealer and provider budgets across environments even with isolated credentials and configuration. Check and reserve usage atomically before dispatch. Deny dealer traffic when quota or authorization state is unavailable. Enforce hard limits even when a response is incomplete and report unknown coverage on interruption. The gateway must enforce suspension even for stale clients and outstanding grants.
+
+Warn at 70% and automatically suspend at 80% of relevant provider and supporting-service quotas. Suspend application or dealer verification automatically at the applicable budget and recover only when capacity is safely available. Independent manual global and dealer disables survive automatic recovery. Gateway-wide security or financial failures block all verification. Isolate dealer-specific failures to that dealer. Ordinary search always continues. Free-tier exhaustion is an additional financial backstop and may interrupt verification.
+
+### Data minimization
+
+Never persist gateway criteria, generated URLs, response bodies, personal search histories or authorization tokens. Limit pseudonymized IP state to the enforcement window. Explicitly configure provider logs, including automatic invocation and error capture, to prevent sensitive request retention. Use sanitized statistics and diagnostic codes, native seven-day operational log retention and free native monitoring and notifications where available. No custom monitoring platform, log store or administrative dashboard. Keep [local Activity](REQUIREMENTS.md#persistent-local-logging-and-search-activity) separate.
 
 ## Future architecture
 
