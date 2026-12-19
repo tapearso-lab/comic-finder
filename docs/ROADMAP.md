@@ -27,7 +27,7 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 | --- | --- |
 | #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
-| **#087B** | Shared planning and offline gateway accepted. [#087B-3A coordination design](GATEWAY_COORDINATION.md) and [#087B-3BR-1 hardening](TESTING.md#087b-3br-1-contract-hardening) await owner acceptance. |
+| **#087B** | Shared planning and offline contracts through #087B-3BR-1 accepted. [#087B-3C-1 admission and challenge protection](GATEWAY_COORDINATION.md#portable-admission-and-claims) pending owner review. #087B-3C-2 and #087B-3D remain separate gates. |
 | #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |

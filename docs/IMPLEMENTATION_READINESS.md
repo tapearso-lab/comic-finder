@@ -2,7 +2,7 @@
 
 ## Gateway readiness
 
-**#087B development authorized.** The owner reports #087B-1 accepted and hosted regression passed. [Firefox upgrade validation](TESTING.md#087b-1-planner-parity) remains open. Owner reports [#087B-2](TESTING.md#087b-2-offline-core) accepted with hosted regression passed. [#087B-3A](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates) has [#087B-3BR-1 offline contract checks](TESTING.md#087b-3br-1-contract-hardening) pending owner acceptance. No gateway is deployed. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
+**#087B development authorized.** The owner reports #087B-1 accepted and hosted regression passed. [Firefox upgrade validation](TESTING.md#087b-1-planner-parity) remains open. Owner reports [#087B-2](TESTING.md#087b-2-offline-core) accepted with hosted regression passed. The owner reports #087B-3A through #087B-3BR-1 accepted with hosted regression passed. [#087B-3C-1](TESTING.md#087b-3c-1-authorization-foundation) awaits owner review. [Admission and retention parameters](GATEWAY_COORDINATION.md#admission-decisions-for-owner-review) have no operational approval. No gateway is deployed. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
 
 | Evidence class | Finding and remaining work |
 | --- | --- |

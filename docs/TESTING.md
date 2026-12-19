@@ -11,6 +11,27 @@ Apply the owner-approved [T1–T11 engineering policy](DECISIONS.md#project-wide
 
 [Executable code coverage](ROADMAP.md#automated-code-coverage-evaluation) remains a separate future evaluation. Traceability totals do not measure lines or branches executed.
 
+## #087B-3C-1 authorization foundation
+
+December 19, 2026. Clean baseline `d1c4ed6bff85f19213b07178d22f95c3aff62635`. Owner confirms the previous 17-file change was accepted, committed and pushed with hosted regression passed. This assignment covers [portable transactional state, starts and replay](GATEWAY_COORDINATION.md#portable-admission-and-claims) only.
+
+Node 24.24.0 ran `node --test tests/gateway.test.mjs tests/authorization.test.mjs`. All 68 existing tests and 49 new [authorization fixtures](../tests/authorization.test.mjs) passed, none modified in the original Node suite, removed or skipped. One existing Python [selection check](../tests/test_selection.py) gained assertions for both paths. The [runner](../tests/run_regression.py) includes both files in the same full gateway job. Confirmed local full and [hosted](../.github/workflows/regression.yml) CI plans without executing comprehensive regression. Hosted results for this work await owner push.
+
+| Permanent IDs | Cases | Evidence |
+| --- | ---: | --- |
+| TX1–4 | 4 | Detached commit, rollback, competing updates, duplicate transition, async callback rejection, outage and lost acknowledgement |
+| CFG1, ADMIT1–7 | 12 | Explicit limits, last-slot contention, per-client and global windows, abandonment, claim headroom, control capacity, accounting corruption and failed cleanup |
+| TIME1–5, RNG1–4 | 9 | Invalid time, rollback, recovery, ingress delays, window edges, independent draws, collisions and unavailable entropy |
+| START1–5 | 7 | Context, malformed and duplicate consumption, shared store, inspection without issuance and ages 29,999/30,000/30,001 ms |
+| CLAIM1–12 | 14 | Cross-context races, strict validator, deterministic abort, late completion, interruption, expiry and replay boundaries |
+| CLEAN1, PRIV1–2 | 3 | Batch boundaries, live record preservation, protected state and sanitized errors |
+
+**First failures and permanent corrections.** Initial run 32/33. ADMIT1 expected expired abandoned starts to retain future claim reservations. Filled both slots with actual claims for physical exhaustion and added ADMIT5 for reservation release. Next 34/38. TIME3 and TIME4 reproduced missed rollback at ingress and after storage outage, ADMIT6 accepted malformed accounting and CLAIM9 accepted non-plain or contradictory validator records. Added clock observations across asynchronous gaps, record checks and closed validator replies. All 38 passed. Next 43/45. TX4 exposed an async callback beginning before rejection and CLAIM10 validation beginning without a usable timeout. Reject declared async callbacks before execution and require successful timer setup. All 45 passed. PRIV2 then reproduced storage of an address mislabelled as environment (48/49). Protect environment separately. All 49 passed. The Python selection assertion failed before runner registration and passed afterward. No real sleeps, external validation, credentials or test exceptions.
+
+**Other evidence.** Smoke passed 344 CLI cases, 24 expected browser skips, 1,833 exact comparisons over 813 inputs and 288/288 traceability. Selection and offline orchestration passed. Native planner, metadata, shell and original 68 gateway tests have no changes. Provider clock, replay horizon, real validator behavior, durable concurrency and cost remain unqualified.
+
+**Portability.** Counted static imports from core and the two separate portable entry points once per module, excluding tests, blanks and comment-only lines. Existing gateway 449, admission 217, in-memory transactions 31. Gateway 697/697, combined with unchanged inherited 1,857 lines 2,554/2,554, both 100%. Zero provider-specific lines. The reference store is counted as portable executable source. The wire handler alone retains its previous import graph.
+
 ## #087B-3BR-1 contract hardening
 
 December 18, 2026. Based on the combined uncommitted #087B-3A and #087B-3B work at `275d2ae`. [Permanent gateway fixtures](../tests/gateway.test.mjs) ran with Node 24.24.0. First run before executable changes exited 1 with 42 failures, 19 passes and zero skips. The same 61 cases passed after correction and fixture protocol migration. Seven additional boundary and lifecycle controls brought the final focused run to 68/68, zero skipped. Against the 17-test input, 51 new, four existing test bodies adapted, none removed. Shared fake authority ports now use closed replies. Existing aggregation, two-link, mixed scope and maximal scope cases use method-bound slots, valid normalized evidence and independent masks.

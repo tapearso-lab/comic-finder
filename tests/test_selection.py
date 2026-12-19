@@ -55,6 +55,11 @@ def main():
                   ['docs/TESTING.md'], ['docs/research/report.md'], ['docs/research/options.json'], ['js/hipcomic.mjs', 'js/logger.mjs']]:
         assert scope(paths) == {'full'}, paths
     full = plan({'full'})
+    # #087B-3C-1 / T9. Lifecycle and gateway fixtures travel together in full and hosted plans.
+    for hosted in (False, True):
+        for path in ['gateway/admission.mjs', 'gateway/transactions.mjs', 'tests/authorization.test.mjs']:
+            selected = dict(jobs(scope([path]), args.node, 'chrome', ci=hosted))
+            assert selected['gateway'] == [args.node, '--test', 'tests/gateway.test.mjs', 'tests/authorization.test.mjs']
     assert '--development' not in full['browser'] and '--mount' not in full['browser']
     security = {'crypto', 'batches', 'fragmentation', 'hpke'}
     assert security <= plan({'security'}).keys()

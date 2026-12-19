@@ -1,12 +1,14 @@
 # Session handoff
 
-**Last updated:** December 18, 2026 (US Central)
+**Last updated:** December 19, 2026 (US Central)
 
 **Current phase:** Phase 1 online public beta live. All 12 active dealers accepted in scope.
 
 ## Most recent working session
 
-**#087B-3BR-1 pending owner acceptance.** Preserved both untracked files and combined changes at `275d2ae`. [Focused validation](TESTING.md#087b-3br-1-contract-hardening) passed after reproducing B1, B2, S1–S3 and M1. Review [offline boundaries](GATEWAY_COORDINATION.md#offline-enforcement) and [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy). Commit, push and comprehensive hosted validation remain owner gates. Keep #087B-3C and #087B-3D separate. No live operations.
+**#087B-3C-1 pending owner acceptance.** Started clean on main at `d1c4ed6bff85f19213b07178d22f95c3aff62635`. Owner confirms the preceding 17-file change accepted, committed and pushed with hosted regression passed. Review [portable state and remaining decisions](GATEWAY_COORDINATION.md#portable-admission-and-claims) and [test evidence](TESTING.md#087b-3c-1-authorization-foundation). Include both new gateway modules, lifecycle fixtures, runner and selection updates and documentation in any owner commit. No changes to active endpoints, frontend or deployment. Hosted regression awaits owner push. Stop before #087B-3C-2. Extend disposition atomically when grants are authorized. Keep #087B-3D accounting and provider work separate.
+
+**Earlier #087B-3BR-1 review checkpoint.** Preserved both untracked files and combined changes at `275d2ae`. [Focused validation](TESTING.md#087b-3br-1-contract-hardening) passed after reproducing B1, B2, S1–S3 and M1. Review [offline boundaries](GATEWAY_COORDINATION.md#offline-enforcement) and [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy). Commit, push and comprehensive hosted validation remain owner gates. Keep #087B-3C and #087B-3D separate. No live operations.
 
 **Previous #087B-3B checkpoint.** Built on the uncommitted #087B-3A documentation at `275d2ae`. See [offline evidence](TESTING.md#087b-3b-portable-scope). Include both new files, gateway/scope.mjs and docs/GATEWAY_COORDINATION.md. No commits or deployment. Keep verification inactive. Await separate approval for #087B-3C lifecycle work and #087B-3D accounting.
 

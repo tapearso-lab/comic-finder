@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 18, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 19, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-3BR-1 ready for owner review.** [Contract hardening and evidence](TESTING.md#087b-3br-1-contract-hardening) cover the combined offline changes. [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy) apply project-wide. The owner reports #087B-2 acceptance, commit, push and hosted regression complete. #087B-2R review is complete. [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) are approved. The [coordination proposal](GATEWAY_COORDINATION.md) still needs lifecycle and quota enforcement. Free-tier sufficiency remains unproven. Firefox upgrade qualification remains open. No dealer verification is active. [HipCommerce findings](research/dealers/hipcomic.md#hipcommerce-access) leave browser attribution and live integration for separate work.
+**#087B-3C-1 ready for owner review.** Owner reports the combined 17-file #087B-3A through #087B-3BR-1 change committed and pushed with hosted regression passed at `d1c4ed6bff85f19213b07178d22f95c3aff62635`. [Isolated transactional admission and challenge claims](GATEWAY_COORDINATION.md#portable-admission-and-claims) passed [focused offline checks](TESTING.md#087b-3c-1-authorization-foundation). No grant issuance, redemption, persistent ledger or provider qualification. [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy) apply project-wide. The owner reports #087B-2 accepted and #087B-2R complete. [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) remain approved. Free-tier sufficiency and Firefox upgrade qualification remain open. No dealer verification is active. [HipCommerce findings](research/dealers/hipcomic.md#hipcommerce-access) leave browser attribution and live integration for separate work.
 
 **#086B preparation.** The owner reports Cloudflare account preparation complete and local ARM64 development ready with fnm 1.39.0, Node.js 24.24.0 and npm 11.21.3. Wrangler installation is deferred. No Worker is deployed. AWS migration is deferred.
 

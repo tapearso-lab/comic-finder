@@ -100,6 +100,8 @@ Version the API contract, planner revision and gateway release independently. Ta
 
 ### Coordination design
 
+[#087B-3C-1 portable admission and claims](GATEWAY_COORDINATION.md#portable-admission-and-claims) are isolated from the wire handler. A synchronous transaction owns each atomic state transition. Only synthetic validation occurs between transactions in offline fixtures. See [owner decisions still required](GATEWAY_COORDINATION.md#admission-decisions-for-owner-review). No grant port or durable provider is enabled.
+
 [Owner decisions D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) govern the next contract revision. The [#087B-3A design](GATEWAY_COORDINATION.md) specifies deterministic v1 identity and proposes subset authorization, atomic enforcement and compact wire changes for review. **#087B-3B and #087B-3BR-1 offline implementation.** See [closed authority schemas and dispatch checks](GATEWAY_COORDINATION.md#offline-enforcement). [Scope planning](../gateway/scope.mjs) implements the [compact contract](GATEWAY_COORDINATION.md#scope-and-wire-format). Fake authority ports supply start, grant and remaining time. Static policy flags model suspension and exhaustion. The decoder checks advertised masks and retains method-bound slots and null exclusions. Future frontend consumers must use the shared response validator before trusting counts or aggregating. Broadened coverage requires a synchronous provesSuperset predicate on criteria, native link, actual URL, method and classified facts. No production predicate is installed. The following describes the historical #087B-2 implementation.
 
 ### Offline gateway contracts

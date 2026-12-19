@@ -1,6 +1,6 @@
 # Gateway authorization and quota coordination
 
-**#087B-3A design baseline, December 18, 2026.** Baseline `275d2ae512ec657b5a6a7584fdc48f3286a71173`. [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) are approved. The [offline implementation](#offline-enforcement) covers the #087B-3B wire subset and #087B-3BR-1 hardening. The lifecycle, operational ports, storage topology and capacity estimates remain proposals. No deployment, dealer permission or provider qualification follows from this design.
+**#087B-3A design baseline, December 18, 2026.** Baseline `275d2ae512ec657b5a6a7584fdc48f3286a71173`. [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas) are approved. The [offline wire contract](#offline-enforcement) and [portable start and claim foundation](#portable-admission-and-claims) are implemented separately. Grant handling, operational ports, storage topology and capacity estimates remain proposals. No deployment, dealer permission or provider qualification follows from this design.
 
 ## Identity and compatibility
 
@@ -19,6 +19,8 @@ Pin each immutable revision to a trusted release manifest covering normalization
 [Dispatch](../gateway/dispatch.mjs) requires a search-specific proof predicate for broadened coverage. A static policy flag cannot establish it. Future dealer qualification must review each predicate. Compare actual route, filters, omitted criteria, grade/company coverage, listing type and inventory scope with that specific planned link. Require complete evidence and a proven inclusion relationship for broadened zero. Unknown mappings, subset sampling or the 60% grade threshold alone cannot qualify. Broadened positives remain potential. Keep [aggregation](../gateway/results.mjs) over the entire generated set, including excluded and missing links. Never sum overlapping counts or infer zero from errors.
 
 ## Authorization lifecycle
+
+The sequence below describes the intended integrated lifecycle. #087B-3C-1 implements only the local primitives for steps 1–3 and records the validator disposition. It issues no grants.
 
 1. **Start.** Browser renders native links immediately and starts a monotonic 30-second timer on submit. If verification is available, propose one uncached capabilities request per search. At trusted ingress record the first receipt time. Return a random one-use start handle only after cheap client, environment, suspension and capacity checks. Store its keyed digest, environment, creation and absolute expiry. Bound outstanding starts per client and globally before allocation. Skip challenge scripts when suspended. No polling.
 2. **Claim before external validation.** Validate envelope, bounds, exact revision and canonical plan. Partition links independently. If none qualify, return excluded scope without a grant or dealer call. Otherwise atomically check the unexpired start, current controls, issuance throttles and provider capacity. Spend the start and insert a unique keyed digest of the challenge across every environment sharing its validation scope. Reject duplicates, including simultaneous pending claims. Reserve validation cost before contacting Turnstile.
@@ -124,6 +126,59 @@ Start and issued grant use 43 Base64URL alphabet characters. Wire shape alone ca
 
 Future frontend integration must use [validVerification](../gateway/results.mjs) on each closed response before using counts and pass the full decoded slots to `aggregate`. The validator matches method and binding, checks allowed failures and reconstructs the normalized classification to check evidence consistency. Broadened zero requires the server's complete coverage assertion backed by its specific proof. The client cannot independently prove dealer semantics. Invalid records are unresolved. Missing and excluded links prevent complete coverage. Duplicate or foreign bindings invalidate aggregation. Keep search-generation cancellation separate to reject late responses for identical searches.
 
+## Portable admission and claims
+
+**#087B-3C-1, December 19, 2026.** [Admission](../gateway/admission.mjs) and the [in-memory store](../gateway/transactions.mjs) form a standalone offline boundary. [Lifecycle evidence](TESTING.md#087b-3c-1-authorization-foundation) uses synthetic validators. No provider, real challenge, dealer route or grant is active. The accepted gateway still requires a complete authority and keeps its existing synthetic fixtures.
+
+### Transaction ownership
+
+One store owns one trusted configuration, clock domain and replay namespace. Each `transact(change)` runs a synchronous, local-only callback over keyed records using get, has, set, delete and entries. Serialize in order of arrival at the store, after any asynchronous derivations. Never perform network calls inside a transaction. The reference store queues calls, clones a draft and publishes a detached copy only on commit. Exceptions, asynchronous callbacks and uncloneable results abort. Fixture faults distinguish unavailable before execution, aborted before publication and uncertain acknowledgement after publication. Only `{status:"committed",value}` returns a decision. All other outcomes produce unavailable without retry. A committed denial may advance the clock watermark or record a spent claim.
+
+The singleton control record holds clock high-water time, suspension and generation separately from transient capacity. Starts and challenge claims share the bounded row pool. The memory implementation copies and scans up to the configured population, with deletions capped independently per pass. A future SQLite adapter needs equivalent serialization, conditional transitions, indexed expiry and admission counts, rollback and acknowledgement semantics. Process loss destroys this store. Never restart with empty state as evidence of unused challenges or available production capacity.
+
+### Portable operations
+
+| Operation | Implemented behavior |
+| --- | --- |
+| inspect | Return suspension only. May update the control clock. Never allocate a start or consume entropy. Use inspection for repeated POST checks |
+| issueStart | At trusted entry capture time before asynchronous work. Validate opaque client and environment context, derive protected keys and atomically check suspension, collision, capacity and admission. Return only a 43-character start |
+| checkChallenge | Atomically spend one open start and insert a pending challenge once. Validate outside storage, then commit a matching disposition. Success returns only a validation marker and original deadline |
+| suspend | Trusted administrative port independent of admission capacity. Suspending advances the generation so reopening cannot revive old starts |
+| cleanup | Trusted idle sweep entry point. Delete at most one configured batch of expired rows. Preserve live replay records even when suspended. No scheduler installed |
+
+Count each accepted start through its original rolling admission window even when abandoned or spent. Also bound unspent, unexpired starts by client and globally. A retained start expires at the later of its 30-second deadline and admission window end. Physical capacity includes expired rows awaiting cleanup and one reserved claim slot per open start. Admission needs space for two units. Spending converts the reserved slot into a claim. Expired open starts release the reservation without refunding retained rows. Overload returns rate-limited. Unreliable accounting returns unavailable. No control operation depends on admitting another start.
+
+**Time and identity.** Inject a trusted nonnegative safe integer millisecond clock. Reject invalid, unsafe or backward time. The service remembers observations even during store outages. The control watermark never falls. A committed anomaly advances generation, invalidating existing starts. Capture ingress at the first trusted call, never at validation completion. Expiry is exclusive. Neither cleanup nor recovery extends authority. The existing local 10-second verification limit is unchanged. Forward jumps, provider clock trust, multi-process recovery and a separate monotonic guard remain unqualified.
+
+Each start and private claim owner uses a separate 32-byte secure draw. The default uses Web Crypto. Injected production sources must be cryptographically secure. Reject failed, wrong-type, wrong-length or all-zero draws. Hash purpose, ingress and bytes together and encode the 256-bit result as unpadded Base64URL. Refuse a retained start-key collision without replacement. Claim ownership also requires the same challenge key, protected start reference and pending state. Deterministic inputs exist only in tests.
+
+Require a trusted opaque 43-character client identifier and an injected domain-separated keyed protection function returning 64 lowercase hexadecimal characters. Protect client, environment, start and challenge in distinct domains. The fixtures use synthetic digests only. Client rate keys and replay keys deliberately span contexts sharing the store. Check environment and client separately on consumption. Store only protected keys, private non-bearer claim owner, timestamps, flags and dispositions. Keep raw challenges in the single validator call only. Return bounded reasons without exception text. No criteria, native URLs, raw IP history, challenge tokens or start handles enter storage or logs.
+
+### Claim disposition and interruptions
+
+Start absent → open → spent or logically expired. Claim absent → pending → validated, failed or uncertain → expired. Reject a duplicate challenge even across clients and environments sharing the store. A duplicate claim attempt cannot spend another start. A fresh challenge requires a matching live, unspent start. Committing the pair is the only path to validation.
+
+Pass the challenge, environment, absolute cutoff and abort signal to the injected validator. The cutoff is the earlier of the original deadline and configured validation timeout. Accept only a plain record with exactly one enumerable boolean data field `valid`. False denies. A malformed reply, exception, timeout, suspension or uncertain state cannot authorize. Abort on timeout and ignore late settlement. Require the original pending owner and protected start reference at disposition. All claim states block replay until the configured horizon from claim time. Cleanup never shortens it. The operational horizon must cover the entire provider acceptance period plus clock margin.
+
+Before claim commit no validation has started. A lost claim acknowledgement or crash after commit leaves a blocking claim. An interrupted external call or failed disposition leaves pending or uncertain state. A lost final acknowledgement cannot cause revalidation. Only a definitively committed success returns the internal marker. These guarantees require the store to survive the interruption. Recovery from lost durable state must quarantine old authority and restore replay protection first.
+
+**#087B-3C-2 boundary.** Do not expose the marker as a bearer or use it in a separate, replayable grant request. Extend the successful disposition transaction to issue one grant with stable search identity, protected permitted bindings, original expiry and current generation. Recheck policy and suspension, enforce one atomic redemption per binding and map to the accepted closed authority schemas. Allocate starts only on the intended capabilities path. Keep health, suspended requests and repeated availability checks free of new starts. Skip external validation for all-excluded scope. Preserve two browser requests, zero retries and unchanged native links. #087B-3D owns outbound accounting and shared budgets. Actual provider validation, entropy and key custody, ingress trust, alarms and deployment remain separately gated.
+
+### Admission decisions for owner review
+
+All operational values below are **proposals only**. No numeric admission defaults are installed. Offline tests supply explicit configuration. Verification ceilings remain separate. Review combined load, privacy and free capacity before use.
+
+| Parameter | Suggested restricted TEST starting point | Rationale and unresolved qualification |
+| --- | --- | --- |
+| windowMs, clientStarts, globalStarts | 60,000 ms, 6 per client, 60 globally | Allow corrections while limiting anonymous churn. Review NAT fairness, peak demand and attack costs |
+| clientOpen, globalOpen | 2 per client, 20 globally | Bound abandoned challenges. Independent of browser verification concurrency |
+| maxRows | 1,024 transient rows plus one control record | At 60 starts/minute a six-minute replay horizon retains roughly 360 claims plus recent starts and reservations. Measure burst, cleanup lag and storage cost |
+| cleanupBatch and idle cadence | 64 deletions per pass, propose a sweep every 15 seconds | Allow drainage above the proposed start rate. Verify alarm cost, backlog limits and indexed work |
+| replayMs | 360,000 ms as a sizing hypothesis only | Never enable until the provider token lifetime, replay scope and clock margin establish a safe minimum. Portable structural floor 30,000 ms |
+| validationMs | 5,000 ms clipped to remaining search time | Leave time for verification. Qualify actual latency, cancellation and timeout behavior |
+| Clock | Zero tolerated rollback, hold on untrusted time | Define trustworthy forward-jump detection, skew bounds, monotonic checks and operator recovery |
+| Client identity | Trusted normalized ingress address, keyed digest with hourly rotation and overlap through active windows | Approve proxy chain, IPv6 grouping, shared-key scope, retention, overlap lookup and recovery. No raw identity or forwarded header trust in portable code |
+
 ## Atomic accounting
 
 Use one logical SQLite-backed Durable Object for all environments drawing on shared allowances. Bind environments to it through trusted service configuration. Namespace grant and configuration state per environment. Key shared counters by actual allowance owner, dealer and method independently of deployment name, policy revision and secret rotation. If cross-environment routing cannot guarantee one writer, block activation. DEV fixtures remain isolated.
@@ -207,7 +262,8 @@ Overall complexity is high because state races and resource accounting cross sev
 | Assignment | Scope and evidence |
 | --- | --- |
 | #087B-3B and #087B-3BR-1 | Implemented offline, pending owner acceptance. Fixture-driven scope partitioning, deterministic bindings, new status mapping, specific superset proof and compact size boundaries. Fake ports only |
-| #087B-3C, high | Portable authorization transitions with transactional in-memory substitute, fake challenge validation, deterministic clocks and synthetic entropy. Prove one winner and expiry behavior |
+| #087B-3C-1 | Portable transactions, start admission and atomic challenge claims [tested offline](TESTING.md#087b-3c-1-authorization-foundation). Owner review pending |
+| #087B-3C-2 | Complete grant issuance, authoritative binding consumption, generation checks, replay and gateway integration after separate approval |
 | #087B-3D, high | Portable atomic ledger, switches, provider projections and feedback. Simulate competing environments, failures and recovery offline |
 | Subsequent provider assignment, high | After renewed owner approval and free-tier evidence, isolate Cloudflare ingress, validation, SQLite storage, alarms, native monitoring and transport bindings. Preserve both 90% portability gates |
 | Separate qualification | Restricted TEST only with explicit approval, synthetic upstream responses, reduced quotas, deployment and recovery evidence. Dealer integration and frontend work retain their own gates |
@@ -218,4 +274,4 @@ Race duplicate starts, challenge claims, redemptions, distinct bindings and last
 
 **Deferred runtime evidence.** Validate actual Turnstile token bounds, duplicate behavior, provider timestamps, transaction isolation under concurrency and faults, latency percentiles, CPU, transferred and decoded caps, abort behavior, cold starts, retention, counter drift, alert lag, real operation billing units and kill-switch recovery. Preserve [existing qualification gates](TESTING.md#gateway-qualification).
 
-**Owner choices before operational work.** Review the start handle and its extra state versus starting the server clock only at authorization, compact mask/row encoding and all-excluded 200, grant representation, proposed subdivision and single-writer topology. Set start/issuance throttles, outstanding caps, privacy rotation and grouping, skew tolerance, cleanup bounds and admission safety margins before operational use. Confirm the proposed HTML 5/search cap separately. Qualify each dealer feedback profile and reset rule before activation. Existing limits, dealer restrictions and production exceptions stand.
+**Owner choices before operational work.** Review the [admission parameters](#admission-decisions-for-owner-review). Review the start handle and its extra state versus starting the server clock only at authorization, compact mask/row encoding and all-excluded 200, grant representation, proposed subdivision and single-writer topology. Set start/issuance throttles, outstanding caps, privacy rotation and grouping, skew tolerance, cleanup bounds and admission safety margins before operational use. Confirm the proposed HTML 5/search cap separately. Qualify each dealer feedback profile and reset rule before activation. Existing limits, dealer restrictions and production exceptions stand.
