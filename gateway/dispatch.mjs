@@ -65,6 +65,7 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
     if (hop && !await ports.available()) return fail('unavailable');
     if (!ports.current()) return fail('unavailable');
     if (await ports.budget.reserve(charge) !== true) return fail('budget');
+    if (!await ports.available()) return fail('unavailable');
     if (ports.now() >= deadline) return fail('timeout');
     if (!ports.current()) return fail('unavailable');
     // The transport must disable automatic redirects and retries, and enforce streaming limits.

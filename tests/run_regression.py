@@ -78,7 +78,7 @@ def jobs(targets, node, chrome, base="HEAD", reliability=False, ci=False):
     if full:
         yield 'selection', [python, 'tests/test_selection.py', '--node', node]
         yield 'automation', [python, 'tests/test_automation.py']
-        yield 'gateway', [node, '--test', 'tests/gateway.test.mjs', 'tests/authorization.test.mjs']
+        yield 'gateway', [node, '--test', 'tests/gateway.test.mjs', 'tests/authorization.test.mjs', 'tests/grants.test.mjs']
         yield 'freshness', [node, 'tools/generate-runtime-directory.mjs', '--check']
     if targets - {'docs', 'security', 'smoke'}:
         yield 'asset versions', [node, 'tools/version-assets.mjs', '--check']

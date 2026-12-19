@@ -1,0 +1,569 @@
+// #087B-3C-2 / D11–D20. Deterministic ports, no external validation or transport.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createAdmission } from '../gateway/admission.mjs';
+import { memoryStore } from '../gateway/transactions.mjs';
+import { digest, loadPlanner } from '../gateway/contracts.mjs';
+import { createGateway } from '../gateway/core.mjs';
+import { decodeScope } from '../gateway/scope.mjs';
+import { validVerification } from '../gateway/results.mjs';
+import { normalizeCriteria } from '../js/criteria.mjs';
+
+const client = { clientId: 'a'.repeat(43), environment: 'dev' };
+const limits = { windowMs: 60000, clientStarts: 20, globalStarts: 120, clientOpen: 5, globalOpen: 50,
+  maxRows: 1024, cleanupBatch: 64, replayMs: 360000, validationMs: 10000 };
+const denied = { reason: 'denied' }, unavailable = { reason: 'unavailable' };
+const ids = Array.from({ length: 65 }, (_, i) => i.toString(16).padStart(64, '0'));
+const capabilities = { path: '/v1/capabilities' };
+function setup(overrides = {}) {
+  let at = 1000, serial = 0;
+  const calls = [];
+  const options = {
+    store: memoryStore(), limits, maxGrants: 8, now: () => at,
+    protect: (purpose, value) => digest(JSON.stringify(['fixture', purpose, value])),
+    randomBytes: () => new Uint8Array(32).fill(++serial),
+    schedule: () => () => {}, validate: input => { calls.push(input); return { valid: true }; },
+    ...overrides,
+  };
+  const service = createAdmission(options);
+  const port = service.authorityFor(client);
+  async function request(n = 1) {
+    const { start } = await port.available(capabilities);
+    assert.ok(start);
+    return { plannerRevision: 'p1', start, challenge: 'synthetic-' + start,
+      bindings: ids.slice(0, n), scope: n ? ['a'.repeat(n)] : ['-'], generations: Array(n).fill(1) };
+  }
+  return { service, port, request, options, calls, clock: value => { at = value; },
+    issue: async n => port.issue(await request(n)),
+    rows: async () => (await options.store.transact(tx => [...tx.entries()])).value };
+}
+function use(grant, index = 0, patch = {}) {
+  return { grant, binding: ids[index], plannerRevision: 'p1', method: 'api', generation: 1, ...patch };
+}
+
+test('ISS1 spend once, never accept a standalone validation marker or repeated challenge', async () => {
+  const f = setup();
+  const input = await f.request();
+  const marker = await f.service.checkChallenge({ ...client, start: input.start, challenge: input.challenge });
+  assert.equal(marker.validated, true);
+  assert.deepEqual(await f.port.issue({ ...input, ...marker }), denied);
+  assert.deepEqual(await f.port.issue(input), denied);
+  assert.deepEqual(await f.port.issue({ ...await f.request(), challenge: input.challenge }), denied);
+  assert.equal(f.calls.length, 1);
+});
+
+test('ISS2 concurrent issuance of one start or challenge gives one grant', async () => {
+  for (const shared of ['start', 'challenge']) {
+    const f = setup(), a = await f.request(), b = await f.request();
+    const results = await Promise.all([f.port.issue(a), f.port.issue({ ...b, [shared]: a[shared] })]);
+    assert.equal(results.filter(r => r.grant).length, 1);
+    assert.equal(results.filter(r => r.reason === 'denied').length, 1);
+    assert.equal(f.calls.length, 1);
+  }
+});
+
+test('ISS3 failed, malformed and exceptional validation never issues a grant', async () => {
+  for (const validate of [() => ({ valid: false }), () => ({ valid: true, extra: 1 }), () => { throw Error(); }]) {
+    const f = setup({ validate });
+    const input = await f.request();
+    assert.ok((await f.port.issue(input)).reason);
+    assert.deepEqual(await f.port.issue(input), denied);
+    assert.equal((await f.rows()).some(([, r]) => r.kind === 'grant'), false);
+  }
+});
+
+test('ISS4 binding counts 0, 1, 63, 64, 65 and malformed scope', async () => {
+  const f = setup();
+  assert.deepEqual(await f.issue(0), { grant: null, remainingMs: 0 });
+  assert.equal(f.calls.length, 0);
+  const input = await f.request();
+  for (const patch of [{ bindings: ['bad'] }, { bindings: [null] }, { bindings: [ids[0], ids[0]], scope: ['aa'], generations: [1, 1] },
+    { scope: ['xx'] }, { scope: ['z'] }, { scope: ['a+'] }, { scope: ['ba'] }, { scope: ['aa'] },
+    { plannerRevision: '' }, { generations: [] }, { generations: [-1] }])
+    assert.deepEqual(await f.port.issue({ ...input, ...patch }), denied);
+  assert.deepEqual(await f.issue(65), denied);
+  assert.equal(f.calls.length, 0);
+  for (const n of [1, 63, 64]) {
+    const issued = await f.issue(n);
+    assert.match(issued.grant, /^[a-zA-Z0-9_-]{43}$/);
+    assert.equal(issued.remainingMs, 30000);
+    const last = await f.port.consume(use(issued.grant, n - 1));
+    assert.equal(last.deadline, 31000);
+    assert.deepEqual(await f.port.consume(use(issued.grant, n - 1)), denied);
+    if (n > 1) assert.deepEqual(await f.port.consume(use(issued.grant)), last);
+  }
+});
+
+test('ISS5 entropy and collision failures cannot replace retained authority', async () => {
+  for (const purpose of ['grant', 'search']) {
+    let serial = 0;
+    const f = setup({ randomBytes: p => p === purpose ? null : new Uint8Array(32).fill(++serial) });
+    const input = await f.request();
+    assert.deepEqual(await f.port.issue(input), unavailable);
+    assert.deepEqual(await f.port.issue(input), denied);
+    const g = setup({ randomBytes: p => new Uint8Array(32).fill(p === purpose ? 100 : ++serial) });
+    const first = await g.issue();
+    assert.deepEqual(await g.issue(), unavailable);
+    assert.equal((await g.port.consume(use(first.grant))).deadline, 31000);
+  }
+});
+
+test('ISS6 delayed validation cannot change the immutable binding set', async () => {
+  const entered = Promise.withResolvers(), gate = Promise.withResolvers();
+  const f = setup({ validate() { entered.resolve(); return gate.promise; } });
+  const input = await f.request();
+  const pending = f.port.issue(input);
+  await entered.promise;
+  input.bindings[0] = ids[1];
+  input.scope[0] = 'h';
+  input.plannerRevision = 'p2';
+  gate.resolve({ valid: true });
+  const { grant } = await pending;
+  assert.deepEqual(await f.port.consume(use(grant, 1)), denied);
+  assert.equal((await f.port.consume(use(grant))).deadline, 31000);
+});
+
+test('ISS7 interrupted or lost grant commit never retries validation or publication', async () => {
+  for (const fault of ['unavailable', 'aborted', 'uncertain']) {
+    let mode = null, validations = 0;
+    const f = setup({ store: memoryStore({ fault: () => mode }), validate() {
+      validations++;
+      mode = fault;
+      return { valid: true };
+    } });
+    const input = await f.request();
+    assert.deepEqual(await f.port.issue(input), unavailable);
+    mode = null;
+    assert.deepEqual(await f.port.issue(input), denied);
+    assert.deepEqual(await f.port.issue({ ...await f.request(), challenge: input.challenge }), denied);
+    assert.equal(validations, 1);
+    const rows = await f.rows();
+    assert.equal(rows.filter(([, r]) => r.kind === 'grant').length, Number(fault === 'uncertain'));
+    assert.equal(rows.find(([, r]) => r.kind === 'claim')[1].state, fault === 'uncertain' ? 'validated' : 'pending');
+  }
+});
+
+test('REDEEM1 concurrent same and distinct bindings across ports share one stable search', async () => {
+  const f = setup();
+  const { grant } = await f.issue(64);
+  const peer = createAdmission(f.options).authorityFor(client);
+  const results = await Promise.all(Array.from({ length: 128 }, (_, i) =>
+    (i % 2 ? peer : f.port).consume(use(grant, Math.floor(i / 2)))));
+  const success = results.filter(r => r.searchId);
+  assert.equal(success.length, 64);
+  assert.equal(results.filter(r => r.reason === 'denied').length, 64);
+  assert.equal(new Set(success.map(r => r.searchId)).size, 1);
+  assert.notEqual(success[0].searchId, grant);
+  assert.match(success[0].searchId, /^[a-zA-Z0-9_-]{43}$/);
+  assert.ok(success.every(r => r.deadline === 31000));
+  const next = await f.issue();
+  assert.notEqual((await peer.consume(use(next.grant))).searchId, success[0].searchId);
+});
+
+test('REDEEM2 client, environment, planner, method, generation, handle and binding substitutions', async () => {
+  const f = setup();
+  const { grant } = await f.issue();
+  for (const patch of [{ clientId: 'b'.repeat(43) }, { environment: 'beta' }])
+    assert.deepEqual(await f.service.authorityFor({ ...client, ...patch }).consume(use(grant)), denied);
+  for (const patch of [{ grant: 'x'.repeat(43) }, { grant: 'bad' }, { grant: null }, { binding: ids[1] },
+    { binding: '' }, { plannerRevision: 'p2' }, { generation: 2 }, { method: 'html' }, { method: 'other' }])
+    assert.deepEqual(await f.port.consume(use(grant, 0, patch)), denied);
+  assert.equal((await f.port.consume(use(grant))).deadline, 31000);
+  assert.deepEqual(await f.port.consume(use(grant)), denied);
+});
+
+test('REDEEM3 uncertain redemption stays spent', async () => {
+  let mode = null;
+  const f = setup({ store: memoryStore({ fault: () => mode }) });
+  const { grant } = await f.issue(2);
+  mode = 'uncertain';
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  mode = null;
+  assert.deepEqual(await f.port.consume(use(grant)), denied);
+  assert.equal((await f.port.consume(use(grant, 1))).deadline, 31000);
+});
+
+test('TIME6 original deadline and minimum remaining grant lifetime', async () => {
+  for (const elapsed of [29999, 30000, 30001]) {
+    const f = setup();
+    const input = await f.request();
+    f.clock(1000 + elapsed);
+    const result = await f.port.issue(input);
+    if (elapsed === 29999) {
+      assert.equal(result.remainingMs, 1);
+      assert.equal((await f.port.consume(use(result.grant))).deadline, 31000);
+    } else assert.deepEqual(result, denied);
+    const peer = setup();
+    const { grant } = await peer.issue();
+    peer.clock(1000 + elapsed);
+    const consumed = await peer.port.consume(use(grant));
+    if (elapsed === 29999) assert.equal(consumed.deadline, 31000);
+    else assert.deepEqual(consumed, denied);
+  }
+});
+
+test('TIME7 rollback, suspension and policy advance revoke existing authority permanently', async () => {
+  for (const mode of ['clock', 'suspend', 'policy']) {
+    const f = setup();
+    const { grant } = await f.issue();
+    const input = await f.request();
+    if (mode === 'clock') {
+      f.clock(999);
+      assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+      f.clock(1100);
+    } else if (mode === 'suspend') {
+      await f.service.suspend(true);
+      assert.deepEqual(await f.port.issue(input), { reason: 'suspended' });
+      assert.deepEqual(await f.port.consume(use(grant)), { reason: 'suspended' });
+      await f.service.suspend(false);
+    } else await f.service.advancePolicy();
+    assert.deepEqual(await f.port.consume(use(grant)), denied);
+    assert.deepEqual(await f.port.issue(input), denied);
+  }
+});
+
+test('CAP1 explicit separate grant limit and pending reservations', async () => {
+  for (const maxGrants of [0, -1, 1.1, '1']) assert.throws(() => setup({ maxGrants }));
+  for (const maxGrants of [1, 2, 3]) {
+    const gate = Promise.withResolvers(), entered = Promise.withResolvers();
+    let calls = 0;
+    const f = setup({ maxGrants, validate() {
+      if (++calls === maxGrants) { entered.resolve(); return gate.promise; }
+      return { valid: true };
+    } });
+    for (let i = 0; i < maxGrants - 1; i++) assert.ok((await f.issue()).grant);
+    const pending = f.issue();
+    await entered.promise;
+    assert.deepEqual(await f.issue(), { reason: 'rate-limited' });
+    assert.equal(calls, maxGrants);
+    gate.resolve({ valid: true });
+    assert.ok((await pending).grant);
+    assert.deepEqual(await f.issue(), { reason: 'rate-limited' });
+    f.clock(31000);
+    assert.ok((await f.issue()).grant);
+  }
+});
+
+test('CAP2 cleanup and redemption race, independent replay retention', async () => {
+  const f = setup({ maxGrants: 1 });
+  const input = await f.request(2);
+  const { grant } = await f.port.issue(input);
+  const [result] = await Promise.all([f.port.consume(use(grant)), f.service.cleanup()]);
+  assert.ok(result.searchId);
+  assert.deepEqual(await f.port.consume(use(grant)), denied);
+  f.clock(31000);
+  await f.service.cleanup();
+  assert.deepEqual(await f.port.consume(use(grant, 1)), denied);
+  const rows = await f.rows();
+  assert.equal(rows.filter(([, r]) => r.kind === 'grant').length, 0);
+  assert.equal(rows.filter(([, r]) => r.kind === 'claim').length, 1);
+  assert.deepEqual(await f.port.issue({ ...await f.request(), challenge: input.challenge }), denied);
+});
+
+test('CAP3 malformed state and transaction responses fail closed', async () => {
+  const f = setup();
+  const { grant } = await f.issue();
+  await f.options.store.transact(tx => {
+    const [key, row] = [...tx.entries()].find(([, r]) => r.kind === 'grant');
+    tx.set(key, { ...row, spent: 'invalid' });
+  });
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  for (const value of [null, {}, { status: 'committed' }, { status: 'committed', value: null }]) {
+    const g = setup({ store: { transact: () => value } });
+    assert.deepEqual(await g.port.available(capabilities), unavailable);
+  }
+});
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const pin = read('index.html').toString().match(/dealer-runtime-integrity" content="([^"]+)"/)[1];
+const planner = await loadPlanner('p1', read('data/dealers.runtime.json'), pin);
+const dealerId = 'reeces-rare-comics';
+const criteria = normalizeCriteria({ title: 'Batman' }).criteria;
+const plan = planner.plan(criteria);
+const [link] = plan.dealers.find(d => d.dealerId === dealerId).links;
+const linkDigest = await digest(link.url);
+const policy = {
+  authorized: true, qualified: true, method: 'api', methodId: link.methodId, generation: 1, dealerId,
+  endpoint: 'https://fixture.invalid/items', parametersFor: c => [['q', c.title]],
+  parameters: { q: { accept: value => value === 'Batman' } },
+  limits: { minute: 1, day: 2, search: 1 }, classify: () => ({ evidence: 'empty', omitted: [], fidelity: 'exact' }),
+};
+function integrated(f, overrides = {}) {
+  const sends = [], charges = [], diagnostics = [];
+  const handle = createGateway({
+    release: 'synthetic', planners: [planner], policies: [policy], authority: f.port,
+    budget: { reserve(input) { charges.push(input); return true; } }, now: f.options.now,
+    diagnostic: code => diagnostics.push(code),
+    sendOnce(input) {
+      sends.push(input);
+      return { status: 200, body: 'ok', complete: true, transferred: 2, decoded: 2 };
+    }, ...overrides,
+  });
+  const post = (path, fields) => handle({ method: 'POST', path, body: JSON.stringify(fields) });
+  const base = { criteria, plannerRevision: 'p1', apiVersion: 1 };
+  return { sends, charges, diagnostics, handle,
+    async begin(dealerIds = [dealerId]) {
+      const caps = JSON.parse((await handle({ path: capabilities.path, method: 'GET', body: '' })).body);
+      const input = { ...base, dealerIds, start: caps.start, challenge: 'synthetic-sensitive-' + caps.start };
+      const response = await post('/v1/authorize', input);
+      return { caps, input, response, issued: JSON.parse(response.body) };
+    },
+    verify: grant => post('/v1/verify', { ...base, dealerId, linkIndex: 0, linkDigest, grant }),
+  };
+}
+
+test('FLOW1 full mixed authorization, validated result, deadline caps and privacy', async () => {
+  for (const elapsed of [0, 19999, 20000, 20001, 29999]) {
+    const f = setup(), g = integrated(f);
+    const { caps, input, issued } = await g.begin(['unknown', dealerId]);
+    assert.deepEqual(issued.scope, ['!', 'a']);
+    const [, [slot]] = await decodeScope(plan.dealers, input, issued, caps.dealers);
+    f.clock(1000 + elapsed);
+    const response = await g.verify(issued.grant);
+    assert.equal(response.status, 200);
+    assert.ok(validVerification(slot, JSON.parse(response.body)));
+    assert.equal(g.sends[0].authentication, 'header');
+    assert.equal(g.sends[0].deadline, Math.min(31000, 11000 + elapsed));
+    assert.equal(g.charges[0].method, 'api');
+    assert.equal((await g.verify(issued.grant)).status, 403);
+    assert.equal(g.sends.length, 1);
+    const rows = await f.rows();
+    assert.equal(rows.length, 4);
+    const serialized = JSON.stringify([rows, g.diagnostics]);
+    for (const raw of [issued.grant, input.start, input.challenge, client.clientId, link.url, criteria.title, slot.binding])
+      assert.equal(serialized.includes(raw), false);
+  }
+  assert.deepEqual(planner.plan(criteria), plan);
+});
+
+test('FLOW2 all excluded skips challenge and never issues grant', async () => {
+  const f = setup(), g = integrated(f);
+  const { issued } = await g.begin(['unknown']);
+  assert.deepEqual(issued, { grant: null, remainingMs: 0, scope: ['!'] });
+  assert.equal(f.calls.length, 0);
+  assert.equal((await f.rows()).length, 2);
+});
+
+test('FLOW3 dispatch rejection, timeout or uncertain send never refunds redemption', async () => {
+  for (const scenario of ['budget', 'timeout', 'send']) {
+    const f = setup();
+    let reservations = 0;
+    const g = integrated(f, {
+      budget: { reserve() { reservations++; return scenario !== 'budget'; } },
+      sendOnce() {
+        if (scenario === 'timeout') f.clock(11000);
+        throw Error('private');
+      },
+    });
+    const { issued } = await g.begin();
+    assert.equal(JSON.parse((await g.verify(issued.grant)).body).outcome, 'unverified');
+    assert.equal((await g.verify(issued.grant)).status, 403);
+    assert.equal(reservations, 1);
+    assert.ok(!JSON.stringify(g.diagnostics).includes('private'));
+  }
+});
+
+test('FLOW4 suspension or generation change during validation and reservation', async () => {
+  for (const stage of ['validate', 'reserve']) {
+    for (const action of ['pause', 'generation']) {
+      async function change() {
+        if (action === 'pause') { await f.service.suspend(true); await f.service.suspend(false); }
+        else await f.service.advancePolicy();
+      }
+      const f = setup({ async validate() { if (stage === 'validate') await change(); return { valid: true }; } });
+      const g = integrated(f, { budget: { async reserve() { await change(); return true; } } });
+      const { issued } = await g.begin();
+      if (stage === 'validate') assert.equal(issued.grant, undefined);
+      else assert.equal(JSON.parse((await g.verify(issued.grant)).body).outcome, 'unverified');
+      assert.equal(g.sends.length, 0);
+    }
+  }
+});
+
+test('FLOW5 API authorization never substitutes HTML after suspension', async () => {
+  const api = { ...policy };
+  const html = { ...policy, method: 'html', endpoint: 'https://reececomics.com/search',
+    parameters: Object.fromEntries([...new URL(link.url).searchParams].map(([k, v]) => [k, { accept: x => x === v }])) };
+  const f = setup(), g = integrated(f, { policies: [html, api] });
+  const { issued } = await g.begin();
+  assert.deepEqual(issued.scope, ['a']);
+  api.suspended = true;
+  assert.equal((await g.verify(issued.grant)).status, 403);
+  assert.equal(g.sends.length, 0);
+});
+
+test('FLOW6 policy changes during async validation cannot publish stale scope', async () => {
+  for (const patch of [{ suspended: true }, { generation: 3 }, { method: 'html' }]) {
+    const selected = { ...policy };
+    const f = setup({ validate() { Object.assign(selected, patch); return { valid: true }; } });
+    const g = integrated(f, { policies: [selected] });
+    const { issued } = await g.begin();
+    assert.equal(issued.grant, undefined);
+    assert.equal((await f.rows()).some(([, r]) => r.kind === 'grant'), false);
+  }
+});
+
+test('FLOW7 suspension during send discards otherwise complete inventory evidence', async () => {
+  const f = setup();
+  const g = integrated(f, { async sendOnce() {
+    await f.service.suspend(true);
+    await f.service.suspend(false);
+    return { status: 200, body: 'ok', complete: true, transferred: 2, decoded: 2 };
+  } });
+  const { issued } = await g.begin();
+  const result = JSON.parse((await g.verify(issued.grant)).body);
+  assert.equal(result.outcome, 'unverified');
+  assert.equal(result.count, null);
+});
+
+test('CAP4 missing control or altered expiry cannot restore authority', async () => {
+  for (const target of ['control', 'deadline']) {
+    const f = setup();
+    const { grant } = await f.issue();
+    await f.options.store.transact(tx => {
+      if (target === 'control') tx.delete('control');
+      else for (const [, row] of tx.entries()) if (row.kind === 'grant') row.expires++;
+    });
+    assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  }
+});
+
+test('CAP5 forged store success without a transaction cannot mint a grant', async () => {
+  const f = setup({ store: { transact: () => ({ status: 'committed',
+    value: { grant: 'x'.repeat(43), remainingMs: 1000 } }) } });
+  assert.deepEqual(await f.port.issue({ plannerRevision: 'p1', start: 'S'.repeat(43), challenge: 'x',
+    bindings: [ids[0]], scope: ['a'], generations: [1] }), unavailable);
+});
+
+test('CAP6 grant capacity is separate from admission and demand cleanup preserves live claims', async () => {
+  const f = setup({ limits: { ...limits, maxRows: 4, cleanupBatch: 1 }, maxGrants: 2 });
+  const input = await f.request();
+  assert.ok((await f.port.issue(input)).grant);
+  assert.ok((await f.issue()).grant);
+  assert.deepEqual(await f.port.available(capabilities), { reason: 'rate-limited' });
+  f.clock(61000);
+  await f.service.cleanup();
+  await f.service.cleanup();
+  const next = await f.request();
+  assert.deepEqual(await f.port.issue({ ...next, challenge: input.challenge }), denied);
+});
+
+test('FLOW8 full 64-link grant retains compact 901-byte scope and native URL bytes', async () => {
+  const f = setup();
+  const dealerIds = Array.from({ length: 12 }, (_, i) => String(i).padStart(64, 'd'));
+  const dealers = dealerIds.map(id => ({ dealerId: id, links: Array(65).fill(link) }));
+  const g = integrated(f, { planners: [{ revision: 'p1', plan: () => ({ dealers }) }],
+    policies: dealerIds.map(id => ({ ...policy, dealerId: id })) });
+  const { issued, response, input, caps } = await g.begin(dealerIds);
+  assert.equal(response.status, 200);
+  assert.equal(Buffer.byteLength(response.body), 901);
+  assert.ok(Buffer.byteLength(JSON.stringify(caps)) <= 1208);
+  const slots = await decodeScope(dealers, input, issued, caps.dealers);
+  assert.equal(slots.flat().filter(Boolean).length, 64);
+  const rows = await f.rows();
+  const grants = rows.filter(([, r]) => r.kind === 'grant');
+  assert.equal(grants.length, 1);
+  assert.equal(grants[0][1].keys.length, 64);
+  assert.equal(grants[0][1].spent.length, 16);
+  assert.equal(await digest(link.url), linkDigest);
+});
+
+test('CAP7 contradictory final commit acknowledgement cannot return invented grant material', async () => {
+  const backing = memoryStore();
+  const fake = { grant: 'x'.repeat(43), remainingMs: 999 };
+  let corrupt = false;
+  const f = setup({ store: { async transact(change) {
+    const result = await backing.transact(change);
+    return corrupt ? { status: 'committed', value: fake } : result;
+  } }, validate() { corrupt = true; return { valid: true }; } });
+  const input = await f.request();
+  assert.deepEqual(await f.port.issue(input), unavailable);
+  corrupt = false;
+  assert.deepEqual(await f.port.issue(input), denied);
+});
+
+test('CAP8 consumed grant with corrupted deadline cannot outlive its start', async () => {
+  const f = setup();
+  const { grant } = await f.issue(2);
+  await f.port.consume(use(grant));
+  await f.options.store.transact(tx => {
+    for (const [, row] of tx.entries()) if (row.kind === 'grant') row.expires++;
+  });
+  f.clock(31000);
+  assert.deepEqual(await f.port.consume(use(grant, 1)), unavailable);
+});
+
+test('TIME8 capabilities retain trusted ingress even when the admission clock advances', async () => {
+  const f = setup();
+  let first = true;
+  const g = integrated(f, { now() {
+    if (first) { first = false; f.clock(1250); return 1000; }
+    return f.options.now();
+  } });
+  const { issued } = await g.begin();
+  assert.equal(issued.remainingMs, 29750);
+  f.clock(31000);
+  assert.equal((await g.verify(issued.grant)).status, 403);
+  assert.equal(g.sends.length, 0);
+});
+
+test('TIME9 rollback during protection of a pending redemption cannot extend the deadline', async () => {
+  let rewind = false;
+  const f = setup({ protect: async (purpose, value) => {
+    if (rewind) { rewind = false; f.clock(1000); }
+    return digest(JSON.stringify([purpose, value]));
+  } });
+  const { grant } = await f.issue();
+  f.clock(31000);
+  rewind = true;
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  f.clock(31000);
+  assert.deepEqual(await f.port.consume(use(grant)), denied);
+});
+
+test('FLOW9 new gateway policy generation cannot redeem an older grant', async () => {
+  const f = setup();
+  const { issued } = await integrated(f).begin();
+  const g = integrated(f, { policies: [{ ...policy, generation: 2 }] });
+  assert.equal((await g.verify(issued.grant)).status, 403);
+  assert.equal(g.sends.length, 0);
+});
+
+test('CAP9 provisional admission rows never implicitly enable grants', async () => {
+  const f = setup();
+  assert.throws(() => createAdmission({ ...f.options, maxGrants: undefined }).authorityFor(client));
+  assert.throws(() => f.service.authorityFor({ ...client, clientId: 'invalid' }));
+  await f.service.suspend(true);
+  assert.deepEqual(await f.port.available(capabilities), { suspended: true });
+  assert.equal((await f.rows()).length, 1);
+});
+
+test('CAP10 pending uncertain grant reservation persists until expiry with no extra rows', async () => {
+  let fault = null;
+  const f = setup({ maxGrants: 1, store: memoryStore({ fault: () => fault }) });
+  const first = await f.request();
+  fault = 'uncertain';
+  assert.deepEqual(await f.port.issue(first), unavailable);
+  fault = null;
+  assert.deepEqual(await f.issue(), { reason: 'rate-limited' });
+  f.clock(31000);
+  assert.ok((await f.issue()).grant);
+  assert.equal((await f.rows()).filter(([, row]) => row.kind === 'claim').length, 2);
+});
+
+test('FLOW10 full multi-link dispatch shares one budget identity', async () => {
+  const f = setup();
+  const dealers = [{ dealerId, links: [link, link] }];
+  const g = integrated(f, { planners: [{ revision: 'p1', plan: () => ({ dealers }) }] });
+  const { issued } = await g.begin();
+  assert.deepEqual(issued.scope, ['aa']);
+  const replies = await Promise.all([0, 1].map(linkIndex => g.handle({ method: 'POST', path: '/v1/verify',
+    body: JSON.stringify({ apiVersion: 1, plannerRevision: 'p1', criteria, dealerId, linkIndex,
+      linkDigest, grant: issued.grant }) })));
+  assert.ok(replies.every(r => JSON.parse(r.body).outcome === 'confirmed-zero'));
+  assert.equal(g.sends.length, 2);
+  assert.equal(g.charges[0].searchId, g.charges[1].searchId);
+  assert.notEqual(JSON.parse(replies[0].body).binding, JSON.parse(replies[1].body).binding);
+});

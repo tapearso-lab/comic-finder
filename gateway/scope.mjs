@@ -44,7 +44,7 @@ function linksFor(dealers, id) {
 }
 
 export async function partition(dealers, request, policies) {
-  const scope = [], bindings = [];
+  const scope = [], bindings = [], generations = [], selections = [];
   for (const id of request.dealerIds) {
     const links = linksFor(dealers, id);
     let row = !links ? '!' : !links.length ? '-' : '';
@@ -54,12 +54,14 @@ export async function partition(dealers, request, policies) {
       else if (bindings.length === 64) row += 'b';
       else {
         row += policy.method === 'api' ? 'a' : 'h';
+        selections.push({ id, link, policy });
+        generations.push(policy.generation ?? 0);
         bindings.push((await identity(request, id, i, link, policy.method)).binding);
       }
     }
     scope.push(row + (links?.length > 64 ? '+' : ''));
   }
-  return { scope, bindings };
+  return { scope, bindings, generations, selections };
 }
 
 // Dealer masks are necessary for decoding but never authorize individual links.

@@ -11,6 +11,24 @@ Apply the owner-approved [T1–T11 engineering policy](DECISIONS.md#project-wide
 
 [Executable code coverage](ROADMAP.md#automated-code-coverage-evaluation) remains a separate future evaluation. Traceability totals do not measure lines or branches executed.
 
+## #087B-3C-2 grant lifecycle
+
+December 19, 2026. Clean baseline `d5ca64fb6629d28f8248f68f5acd0e3a89309b0c`. The owner confirms the #087B-3C-1 commit, push and hosted pass. [Portable grant integration](GATEWAY_COORDINATION.md#portable-search-grants) uses only deterministic clocks, synthetic entropy, synchronization barriers, injected validation and fake transport. [D21–D31](DECISIONS.md#087b-3c-2-admission-and-trust-policy) supply the new fixture limits. No trusted sessions or provider qualification.
+
+Node 24.24.0 ran `node --test tests/gateway.test.mjs tests/authorization.test.mjs tests/grants.test.mjs`. All 151 passed. Both original files and all 117 existing cases are unchanged. Added 34 permanent [grant cases](../tests/grants.test.mjs), removed and skipped none. One existing [Python selection check](../tests/test_selection.py) gained assertions. It failed before [runner registration](../tests/run_regression.py) and passed afterward. Both full and CI plans select the three files under the [hosted workflow](../.github/workflows/regression.yml). Selection and offline automation passed. No testing exceptions. Comprehensive regression awaits owner push.
+
+| Permanent IDs | Cases | Requirement evidence |
+| --- | ---: | --- |
+| ISS1–7 | 7 | No marker exchange, simultaneous claims, validation failures, malformed and 0/1/63/64/65 scopes, collisions, immutable delayed scope and lost acknowledgement |
+| REDEEM1–3 | 3 | 128 concurrent attempts across two consumers for 64 independent bindings, one shared search ID, substitutions, replay and uncertain committed consumption |
+| TIME6–9 | 4 | Minimal remaining lifetime, 29,999/30,000/30,001 ms, suspension release, generation advance, trusted ingress and rollback across asynchronous work |
+| CAP1–10 | 10 | Independent limits, pending reservations, cleanup and redemption race, unexpired replay, corrupt state, invalid acknowledgements, missing capacity and admission separation |
+| FLOW1–10 | 10 | Capabilities through validated mixed results, exclusions, privacy, downstream loss, suspension and method changes, maximal compact scope, generation mismatch and shared budget identity |
+
+**First failures and permanent corrections.** The first 20 cases failed before the grant port existed, then passed. Expanded run 23/28. FLOW6 reproduced policy mutation during validation, FLOW7 stale inventory after suspension during send, CAP4 missing control state, CAP7 a forged final acknowledgement and CAP8 an extended grant expiry. Recheck selected policy and spent membership, require original start and control consistency and publish only local material after a confirmed acknowledgement. All 28 passed. Run 32/34 exposed shifted ingress (TIME8) and rollback during asynchronous protection (TIME9). Carry original trusted ingress through capabilities and observe redemption time before protection. All 34 passed afterward.
+
+**Smoke and portability.** 344 CLI checks passed with 24 expected browser skips, 1,833 exact model comparisons over 813 inputs and 288/288 traceability. Native planner, shell and directory unchanged. Asset and generated directory checks passed. Static imports from core, admission and transactions counted once per module excluding blank and comment-only lines. Core 125, contracts 71, dispatch 87, results 72, scope 105, admission 295, grants 88 and transactions 31. Gateway 874/874. Including inherited 1,857 lines, 2,731/2,731. Both 100%, zero provider-specific lines. This measures source only.
+
 ## #087B-3C-1 authorization foundation
 
 December 19, 2026. Clean baseline `d1c4ed6bff85f19213b07178d22f95c3aff62635`. Owner confirms the previous 17-file change was accepted, committed and pushed with hosted regression passed. This assignment covers [portable transactional state, starts and replay](GATEWAY_COORDINATION.md#portable-admission-and-claims) only.

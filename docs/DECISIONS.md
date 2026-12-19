@@ -1,5 +1,30 @@
 # Decisions
 
+## #087B-3C-2 admission and trust policy
+
+Owner approved December 19, 2026. These supersede the earlier proposed admission values. [Portable grant implementation](GATEWAY_COORDINATION.md#portable-search-grants) and [offline fixtures](TESTING.md#087b-3c-2-grant-lifecycle) cover search authorization. Operational approval and free-tier qualification remain separate.
+
+| ID | Approved policy | Trace |
+| --- | --- | --- |
+| D21 | Rolling admission window 60 seconds | Admission windowMs |
+| D22 | 20 starts per client per minute | clientStarts |
+| D23 | 120 starts globally per minute | globalStarts |
+| D24 | 5 outstanding starts per client | clientOpen |
+| D25 | 50 outstanding starts globally | globalOpen |
+| D26 | Provisional 1,024 retained admission rows | maxRows, [capacity review](GATEWAY_COORDINATION.md#grant-capacity) |
+| D27 | 64 deletions per cleanup batch | cleanupBatch |
+| D28 | Demand-driven idle cleanup, including capacity pressure. Avoid recurring idle beta invocations. Preserve a configurable future scheduling option | [Cleanup](GATEWAY_COORDINATION.md#grant-capacity) |
+| D29 | Challenge replay retention 360 seconds subject to provider qualification | replayMs |
+| D30 | Challenge validation timeout 10 seconds clipped to original search expiry | validationMs |
+| D31 | Zero tolerance for clock rollback pending operational qualification | [Clock handling](GATEWAY_COORDINATION.md#portable-admission-and-claims) |
+| D32 | Client identity rotation daily at 03:00 America/Chicago | [Future trust boundary](GATEWAY_COORDINATION.md#trusted-sessions-and-configuration) |
+| D33 | Trusted client session duration 180 minutes | #087B-3C-3 |
+| D34 | Fixed expiration with configurable duration | #087B-3C-3 |
+| D35 | Centralized, validated, environment-specific configuration. Preserve essential security and cost controls | #087B-3C-3 |
+| D36 | Usability-first beta within security and cost safeguards | [Verification requirements](REQUIREMENTS.md#dealer-result-verification) |
+
+Rotation must preserve valid trusted sessions and applicable rate windows. Sessions cannot bypass admission, individual authorization, dealer quotas or suspension. Replay, trust and search lifetimes are independent. Preserve the 30-second search deadline, 10-second verification limit, [outbound budgets](ARCHITECTURE.md#initial-operating-budgets) and [70/80% controls](ARCHITECTURE.md#quotas-and-suspension). No combined grant or quota capacity is approved by D26.
+
 ## Project-wide engineering and regression policy
 
 Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder, starting with #087B-3BR-1. See [execution and evidence](TESTING.md#engineering-policy) and [agent instructions](../AGENTS.md#regression-workflow).

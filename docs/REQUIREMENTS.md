@@ -33,7 +33,7 @@ V1 recognizes a valid dealer search response. V2 distinguishes positive results 
 
 Report verification method, search fidelity, omitted criteria, count completeness and reason separately. A complete count describes the verified scope only. Never sum overlapping link counts. Partial grade coverage and incomplete or ambiguous responses cannot prove absence. Preserve ordinary search through any [verification policy](DECISIONS.md#087b-2-verification-policy) failure.
 
-BETA and PROD verification are anonymous, with no accounts, passwords or persistent user identities. This excludes the independent local Activity password. Confirm mandatory interim privacy disclosures before public verification. See [data handling and service limits](ARCHITECTURE.md#portable-verification-gateway).
+Future [trusted sessions](GATEWAY_COORDINATION.md#trusted-sessions-and-configuration) preserve admission limits, individual search authorization, dealer quotas and suspension. Rotation must preserve active trust and rate windows. BETA and PROD verification are anonymous, with no accounts, passwords or persistent user identities. This excludes the independent local Activity password. Confirm mandatory interim privacy disclosures before public verification. See [data handling and service limits](ARCHITECTURE.md#portable-verification-gateway).
 
 ## Grading criteria
 

@@ -56,7 +56,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
       if (!request) return reject(400, 'invalid-request');
       if (request.path === '/health') return reply(200, { ok: true });
       const ready = configured.length && sendOnce && budget?.reserve && authority?.issue && authority?.consume;
-      const readState = () => authority.available({ path, release });
+      const readState = () => authority.available({ path, release, ingress: started });
       const state = ready ? await readState() : { suspended: true };
       const invalid = availability(state, path === '/v1/capabilities');
       if (invalid) return invalid;
@@ -72,8 +72,11 @@ export function createGateway({ release, planners, policies = [], authority, bud
       if (new Set(dealers.map(d => d.dealerId)).size !== dealers.length)
         return reject(409, 'incompatible-planner');
       if (path === '/v1/authorize') {
-        const { scope, bindings } = await partition(dealers, request, policies);
-        const issued = await authority.issue({ challenge: request.challenge, start: request.start,
+        const { scope, bindings, generations, selections } = await partition(dealers, request, policies);
+        const current = () => selections.every(({ id, link, policy }) =>
+          unchanged(policy, saved.get(policy)) && choose(link, policies, id) === policy);
+        const issued = await authority.issue({ current, challenge: request.challenge, start: request.start,
+          plannerRevision: request.plannerRevision, generations: Object.freeze(generations),
           bindings: Object.freeze(bindings), scope: Object.freeze(scope), safeguards });
         const error = failure(issued, value => exact(value, ['grant', 'remainingMs']) &&
           (bindings.length ? handleToken(value.grant) && Number.isInteger(value.remainingMs) &&
@@ -93,7 +96,9 @@ export function createGateway({ release, planners, policies = [], authority, bud
       const { method } = policy;
       const { binding, linkDigest } = await identity(request, dealerId, linkIndex, link, method);
       if (linkDigest !== request.linkDigest) return reject(400, 'invalid-link');
-      const consumed = await authority.consume({ grant: request.grant, binding, safeguards });
+      const identityContext = Object.freeze({ grant: request.grant, binding, method,
+        plannerRevision: request.plannerRevision, generation: policy.generation ?? 0 });
+      const consumed = await authority.consume({ ...identityContext, safeguards });
       const time = now();
       const error = failure(consumed, value => exact(value, ['searchId', 'deadline']) &&
         identifier(value.searchId) && Number.isSafeInteger(value.deadline) &&
@@ -101,7 +106,8 @@ export function createGateway({ release, planners, policies = [], authority, bud
       if (error) return error;
       const scope = Object.freeze({ ...consumed, method, binding });
       const recheck = async () => {
-        const next = await readState();
+        const next = await authority.available({ path, release,
+          redemption: { ...identityContext, searchId: scope.searchId } });
         return availability(next, false) ?? (next.suspended ? denial('suspended') : undefined);
       };
       const stopped = await recheck();
@@ -112,6 +118,8 @@ export function createGateway({ release, planners, policies = [], authority, bud
       let result;
       try {
         result = await dispatch(policy, link, snapshot(request.criteria), scope, ports, deadline);
+        if (result.outcome !== 'unverified' && (await recheck() || !current()))
+          result = unknown(policy.method, 'unavailable');
         if (now() >= deadline) result = unknown(policy.method, 'timeout');
       } catch {
         result = unknown(policy.method, 'unavailable');
