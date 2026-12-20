@@ -27,7 +27,7 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 | --- | --- |
 | #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
-| **#087B** | Accepted through #087B-3C-1. [#087B-3C-2 grant lifecycle](GATEWAY_COORDINATION.md#portable-search-grants) awaits review. Trusted sessions and configuration (#087B-3C-3) and quota accounting (#087B-3D) remain separate gates. |
+| **#087B** | Accepted through [#087B-3C-2 grant lifecycle](GATEWAY_COORDINATION.md#portable-search-grants). Trusted sessions and configuration (#087B-3C-3) and quota accounting (#087B-3D) remain separate gates. |
 | #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |

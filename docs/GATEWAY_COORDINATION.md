@@ -291,7 +291,7 @@ Overall complexity is high because state races and resource accounting cross sev
 | --- | --- |
 | #087B-3B and #087B-3BR-1 | Implemented offline, pending owner acceptance. Fixture-driven scope partitioning, deterministic bindings, new status mapping, specific superset proof and compact size boundaries. Fake ports only |
 | #087B-3C-1 | Portable transactions, start admission and atomic challenge claims [tested offline](TESTING.md#087b-3c-1-authorization-foundation). Owner accepted |
-| #087B-3C-2 | [Portable grant lifecycle](#portable-search-grants) implemented offline. Owner review pending |
+| #087B-3C-2 | [Portable grant lifecycle](#portable-search-grants) implemented offline. [Owner accepted](TESTING.md#087b-3c-2-grant-lifecycle). D37–D40 approved, formal record due in #087B-3DOC-B2 |
 | #087B-3C-3 | [Trusted sessions, identity rotation and validated configuration](#trusted-sessions-and-configuration) require separate implementation authorization |
 | #087B-3D, high | Portable atomic ledger, switches, provider projections and feedback. Simulate competing environments, failures and recovery offline |
 | Subsequent provider assignment, high | After renewed owner approval and free-tier evidence, isolate Cloudflare ingress, validation, SQLite storage, alarms, native monitoring and transport bindings. Preserve both 90% portability gates |

@@ -1,6 +1,7 @@
 # Instructions for coding agents
 
-- At the beginning of each working session, read [project status](docs/PROJECT_STATUS.md) and [session handoff](docs/SESSION_HANDOFF.md). Then read the README, requirements, architecture, decision log and task-specific documentation before making changes.
+- Start with these instructions, the [context index](docs/CONTEXT.md), the current milestone in [project status](docs/PROJECT_STATUS.md) and the active [handoff](docs/SESSION_HANDOFF.md). Identify initial domains in the assignment and follow the index matrix for relevant sections before editing. All applicable obligations remain binding regardless of reading scope.
+- Expand through dependencies, security and privacy boundaries, compatibility, migrations, conflicting guidance, ambiguity and relevant historical defects. Resolve material uncertainty before proceeding. Follow [DOC1–DOC12](docs/DECISIONS.md#documentation-governance), including consequential references and generated records. Report significant reading, expansion reasons and changed documents in the completion report.
 - Update project status whenever meaningful status changes. Update the session handoff at the conclusion of each working session. Record incomplete work and unresolved decisions explicitly.
 - Preserve detailed requirements, design decisions and evidence in their authoritative documents. Keep durable project knowledge in the repository and never rely exclusively on conversation history.
 - Record manual browser validation evidence before moving to another dealer. Mark tasks complete only when supporting evidence is recorded.

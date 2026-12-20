@@ -67,8 +67,8 @@
 | Item | Coverage | Authoritative record and finding |
 | --- | --- | --- |
 | Status and handoff maintenance | Complete | [Agent instructions](../AGENTS.md), [project status](PROJECT_STATUS.md) and [session handoff](SESSION_HANDOFF.md). |
-| Numbered implementation prompts | Partially documented | [Session handoff](SESSION_HANDOFF.md#most-recent-working-session) records completed and next prompt numbers. A formal prompt registry or numbering policy is not specified. |
-| Product owner approvals and repository/release restrictions | Complete | [Agent instructions](../AGENTS.md) and [division of responsibilities](SESSION_HANDOFF.md#division-of-responsibilities). |
+| Numbered implementation prompts | Partially documented | [Session handoff](SESSION_HANDOFF_ARCHIVE_ffd0800.md#most-recent-working-session) records completed and next prompt numbers. A formal prompt registry or numbering policy is not specified. |
+| Product owner approvals and repository/release restrictions | Complete | [Agent instructions](../AGENTS.md) and [division of responsibilities](SESSION_HANDOFF_ARCHIVE_ffd0800.md#division-of-responsibilities). |
 | Testing and acceptance | Complete | [Testing and release acceptance](TESTING.md) and [dealer behavioral test plan](research/BEHAVIORAL_TEST_PLAN.md). Application acceptance remains pending implementation. |
 | Security, credential handling and dealer access restrictions | Complete | [Security and privacy](REQUIREMENTS.md#security-and-privacy), [agent instructions](../AGENTS.md), [repository privacy](../README.md#repository-privacy-and-licensing), and [ignore rules](../.gitignore). |
 

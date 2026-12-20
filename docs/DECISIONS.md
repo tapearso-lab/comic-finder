@@ -1,5 +1,24 @@
 # Decisions
 
+## Documentation governance
+
+Owner accepted and closed #087B-3DOC-A on the five-domain model and phased migration. #087B-3DOC-B1 introduces [routing](CONTEXT.md) at existing paths.
+
+- **DOC1** Organize by responsibility across project governance, frontend, gateway, shared components and dealer integration. Cross-component and release work span domains.
+- **DOC2** Maintain one authoritative source for each requirement, decision, contract or evidence category.
+- **DOC3** Keep a concise project context index.
+- **DOC4** Assignments identify initial domains. Expand for justified needs.
+- **DOC5** Read relevant sections by default. Universal obligations always apply.
+- **DOC6** Expand for dependencies, security, privacy, compatibility, migration, conflicting guidance, pertinent defects or uncertainty.
+- **DOC7** Update affected authorities, required generated records and consequential references.
+- **DOC8** Consolidated into DOC2. Link canonical policies and retain essential safety reminders.
+- **DOC9** Separate active guidance from historical evidence.
+- **DOC10** Preserve decision history, traceability and historical evidence throughout migration.
+- **DOC11** Keep active handoffs concise and current.
+- **DOC12** Report significant documents or sections consulted, documents modified and material expansion reasons at completion without a separate administrative log.
+
+Aim for 60–80% less routine documentation reading, a 400–700 word index, a 300–600 word handoff and typically three to five documentation updates per implementation where appropriate. Preserve all evidence and traceability. Efficiency targets never limit necessary work.
+
 ## #087B-3C-2 admission and trust policy
 
 Owner approved December 19, 2026. These supersede the earlier proposed admission values. [Portable grant implementation](GATEWAY_COORDINATION.md#portable-search-grants) and [offline fixtures](TESTING.md#087b-3c-2-grant-lifecycle) cover search authorization. Operational approval and free-tier qualification remain separate.
