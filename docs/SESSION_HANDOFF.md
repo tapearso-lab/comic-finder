@@ -4,13 +4,11 @@ December 19, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop for owner acceptance of #087B-3T.** Began on clean main at accepted #087B-3DOC-B3 `2e704ad60fc60d1453c94b0a1c568400c17a3374`. Review the uncommitted runner, inventory, test and documentation changes against this revision. No commit, push, publication or deployment authorized.
-
-See the [current milestone](PROJECT_STATUS.md#current-engineering-milestone) and [component commands and evidence](TESTING.md#087b-3t-component-targets). Keep inventory separate from execution. The CLI now requests IDs and execution together in one Node process. Explicit components share overlapping checks. Automatic and hosted plans still widen this change to full. Hosted acceptance remains pending. After an authorized push follow [verification](TESTING.md#084f-github-desktop-verification) for the exact revision and preserve any first failure.
+**Stop for owner acceptance of #087B-3C-3.** Started on clean main at accepted #087B-3T `ae092376927d52514ada1bd1d8352431c8b72836`. Review the uncommitted [portable changes](GATEWAY_COORDINATION.md#trusted-sessions-and-configuration) and [test evidence](TESTING.md#087b-3c-3-trusted-sessions). Session capacity and browser transport need decisions. No live access, commit, push or deployment. After authorized push [verify hosted regression](TESTING.md#084f-github-desktop-verification) for that exact revision.
 
 ## Next assignment
 
-After acceptance, **#087B-3C-3** is next. Confirm scope with the owner before implementation. Use the [routing matrix](CONTEXT.md#reading-and-updating-matrix), [gateway instructions](../gateway/AGENTS.md), [testing instructions](../tests/AGENTS.md) and [documentation guidance](AGENTS.md). Check [capacity decisions](DECISIONS.md#gateway-capacity-ceilings) and [grant evidence](TESTING.md#087b-3c-2-grant-lifecycle) against the assigned boundary. Keep offline fixtures separate from operational qualification. No live access authorized.
+**#087B-3CR** after acceptance and owner scope confirmation. Preserve v1 and keep operational activation gated.
 
 ## Continuity
 

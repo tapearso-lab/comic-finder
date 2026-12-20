@@ -567,3 +567,193 @@ test('FLOW10 full multi-link dispatch shares one budget identity', async () => {
   assert.equal(g.charges[0].searchId, g.charges[1].searchId);
   assert.notEqual(JSON.parse(replies[0].body).binding, JSON.parse(replies[1].body).binding);
 });
+
+// #087B-3C-3 D21–D40. Explicit synthetic capacity, no browser credential transport.
+import { configuration } from '../gateway/configuration.mjs';
+import { epoch } from '../gateway/sessions.mjs';
+
+const profile = { environments: ['dev', 'other'], maxSessions: 2 };
+function sessions(settings = {}, ports = {}) {
+  return setup({ limits: undefined, maxGrants: undefined, profile: { ...profile, ...settings }, ...ports });
+}
+
+test('CFG1 defaults, strict profiles and D37–40 capacity arithmetic', () => {
+  const defaults = configuration({ environments: ['dev'] });
+  assert.deepEqual(defaults.limits, { ...limits, maxRows: 2048 });
+  assert.equal(defaults.maxGrants, 128);
+  assert.equal(defaults.maxGrants + defaults.limits.maxRows + 1, 2177);
+  assert.equal(defaults.maxSessions, 0);
+  assert.equal(defaults.sessionMs, 10800000);
+  for (const [name, upper] of Object.entries({ maxRows: 2048, maxGrants: 128, cleanupBatch: 64,
+    clientStarts: 20, globalStarts: 120, clientOpen: 5, globalOpen: 50, validationMs: 10000, sessionMs: 10800000 })) {
+    for (const n of [upper - 1, upper]) assert.doesNotThrow(() => sessions({ [name]: n }));
+    for (const n of [upper + 1, undefined, 0, -1, 1.5, '1']) assert.throws(() => sessions({ [name]: n }));
+  }
+  for (const bad of [{ environments: [] }, { environments: ['dev', 'dev'] }, { environments: [''] },
+    { maxSessions: -1 }, { maxSessions: Infinity }, { globalStarts: 19 }, { globalOpen: 4 },
+    { clientStarts: 4 }, { maxRows: 1 }, { windowMs: 59999 }, { windowMs: 60001 },
+    { replayMs: 359999 }, { searchMs: 30001 }, { suspended: false }]) assert.throws(() => sessions(bad));
+  assert.doesNotThrow(() => sessions({ replayMs: 360001, maxRows: 2, maxGrants: 1 }));
+  assert.throws(() => setup({ profile }));
+  assert.throws(() => setup({ maxGrants: 129 }));
+  assert.throws(() => setup({ limits: { ...limits, maxRows: 2049 } }));
+  assert.throws(() => sessions().service.authorityFor({ ...client, environment: 'prod' }));
+});
+
+test('TRUST1 only successful validation enrolls. Session is private, independent and context bound', async () => {
+  for (const options of [{ validate: () => ({ valid: false }) }, { validate: () => null }]) {
+    const f = sessions({}, options);
+    assert.ok((await f.port.issueWithSession(await f.request())).reason);
+    assert.ok(!(await f.rows()).some(([, row]) => row.kind === 'session'));
+  }
+  const f = sessions(), input = await f.request();
+  const { session, grant } = await f.port.issueWithSession(input);
+  assert.match(session, /^[\w-]{43}$/);
+  assert.notEqual(session, grant);
+  assert.deepEqual(await f.port.issueWithSession(input), denied);
+  const next = await f.request();
+  for (const token of [grant, input.start, null, 'bad', 'x'.repeat(43)])
+    assert.deepEqual(await f.port.issueTrusted(next, token), denied);
+  for (const change of [{ clientId: 'b'.repeat(43) }, { environment: 'other' }]) {
+    const port = f.service.authorityFor({ ...client, ...change });
+    const { start } = await port.available(capabilities);
+    assert.deepEqual(await port.issueTrusted({ ...next, start }, session), denied);
+    assert.deepEqual(await port.invalidate(session), denied);
+  }
+  for (const secret of [session, grant, input.start, input.challenge, client.clientId])
+    assert.ok(!JSON.stringify(await f.rows()).includes(secret));
+  assert.deepEqual(await f.port.invalidate(session), { invalidated: true });
+  assert.deepEqual(await f.port.issueTrusted(next, session), denied);
+  assert.equal(f.calls.length, 1);
+});
+
+test('TRUST2 fixed duration and logical expiry before physical removal', async () => {
+  const f = sessions({ cleanupBatch: 1 });
+  const { session } = await f.port.issueWithSession(await f.request());
+  f.clock(10800999);
+  const next = await f.request();
+  assert.ok((await f.port.issueTrusted(await f.request(), session)).grant);
+  f.clock(10801000);
+  assert.deepEqual(await f.port.issueTrusted(next, session), denied);
+  assert.ok((await f.rows()).some(([, row]) => row.kind === 'session'));
+  f.clock(10801001);
+  assert.deepEqual(await f.port.issueTrusted(next, session), denied);
+  assert.deepEqual(await f.service.cleanup(), { removed: 1 });
+  assert.ok(!(await f.rows()).some(([, row]) => row.kind === 'session'));
+});
+
+test('TRUST3 concurrent last session, single start and binding redemption', async () => {
+  const f = sessions({ maxSessions: 1 });
+  const results = await Promise.all([await f.request(), await f.request()].map(f.port.issueWithSession));
+  assert.ok(results.every(r => r.grant));
+  assert.equal(results.filter(r => r.session).length, 1);
+  const { session } = results.find(r => r.session);
+  const next = await f.request(2);
+  f.clock(30999);
+  const issued = await Promise.all([1, 2].map(() => f.port.issueTrusted(next, session)));
+  assert.equal(issued.filter(r => r.grant).length, 1);
+  const { grant, remainingMs } = issued.find(r => r.grant);
+  assert.equal(remainingMs, 1);
+  const uses = await Promise.all([0, 0, 1].map(i => f.port.consume(use(grant, i))));
+  assert.equal(uses.filter(r => r.searchId).length, 2);
+  assert.equal(new Set(uses.filter(r => r.searchId).map(r => r.searchId)).size, 1);
+  f.clock(31000);
+  assert.deepEqual(await f.port.consume(use(grant)), denied);
+  assert.deepEqual(await f.service.suspend(true), { suspended: true });
+  assert.ok((await f.service.cleanup()).removed);
+  assert.equal((await f.rows()).filter(([, r]) => r.kind === 'claim').length, 2);
+});
+
+test('ROT1 Chicago spring gap, fall fold and ordinary 03:00 preserve admission, trust and grants', async () => {
+  for (const stamp of ['2026-03-08T08:00Z', '2026-11-01T09:00Z', '2026-01-12T09:00Z']) {
+    const at = Date.parse(stamp);
+    assert.equal(epoch(at - 1) + 1, epoch(at));
+    assert.equal(epoch(at - 1), epoch(at - 7200000));
+    assert.equal(epoch(at), epoch(at + 1));
+    const f = sessions({ clientStarts: 3, clientOpen: 3 });
+    f.clock(at - 1);
+    const { session, grant } = await f.port.issueWithSession(await f.request());
+    const next = await f.request();
+    const before = (await f.rows()).find(([, r]) => r.kind === 'start')[1].client;
+    f.clock(at);
+    assert.ok((await f.port.consume(use(grant))).searchId);
+    assert.ok((await f.port.issueTrusted(next, session)).grant);
+    const fresh = await f.request();
+    assert.ok((await f.rows()).some(([, r]) => r.kind === 'start' && r.client !== before));
+    assert.ok((await f.port.issueTrusted(fresh, session)).grant);
+    assert.deepEqual(await f.port.available(capabilities), { reason: 'rate-limited' });
+    f.clock(at + 59998);
+    assert.deepEqual(await f.port.available(capabilities), { reason: 'rate-limited' });
+    f.clock(at + 59999);
+    assert.ok((await f.port.available(capabilities)).start);
+  }
+});
+
+test('TRUST4 uncertainty never publishes secrets or restores spent starts or invalidated trust', async () => {
+  for (const step of ['create', 'use', 'invalidate']) {
+    let fault = null;
+    const f = sessions({}, { store: memoryStore({ fault: () => fault }),
+      validate() { if (step === 'create') fault = 'uncertain'; return { valid: true }; } });
+    const input = await f.request();
+    const result = await f.port.issueWithSession(input);
+    if (step === 'create') {
+      assert.deepEqual(result, unavailable);
+      fault = null;
+      assert.deepEqual(await f.port.issueWithSession(input), denied);
+      continue;
+    }
+    const next = await f.request();
+    fault = 'uncertain';
+    assert.deepEqual(await (step === 'use' ? f.port.issueTrusted(next, result.session) :
+      f.port.invalidate(result.session)), unavailable);
+    fault = null;
+    assert.deepEqual(await f.port.issueTrusted(next, result.session), denied);
+  }
+});
+
+test('TRUST5 malformed state, policy mismatch, suspension, generation and rollback', async () => {
+  for (const action of ['malformed', 'profile', 'pause', 'policy', 'rollback']) {
+    const f = sessions();
+    const { session } = await f.port.issueWithSession(await f.request());
+    const next = await f.request();
+    if (action === 'malformed') {
+      await f.options.store.transact(tx => { for (const row of tx.values()) if (row.kind === 'session') row.expires++; });
+      assert.deepEqual(await f.port.issueTrusted(next, session), unavailable);
+      continue;
+    }
+    if (action === 'profile') {
+      assert.deepEqual(await sessions({ maxSessions: 3 }, { store: f.options.store }).service.inspect(), unavailable);
+      continue;
+    }
+    if (action === 'pause') {
+      await f.service.suspend(true);
+      assert.ok((await f.port.issueTrusted(next, session)).reason);
+      await f.service.suspend(false);
+    } else if (action === 'policy') await f.service.advancePolicy();
+    else {
+      f.clock(999);
+      assert.deepEqual(await f.port.issueTrusted(next, session), unavailable);
+      f.clock(1000);
+    }
+    assert.deepEqual(await f.port.issueTrusted(await f.request(), session), denied);
+  }
+});
+
+test('TRUST6 future generation cannot become valid on policy advance', async () => {
+  const f = sessions();
+  const { session } = await f.port.issueWithSession(await f.request());
+  await f.options.store.transact(tx => { for (const row of tx.values()) if (row.kind === 'session') row.generation++; });
+  assert.deepEqual(await f.service.advancePolicy(), unavailable);
+  assert.deepEqual(await f.port.invalidate(session), unavailable);
+});
+
+test('ROT2 challenge spanning rotation enrolls under the new day', async () => {
+  const at = Date.parse('2026-11-01T09:00Z');
+  const f = sessions({}, { validate() { f.clock(at); return { valid: true }; } });
+  f.clock(at - 1);
+  const { session } = await f.port.issueWithSession(await f.request());
+  assert.ok(session);
+  assert.ok((await f.port.issueTrusted(await f.request(), session)).grant);
+  const rows = (await f.rows()).map(([, row]) => row);
+  assert.equal(rows.find(r => r.kind === 'session').client, rows.findLast(r => r.kind === 'start').client);
+});

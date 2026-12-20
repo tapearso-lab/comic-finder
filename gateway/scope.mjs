@@ -1,3 +1,4 @@
+import { safeguards } from './configuration.mjs';
 import { canonical, dealerCeiling, digest, exact, handleToken, identifier, maxDealers } from './contracts.mjs';
 import { eligible } from './dispatch.mjs';
 
@@ -109,6 +110,6 @@ export async function decodeScope(dealers, request, response, rows) {
     }
     expected.push(slots);
   }
-  if (count ? handleToken(grant) && Number.isInteger(remainingMs) && remainingMs > 0 && remainingMs <= 30000
+  if (count ? handleToken(grant) && Number.isInteger(remainingMs) && remainingMs > 0 && remainingMs <= safeguards.searchMs
     : grant === null && remainingMs === 0) return expected;
 }

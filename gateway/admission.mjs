@@ -1,14 +1,14 @@
 import { grantPlan, grantSlots, prepareGrant, publish, redeem, validGrantRow } from './grants.mjs';
 import { digest, exact, handleToken, identifier } from './contracts.mjs';
 
-const searchMs = 30000;
+import { configuration, safeguards } from './configuration.mjs';
+import { identities, validSession } from './sessions.mjs';
+
+const { searchMs } = safeguards;
 const denied = Object.freeze({ reason: 'denied' });
 const unavailable = Object.freeze({ reason: 'unavailable' });
 const suspended = Object.freeze({ reason: 'suspended' });
 const limited = Object.freeze({ reason: 'rate-limited' });
-const limitKeys = ['windowMs', 'clientStarts', 'globalStarts', 'clientOpen', 'globalOpen',
-  'maxRows', 'cleanupBatch', 'replayMs', 'validationMs'];
-
 function scheduleTimeout(callback, ms) {
   const timer = setTimeout(callback, ms);
   return () => clearTimeout(timer);
@@ -29,11 +29,15 @@ function validClient(context) {
   return handleToken(context?.clientId) && identifier(context.environment);
 }
 
-function checkRows(tx, limits, maxGrants, time) {
-  let count = 0;
+function checkRows(tx, { limits, maxGrants = 0, maxSessions, sessionMs }, time) {
+  let count = 0, sessions = 0;
   for (const [key, row] of tx.entries()) {
     if (key === 'control') continue;
     if (!Number.isSafeInteger(row.expires) || row.expires < 0) throw new Error('accounting');
+    if (row.kind === 'session') {
+      if (++sessions > maxSessions || !validSession(key, row, sessionMs, time)) throw new Error('session');
+      continue;
+    }
     if (row.kind === 'grant' && validGrantRow(key, row)) {
       const start = tx.get(row.startKey);
       if (row.expires > time && (!start?.spent || start.kind !== 'start' ||
@@ -44,12 +48,14 @@ function checkRows(tx, limits, maxGrants, time) {
     }
     if (++count > limits.maxRows)
       throw new Error('accounting');
-    if (row.kind === 'start' && /^start:[a-f0-9]{64}$/.test(key) &&
+    if (row.kind === 'start' && exact(row, ['kind', 'client', 'environmentKey', 'generation',
+        'deadline', 'windowEnd', 'expires', 'spent']) && /^start:[a-f0-9]{64}$/.test(key) &&
         /^client:[a-f0-9]{64}$/.test(row.client) && /^environment:[a-f0-9]{64}$/.test(row.environmentKey) &&
         Number.isSafeInteger(row.generation) && typeof row.spent === 'boolean' &&
         Number.isSafeInteger(row.deadline) && Number.isSafeInteger(row.windowEnd) &&
         row.expires === Math.max(row.deadline, row.windowEnd)) continue;
-    if (row.kind === 'claim' && /^challenge:[a-f0-9]{64}$/.test(key) &&
+    if (row.kind === 'claim' && exact(row, ['kind', 'owner', 'startKey', 'state', 'reserveUntil',
+        'expires']) && /^challenge:[a-f0-9]{64}$/.test(key) &&
         Number.isSafeInteger(row.reserveUntil) && row.reserveUntil >= 0 && row.reserveUntil <= row.expires &&
         handleToken(row.owner) && /^start:[a-f0-9]{64}$/.test(row.startKey) &&
         ['pending', 'failed', 'uncertain', 'validated'].includes(row.state)) continue;
@@ -72,16 +78,16 @@ function sweep(tx, time, batch) {
 function capacity(tx, limits, time, client) {
   let retained = 0, open = 0, localOpen = 0, recent = 0, localRecent = 0;
   for (const [key, row] of tx.entries()) {
-    if (key === 'control' || row.kind === 'grant') continue;
+    if (key === 'control' || row.kind === 'grant' || row.kind === 'session') continue;
     retained++;
     if (row.kind === 'claim') continue;
     if (row.windowEnd > time) {
       recent++;
-      if (client === row.client) localRecent++;
+      if (client.matches(row.client)) localRecent++;
     }
     if (!row.spent && row.deadline > time) {
       open++;
-      if (client === row.client) localOpen++;
+      if (client.matches(row.client)) localOpen++;
     }
   }
   // Expired rows still occupy physical capacity. Reserve a claim slot per open start.
@@ -114,15 +120,15 @@ async function validation(validate, schedule, input, remaining) {
   }
 }
 
-export function createAdmission({ store, limits: input, now, protect, validate, maxGrants,
+export function createAdmission({ store, limits: input, now, protect, validate, maxGrants: grants, profile,
   randomBytes = () => crypto.getRandomValues(new Uint8Array(32)), schedule = scheduleTimeout }) {
-  if (maxGrants !== undefined && (!Number.isSafeInteger(maxGrants) || maxGrants < 1))
-    throw new Error('invalid-grant-capacity');
-  if (!exact(input, limitKeys) || !limitKeys.every(k => Number.isSafeInteger(input[k]) && input[k] > 0) ||
-      input.replayMs < searchMs || ![store?.transact, now, protect, validate, randomBytes, schedule]
-        .every(port => typeof port === 'function')) throw new Error('invalid-admission-configuration');
-  const limits = Object.freeze({ ...input });
-  const maxTime = Number.MAX_SAFE_INTEGER - Math.max(limits.replayMs, limits.windowMs, limits.validationMs);
+  const settings = configuration(profile, input, grants);
+  const { limits, maxGrants, environments, maxSessions, sessionMs, policy } = settings;
+  const allowed = context => validClient(context) && (!environments || environments.includes(context.environment));
+  if (![store?.transact, now, protect, validate, randomBytes, schedule]
+      .every(port => typeof port === 'function')) throw new Error('invalid-admission-configuration');
+  const maxTime = Math.min(8640000000000000, Number.MAX_SAFE_INTEGER -
+    Math.max(sessionMs, limits.replayMs, limits.windowMs));
 
   // Remember observations even while storage is unavailable or key derivation is pending.
   let latest = 0;
@@ -159,27 +165,39 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
   }
 
+  function readControl(tx) {
+    if (!tx.has('control')) {
+      if (!tx.entries().next().done) throw new Error('missing-control');
+      return { time: 0, generation: 0, suspended: false, policy };
+    }
+    const control = tx.get('control');
+    if (!exact(control, ['time', 'generation', 'suspended', 'policy']) || control.policy !== policy ||
+        !Number.isSafeInteger(control.time) || control.time < 0 || !Number.isSafeInteger(control.generation) ||
+        control.generation < 0 || control.generation >= Number.MAX_SAFE_INTEGER ||
+        typeof control.suspended !== 'boolean') throw new Error('control');
+    for (const [, row] of tx.entries()) {
+      if (row?.generation > control.generation) throw new Error('future-generation');
+    }
+    return control;
+  }
+
   function timed(change, ingress = 0) {
     return commit(tx => {
-      if (!tx.has('control') && !tx.entries().next().done) throw new Error('missing-control');
-      const control = tx.has('control') ? tx.get('control') : { time: 0, generation: 0, suspended: false };
-      if (!Number.isSafeInteger(control.time) || control.time < 0 ||
-          !Number.isSafeInteger(control.generation) || typeof control.suspended !== 'boolean')
-        throw new Error('control');
+      const control = readControl(tx);
       const time = readTime();
       if (time === null || ingress === null || time < control.time || time < ingress) {
         // Quarantine previously open starts. Neither cleanup nor recovery resets the watermark.
         tx.set('control', { ...control, time: Math.max(control.time, latest), generation: control.generation + 1 });
         return unavailable;
       }
-      checkRows(tx, limits, maxGrants ?? 0, time);
+      checkRows(tx, settings, time);
       tx.set('control', { ...control, time });
       return change(tx, time, control);
     });
   }
 
   async function issueStart(context, received) {
-    if (!validClient(context)) return denied;
+    if (!allowed(context)) return denied;
     const observed = readTime();
     const ingress = received === undefined ? observed : received;
     if (observed === null || !Number.isSafeInteger(ingress) || ingress < 0 || ingress > observed)
@@ -188,17 +206,17 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     try {
       const start = await opaque(randomBytes, 'start', ingress);
       const id = await key('start', start);
-      const client = await key('client', clientId);
+      const client = await identities(key, clientId, observed);
       const environmentKey = await key('environment', environment);
       const deadline = ingress + searchMs;
       return timed((tx, time, control) => {
         if (control.suspended) return suspended;
         if (time >= deadline) return denied;
-        if (tx.has(id)) return unavailable;
+        if (!client.fresh(time) || tx.has(id)) return unavailable;
         if (maxGrants) sweep(tx, time, limits.cleanupBatch);
         if (!capacity(tx, limits, time, client)) return limited;
         const windowEnd = time + limits.windowMs;
-        tx.set(id, { kind: 'start', client, environmentKey, generation: control.generation,
+        tx.set(id, { kind: 'start', client: client.current, environmentKey, generation: control.generation,
           deadline, windowEnd, expires: Math.max(deadline, windowEnd), spent: false });
         return { start };
       }, ingress);
@@ -207,15 +225,15 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
   }
 
-  async function processChallenge(context, plan) {
-    if (!validClient(context) || !handleToken(context.start)) return denied;
+  async function processChallenge(context, plan, enroll) {
+    if (!allowed(context) || !handleToken(context.start)) return denied;
     const { challenge, start, clientId, environment } = context;
     if (typeof challenge !== 'string' || !/^[!-~]{1,2048}$/.test(challenge)) return denied;
     const ingress = readTime();
     if (ingress === null) return timed(() => unavailable, ingress);
     try {
       const id = await key('start', start);
-      const client = await key('client', clientId);
+      const client = await identities(key, clientId, ingress);
       const environmentKey = await key('environment', environment);
       // The replay key intentionally spans all environments sharing this store.
       const replay = await key('challenge', challenge);
@@ -224,7 +242,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         if (control.suspended) return suspended;
         const row = tx.get(id);
         if (!row || row.kind !== 'start' || row.spent || row.deadline <= time ||
-            row.client !== client || row.environmentKey !== environmentKey ||
+            !client.matches(row.client) || row.environmentKey !== environmentKey ||
             row.generation !== control.generation || tx.get(replay)?.expires > time) return denied;
         if (plan) {
           if (!plan.current()) return unavailable;
@@ -247,6 +265,10 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       // A preparatory failure leaves a spent pending claim, never an exchangeable marker.
       const prepared = plan && outcome === 'validated' ?
         await prepareGrant(plan, key, purpose => opaque(randomBytes, purpose, ingress)) : undefined;
+      const session = enroll && prepared ? await opaque(randomBytes, 'session', start) : null;
+      const sessionKey = session && await key('session', session);
+      const preparedAt = session ? readTime() : time;
+      const issuance = session && preparedAt !== null && await identities(key, clientId, preparedAt);
       return await timed((tx, end, control) => {
         const row = tx.get(replay);
         if (!row || row.state !== 'pending' || row.owner !== owner || row.startKey !== id ||
@@ -259,11 +281,54 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         if (!plan) return { validated: true, deadline: claim.deadline };
         const startRow = tx.get(id);
         if (!startRow?.spent || startRow.deadline !== claim.deadline || row.reserveUntil !== claim.deadline ||
-            startRow.client !== client || startRow.environmentKey !== environmentKey ||
+            !client.matches(startRow.client) || startRow.environmentKey !== environmentKey ||
             startRow.generation !== control.generation) throw new Error('lost-start');
-        return publish(tx, prepared, { startKey: id, client, environmentKey, generation: control.generation,
+        const result = publish(tx, prepared, { startKey: id, client: startRow.client, environmentKey, generation: control.generation,
           expires: claim.deadline }, claim.deadline - end);
-      }, time);
+        if (!session) return result;
+        if (tx.has(sessionKey)) throw new Error('collision');
+        sweep(tx, end, limits.cleanupBatch);
+        // Trust is optional. Saturation must not consume reserved grant capacity.
+        if (!issuance.fresh(end) || [...tx.values()].filter(r => r.kind === 'session').length >= maxSessions)
+          return result;
+        tx.set(sessionKey, { kind: 'session', issued: end, expires: end + sessionMs,
+          client: issuance.current, environmentKey, generation: control.generation });
+        return { ...result, session };
+      }, preparedAt);
+    } catch {
+      return unavailable;
+    }
+  }
+
+  async function trustedAction(context, session, start, plan) {
+    if (!maxSessions || !handleToken(session) || (plan && !handleToken(start))) return denied;
+    const ingress = readTime();
+    if (ingress === null) return timed(() => unavailable, null);
+    try {
+      const id = await key('session', session);
+      const client = await identities(key, context.clientId, ingress);
+      const environmentKey = await key('environment', context.environment);
+      const startKey = plan && await key('start', start);
+      const prepared = plan && await prepareGrant(plan, key, purpose => opaque(randomBytes, purpose, ingress));
+      return await timed((tx, time, control) => {
+        const row = tx.get(id);
+        if (!row || row.expires <= time || !client.matches(row.client) ||
+            row.environmentKey !== environmentKey || row.generation !== control.generation) return denied;
+        if (!plan) {
+          tx.delete(id);
+          return { invalidated: true };
+        }
+        if (control.suspended) return suspended;
+        const entry = tx.get(startKey);
+        if (!entry || entry.spent || entry.deadline <= time || !client.matches(entry.client) ||
+            entry.environmentKey !== environmentKey || entry.generation !== control.generation) return denied;
+        if (!plan.current()) return unavailable;
+        sweep(tx, time, limits.cleanupBatch);
+        if (grantSlots(tx, time) >= maxGrants) return limited;
+        tx.set(startKey, { ...entry, spent: true });
+        return publish(tx, prepared, { startKey, client: entry.client, environmentKey,
+          generation: control.generation, expires: entry.deadline }, entry.deadline - time);
+      }, ingress);
     } catch {
       return unavailable;
     }
@@ -273,12 +338,24 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
 
   // Bind trusted ingress context outside request JSON. The standalone marker is never accepted.
   function authorityFor(context) {
-    if (!maxGrants || !validClient(context)) throw new Error('invalid-authority-context');
+    if (!maxGrants || !allowed(context)) throw new Error('invalid-authority-context');
     const trusted = Object.freeze({ clientId: context.clientId, environment: context.environment });
     function check(input, recheck) {
       const ingress = readTime();
       if (ingress === null) return timed(() => unavailable, null);
-      return redeem(input, trusted, key, change => timed(change, ingress), recheck);
+      return redeem(input, trusted, key, change => timed(change, ingress), recheck,
+        id => identities(key, id, ingress));
+    }
+    async function issue(input, enroll, session) {
+      const plan = input && grantPlan(input);
+      if (!plan) return denied;
+      if (!plan.entries.length) return { grant: null, remainingMs: 0 };
+      const current = input.current ?? (() => true);
+      if (typeof current !== 'function') return denied;
+      const checked = { ...plan, current: () => current() === true };
+      if (session !== undefined) return trustedAction(trusted, session, input.start, checked);
+      return processChallenge({ ...trusted, start: input.start, challenge: input.challenge },
+        checked, enroll);
     }
     return Object.freeze({
       async available({ path, redemption, ingress }) {
@@ -290,15 +367,10 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         return exact(result, ['start']) && handleToken(result.start) ?
           { suspended: false, start: result.start } : unavailable;
       },
-      async issue(input) {
-        const plan = input && grantPlan(input);
-        if (!plan) return denied;
-        if (!plan.entries.length) return { grant: null, remainingMs: 0 };
-        const current = input.current ?? (() => true);
-        if (typeof current !== 'function') return denied;
-        return processChallenge({ ...trusted, start: input.start, challenge: input.challenge },
-          { ...plan, current: () => current() === true });
-      },
+      issue: input => issue(input, false),
+      issueWithSession: input => maxSessions ? issue(input, true) : Promise.resolve(denied),
+      issueTrusted: (input, session) => issue(input, false, session ?? null),
+      invalidate: session => trustedAction(trusted, session),
       consume: input => check(input, false),
     });
   }
@@ -313,7 +385,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     suspend(value) {
       if (typeof value !== 'boolean') return Promise.resolve(denied);
       return commit(tx => {
-        const control = tx.get('control') ?? { time: 0, generation: 0 };
+        const control = readControl(tx);
         tx.set('control', { ...control, suspended: value, generation: control.generation + Number(value) });
         return { suspended: value };
       });

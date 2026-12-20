@@ -68,19 +68,19 @@ export function publish(tx, prepared, context, remainingMs) {
   return { grant, remainingMs };
 }
 
-export async function redeem(input, context, key, timed, recheck) {
+export async function redeem(input, context, key, timed, recheck, clients) {
   const { grant, plannerRevision, binding, method, generation: version, searchId } = input;
   if (!handleToken(grant) || !identifier(plannerRevision) || !hash(binding) ||
       !['api', 'html'].includes(method) || !generation(version)) return denied;
   try {
     const id = await key('grant', grant);
-    const client = await key('client', context.clientId);
+    const client = await clients(context.clientId);
     const environmentKey = await key('environment', context.environment);
     const expected = await bindingKey(key, [binding, method, version]);
     return await timed((tx, time, control) => {
       if (control.suspended) return { reason: 'suspended' };
       const row = tx.get(id);
-      if (row?.kind !== 'grant' || row.client !== client || row.environmentKey !== environmentKey ||
+      if (row?.kind !== 'grant' || !client.matches(row.client) || row.environmentKey !== environmentKey ||
           row.expires <= time || row.generation !== control.generation || row.plannerRevision !== plannerRevision)
         return denied;
       const index = row.keys.indexOf(expected);

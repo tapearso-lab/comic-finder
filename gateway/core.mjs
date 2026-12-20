@@ -3,7 +3,7 @@ import { dispatch, eligible, snapshot, unchanged } from './dispatch.mjs';
 import { capabilities, choose, identity, partition } from './scope.mjs';
 import { unknown } from './results.mjs';
 
-const safeguards = Object.freeze({ ipMinute: 20, ipHour: 120, globalDay: 5000, searchMs: 30000 });
+import { safeguards, verificationMs } from './configuration.mjs';
 
 function reply(status, data) {
   const body = JSON.stringify(data);
@@ -113,7 +113,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
       const stopped = await recheck();
       if (stopped) return stopped;
       if (!current()) return denial('unavailable');
-      const deadline = Math.min(started + 10000, scope.deadline);
+      const deadline = Math.min(started + verificationMs, scope.deadline);
       const ports = { budget, sendOnce, now, current, available: async () => !await recheck() };
       let result;
       try {

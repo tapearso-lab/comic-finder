@@ -28,6 +28,12 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## #087B-3C-3 trusted sessions
+
+December 19, 2026 on accepted `ae09237`. Node 24.24.0 targeted gateway-integration passed 160/160 in 0.17 s, zero skipped. Nine new [grant tests](../tests/grants.test.mjs) exercise profile limits, protected storage, binding, fixed expiry, concurrent last-slot enrollment, issuance and redemption, uncertain commits, malformed state, suspension, policy and both Chicago DST transitions. TRUST6 and ROT2 first failed on future generation revival and lost enrollment across rotation. Both passed after generation validation and refreshing the preparation day. Original 151 retained. Automatic plan widens to full. CI plan includes the same three files through existing discovery. Hosted acceptance awaits authorized push. No local full run or live qualification.
+
+Portable executable lines from core, admission and transactions including static imports once, excluding blanks and comment-only lines. Core 125, contracts 71, dispatch 87, results 72, scope 106, admission 364, grants 88, transactions 31, configuration 38 and sessions 25. Gateway 1,007/1,007 and including unchanged inherited 1,857 lines 2,864/2,864. Both 100%, zero provider-specific lines. See [operational limits and owner decisions](GATEWAY_COORDINATION.md#trusted-sessions-and-configuration).
+
 ## #087B-3C-2 grant lifecycle
 
 December 19, 2026. Clean baseline `d5ca64fb6629d28f8248f68f5acd0e3a89309b0c`. The owner confirms the #087B-3C-1 commit, push and hosted pass. [Portable grant integration](GATEWAY_COORDINATION.md#portable-search-grants) uses only deterministic clocks, synthetic entropy, synchronization barriers, injected validation and fake transport. [D21–D31](DECISIONS.md#087b-3c-2-admission-and-trust-policy) supply the new fixture limits. No trusted sessions or provider qualification.
