@@ -2,7 +2,7 @@
 
 ## Gateway readiness
 
-This assessment owns prerequisites and evidence gaps. See [current progress](PROJECT_STATUS.md#current-engineering-milestone) and [development authorization](DECISIONS.md#087b-1-gateway-implementation-authorization). Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and [D37–D40](DECISIONS.md#gateway-capacity-ceilings) before activation. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
+This assessment owns prerequisites and evidence gaps. See [current progress](PROJECT_STATUS.md#current-engineering-milestone) and [development authorization](DECISIONS.md#087b-1-gateway-implementation-authorization). Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and [D37–D42](DECISIONS.md#gateway-capacity-ceilings) before activation. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
 
 | Evidence class | Finding and remaining work |
 | --- | --- |

@@ -60,7 +60,7 @@ Rotation must preserve valid trusted sessions and applicable rate windows. Sessi
 
 ## Gateway capacity ceilings
 
-Owner approved, recorded in #087B-3DOC-B2. These configurable upper bounds supersede D26’s sizing and the [earlier reference estimate](GATEWAY_COORDINATION.md#grant-capacity). No preallocation is required.
+The owner approved D37–D40 in #087B-3DOC-B2 and D41–D42 in #087B-3CR on December 19, 2026. These configurable upper bounds supersede D26’s sizing and the [earlier reference estimate](GATEWAY_COORDINATION.md#grant-capacity). No preallocation is required.
 
 | ID | Reference store | Ceiling |
 | --- | --- | ---: |
@@ -68,8 +68,10 @@ Owner approved, recorded in #087B-3DOC-B2. These configurable upper bounds super
 | D38 | Grant pool | 128 slots |
 | D39 | Administrative control | 1 record |
 | D40 | Combined admission, grant and control | 2,177 rows |
+| D41 | Configurable trusted-session pool separate from admission, grants and quotas | 1,024 records |
+| D42 | Aggregate reference authorization store including D40 and D41, excluding future quota storage | 3,201 records |
 
-Assess trusted-session and quota storage separately. Implementation and [operational qualification](TESTING.md#gateway-qualification) remain separate gates.
+Allocate on demand. D42 is subject to [operational qualification](TESTING.md#gateway-qualification). Size future quota storage independently. Keep trusted sessions disabled pending external credential integration and qualification. These decisions do not change executable defaults.
 
 ## Project-wide engineering and regression policy
 
