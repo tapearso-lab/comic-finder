@@ -1,16 +1,14 @@
 # Session handoff
 
-December 19, 2026 (US Central)
+December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop for owner acceptance of #087B-3CR.** Started clean on main at accepted #087B-3C-3 `e47ff1c20037c05826333fd237a3f261766d4221`. Documentation only. [D41–D42](DECISIONS.md#gateway-capacity-ceilings) approved. No executable changes, live access, commit, push or deployment.
+**Stop for owner acceptance of #087B-3CR-1.** Started clean on main at `90835bec30ed75656525e93e17174e182008fa75`. [Offline remediation and evidence](TESTING.md#087b-3cr-1-authorization-remediation) remain uncommitted. No live access, push or deployment. Hosted regression outstanding.
 
 ## Next assignment
 
-**Hold #087B-3D.** Seek owner scope for corrective work and permanent failing-first regressions. With the integrated synthetic fixture starting at 1,000 ms, POST ingress at 31,000 followed by 1,000 allowed authorization and verification in separate probes. Invalid verify ingress also allowed a send. Preserve trusted time across [authority and dispatch](GATEWAY_COORDINATION.md#portable-search-grants).
-
-Resolve shortened replay retention, extended start deadlines in malformed state, hidden contradictory commit fields and acceptance of 1,025 sessions. Review atomic redemption charges, scoped suspension, reservation and feedback context before [quota coordination](GATEWAY_COORDINATION.md#atomic-accounting). Preserve v1 and keep trust disabled pending credential integration and qualification. Require hosted regression for executable acceptance.
+**#087B-3CR-2 independent remediation verification.** Recheck B1, S1–S3 and M1 against the [authorization contract](GATEWAY_COORDINATION.md#transaction-ownership). Keep external trust disabled and hold quota coordination until independent verification and owner acceptance.
 
 ## Continuity
 

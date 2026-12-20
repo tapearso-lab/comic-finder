@@ -30,33 +30,47 @@ function validClient(context) {
 }
 
 function checkRows(tx, { limits, maxGrants = 0, maxSessions, sessionMs }, time) {
+  const watermark = tx.get('control')?.time ?? 0;
+  const recorded = n => Number.isSafeInteger(n) && n >= 0 && n <= watermark;
   let count = 0, sessions = 0;
   for (const [key, row] of tx.entries()) {
     if (key === 'control') continue;
     if (!Number.isSafeInteger(row.expires) || row.expires < 0) throw new Error('accounting');
     if (row.kind === 'session') {
-      if (++sessions > maxSessions || !validSession(key, row, sessionMs, time)) throw new Error('session');
+      if (++sessions > maxSessions || !validSession(key, row, sessionMs, watermark)) throw new Error('session');
       continue;
     }
     if (row.kind === 'grant' && validGrantRow(key, row)) {
       const start = tx.get(row.startKey);
-      if (row.expires > time && (!start?.spent || start.kind !== 'start' ||
+      if (!recorded(row.ingress) || !recorded(row.issued) || row.issued < row.ingress ||
+          row.expires !== row.ingress + searchMs || row.issued >= row.expires ||
+          (!start && row.expires > watermark)) throw new Error('grant-time');
+      if (start && (!start.spent || start.kind !== 'start' ||
           start.deadline !== row.expires || start.generation !== row.generation ||
-          start.client !== row.client || start.environmentKey !== row.environmentKey))
+          start.client !== row.client || start.environmentKey !== row.environmentKey ||
+          start.ingress !== row.ingress || start.admitted > row.issued))
         throw new Error('grant-context');
       continue;
     }
     if (++count > limits.maxRows)
       throw new Error('accounting');
     if (row.kind === 'start' && exact(row, ['kind', 'client', 'environmentKey', 'generation',
-        'deadline', 'windowEnd', 'expires', 'spent']) && /^start:[a-f0-9]{64}$/.test(key) &&
+        'ingress', 'admitted', 'deadline', 'windowEnd', 'expires', 'spent']) && /^start:[a-f0-9]{64}$/.test(key) &&
         /^client:[a-f0-9]{64}$/.test(row.client) && /^environment:[a-f0-9]{64}$/.test(row.environmentKey) &&
         Number.isSafeInteger(row.generation) && typeof row.spent === 'boolean' &&
-        Number.isSafeInteger(row.deadline) && Number.isSafeInteger(row.windowEnd) &&
+        recorded(row.ingress) && recorded(row.admitted) && row.ingress <= row.admitted &&
+        row.admitted < row.deadline && row.deadline === row.ingress + searchMs &&
+        row.windowEnd === row.admitted + limits.windowMs && row.generation >= 0 &&
         row.expires === Math.max(row.deadline, row.windowEnd)) continue;
+    const origin = tx.get(row.startKey);
     if (row.kind === 'claim' && exact(row, ['kind', 'owner', 'startKey', 'state', 'reserveUntil',
-        'expires']) && /^challenge:[a-f0-9]{64}$/.test(key) &&
-        Number.isSafeInteger(row.reserveUntil) && row.reserveUntil >= 0 && row.reserveUntil <= row.expires &&
+        'claimed', 'ingress', 'reserved', 'expires']) && /^challenge:[a-f0-9]{64}$/.test(key) &&
+        recorded(row.claimed) && recorded(row.ingress) && row.ingress <= row.claimed &&
+        row.claimed < row.ingress + searchMs && row.expires === row.claimed + limits.replayMs &&
+        typeof row.reserved === 'boolean' && (!row.reserved || maxGrants) &&
+        row.reserveUntil === (row.reserved ? row.ingress + searchMs : 0) &&
+        (origin ? origin.kind === 'start' && origin.spent && origin.ingress === row.ingress &&
+          origin.admitted <= row.claimed : row.ingress + searchMs <= watermark) &&
         handleToken(row.owner) && /^start:[a-f0-9]{64}$/.test(row.startKey) &&
         ['pending', 'failed', 'uncertain', 'validated'].includes(row.state)) continue;
     throw new Error('accounting');
@@ -131,15 +145,20 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     Math.max(sessionMs, limits.replayMs, limits.windowMs));
 
   // Remember observations even while storage is unavailable or key derivation is pending.
-  let latest = 0;
+  let latest = 0, anomaly = null;
+  function observe(time) {
+    if (!Number.isSafeInteger(time) || time < latest || time > maxTime) {
+      anomaly = {};
+      return false;
+    }
+    latest = time;
+    return true;
+  }
   function readTime() {
     try {
       const time = now();
-      if (Number.isSafeInteger(time) && time >= latest && time <= maxTime) {
-        latest = time;
-        return time;
-      }
-    } catch { /* Treat unavailable clocks as untrusted. */ }
+      if (observe(time)) return time;
+    } catch { anomaly = {}; }
     return null;
   }
 
@@ -152,14 +171,14 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
   async function commit(change) {
     try {
       // Keep publication material local. Only an acknowledgement crosses the store interface.
-      let decision;
+      let decision, calls = 0;
       const result = await store.transact(tx => {
-        if (decision !== undefined) throw new Error('repeated-transaction');
+        if (++calls !== 1) throw new Error('repeated-transaction');
         decision = change(tx);
         return true;
       });
       return exact(result, ['status', 'value']) && result.status === 'committed' &&
-        result.value === true && decision !== undefined ? decision : unavailable;
+        result.value === true && calls === 1 && decision !== undefined ? decision : unavailable;
     } catch {
       return unavailable;
     }
@@ -181,19 +200,37 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     return control;
   }
 
-  function timed(change, ingress = 0) {
-    return commit(tx => {
+  async function timed(change, ingress = 0) {
+    let cutoff, quarantine;
+    const result = await commit(tx => {
       const control = readControl(tx);
       const time = readTime();
-      if (time === null || ingress === null || time < control.time || time < ingress) {
+      if (anomaly || time === null || ingress === null || time < control.time || time < ingress) {
+        anomaly ??= {};
+        quarantine = anomaly;
         // Quarantine previously open starts. Neither cleanup nor recovery resets the watermark.
         tx.set('control', { ...control, time: Math.max(control.time, latest), generation: control.generation + 1 });
-        return unavailable;
+        return quarantine;
       }
       checkRows(tx, settings, time);
       tx.set('control', { ...control, time });
-      return change(tx, time, control);
+      const value = change(tx, time, control);
+      if (value.grant) cutoff = time + value.remainingMs;
+      else if (value.start) cutoff = ingress + searchMs;
+      else if (value.searchId || value.validated) cutoff = value.deadline;
+      return value;
     });
+    if (quarantine) {
+      if (result === quarantine && anomaly === quarantine) anomaly = null;
+      return unavailable;
+    }
+    // Commit acknowledgement can itself be delayed. Never restart a lifetime at publication.
+    if (cutoff !== undefined && !result.reason) {
+      const end = readTime();
+      if (anomaly || end === null || end >= cutoff) return unavailable;
+      if (result.grant) return { ...result, remainingMs: cutoff - end };
+    }
+    return result;
   }
 
   async function issueStart(context, received) {
@@ -217,7 +254,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         if (!capacity(tx, limits, time, client)) return limited;
         const windowEnd = time + limits.windowMs;
         tx.set(id, { kind: 'start', client: client.current, environmentKey, generation: control.generation,
-          deadline, windowEnd, expires: Math.max(deadline, windowEnd), spent: false });
+          ingress, admitted: time, deadline, windowEnd, expires: Math.max(deadline, windowEnd), spent: false });
         return { start };
       }, ingress);
     } catch {
@@ -225,7 +262,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
   }
 
-  async function processChallenge(context, plan, enroll) {
+  async function processChallenge(context, plan, enroll, reportDeadline) {
     if (!allowed(context) || !handleToken(context.start)) return denied;
     const { challenge, start, clientId, environment } = context;
     if (typeof challenge !== 'string' || !/^[!-~]{1,2048}$/.test(challenge)) return denied;
@@ -251,6 +288,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         }
         tx.set(id, { ...row, spent: true });
         tx.set(replay, { kind: 'claim', owner, startKey: id, state: 'pending',
+          claimed: time, ingress: row.ingress, reserved: Boolean(plan),
           reserveUntil: plan ? row.deadline : 0, expires: time + limits.replayMs });
         return { deadline: row.deadline, until: Math.min(row.deadline, time + limits.validationMs),
           generation: control.generation, time };
@@ -259,6 +297,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       if (!exact(claim, ['deadline', 'until', 'generation', 'time']) ||
           !Object.values(claim).every(Number.isSafeInteger) || claim.until > claim.deadline ||
           claim.deadline <= claim.time || claim.deadline > claim.time + searchMs) return unavailable;
+      reportDeadline?.(claim.deadline);
       const time = readTime();
       const outcome = time === null || time < claim.time ? 'uncertain' :
         await validation(validate, schedule, { challenge, environment, deadline: claim.until }, claim.until - time);
@@ -284,7 +323,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
             !client.matches(startRow.client) || startRow.environmentKey !== environmentKey ||
             startRow.generation !== control.generation) throw new Error('lost-start');
         const result = publish(tx, prepared, { startKey: id, client: startRow.client, environmentKey, generation: control.generation,
-          expires: claim.deadline }, claim.deadline - end);
+          issued: end, ingress: startRow.ingress, expires: claim.deadline }, claim.deadline - end);
         if (!session) return result;
         if (tx.has(sessionKey)) throw new Error('collision');
         sweep(tx, end, limits.cleanupBatch);
@@ -327,7 +366,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         if (grantSlots(tx, time) >= maxGrants) return limited;
         tx.set(startKey, { ...entry, spent: true });
         return publish(tx, prepared, { startKey, client: entry.client, environmentKey,
-          generation: control.generation, expires: entry.deadline }, entry.deadline - time);
+          generation: control.generation, issued: time, ingress: entry.ingress, expires: entry.deadline }, entry.deadline - time);
       }, ingress);
     } catch {
       return unavailable;
@@ -355,10 +394,12 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       const checked = { ...plan, current: () => current() === true };
       if (session !== undefined) return trustedAction(trusted, session, input.start, checked);
       return processChallenge({ ...trusted, start: input.start, challenge: input.challenge },
-        checked, enroll);
+        checked, enroll, input.reportDeadline);
     }
     return Object.freeze({
+      observe,
       async available({ path, redemption, ingress }) {
+        if (ingress !== undefined && !observe(ingress)) return timed(() => unavailable, null);
         if (path !== '/v1/capabilities')
           return redemption ? check(redemption, true) : inspect();
         const result = await issueStart(trusted, ingress);

@@ -47,7 +47,15 @@ export function createGateway({ release, planners, policies = [], authority, bud
   return async function handle(envelope) {
     const reject = (status, reason) => reply(status, { reason });
     try {
-      const started = now();
+      const ingress = now();
+      let last = 0;
+      function observe(time) {
+        if ((authority?.observe && !authority.observe(time)) || !Number.isSafeInteger(time) ||
+            time < last || time > 8640000000000000) throw new Error('clock');
+        last = time;
+        return time;
+      }
+      const clock = () => observe(now());
       const { path, body } = envelope ?? {};
       const limit = path === '/v1/authorize' ? 8192 : path === '/v1/verify' ? 4096 : 0;
       if (limit && typeof body === 'string' && (body.length > limit || bytes(body) > limit))
@@ -55,6 +63,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
       const request = parseRequest(envelope, limitDealers);
       if (!request) return reject(400, 'invalid-request');
       if (request.path === '/health') return reply(200, { ok: true });
+      const started = observe(ingress);
       const ready = configured.length && sendOnce && budget?.reserve && authority?.issue && authority?.consume;
       const readState = () => authority.available({ path, release, ingress: started });
       const state = ready ? await readState() : { suspended: true };
@@ -75,7 +84,10 @@ export function createGateway({ release, planners, policies = [], authority, bud
         const { scope, bindings, generations, selections } = await partition(dealers, request, policies);
         const current = () => selections.every(({ id, link, policy }) =>
           unchanged(policy, saved.get(policy)) && choose(link, policies, id) === policy);
-        const issued = await authority.issue({ current, challenge: request.challenge, start: request.start,
+        let expires = started + safeguards.searchMs;
+        const reportDeadline = value => { expires = Math.min(expires, value); };
+        clock();
+        const issued = await authority.issue({ current, reportDeadline, challenge: request.challenge, start: request.start,
           plannerRevision: request.plannerRevision, generations: Object.freeze(generations),
           bindings: Object.freeze(bindings), scope: Object.freeze(scope), safeguards });
         const error = failure(issued, value => exact(value, ['grant', 'remainingMs']) &&
@@ -83,7 +95,9 @@ export function createGateway({ release, planners, policies = [], authority, bud
             value.remainingMs > 0 && value.remainingMs <= safeguards.searchMs :
             value.grant === null && value.remainingMs === 0));
         if (error) return error;
-        return reply(200, { ...issued, scope });
+        const remaining = expires - clock();
+        if (!Number.isSafeInteger(remaining) || remaining <= 0) return denial('unavailable');
+        return reply(200, { grant: issued.grant, remainingMs: Math.min(remaining, issued.remainingMs), scope });
       }
       const { dealerId, linkIndex } = request;
       const link = snapshot(dealers.find(d => d.dealerId === dealerId)?.links[linkIndex]);
@@ -98,8 +112,9 @@ export function createGateway({ release, planners, policies = [], authority, bud
       if (linkDigest !== request.linkDigest) return reject(400, 'invalid-link');
       const identityContext = Object.freeze({ grant: request.grant, binding, method,
         plannerRevision: request.plannerRevision, generation: policy.generation ?? 0 });
+      clock();
       const consumed = await authority.consume({ ...identityContext, safeguards });
-      const time = now();
+      const time = clock();
       const error = failure(consumed, value => exact(value, ['searchId', 'deadline']) &&
         identifier(value.searchId) && Number.isSafeInteger(value.deadline) &&
         value.deadline > time && value.deadline <= time + safeguards.searchMs);
@@ -114,13 +129,13 @@ export function createGateway({ release, planners, policies = [], authority, bud
       if (stopped) return stopped;
       if (!current()) return denial('unavailable');
       const deadline = Math.min(started + verificationMs, scope.deadline);
-      const ports = { budget, sendOnce, now, current, available: async () => !await recheck() };
+      const ports = { budget, sendOnce, now: clock, current, available: async () => !await recheck() };
       let result;
       try {
         result = await dispatch(policy, link, snapshot(request.criteria), scope, ports, deadline);
         if (result.outcome !== 'unverified' && (await recheck() || !current()))
           result = unknown(policy.method, 'unavailable');
-        if (now() >= deadline) result = unknown(policy.method, 'timeout');
+        if (clock() >= deadline) result = unknown(policy.method, 'timeout');
       } catch {
         result = unknown(policy.method, 'unavailable');
       }

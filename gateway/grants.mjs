@@ -28,7 +28,7 @@ export function grantPlan({ plannerRevision, bindings, scope, generations }) {
 
 export function validGrantRow(id, row) {
   return /^grant:[a-f0-9]{64}$/.test(id) && exact(row, ['kind', 'startKey', 'client', 'environmentKey',
-    'plannerRevision', 'generation', 'expires', 'searchId', 'keys', 'spent']) &&
+    'plannerRevision', 'generation', 'ingress', 'issued', 'expires', 'searchId', 'keys', 'spent']) &&
     /^start:[a-f0-9]{64}$/.test(row.startKey) && /^client:[a-f0-9]{64}$/.test(row.client) && /^environment:[a-f0-9]{64}$/.test(row.environmentKey) &&
     identifier(row.plannerRevision) && generation(row.generation) && handleToken(row.searchId) &&
     Array.isArray(row.keys) && row.keys.length > 0 && row.keys.length <= 64 &&

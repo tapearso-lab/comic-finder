@@ -65,6 +65,7 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
     if (hop && !await ports.available()) return fail('unavailable');
     if (!ports.current()) return fail('unavailable');
     if (await ports.budget.reserve(charge) !== true) return fail('budget');
+    if (ports.now() >= deadline) return fail('timeout');
     if (!await ports.available()) return fail('unavailable');
     if (ports.now() >= deadline) return fail('timeout');
     if (!ports.current()) return fail('unavailable');
@@ -73,6 +74,7 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
       dealerId, url, method: 'GET', authentication: api ? 'header' : 'none',
       redirect: 'manual', credentials: 'omit', deadline, maxBytes,
     });
+    if (ports.now() >= deadline) return fail('timeout');
     if (policy.quotaQualified === true && response.remaining !== undefined) {
       if (!Number.isSafeInteger(response.remaining) || response.remaining < 0 ||
           await ports.budget.feedback({ dealerId, method, remaining: response.remaining }) !== true)

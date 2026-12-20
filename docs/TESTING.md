@@ -28,6 +28,18 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## #087B-3CR-1 authorization remediation
+
+December 20, 2026 on clean `90835be`. [Permanent offline fixtures](../tests/grants.test.mjs) and [transaction invariants](GATEWAY_COORDINATION.md#transaction-ownership). Before correction 9 of 54 grant tests failed, including both POST rollback probes, extended start, shortened replay, hidden acknowledgement and 1,025 sessions. Further failing-first probes caught delayed grant acknowledgement, aborted quarantine and delayed HTTP publication.
+
+- B1 checks invalid and backward observations, exclusive 10 s and 30 s cutoffs at ±1 ms and equality, zero sends before dispatch and discarded late evidence.
+- S1 checks D41–42 arithmetic and mixed lower-limit contention, saturation, logical expiry and single-row cleanup. Full-scale provider load remains unmeasured.
+- S2 corrupts start, claim, grant and session timing before use and cleanup.
+- S3 checks hidden fields, symbols, getters, prototypes, exceptions, abort, unavailable and lost or malformed acknowledgement across enrollment, issuance, redemption and invalidation. TRUST7–8 and ROT3 cover ordering, independent grant survival, entropy, protection, collision and rotation.
+- M1 retains TRUST3 concurrent redemption and replay. A third unused binding must independently return denied at expiry.
+
+Node 24.24.0 targeted gateway-integration passed 179/179 with zero skips in 0.23 s (19 added, TRUST3 revised). Smoke passed in 0.74 s with 344 checks, 24 expected browser skips, 1,833 comparisons and 288/288 traceability. Same static source count method as #087B-3C-3 gives 1,069/1,069 gateway and 2,926/2,926 combined, both 100% portable. Automatic and CI plans select 16 jobs including all three gateway files. Hosted execution, independent verification and owner acceptance outstanding. No live or provider qualification.
+
 ## #087B-3C-3 trusted sessions
 
 December 19, 2026 on accepted `ae09237`. Node 24.24.0 targeted gateway-integration passed 160/160 in 0.17 s, zero skipped. Nine new [grant tests](../tests/grants.test.mjs) exercise profile limits, protected storage, binding, fixed expiry, concurrent last-slot enrollment, issuance and redemption, uncertain commits, malformed state, suspension, policy and both Chicago DST transitions. TRUST6 and ROT2 first failed on future generation revival and lost enrollment across rotation. Both passed after generation validation and refreshing the preparation day. Original 151 retained. Automatic plan widens to full. CI plan includes the same three files through existing discovery. Hosted acceptance awaits authorized push. No local full run or live qualification.

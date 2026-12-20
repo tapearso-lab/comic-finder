@@ -23,7 +23,7 @@ export function configuration(profile, input, grants) {
     const p = { maxGrants: 128, maxSessions, sessionMs, ...profile };
     if (!Array.isArray(p.environments) || !p.environments.length ||
         ![...p.environments].every(identifier) || new Set(p.environments).size !== p.environments.length ||
-        !Number.isSafeInteger(p.maxSessions) || p.maxSessions < 0 ||
+        !Number.isSafeInteger(p.maxSessions) || p.maxSessions < 0 || p.maxSessions > 1024 ||
         !positive(p.sessionMs) || p.sessionMs > sessionMs) invalid();
     environments = Object.freeze([...p.environments].sort());
     ({ maxSessions, sessionMs, maxGrants: grants } = p);
@@ -36,6 +36,7 @@ export function configuration(profile, input, grants) {
   if (grants !== undefined && (!positive(grants) || grants > 128)) invalid();
   if (!exact(input, names) || !names.every(k => positive(input[k]) &&
       (k === 'replayMs' || input[k] <= defaults[k])) || input.replayMs < safeguards.searchMs) invalid();
+  if (input.maxRows + (grants ?? 0) + maxSessions + 1 > 3201) invalid();
   const limits = Object.freeze({ ...input });
   const policy = configured ? JSON.stringify([environments, limits, grants, maxSessions, sessionMs]) : null;
   return Object.freeze({ limits, maxGrants: grants, environments, maxSessions, sessionMs, policy });

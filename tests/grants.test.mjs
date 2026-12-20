@@ -648,7 +648,7 @@ test('TRUST3 concurrent last session, single start and binding redemption', asyn
   assert.ok(results.every(r => r.grant));
   assert.equal(results.filter(r => r.session).length, 1);
   const { session } = results.find(r => r.session);
-  const next = await f.request(2);
+  const next = await f.request(3);
   f.clock(30999);
   const issued = await Promise.all([1, 2].map(() => f.port.issueTrusted(next, session)));
   assert.equal(issued.filter(r => r.grant).length, 1);
@@ -659,6 +659,7 @@ test('TRUST3 concurrent last session, single start and binding redemption', asyn
   assert.equal(new Set(uses.filter(r => r.searchId).map(r => r.searchId)).size, 1);
   f.clock(31000);
   assert.deepEqual(await f.port.consume(use(grant)), denied);
+  assert.deepEqual(await f.port.consume(use(grant, 2)), denied);
   assert.deepEqual(await f.service.suspend(true), { suspended: true });
   assert.ok((await f.service.cleanup()).removed);
   assert.equal((await f.rows()).filter(([, r]) => r.kind === 'claim').length, 2);
@@ -756,4 +757,263 @@ test('ROT2 challenge spanning rotation enrolls under the new day', async () => {
   assert.ok((await f.port.issueTrusted(await f.request(), session)).grant);
   const rows = (await f.rows()).map(([, row]) => row);
   assert.equal(rows.find(r => r.kind === 'session').client, rows.findLast(r => r.kind === 'start').client);
+});
+
+// #087B-3CR-1
+for (const phase of ['authorize', 'verify']) {
+  test('B1 ' + phase + ' ingress cannot roll back or be invalid', async () => {
+    for (const value of [31000, 31001, 1001, NaN, Infinity, -1, 1.5, '1000']) {
+      const f = setup();
+      let armed = phase === 'verify' ? false : null;
+      const g = integrated(f, { now() {
+        if (armed === null) armed = true;
+        else if (armed) { armed = false; return value; }
+        return 1000;
+      } });
+      const { response, issued } = await g.begin();
+      armed = true;
+      const result = phase === 'verify' ? await g.verify(issued.grant) : response;
+      assert.equal(result.status, 503);
+      assert.equal(g.sends.length, 0);
+    }
+  });
+}
+
+test('B1 dispatch and evidence require valid time below both cutoffs', async () => {
+  for (const start of [1000, 25000]) {
+    const end = Math.min(start + 10000, 31000);
+    for (const at of [end - 1, end, end + 1, NaN, start - 1]) {
+      for (const before of [true, false]) {
+        const f = setup();
+        let time = 1000, sent = 0;
+        function advance() {
+          time = at;
+          if (at === end - 1) f.clock(at);
+        }
+        const g = integrated(f, { now: () => time,
+          budget: { reserve() { if (before) advance(); return true; } },
+          sendOnce() {
+            sent++;
+            advance();
+            return { status: 200, body: 'ok', complete: true, transferred: 2, decoded: 2 };
+          } });
+        const { issued } = await g.begin();
+        time = start;
+        f.clock(start);
+        const result = JSON.parse((await g.verify(issued.grant)).body);
+        assert.equal(sent, Number(!before || at === end - 1));
+        assert.equal(result.outcome === 'unverified', at !== end - 1);
+      }
+    }
+  }
+});
+
+test('S1 D41–42 ceilings independent of other pools', () => {
+  for (const maxSessions of [1023, 1024]) {
+    const p = configuration({ environments: ['dev'], maxSessions });
+    assert.equal(p.maxSessions + p.maxGrants + p.limits.maxRows + 1, maxSessions + 2177);
+  }
+  for (const maxRows of [2, 2048]) assert.throws(() => sessions({ maxSessions: 1025, maxRows }));
+});
+
+for (const [kind, field] of [['start', 'deadline'], ['claim', 'expires'], ['grant', 'issued'],
+  ['session', 'issued'], ['start', 'windowEnd'], ['claim', 'reserveUntil']]) {
+  test('S2 corrupt ' + kind + ' ' + field + ' blocks use and cleanup', async () => {
+    const f = sessions(), input = await f.request();
+    const result = kind === 'start' ? null : await f.port.issueWithSession(input);
+    if (kind === 'claim') f.clock(2000);
+    const next = await f.request();
+    await f.options.store.transact(tx => {
+      const row = [...tx.values()].find(r => r.kind === kind);
+      if (field === 'expires') row.expires = 31000;
+      else if (field === 'issued') { row.issued = 1001; if (kind === 'session') row.expires++; }
+      else row[field]++;
+    });
+    f.clock(kind === 'start' ? 31000 : kind === 'claim' ? 31001 : 1002);
+    const action = kind === 'start' ? f.port.issue(input) : kind === 'claim' ?
+      f.port.issue({ ...next, challenge: input.challenge }) : kind === 'session' ?
+        f.port.issueTrusted(next, result.session) : f.port.consume(use(result.grant));
+    assert.deepEqual(await action, unavailable);
+    f.clock(20000000);
+    assert.deepEqual(await f.service.cleanup(), unavailable);
+  });
+}
+
+test('S3 malformed commit never publishes credentials', async () => {
+  for (const alter of [
+    r => Object.defineProperty(r, 'reason', { value: 'aborted' }),
+    r => Object.assign(r, { [Symbol()]: false }),
+    r => Object.defineProperty(r, 'value', { get: () => true }),
+    r => Object.defineProperty(r, 'status', { enumerable: false }),
+    r => Object.assign(Object.create({ aborted: true }), r),
+  ]) {
+    const store = memoryStore();
+    let armed = false;
+    const f = sessions({}, { store: { async transact(change) {
+      const result = await store.transact(change);
+      return armed ? alter(result) : result;
+    } }, validate() { armed = true; return { valid: true }; } });
+    const input = await f.request();
+    assert.deepEqual(await f.port.issueWithSession(input), unavailable);
+    armed = false;
+    assert.deepEqual(await f.port.issueWithSession(input), denied);
+  }
+});
+
+test('B1 delayed commit cannot publish expired grant or extend remaining time', async () => {
+  for (const at of [999, NaN, 30999, 31000, 31001]) {
+    const store = memoryStore();
+    let delay = false;
+    const f = setup({ store: { async transact(change) {
+      const result = await store.transact(change);
+      if (delay) f.clock(at);
+      return result;
+    } }, validate() { delay = true; return { valid: true }; } });
+    const result = await f.issue();
+    if (at === 30999) assert.equal(result.remainingMs, 1);
+    else assert.deepEqual(result, unavailable);
+  }
+});
+
+test('S1 mixed pools saturate concurrently and drain in bounded batches', async () => {
+  const f = sessions({ maxSessions: 1, maxRows: 4, maxGrants: 2, cleanupBatch: 1, sessionMs: 30000 });
+  const inputs = [await f.request(), await f.request()];
+  const results = await Promise.all(inputs.map(f.port.issueWithSession));
+  assert.equal(results.filter(r => r.session).length, 1);
+  assert.equal(results.filter(r => r.grant).length, 2);
+  assert.equal((await f.rows()).length, 8);
+  assert.deepEqual(await f.port.available(capabilities), { reason: 'rate-limited' });
+  f.clock(31000);
+  assert.deepEqual(await f.port.consume(use(results[0].grant)), denied);
+  assert.deepEqual(await f.port.invalidate(results.find(r => r.session).session), denied);
+  assert.equal((await f.rows()).length, 8);
+  for (let i = 0; i < 3; i++) assert.deepEqual(await f.service.cleanup(), { removed: 1 });
+  assert.deepEqual(await f.service.cleanup(), { removed: 0 });
+  f.clock(361000);
+  for (let i = 0; i < 4; i++) assert.deepEqual(await f.service.cleanup(), { removed: 1 });
+  assert.equal((await f.rows()).length, 1);
+  assert.ok((await f.port.issueWithSession(await f.request())).session);
+});
+
+test('S3 transaction faults at enrollment, trusted issuance, redemption and invalidation', async () => {
+  for (const step of ['enroll', 'issue', 'redeem', 'invalidate']) {
+    for (const mode of ['throw', 'aborted', 'unavailable', 'uncertain', 'hidden']) {
+      let armed = false, attempts = 0;
+      const store = memoryStore({ fault: () => armed ? mode : null });
+      const f = sessions({}, { store: { async transact(change) {
+        if (armed) attempts++;
+        if (armed && mode === 'throw') throw Error('offline');
+        const r = await store.transact(change);
+        return armed && mode === 'hidden' ? Object.defineProperty(r, 'failed', { value: true }) : r;
+      } }, validate() { armed = step === 'enroll'; return { valid: true }; } });
+      const input = await f.request();
+      const first = await f.port.issueWithSession(input);
+      const committed = ['uncertain', 'hidden'].includes(mode);
+      if (step === 'enroll') {
+        assert.deepEqual(first, unavailable);
+        armed = false;
+        assert.equal((await f.rows()).some(([, r]) => r.kind === 'session'), committed);
+      } else {
+        const next = await f.request();
+        const action = () => step === 'issue' ? f.port.issueTrusted(next, first.session) :
+          step === 'redeem' ? f.port.consume(use(first.grant)) : f.port.invalidate(first.session);
+        armed = true;
+        assert.deepEqual(await action(), unavailable);
+        armed = false;
+        const retry = await action();
+        if (committed) assert.deepEqual(retry, denied);
+        else assert.ok(retry.grant || retry.searchId || retry.invalidated);
+      }
+      assert.equal(attempts, 1);
+    }
+  }
+});
+
+test('TRUST7 invalidation, suspension and advancement during grant preparation', async () => {
+  for (const step of ['invalidate', 'suspend', 'advance']) {
+    const gate = Promise.withResolvers(), entered = Promise.withResolvers();
+    let armed = false;
+    const f = sessions({}, { async protect(purpose, value) {
+      if (armed && purpose === 'grant') { entered.resolve(); await gate.promise; }
+      return digest(JSON.stringify([purpose, value]));
+    } });
+    const { session, grant } = await f.port.issueWithSession(await f.request());
+    armed = true;
+    const pending = f.port.issueTrusted(await f.request(), session);
+    await entered.promise;
+    if (step === 'invalidate') assert.deepEqual(await f.port.invalidate(session), { invalidated: true });
+    else if (step === 'suspend') await f.service.suspend(true);
+    else await f.service.advancePolicy();
+    gate.resolve();
+    assert.deepEqual(await pending, denied);
+    assert.equal(Boolean((await f.port.consume(use(grant))).searchId), step === 'invalidate');
+  }
+});
+
+test('TRUST8 session entropy, protection and retained key collision abort publication', async () => {
+  for (const fault of ['entropy', 'protection', 'collision']) {
+    let serial = 0;
+    const f = sessions({}, {
+      randomBytes: purpose => new Uint8Array(32).fill(purpose === 'session' && fault === 'entropy' ? 0 : ++serial),
+      protect: (purpose, value) => purpose === 'session' ?
+        (fault === 'protection' ? null : ids[0]) : digest(JSON.stringify([purpose, value])),
+    });
+    const prior = fault === 'collision' && await f.port.issueWithSession(await f.request());
+    const input = await f.request();
+    assert.deepEqual(await f.port.issueWithSession(input), unavailable);
+    assert.deepEqual(await f.port.issueWithSession(input), denied);
+    assert.equal((await f.rows()).filter(([, r]) => r.kind === 'grant').length, Number(Boolean(prior)));
+    if (prior) assert.ok((await f.port.issueTrusted(await f.request(), prior.session)).grant);
+  }
+});
+
+test('ROT3 repeated hour and rotation during asynchronous session identity derivation', async () => {
+  for (const stamp of ['2026-11-01T07:00Z', '2026-11-01T09:00Z']) {
+    const at = Date.parse(stamp);
+    let enrolling = false;
+    const f = sessions({}, { async protect(purpose, value) {
+      if (purpose === 'session') enrolling = true;
+      if (purpose === 'client' && enrolling) f.clock(at);
+      return digest(JSON.stringify([purpose, value]));
+    } });
+    f.clock(at - 1);
+    const outstanding = await f.request();
+    const result = await f.port.issueWithSession(await f.request());
+    assert.equal(Boolean(result.session), epoch(at - 1) === epoch(at));
+    assert.ok((await f.port.consume(use(result.grant))).searchId);
+    assert.ok((await f.port.issue(outstanding)).grant);
+  }
+});
+
+test('B1 aborted clock quarantine cannot revive a grant after recovery', async () => {
+  let mode;
+  const f = setup({ store: memoryStore({ fault: () => mode }) });
+  const { grant } = await f.issue();
+  mode = 'aborted';
+  f.clock(NaN);
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  mode = null;
+  f.clock(1001);
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+  assert.deepEqual(await f.port.consume(use(grant)), denied);
+});
+
+test('B1 delayed authorization response respects original capabilities deadline', async () => {
+  const f = setup();
+  const g = integrated(f, { authority: { ...f.port,
+    async available(input) {
+      const result = await f.port.available(input);
+      if (input.path === capabilities.path) f.clock(30000);
+      return result;
+    },
+    async issue(...args) {
+      const result = await f.port.issue(...args);
+      assert.equal(result.remainingMs, 1000);
+      f.clock(31000);
+      return result;
+    },
+  } });
+  const { response, issued } = await g.begin();
+  assert.equal(response.status, 503);
+  assert.deepEqual(issued, unavailable);
 });

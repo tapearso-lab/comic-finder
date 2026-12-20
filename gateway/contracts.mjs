@@ -7,7 +7,11 @@ export const bytes = text => utf8.encode(text).length;
 export const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value);
 export const fields = Object.freeze(Object.keys(normalizeCriteria({}).criteria));
 export const exact = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj) &&
-  Object.keys(obj).length === keys.length && keys.every(key => Object.hasOwn(obj, key));
+  Object.getPrototypeOf(obj) === Object.prototype && Reflect.ownKeys(obj).length === keys.length &&
+  keys.every(key => {
+    const field = Object.getOwnPropertyDescriptor(obj, key);
+    return field?.enumerable && Object.hasOwn(field, 'value');
+  });
 const token = (value, max) => typeof value === 'string' && value.length <= max && /^[!-~]+$/.test(value);
 
 async function hash(data) {
