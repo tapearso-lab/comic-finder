@@ -2,7 +2,7 @@
 
 ## Engineering policy
 
-Apply the owner-approved [T1–T11 engineering policy](DECISIONS.md#project-wide-engineering-and-regression-policy) to every implementation, including test infrastructure. Maintain comprehensive coverage while selecting focused executions during remediation. Preserve comprehensive hosted checks at acceptance milestones. Record the specific risk or governance reason before repeating an unaffected full suite.
+Apply the owner-approved [T1–T23 engineering policy](DECISIONS.md#project-wide-engineering-and-regression-policy) to every implementation, including test infrastructure. Maintain comprehensive coverage while selecting focused executions during remediation. Preserve comprehensive hosted checks at acceptance milestones. Document the reason for every comprehensive local run. Repeat unaffected suites only for a specific risk or governance requirement.
 
 - **T1–T3.** Write automated tests alongside every new behavior. For defects, capture a failing run before correction wherever practical, record the passing rerun and retain each reproducer permanently.
 - **T4–T6.** Exercise valid cases, malformed inputs, denied operations, invalid state and failure propagation. Check numerical thresholds immediately below, at and above. Use deterministic interleaving and clocks for applicable races, asynchronous changes, replay and transaction conflicts.
@@ -10,6 +10,23 @@ Apply the owner-approved [T1–T11 engineering policy](DECISIONS.md#project-wide
 - **T10–T11.** If automation is impractical, document why, propose alternative evidence and obtain explicit owner approval. Each completion report must identify tests added or changed, defect coverage, results, automatic regression integration and remaining gaps.
 
 [Executable code coverage](ROADMAP.md#automated-code-coverage-evaluation) remains a separate future evaluation. Traceability totals do not measure lines or branches executed.
+
+### Execution matrix
+
+Name targets and dependencies in the assignment. Use the [runner plan](#084e-local-and-ci-orchestration) to check selection. These are coverage levels. Existing commands and suites can span levels. Independent runner targets are deferred to #087B-3T.
+
+| Target | L1 individual tests and defect reproduction | L2 affected component regression | L3 affected cross-component integration |
+| --- | --- | --- | --- |
+| Frontend | Reproduce one UI or Activity case | Affected UI, storage, accessibility and security suites | Browser flows at both mounts with changed planning, persistence or asset contracts |
+| Gateway | Reproduce one offline request or race | Gateway, authorization and grant fixtures | Planner parity, wire and authority boundaries with fake transport |
+| Shared components | One criteria, mapping or projection case | CLI, adapter, metadata and planner suites as affected | Compare producer output with browser and offline gateway consumers |
+| Repository integrity | One reference or selection case | `python3 tests/run_regression.py targeted --target docs`, affected links and generated checks | Traceability consumers, selection and offline orchestration for affected interfaces |
+
+- **L0** covers static inspection, syntax, discovery and planning across targets. Focus on L1 during development. Finish implementation with affected L2 and add L3 for interface or dependency changes.
+- **L4** requires comprehensive hosted acceptance for executable changes. Local runs and documentation-only jobs cannot satisfy it.
+- **L5** requires separate owner authorization for live operational qualification. Preserve dealer permissions, platform, performance, privacy, security and release gates.
+
+Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
 ## #087B-3C-2 grant lifecycle
 

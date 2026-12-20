@@ -2,7 +2,7 @@
 
 ## Gateway implementation and recovery
 
-Follow the [current sequence](ROADMAP.md#086b-3-portable-gateway-architecture) and [development and operational boundaries](IMPLEMENTATION_READINESS.md#gateway-readiness). The original dealer batches below are historical. [#087B-1](TESTING.md#087b-1-planner-parity) isolates shared planning. [#087B-2](ARCHITECTURE.md#offline-gateway-contracts) supplies offline contracts and policy dispatch. [#087B-3A](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates) now includes accepted admission and [#087B-3C-2 portable grants](GATEWAY_COORDINATION.md#portable-search-grants) pending review. #087B-3C-3 covers fixed trusted sessions, daily identity rotation and validated environment configuration after separate authorization. #087B-3D covers quota coordination. Provider transport and Cloudflare implementation remain future work. #087C adds the first permitted classifier under dealer-specific controls. #087D integrates the asynchronous [verification behavior](REQUIREMENTS.md#dealer-result-verification) after qualification. No AWS work is scheduled.
+Use the [roadmap](ROADMAP.md#086b-3-portable-gateway-architecture) for sequence, [status](PROJECT_STATUS.md#current-engineering-milestone) for progress and [readiness](IMPLEMENTATION_READINESS.md#gateway-readiness) for development and operational gates. This plan owns delivery and recovery procedures. The original Phase 1 sequence and subsequent dealer checkpoints below preserve historical instructions and evidence.
 
 | Environment | Boundary |
 | --- | --- |

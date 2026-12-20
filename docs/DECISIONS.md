@@ -19,6 +19,20 @@ Owner accepted and closed #087B-3DOC-A on the five-domain model and phased migra
 
 Aim for 60–80% less routine documentation reading, a 400–700 word index, a 300–600 word handoff and typically three to five documentation updates per implementation where appropriate. Preserve all evidence and traceability. Efficiency targets never limit necessary work.
 
+### Reading footprint
+
+Compare the same task at a named revision. Count raw Markdown words with UTF-8 `len(text.split())`, including headings, tables and links. Select each named heading through the next equal or higher heading, counting overlapping lines once. Report common context (AGENTS.md, CONTEXT, PROJECT_STATUS current engineering milestone and active SESSION_HANDOFF) separately from assignment additions. Track required expansions. Report non-Markdown inputs such as dealer JSON, code, fixtures and execution output separately. These estimates describe prescribed reading, independent of actual model consumption or tokens.
+
+For repeatable samples use the following routes in addition to common context. Names identify headings by unique title or prefix. Include Documentation governance and Project-wide engineering and regression policy here and Engineering policy in TESTING for every route.
+
+| #087B-3DOC-A baseline | Assignment additions under selective routing |
+| --- | --- |
+| Frontend Activity (91,635 words) | README Using Activity, REQUIREMENTS Persistent local logging and Security and privacy, ARCHITECTURE Runtime diagnostics, DECISIONS Persistent logging and search history, PERSISTENT_LOGGING_DESIGN in full, TESTING #081D Activity |
+| Gateway grants (93,348 words) | REQUIREMENTS Dealer result verification and Security and privacy, ARCHITECTURE Portable verification gateway, DECISIONS Gateway capacity ceilings, #087B-3C-2 and #087B-3A, GATEWAY_COORDINATION in full, TESTING #087B-3C-2 and Gateway qualification |
+| Cross-component (98,886 words) | Union of both routes plus TESTING #087B-1 planner parity |
+
+Reduction equals 100 × (1 − (common + assignment) / baseline). Use these samples for comparison only. Follow [routing and expansion](CONTEXT.md) for actual work.
+
 ## #087B-3C-2 admission and trust policy
 
 Owner approved December 19, 2026. These supersede the earlier proposed admission values. [Portable grant implementation](GATEWAY_COORDINATION.md#portable-search-grants) and [offline fixtures](TESTING.md#087b-3c-2-grant-lifecycle) cover search authorization. Operational approval and free-tier qualification remain separate.
@@ -30,7 +44,7 @@ Owner approved December 19, 2026. These supersede the earlier proposed admission
 | D23 | 120 starts globally per minute | globalStarts |
 | D24 | 5 outstanding starts per client | clientOpen |
 | D25 | 50 outstanding starts globally | globalOpen |
-| D26 | Provisional 1,024 retained admission rows | maxRows, [capacity review](GATEWAY_COORDINATION.md#grant-capacity) |
+| D26 | Provisional 1,024 retained admission rows (superseded by [D37](#gateway-capacity-ceilings)) | maxRows, [capacity review](GATEWAY_COORDINATION.md#grant-capacity) |
 | D27 | 64 deletions per cleanup batch | cleanupBatch |
 | D28 | Demand-driven idle cleanup, including capacity pressure. Avoid recurring idle beta invocations. Preserve a configurable future scheduling option | [Cleanup](GATEWAY_COORDINATION.md#grant-capacity) |
 | D29 | Challenge replay retention 360 seconds subject to provider qualification | replayMs |
@@ -43,6 +57,19 @@ Owner approved December 19, 2026. These supersede the earlier proposed admission
 | D36 | Usability-first beta within security and cost safeguards | [Verification requirements](REQUIREMENTS.md#dealer-result-verification) |
 
 Rotation must preserve valid trusted sessions and applicable rate windows. Sessions cannot bypass admission, individual authorization, dealer quotas or suspension. Replay, trust and search lifetimes are independent. Preserve the 30-second search deadline, 10-second verification limit, [outbound budgets](ARCHITECTURE.md#initial-operating-budgets) and [70/80% controls](ARCHITECTURE.md#quotas-and-suspension). No combined grant or quota capacity is approved by D26.
+
+## Gateway capacity ceilings
+
+Owner approved, recorded in #087B-3DOC-B2. These configurable upper bounds supersede D26’s sizing and the [earlier reference estimate](GATEWAY_COORDINATION.md#grant-capacity). No preallocation is required.
+
+| ID | Reference store | Ceiling |
+| --- | --- | ---: |
+| D37 | Admission pool | 2,048 rows |
+| D38 | Grant pool | 128 slots |
+| D39 | Administrative control | 1 record |
+| D40 | Combined admission, grant and control | 2,177 rows |
+
+Assess trusted-session and quota storage separately. Implementation and [operational qualification](TESTING.md#gateway-qualification) remain separate gates.
 
 ## Project-wide engineering and regression policy
 
@@ -61,6 +88,23 @@ Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder
 | T9 | Integrate automatic discovery and execution into appropriate local and hosted regression suites. |
 | T10 | For behavior that cannot reasonably be automated, document the limitation, propose alternative evidence and obtain explicit owner approval. |
 | T11 | In every implementation report identify new and changed tests, defect coverage, results, suite integration and remaining gaps. |
+
+Owner-approved additions recorded in #087B-3DOC-B2 extend T1–T11. The [execution matrix](TESTING.md#execution-matrix) defines the levels and targets.
+
+| ID | Mandatory policy |
+| --- | --- |
+| T12 | Use standard execution levels and component targets. |
+| T13 | Identify applicable testing targets in each assignment. |
+| T14 | Select tests from affected components and their dependencies. |
+| T15 | Prefer focused development and defect checks. Include inexpensive affected suites at discretion. |
+| T16 | Run affected component regression at implementation completion. |
+| T17 | Run affected integration tests when interfaces or dependencies change. |
+| T18 | Document why each comprehensive local regression is needed. |
+| T19 | Require comprehensive hosted regression for executable implementation acceptance. |
+| T20 | Obtain separate owner authorization for live operational qualification. |
+| T21 | Distinguish executed, planned, omitted and reused checks. Reuse relevant evidence only when pertinent code, fixtures, configuration and dependencies are unchanged. |
+| T22 | Provide independently executable component targets through existing regression infrastructure. Runner changes belong to #087B-3T. |
+| T23 | Report available execution counts and durations without disproportionate administration. |
 
 Maintain comprehensive test coverage. Use focused checks during development and remediation. Preserve comprehensive hosted regression at acceptance milestones. Repeat unaffected comprehensive suites only when governance or a specific documented risk requires it.
 

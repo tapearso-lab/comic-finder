@@ -2,7 +2,7 @@
 
 ## Gateway readiness
 
-**#087B development authorized.** The owner reports #087B-1 accepted and hosted regression passed. [Firefox upgrade validation](TESTING.md#087b-1-planner-parity) remains open. Owner reports [#087B-2](TESTING.md#087b-2-offline-core) accepted with hosted regression passed. The owner reports #087B-3A through #087B-3BR-1 accepted with hosted regression passed. Owner reports #087B-3C-1 accepted and hosted regression passed. [#087B-3C-2](TESTING.md#087b-3c-2-grant-lifecycle) awaits review. Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and review [separate grant capacity](GATEWAY_COORDINATION.md#grant-capacity) before activation. No gateway is deployed. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
+This assessment owns prerequisites and evidence gaps. See [current progress](PROJECT_STATUS.md#current-engineering-milestone) and [development authorization](DECISIONS.md#087b-1-gateway-implementation-authorization). Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and [D37–D40](DECISIONS.md#gateway-capacity-ceilings) before activation. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
 
 | Evidence class | Finding and remaining work |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Documented provider capabilities | [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) list 10 ms Free HTTP CPU. [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) describes SQLite on Free and potential failures after quota exhaustion. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) documents a seven-day maximum. Confirm actual settings, access, costs and failure modes before reliance. |
 | Security capability | [Turnstile Free](https://developers.cloudflare.com/turnstile/plans/) and [server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) document a token limit of 2,048 characters and eventual convergence of redemption state. Demonstrate independent atomic replay prevention under concurrent authorization attempts. |
 | Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability after provider integration, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
-| Open interface details | Apply [approved D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas). Review grant capacity, storage topology and provider qualification under [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy). Resolve [free-tier evidence gaps](GATEWAY_COORDINATION.md#free-tier-gate) before TEST. |
+| Open interface details | Apply [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas). Qualify storage topology and resolve [free-tier evidence gaps](GATEWAY_COORDINATION.md#free-tier-gate) before TEST. |
 
 **Authorization sizing qualification.** Verify the [approved body limits](ARCHITECTURE.md#initial-operating-budgets) at and above each boundary. Confirm worst-case encoded criteria, token and permitted link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links.
 

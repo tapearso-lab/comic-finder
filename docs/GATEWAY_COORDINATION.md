@@ -177,11 +177,13 @@ Before claim commit no validation has started. A lost claim acknowledgement or c
 
 ### Grant capacity
 
-[D21–D31](DECISIONS.md#087b-3c-2-admission-and-trust-policy) supply the reviewed values used in [grant fixtures](../tests/grants.test.mjs). Configuration remains explicitly injected. The provisional 1,024 admission rows cover starts and replay claims, including reserved claim space for open starts. A separate grant pool counts retained grants and pending grant reservations. The claim reserves a slot through the original deadline, then the disposition replaces it with one row or releases it on definite failure. Uncertain operations retain conservative charges. Fully spent grants stay through expiry. Never evict an unexpired replay record to admit more work.
+[D21–D31](DECISIONS.md#087b-3c-2-admission-and-trust-policy) supply the reviewed values used in [grant fixtures](../tests/grants.test.mjs). Configuration remains explicitly injected. [D37–D40](DECISIONS.md#gateway-capacity-ceilings) govern future sizing. The unchanged fixtures use D26. Admission rows cover starts and replay claims, including reserved claim space for open starts. A separate grant pool counts retained grants and pending grant reservations. The claim reserves a slot through the original deadline, then the disposition replaces it with one row or releases it on definite failure. Uncertain operations retain conservative charges. Fully spent grants stay through expiry. Never evict an unexpired replay record to admit more work.
 
 Integrated start and claim demand triggers bounded cleanup before new capacity checks. Each sweep removes at most the injected batch size (approved 64). Expired rows beyond that batch can still block admission. The explicit cleanup port remains available for future configurable scheduling. No recurring idle invocations. Logical expiration applies even during idle periods. The in-memory reference scans and copies bounded state. Measure CPU, indexing, deletion lag, retention and actual storage before activating any provider.
 
-| Sizing item | Estimate and disposition |
+The following #087B-3C-2 estimates preserve the original proposals. D37 leaves 1,038 units above the same 1,010 estimate before cleanup lag. D38 adopts the proposed slot count. D40 replaces the combined estimate. Validate margins under load before use.
+
+| Historical sizing item | Estimate and disposition |
 | --- | --- |
 | Admission at the approved rates | 120 starts in a rolling minute. Six minutes of steady claims give 720. Allowing up to 30 seconds between start and claim gives a conservative seven-window bound of 840 claims. Adding 120 retained starts and 50 open reservations gives 1,010 units before cleanup lag. Only 14 units of provisional headroom under this deliberately conservative bound. Load-test bursts and backlog |
 | Grant representation | One row per search. Up to 64 unique 64-hex protected digests and one 16-hex spent mask, including bit 63. No per-binding rows. 4,802 bytes for the maximal compact ASCII JSON value or 4,877 bytes including its lookup key as a JSON pair, using 64-character revision and maximal safe integer widths. Excludes heap, transaction copies, indexes and provider overhead |
@@ -289,9 +291,9 @@ Overall complexity is high because state races and resource accounting cross sev
 
 | Assignment | Scope and evidence |
 | --- | --- |
-| #087B-3B and #087B-3BR-1 | Implemented offline, pending owner acceptance. Fixture-driven scope partitioning, deterministic bindings, new status mapping, specific superset proof and compact size boundaries. Fake ports only |
-| #087B-3C-1 | Portable transactions, start admission and atomic challenge claims [tested offline](TESTING.md#087b-3c-1-authorization-foundation). Owner accepted |
-| #087B-3C-2 | [Portable grant lifecycle](#portable-search-grants) implemented offline. [Owner accepted](TESTING.md#087b-3c-2-grant-lifecycle). D37–D40 approved, formal record due in #087B-3DOC-B2 |
+| #087B-3B and #087B-3BR-1 | [Offline contract evidence](TESTING.md#087b-3br-1-contract-hardening). Fixture-driven scope partitioning, deterministic bindings, new status mapping, specific superset proof and compact size boundaries. Fake ports only |
+| #087B-3C-1 | Portable transactions, start admission and atomic challenge claims [tested offline](TESTING.md#087b-3c-1-authorization-foundation) |
+| #087B-3C-2 | [Portable grant lifecycle](#portable-search-grants) and [offline acceptance](TESTING.md#087b-3c-2-grant-lifecycle). Apply [capacity decisions](DECISIONS.md#gateway-capacity-ceilings) in separately authorized work |
 | #087B-3C-3 | [Trusted sessions, identity rotation and validated configuration](#trusted-sessions-and-configuration) require separate implementation authorization |
 | #087B-3D, high | Portable atomic ledger, switches, provider projections and feedback. Simulate competing environments, failures and recovery offline |
 | Subsequent provider assignment, high | After renewed owner approval and free-tier evidence, isolate Cloudflare ingress, validation, SQLite storage, alarms, native monitoring and transport bindings. Preserve both 90% portability gates |
@@ -303,4 +305,4 @@ Race duplicate starts, challenge claims, redemptions, distinct bindings and last
 
 **Deferred runtime evidence.** Validate actual Turnstile token bounds, duplicate behavior, provider timestamps, transaction isolation under concurrency and faults, latency percentiles, CPU, transferred and decoded caps, abort behavior, cold starts, retention, counter drift, alert lag, real operation billing units and kill-switch recovery. Preserve [existing qualification gates](TESTING.md#gateway-qualification).
 
-**Owner choices before operational work.** Review [combined capacity and safety margins](#grant-capacity), proxy trust, identity grouping and the single-writer topology. Qualify the approved timing and admission settings before operational use. Confirm the proposed HTML 5/search cap separately. Qualify each dealer feedback profile and reset rule before activation. Existing limits, dealer restrictions and production exceptions stand.
+**Owner choices before operational work.** Qualify [combined capacity and safety margins](#grant-capacity), proxy trust, identity grouping and the single-writer topology. Qualify the approved timing and admission settings before operational use. Confirm the proposed HTML 5/search cap separately. Qualify each dealer feedback profile and reset rule before activation. Existing limits, dealer restrictions and production exceptions stand.

@@ -15,8 +15,9 @@
 
 ## Regression workflow
 
-Follow the permanent [owner-approved T1–T11 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
+Follow the permanent [owner-approved T1–T23 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
 
+- Identify affected [targets and levels](docs/TESTING.md#execution-matrix) per assignment. Apply T12–T23, including evidence reuse limits, local full-run justification, hosted acceptance and separate live authorization.
 - T1–T3. Test every new executable behavior alongside implementation. Reproduce defects with failing automated tests before fixing wherever practical, demonstrate passing results afterward and retain those tests permanently.
 - T4–T6. Include success and rejection, malformed input, invalid state and failures. Exercise immediately below, at and above numerical limits. Test applicable races, asynchronous changes, replay and transaction conflicts.
 - T7–T9. Never weaken, remove, bypass or silently skip assertions to obtain a pass. Trace tests to requirements, decisions, assignments or defects. Ensure automatic discovery and execution by applicable local and hosted suites.
@@ -41,8 +42,8 @@ Use `python3 tests/run_regression.py full --verbose` for full local integration 
 | [Decisions](docs/DECISIONS.md) | Decision history. |
 | [Testing](docs/TESTING.md) | Testing and acceptance criteria. |
 | [Performance](docs/PERFORMANCE.md) | Performance baseline, workload and checkpoint methodology. |
-| [Project status](docs/PROJECT_STATUS.md) | Current project state. |
-| [Session handoff](docs/SESSION_HANDOFF.md) | Session continuity. |
+| [Project status](docs/PROJECT_STATUS.md) | Current progress and blockers in the current milestone. |
+| [Session handoff](docs/SESSION_HANDOFF.md) | Checkout, stopping point and next action. |
 | AGENTS.md | Development governance. |
 
 Link to authoritative sources and avoid maintaining duplicate authoritative records. Keep the capability matrix consistent with the dealer directory and detailed evidence until automated generation is implemented.

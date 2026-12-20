@@ -1,5 +1,7 @@
 # Roadmap
 
+This roadmap owns scope and sequence. Keep progress in [project status](PROJECT_STATUS.md#current-engineering-milestone). Completed milestones below retain their historical exit evidence.
+
 ## Phase 1 — Search portal
 
 ### Accelerated public beta
@@ -23,11 +25,11 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability assessment. The [delivery plan](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery) separates [gateway development from live dealer permission](IMPLEMENTATION_READINESS.md#gateway-readiness).
 
-| Order | Milestone and status |
+| Order | Sequence and gates |
 | --- | --- |
 | #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
-| **#087B** | Accepted through [#087B-3C-2 grant lifecycle](GATEWAY_COORDINATION.md#portable-search-grants). Trusted sessions and configuration (#087B-3C-3) and quota accounting (#087B-3D) remain separate gates. |
+| **#087B** | [Portable planning, authorization and grants](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates), then separately gated trusted sessions and configuration (#087B-3C-3), quota accounting (#087B-3D) and provider work |
 | #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |
@@ -41,7 +43,7 @@ The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes seque
 
 ### Automated code coverage evaluation
 
-Separate future assignment under [T1–T11](DECISIONS.md#project-wide-engineering-and-regression-policy). Evaluate statement, branch, function and line coverage with emphasis on security-sensitive and correctness-critical gateway decisions, including authorization, dispatch restrictions and false-zero prevention. Requirements traceability measures links to evidence. Executable coverage measures code exercised. Review tooling, implementation and any numerical acceptance thresholds with the owner separately. No tool or target selected.
+Separate future assignment under [T1–T23](DECISIONS.md#project-wide-engineering-and-regression-policy). Evaluate statement, branch, function and line coverage with emphasis on security-sensitive and correctness-critical gateway decisions, including authorization, dispatch restrictions and false-zero prevention. Requirements traceability measures links to evidence. Executable coverage measures code exercised. Review tooling, implementation and any numerical acceptance thresholds with the owner separately. No tool or target selected.
 
 ### Beta refinement backlog
 
