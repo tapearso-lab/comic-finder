@@ -28,6 +28,12 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## #087B-3CR-3B-R authorization maintenance
+
+December 20, 2026. Accepted main `3378621`. The preserved [grant regressions](../tests/grants.test.mjs) first gave 181 passes and 14 failures (exit 1). Twelve B2 acknowledgement races allowed stale sends or evidence. B3 lost rejected ingress and S4 accepted shifted replay times. Ten additional cases cover post-return suspension, delayed inspection and capabilities, health rollback, failed quarantine recovery, clipped validation after cleanup, missing replay, altered pending timing, delayed enrollment and challenge-only HTTP. During development a second gateway clock read at capabilities displaced B1's scripted POST observation. Checking publication against the admission clock retained the original assertion.
+
+Node 24.24.0 offline gateway suite passed 205/205 in 0.22 s with zero skips. Existing local and hosted gateway discovery includes all three suites. Static count by the #087B-3C-3 method gives 1,125/1,125 gateway and 2,982/2,982 combined portable lines. [Reference boundaries](GATEWAY_COORDINATION.md#portable-admission-and-claims) apply. No hosted, provider or live qualification. Owner acceptance pending.
+
 ## #087B-3CR-2 independent verification
 
 December 20, 2026. Clean main at accepted `7f1ec5a4360314ee540754dd415467ee079abe57`. Reused the owner-confirmed comprehensive hosted pass for this revision. Node 24.24.0 targeted gateway-integration passed 179/179 in 0.22 s without skips. Reviewed the 19 additions and TRUST3 against the original review at `90835be`. Additional L1 probes below used the [grant fixture](../tests/grants.test.mjs) in memory with synthetic ports. They are outside the passing suite and need permanent failing-first coverage in authorized remediation.

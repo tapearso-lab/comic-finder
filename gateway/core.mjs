@@ -47,7 +47,10 @@ export function createGateway({ release, planners, policies = [], authority, bud
   return async function handle(envelope) {
     const reject = (status, reason) => reply(status, { reason });
     try {
-      const ingress = now();
+      function sample() {
+        try { return now(); } catch { return NaN; }
+      }
+      const ingress = sample();
       let last = 0;
       function observe(time) {
         if ((authority?.observe && !authority.observe(time)) || !Number.isSafeInteger(time) ||
@@ -55,14 +58,22 @@ export function createGateway({ release, planners, policies = [], authority, bud
         last = time;
         return time;
       }
-      const clock = () => observe(now());
+      const clock = () => observe(sample());
       const { path, body } = envelope ?? {};
       const limit = path === '/v1/authorize' ? 8192 : path === '/v1/verify' ? 4096 : 0;
+      async function rejectIngress(status, reason) {
+        await authority?.recordRejected?.(ingress);
+        return reject(status, reason);
+      }
       if (limit && typeof body === 'string' && (body.length > limit || bytes(body) > limit))
-        return reject(413, 'request-too-large');
+        return rejectIngress(413, 'request-too-large');
       const request = parseRequest(envelope, limitDealers);
-      if (!request) return reject(400, 'invalid-request');
-      if (request.path === '/health') return reply(200, { ok: true });
+      if (!request) return rejectIngress(400, 'invalid-request');
+      if (request.path === '/health') {
+        authority?.observe?.(ingress);
+        return reply(200, { ok: true });
+      }
+      const authorized = authority?.fence?.() ?? (() => true);
       const started = observe(ingress);
       const ready = configured.length && sendOnce && budget?.reserve && authority?.issue && authority?.consume;
       const readState = () => authority.available({ path, release, ingress: started });
@@ -71,6 +82,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
       if (invalid) return invalid;
       const { suspended, start } = state;
       if (path === '/v1/capabilities') {
+        if (!suspended && !authorized(started + safeguards.searchMs)) return denial('unavailable');
         return reply(200, { release, apiVersion: 1, plannerRevisions: [...versions.keys()], suspended,
           dealers: capabilities(configured, !suspended, limitDealers), ...(!suspended && { start }) });
       }
@@ -82,7 +94,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
         return reject(409, 'incompatible-planner');
       if (path === '/v1/authorize') {
         const { scope, bindings, generations, selections } = await partition(dealers, request, policies);
-        const current = () => selections.every(({ id, link, policy }) =>
+        const current = () => authorized() && selections.every(({ id, link, policy }) =>
           unchanged(policy, saved.get(policy)) && choose(link, policies, id) === policy);
         let expires = started + safeguards.searchMs;
         const reportDeadline = value => { expires = Math.min(expires, value); };
@@ -96,7 +108,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
             value.grant === null && value.remainingMs === 0));
         if (error) return error;
         const remaining = expires - clock();
-        if (!Number.isSafeInteger(remaining) || remaining <= 0) return denial('unavailable');
+        if (!current() || !Number.isSafeInteger(remaining) || remaining <= 0) return denial('unavailable');
         return reply(200, { grant: issued.grant, remainingMs: Math.min(remaining, issued.remainingMs), scope });
       }
       const { dealerId, linkIndex } = request;
@@ -105,7 +117,7 @@ export function createGateway({ release, planners, policies = [], authority, bud
       const selected = choose(link, policies, dealerId);
       if (typeof selected === 'string') return denial('denied');
       const policy = saved.get(selected);
-      const current = () => unchanged(selected, policy) && choose(link, policies, dealerId) === selected;
+      const current = () => authorized() && unchanged(selected, policy) && choose(link, policies, dealerId) === selected;
       if (!policy || !current()) return denial('unavailable');
       const { method } = policy;
       const { binding, linkDigest } = await identity(request, dealerId, linkIndex, link, method);

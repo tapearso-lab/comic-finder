@@ -5,6 +5,7 @@ import { configuration, safeguards } from './configuration.mjs';
 import { identities, validSession } from './sessions.mjs';
 
 const { searchMs } = safeguards;
+const clockDomains = new WeakMap();
 const denied = Object.freeze({ reason: 'denied' });
 const unavailable = Object.freeze({ reason: 'unavailable' });
 const suspended = Object.freeze({ reason: 'suspended' });
@@ -32,6 +33,12 @@ function validClient(context) {
 function checkRows(tx, { limits, maxGrants = 0, maxSessions, sessionMs }, time) {
   const watermark = tx.get('control')?.time ?? 0;
   const recorded = n => Number.isSafeInteger(n) && n >= 0 && n <= watermark;
+  const claims = new Map();
+  for (const row of tx.values()) {
+    if (row.kind !== 'claim') continue;
+    if (claims.has(row.startKey)) throw new Error('duplicate-claim');
+    claims.set(row.startKey, row);
+  }
   let count = 0, sessions = 0;
   for (const [key, row] of tx.entries()) {
     if (key === 'control') continue;
@@ -42,6 +49,14 @@ function checkRows(tx, { limits, maxGrants = 0, maxSessions, sessionMs }, time) 
     }
     if (row.kind === 'grant' && validGrantRow(key, row)) {
       const start = tx.get(row.startKey);
+      const claim = claims.get(row.startKey);
+      if (claim && (!claim.reserved || claim.state !== 'validated' || claim.ingress !== row.ingress ||
+          claim.claimed !== row.claimed || row.issued >= claim.validationEnd)) throw new Error('claim-time');
+      if (row.claimed === null) {
+        if (!maxSessions) throw new Error('trust-disabled');
+      } else if (!recorded(row.claimed) || row.claimed < row.ingress || row.claimed > row.issued ||
+          row.issued >= row.claimed + limits.validationMs ||
+          (!claim && watermark < row.claimed + limits.replayMs)) throw new Error('grant-claim');
       if (!recorded(row.ingress) || !recorded(row.issued) || row.issued < row.ingress ||
           row.expires !== row.ingress + searchMs || row.issued >= row.expires ||
           (!start && row.expires > watermark)) throw new Error('grant-time');
@@ -64,8 +79,9 @@ function checkRows(tx, { limits, maxGrants = 0, maxSessions, sessionMs }, time) 
         row.expires === Math.max(row.deadline, row.windowEnd)) continue;
     const origin = tx.get(row.startKey);
     if (row.kind === 'claim' && exact(row, ['kind', 'owner', 'startKey', 'state', 'reserveUntil',
-        'claimed', 'ingress', 'reserved', 'expires']) && /^challenge:[a-f0-9]{64}$/.test(key) &&
+        'claimed', 'validationEnd', 'ingress', 'reserved', 'expires']) && /^challenge:[a-f0-9]{64}$/.test(key) &&
         recorded(row.claimed) && recorded(row.ingress) && row.ingress <= row.claimed &&
+        row.validationEnd === row.claimed + limits.validationMs &&
         row.claimed < row.ingress + searchMs && row.expires === row.claimed + limits.replayMs &&
         typeof row.reserved === 'boolean' && (!row.reserved || maxGrants) &&
         row.reserveUntil === (row.reserved ? row.ingress + searchMs : 0) &&
@@ -145,20 +161,35 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     Math.max(sessionMs, limits.replayMs, limits.windowMs));
 
   // Remember observations even while storage is unavailable or key derivation is pending.
-  let latest = 0, anomaly = null;
+  // All admission instances using this reference store share outstanding decisions.
+  const domain = clockDomains.get(store) ?? { latest: 0, anomaly: null, epoch: {} };
+  clockDomains.set(store, domain);
+  function fence() {
+    const epoch = domain.epoch;
+    return deadline => {
+      if (deadline !== undefined) {
+        const time = readTime();
+        if (time === null || time >= deadline) return false;
+      }
+      return epoch === domain.epoch && !domain.anomaly;
+    };
+  }
+  function quarantineClock() {
+    domain.epoch = domain.anomaly = {};
+  }
   function observe(time) {
-    if (!Number.isSafeInteger(time) || time < latest || time > maxTime) {
-      anomaly = {};
+    if (!Number.isSafeInteger(time) || time < domain.latest || time > maxTime) {
+      quarantineClock();
       return false;
     }
-    latest = time;
+    domain.latest = time;
     return true;
   }
   function readTime() {
     try {
       const time = now();
       if (observe(time)) return time;
-    } catch { anomaly = {}; }
+    } catch { quarantineClock(); }
     return null;
   }
 
@@ -201,33 +232,37 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
   }
 
   async function timed(change, ingress = 0) {
-    let cutoff, quarantine;
+    let cutoff, quarantine, current, sessionExpiry;
     const result = await commit(tx => {
       const control = readControl(tx);
       const time = readTime();
-      if (anomaly || time === null || ingress === null || time < control.time || time < ingress) {
-        anomaly ??= {};
-        quarantine = anomaly;
+      if (domain.anomaly || time === null || ingress === null || time < control.time || time < ingress) {
+        quarantineClock();
+        quarantine = domain.anomaly;
         // Quarantine previously open starts. Neither cleanup nor recovery resets the watermark.
-        tx.set('control', { ...control, time: Math.max(control.time, latest), generation: control.generation + 1 });
+        tx.set('control', { ...control, time: Math.max(control.time, domain.latest), generation: control.generation + 1 });
         return quarantine;
       }
       checkRows(tx, settings, time);
       tx.set('control', { ...control, time });
-      const value = change(tx, time, control);
+      current = fence();
+      const value = change(tx, time, control, deadline => { cutoff = deadline; });
+      if (value.session) sessionExpiry = time + sessionMs;
       if (value.grant) cutoff = time + value.remainingMs;
       else if (value.start) cutoff = ingress + searchMs;
-      else if (value.searchId || value.validated) cutoff = value.deadline;
+      else if (value.searchId || value.validated || value.until) cutoff = value.deadline;
       return value;
     });
     if (quarantine) {
-      if (result === quarantine && anomaly === quarantine) anomaly = null;
+      if (result === quarantine && domain.anomaly === quarantine) domain.anomaly = null;
       return unavailable;
     }
+    if (result.suspended === false && !current()) return unavailable;
     // Commit acknowledgement can itself be delayed. Never restart a lifetime at publication.
     if (cutoff !== undefined && !result.reason) {
       const end = readTime();
-      if (anomaly || end === null || end >= cutoff) return unavailable;
+      if (!current() || end === null || end >= cutoff) return unavailable;
+      if (result.session && end >= sessionExpiry) return { grant: result.grant, remainingMs: cutoff - end };
       if (result.grant) return { ...result, remainingMs: cutoff - end };
     }
     return result;
@@ -288,7 +323,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         }
         tx.set(id, { ...row, spent: true });
         tx.set(replay, { kind: 'claim', owner, startKey: id, state: 'pending',
-          claimed: time, ingress: row.ingress, reserved: Boolean(plan),
+          validationEnd: time + limits.validationMs, claimed: time, ingress: row.ingress, reserved: Boolean(plan),
           reserveUntil: plan ? row.deadline : 0, expires: time + limits.replayMs });
         return { deadline: row.deadline, until: Math.min(row.deadline, time + limits.validationMs),
           generation: control.generation, time };
@@ -311,7 +346,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       return await timed((tx, end, control) => {
         const row = tx.get(replay);
         if (!row || row.state !== 'pending' || row.owner !== owner || row.startKey !== id ||
-            row.expires <= end) return unavailable;
+            row.claimed !== claim.time || row.expires <= end) return unavailable;
         const current = control.generation === claim.generation && !control.suspended &&
           end < claim.until && (!plan || plan.current());
         tx.set(replay, { ...row, state: current ? outcome : 'uncertain' });
@@ -323,7 +358,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
             !client.matches(startRow.client) || startRow.environmentKey !== environmentKey ||
             startRow.generation !== control.generation) throw new Error('lost-start');
         const result = publish(tx, prepared, { startKey: id, client: startRow.client, environmentKey, generation: control.generation,
-          issued: end, ingress: startRow.ingress, expires: claim.deadline }, claim.deadline - end);
+          claimed: claim.time, issued: end, ingress: startRow.ingress, expires: claim.deadline }, claim.deadline - end);
         if (!session) return result;
         if (tx.has(sessionKey)) throw new Error('collision');
         sweep(tx, end, limits.cleanupBatch);
@@ -366,7 +401,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         if (grantSlots(tx, time) >= maxGrants) return limited;
         tx.set(startKey, { ...entry, spent: true });
         return publish(tx, prepared, { startKey, client: entry.client, environmentKey,
-          generation: control.generation, issued: time, ingress: entry.ingress, expires: entry.deadline }, entry.deadline - time);
+          generation: control.generation, claimed: null, issued: time, ingress: entry.ingress, expires: entry.deadline }, entry.deadline - time);
       }, ingress);
     } catch {
       return unavailable;
@@ -397,7 +432,11 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         checked, enroll, input.reportDeadline);
     }
     return Object.freeze({
-      observe,
+      observe, fence,
+      async recordRejected(time) {
+        const valid = observe(time);
+        await timed(() => unavailable, valid ? time : null);
+      },
       async available({ path, redemption, ingress }) {
         if (ingress !== undefined && !observe(ingress)) return timed(() => unavailable, null);
         if (path !== '/v1/capabilities')
@@ -419,6 +458,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
   return {
     issueStart, checkChallenge: context => processChallenge(context), authorityFor, inspect,
     advancePolicy: () => timed((tx, time, control) => {
+      domain.epoch = {};
       const generation = control.generation + 1;
       tx.set('control', { ...control, time, generation });
       return { generation };
@@ -427,6 +467,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       if (typeof value !== 'boolean') return Promise.resolve(denied);
       return commit(tx => {
         const control = readControl(tx);
+        if (value) domain.epoch = {};
         tx.set('control', { ...control, suspended: value, generation: control.generation + Number(value) });
         return { suspended: value };
       });

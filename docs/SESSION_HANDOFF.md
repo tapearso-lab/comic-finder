@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop for #087B-3CR-3A owner decisions.** Main at `7f1ec5a4360314ee540754dd415467ee079abe57` began with four uncommitted #087B-3CR-2 documentation changes. No accepted review hash supplied. [Independent evidence](TESTING.md#087b-3cr-2-independent-verification) and [HTTP assessment](HTTP_BETA_READINESS.md) remain uncommitted. No live work.
+**Stop at owner acceptance for #087B-3CR-3B-R.** Main at accepted `3378621dc5d4c1af843f4f074e8550e9dc3c1f26`. Preserved the interrupted grant tests. Gateway corrections, tests and documentation remain uncommitted. See [offline results](TESTING.md#087b-3cr-3b-r-authorization-maintenance).
 
 ## Next assignment
 
-Reconcile the baseline and resolve the [owner decisions](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). Hold quota design pending authorized remediation, independent verification and acceptance. Keep external trust disabled.
+Await owner review. Independent verification and hosted acceptance remain pending. Keep [operational decisions](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate), quota design, external trust and live work on hold.
 
 ## Continuity
 

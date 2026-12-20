@@ -28,7 +28,7 @@ export function grantPlan({ plannerRevision, bindings, scope, generations }) {
 
 export function validGrantRow(id, row) {
   return /^grant:[a-f0-9]{64}$/.test(id) && exact(row, ['kind', 'startKey', 'client', 'environmentKey',
-    'plannerRevision', 'generation', 'ingress', 'issued', 'expires', 'searchId', 'keys', 'spent']) &&
+    'plannerRevision', 'generation', 'ingress', 'claimed', 'issued', 'expires', 'searchId', 'keys', 'spent']) &&
     /^start:[a-f0-9]{64}$/.test(row.startKey) && /^client:[a-f0-9]{64}$/.test(row.client) && /^environment:[a-f0-9]{64}$/.test(row.environmentKey) &&
     identifier(row.plannerRevision) && generation(row.generation) && handleToken(row.searchId) &&
     Array.isArray(row.keys) && row.keys.length > 0 && row.keys.length <= 64 &&
@@ -77,7 +77,7 @@ export async function redeem(input, context, key, timed, recheck, clients) {
     const client = await clients(context.clientId);
     const environmentKey = await key('environment', context.environment);
     const expected = await bindingKey(key, [binding, method, version]);
-    return await timed((tx, time, control) => {
+    return await timed((tx, time, control, publishBefore) => {
       if (control.suspended) return { reason: 'suspended' };
       const row = tx.get(id);
       if (row?.kind !== 'grant' || !client.matches(row.client) || row.environmentKey !== environmentKey ||
@@ -87,7 +87,11 @@ export async function redeem(input, context, key, timed, recheck, clients) {
       if (index < 0) return denied;
       const bit = 1n << BigInt(index);
       const spent = BigInt('0x' + row.spent);
-      if (recheck) return row.searchId === searchId && (spent & bit) ? { suspended: false } : denied;
+      if (recheck) {
+        if (row.searchId !== searchId || !(spent & bit)) return denied;
+        publishBefore(row.expires);
+        return { suspended: false };
+      }
       if (spent & bit) return denied;
       tx.set(id, { ...row, spent: (spent | bit).toString(16).padStart(16, '0') });
       return { searchId: row.searchId, deadline: row.expires };

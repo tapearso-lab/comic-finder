@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-3CR-2 awaits owner review.** [Independent verification](TESTING.md#087b-3cr-2-independent-verification) leaves clock and replay findings open at accepted `7f1ec5a`. Hold #087B-3D-A. External trust remains disabled.
+**#087B-3CR-3B-R awaits owner acceptance.** [Offline authorization checks](TESTING.md#087b-3cr-3b-r-authorization-maintenance) pass on changes to accepted `3378621`. Independent review and hosted acceptance remain outstanding. Hold #087B-3D-A and live work. HTTP trust remains disabled.
 
 **Earlier checkpoints.** #087B-3DOC-B3 was accepted at `2e704ad`. [Component routes](CONTEXT.md#reading-and-updating-matrix) connect six scoped instruction files. B2 was accepted at `d17bb06`. The owner accepted [#087B-3C-2](TESTING.md#087b-3c-2-grant-lifecycle) with hosted regression passed, closed #087B-3DOC-A and accepted B1 at `4263e9c`. [Ownership](CONTEXT.md#responsibilities-and-authority), [execution policy](TESTING.md#engineering-policy) and [capacity decisions](DECISIONS.md#gateway-capacity-ceilings) are documented.
 

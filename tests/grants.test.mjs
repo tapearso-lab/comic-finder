@@ -1017,3 +1017,219 @@ test('B1 delayed authorization response respects original capabilities deadline'
   assert.equal(response.status, 503);
   assert.deepEqual(issued, unavailable);
 });
+
+// #087B-3CR-3B. Interrupt after commit, before the acknowledgement reaches admission.
+for (const boundary of [4, 5]) {
+  for (const event of ['suspend', 'generation', 'pending', 'committed', 'aborted', 'uncertain', 'expiry']) {
+    test('B2 delayed verification transaction ' + boundary + ' / ' + event, async () => {
+      let mode, count;
+      const backing = memoryStore({ fault: () => mode });
+      const f = setup({ store: { async transact(change) {
+        const reply = await backing.transact(change);
+        if (++count === boundary) {
+          const peer = createAdmission(f.options);
+          if (event === 'suspend') await peer.suspend(true);
+          else if (event === 'generation') await peer.advancePolicy();
+          else if (event === 'pending') f.port.observe(NaN);
+          else if (event === 'expiry') f.clock(11000);
+          else {
+            mode = event;
+            f.clock(NaN);
+            await peer.inspect();
+            f.clock(1000);
+            mode = null;
+          }
+        }
+        return reply;
+      } } });
+      const g = integrated(f);
+      const { issued } = await g.begin();
+      count = 0;
+      const result = await g.verify(issued.grant);
+      assert.ok(count >= boundary);
+      assert.equal(g.sends.length, boundary - 4);
+      assert.equal(JSON.parse(result.body).outcome, 'unverified');
+    });
+  }
+}
+
+test('B3 rejected ingress survives rollback and admission recreation', async () => {
+  for (const at of [30999, 31000, 31001, NaN]) {
+    for (const body of ['{}', 'x'.repeat(4097)]) {
+      const f = setup(), g = integrated(f);
+      const { issued } = await g.begin();
+      const size = (await f.rows()).length;
+      f.clock(at);
+      const response = await g.handle({ path: '/v1/verify', method: 'POST', body });
+      assert.equal(response.status, body === '{}' ? 400 : 413);
+      assert.equal((await f.rows()).length, size);
+      f.clock(1000);
+      const next = integrated(f, { authority: createAdmission(f.options).authorityFor(client) });
+      await next.verify(issued.grant);
+      assert.equal(next.sends.length, 0);
+    }
+  }
+});
+
+test('S4 paired claim shift blocks consumption and cleanup until trusted restore', async () => {
+  for (const at of [380999, 381000, 381001]) {
+    const f = setup(), input = await f.request();
+    f.clock(21000);
+    const { grant } = await f.port.issue(input);
+    const [key, original] = (await f.rows()).find(([, row]) => row.kind === 'claim');
+    await f.options.store.transact(tx => tx.set(key, { ...original, claimed: 1000, expires: 361000 }));
+    assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+    f.clock(361000);
+    assert.deepEqual(await f.service.cleanup(), unavailable);
+    assert.ok((await f.rows()).some(([id]) => id === key));
+    await f.options.store.transact(tx => tx.set(key, original));
+    f.clock(at);
+    await f.service.cleanup();
+    const restored = setup({ store: f.options.store });
+    restored.clock(at);
+    const result = await restored.port.issue({ ...await restored.request(), challenge: input.challenge });
+    assert.equal(Boolean(result.grant), at >= 381000);
+    assert.equal(restored.calls.length, Number(at >= 381000));
+  }
+});
+
+test('S5 delayed enrollment omits expired trust without losing the grant', async () => {
+  for (const at of [1001, 1002, 1003]) {
+    const backing = memoryStore();
+    let delay = false;
+    const f = sessions({ sessionMs: 2 }, { store: { async transact(change) {
+      const result = await backing.transact(change);
+      if (delay) f.clock(at);
+      return result;
+    } }, validate() { delay = true; return { valid: true }; } });
+    const result = await f.port.issueWithSession(await f.request());
+    assert.ok(result.grant);
+    assert.equal(Object.hasOwn(result, 'session'), at < 1002);
+    assert.equal(result.remainingMs, 31000 - at);
+  }
+});
+
+test('B2 suspension after authority returns still fences send and evidence', async () => {
+  for (const boundary of [2, 3]) {
+    const f = setup();
+    let checks = 0;
+    const g = integrated(f, { authority: { ...f.port, async available(input) {
+      const result = await f.port.available(input);
+      if (input.redemption && ++checks === boundary) await f.service.suspend(true);
+      return result;
+    } } });
+    const { issued } = await g.begin();
+    const response = await g.verify(issued.grant);
+    assert.equal(g.sends.length, boundary - 2);
+    assert.equal(JSON.parse(response.body).outcome, 'unverified');
+  }
+});
+
+test('S4 clipped validation retains the original replay horizon after parent cleanup', async () => {
+  const f = setup(), input = await f.request();
+  f.clock(30000);
+  assert.ok((await f.port.issue(input)).grant);
+  f.clock(61000);
+  await f.service.cleanup();
+  const [key, row] = (await f.rows()).find(([, value]) => value.kind === 'claim');
+  await f.options.store.transact(tx => tx.set(key, { ...row, claimed: 29000, expires: 389000 }));
+  f.clock(389000);
+  assert.deepEqual(await f.service.cleanup(), unavailable);
+  assert.ok((await f.rows()).some(([id]) => id === key));
+});
+
+test('B3 rejected clock quarantine survives unavailable storage and admission recreation', async () => {
+  for (const fault of ['aborted', 'uncertain', 'unavailable']) {
+    let mode;
+    const f = setup({ store: memoryStore({ fault: () => mode }) });
+    const { grant } = await f.issue();
+    mode = fault;
+    f.clock(NaN);
+    assert.equal((await integrated(f).handle({ path: '/v1/authorize', method: 'POST', body: '{}' })).status, 400);
+    mode = null;
+    f.clock(1000);
+    const peer = createAdmission(f.options).authorityFor(client);
+    assert.deepEqual(await peer.consume(use(grant)), unavailable);
+    assert.deepEqual(await peer.consume(use(grant)), denied);
+  }
+});
+
+test('B3 health observes time without allocating authority', async () => {
+  const f = setup(), g = integrated(f);
+  const health = () => g.handle({ path: '/health', method: 'GET', body: '' });
+  assert.equal((await health()).status, 200);
+  assert.equal((await f.rows()).length, 0);
+  const { issued } = await g.begin();
+  f.clock(31000);
+  await health();
+  f.clock(1000);
+  await g.verify(issued.grant);
+  assert.equal(g.sends.length, 0);
+});
+
+test('S4 challenge grant requires its unexpired replay record', async () => {
+  const f = setup();
+  const { grant } = await f.issue();
+  const [key] = (await f.rows()).find(([, row]) => row.kind === 'claim');
+  await f.options.store.transact(tx => tx.delete(key));
+  assert.deepEqual(await f.port.consume(use(grant)), unavailable);
+});
+
+test('B2 delayed capability response respects the original deadline', async () => {
+  for (const at of [30999, 31000, 31001]) {
+    const f = setup();
+    const g = integrated(f, { authority: { ...f.port, async available(input) {
+      const result = await f.port.available(input);
+      f.clock(at);
+      return result;
+    } } });
+    const response = await g.handle({ ...capabilities, method: 'GET', body: '' });
+    assert.equal(response.status, at < 31000 ? 200 : 503);
+    assert.equal(Object.hasOwn(JSON.parse(response.body), 'start'), at < 31000);
+  }
+});
+
+test('B2 delayed inspection cannot report available through suspension', async () => {
+  const backing = memoryStore();
+  let pause = true;
+  const f = setup({ store: { async transact(change) {
+    const result = await backing.transact(change);
+    if (pause) {
+      pause = false;
+      await createAdmission(f.options).suspend(true);
+    }
+    return result;
+  } } });
+  assert.deepEqual(await f.service.inspect(), unavailable);
+});
+
+test('S5 HTTP beta accepts challenge only and never enrolls trust', async () => {
+  const f = sessions({ maxSessions: 0 }), g = integrated(f);
+  const { issued, input } = await g.begin();
+  assert.ok(issued.grant);
+  assert.equal(Object.hasOwn(issued, 'session'), false);
+  assert.equal(f.calls.length, 1);
+  assert.deepEqual(await f.port.issueWithSession(await f.request()), denied);
+  assert.deepEqual(await f.port.issueTrusted(await f.request(), 'x'.repeat(43)), denied);
+  const response = await g.handle({ path: '/v1/authorize', method: 'POST',
+    body: JSON.stringify({ ...input, session: 'x'.repeat(43) }) });
+  assert.equal(response.status, 400);
+  assert.ok(!(await f.rows()).some(([, row]) => row.kind === 'session'));
+});
+
+test('S4 disposition checks retained timing against the original pending claim', async () => {
+  const f = setup({ async validate() {
+    await f.options.store.transact(tx => {
+      for (const row of tx.values()) if (row.kind === 'claim') {
+        row.claimed--;
+        row.validationEnd--;
+        row.expires--;
+      }
+    });
+    return { valid: true };
+  } });
+  const input = await f.request();
+  f.clock(2000);
+  assert.deepEqual(await f.port.issue(input), unavailable);
+  assert.ok(!(await f.rows()).some(([, row]) => row.kind === 'grant'));
+});
