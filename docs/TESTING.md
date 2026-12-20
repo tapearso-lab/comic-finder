@@ -28,6 +28,17 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## #087B-3CR-4 independent maintenance verification
+
+December 20, 2026. Clean main at accepted `53d2462011ae7dbb94999d2d149e18aa73a1a477`. Compared admission, grants, core and the append-only grant test diff with `3378621`, [prior failures](#087b-3cr-2-independent-verification) and [reference guarantees](GATEWAY_COORDINATION.md#transaction-ownership). Node 24.24.0 L1 grant names B2/B3/S4/S5 passed 26/26 in 0.10 s. Targeted gateway-integration passed 205/205 in 0.25 s, zero skips. Reused owner-confirmed comprehensive hosted L4 for this HEAD with executable inputs unchanged. No live checks.
+
+- **B2 verified locally (17).** Seven interruptions at each of two delayed acknowledgements distinguish no send from one completed send with unverified evidence. Post-return suspension separately exercises the synchronous check at dispatch and publication. Delayed capabilities and inspection reject stale availability. The 11,000 ms case hits verification expiry. Existing B1 checks independently exercise the shorter remaining search lifetime.
+- **B3 verified locally (3).** Malformed and oversized requests checkpoint ingress without new search authority. Rollback across admission recreation, invalid time with failed storage and health observations prevent reuse. Health and uncommitted observations depend on the same store object.
+- **S4 verified locally (4).** Linked validation and grant times reject paired shifts, missing live replay and altered pending timing. Cleanup preserves the independent replay horizon after parent expiry. Restoration checks both grant and validation count at −1/0/+1 ms. Internally consistent replacement of all durable state requires trusted recovery.
+- **S5 deferred (2).** Delayed enrollment withholds expired trust while retaining a live grant. HTTP v1 rejects session input and the zero-capacity profile denies both internal issuance routes. Requalify before enabling trust.
+
+The 179 existing cases remain intact, including S1 capacity, S3 acknowledgement and M1 independent replay and unused-binding expiry. Transaction ordinals depend on fixture ordering. Integrated races use synthetic API transport through the common dispatch path. HTTP transport and provider behavior require [separate qualification](#gateway-qualification). No wire, native planner, frontend, logging destination or provider dependency change.
+
 ## #087B-3CR-3B-R authorization maintenance
 
 December 20, 2026. Accepted main `3378621`. The preserved [grant regressions](../tests/grants.test.mjs) first gave 181 passes and 14 failures (exit 1). Twelve B2 acknowledgement races allowed stale sends or evidence. B3 lost rejected ingress and S4 accepted shifted replay times. Ten additional cases cover post-return suspension, delayed inspection and capabilities, health rollback, failed quarantine recovery, clipped validation after cleanup, missing replay, altered pending timing, delayed enrollment and challenge-only HTTP. During development a second gateway clock read at capabilities displaced B1's scripted POST observation. Checking publication against the admission clock retained the original assertion.

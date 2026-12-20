@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at owner acceptance for #087B-3CR-3B-R.** Main at accepted `3378621dc5d4c1af843f4f074e8550e9dc3c1f26`. Preserved the interrupted grant tests. Gateway corrections, tests and documentation remain uncommitted. See [offline results](TESTING.md#087b-3cr-3b-r-authorization-maintenance).
+**Stop at owner acceptance for #087B-3CR-4.** Clean main on entry at accepted `53d2462011ae7dbb94999d2d149e18aa73a1a477`. Owner confirms comprehensive hosted pass. [Independent findings and focused checks](TESTING.md#087b-3cr-4-independent-maintenance-verification) recorded. Only documentation changed locally.
 
 ## Next assignment
 
-Await owner review. Independent verification and hosted acceptance remain pending. Keep [operational decisions](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate), quota design, external trust and live work on hold.
+Recorded [D43–D50](DECISIONS.md#http-beta-decisions). D48 places isolated runtime qualification before HTTP quota design. Await owner acceptance and separate authorization for [isolated synthetic Cloudflare qualification](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). Use synthetic inputs with dealer egress disabled. Reuse accepted dealer access evidence. Keep trust disabled, S5 deferred and live traffic on hold.
 
 ## Continuity
 

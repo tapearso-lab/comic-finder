@@ -73,6 +73,133 @@ The owner approved D37–D40 in #087B-3DOC-B2 and D41–D42 in #087B-3CR on Dece
 
 Allocate on demand. D42 is subject to [operational qualification](TESTING.md#gateway-qualification). Size future quota storage independently. Keep trusted sessions disabled pending external credential integration and qualification. These decisions do not change executable defaults.
 
+## HTTP beta decisions
+
+Owner approved D43–D50 on December 20, 2026. These decisions supersede conflicting [readiness proposals](HTTP_BETA_READINESS.md). Earlier requirements otherwise remain in force. Deferred work remains unqualified. Approval of the sequence grants no deployment or live access authority.
+
+### D43 — HTTP-first beta release
+
+The next functional Comic Finder beta release shall include live HTTP verification for all four dealers.
+
+1. Reece’s Rare Comics.
+2. High Grade Comics.
+3. Superworld Comics.
+4. Dale Roberts Comics.
+
+HipComic authenticated API integration follows this release.
+
+All four HTTP dealers must be qualified before public beta republication. Individual dealers may be implemented and qualified incrementally in restricted TEST.
+
+### D44 — Essential authorization remediation
+
+Correct B2, B3 and the demonstrated S4 cross-record temporal inconsistency before enabling live dealer verification.
+
+Establish coherent authorization boundaries and preserve approved expiration, suspension, replay protection and result accuracy requirements.
+
+Comprehensive arbitrary coordinated storage corruption resistance is not a prerequisite for the HTTP beta.
+
+Preserve verified S1, S3 and M1 corrections.
+
+### D45 — Trusted-session deferral
+
+Defer S5 remediation and external trusted-session qualification until after the HTTP beta.
+
+Keep trusted-session issuance and enrollment disabled.
+
+Preserve existing implementation and regression coverage.
+
+S5 must be corrected before trusted sessions are activated.
+
+### D46 — HTTP-only quota scope
+
+Implement the transactional accounting, authorization, suspension and resource protection necessary for HTTP verification.
+
+Deferred work
+
+- Authenticated dealer API transport.
+- Dealer API credential management.
+- HipComic-specific quota feedback.
+- API request batching.
+- External trusted-session activation.
+
+These deferrals do not waive safeguards applicable to HTTP verification.
+
+### D47 — Initial HTTP beta limits
+
+Approve the following configurable initial operational limits:
+
+| Control | Limit |
+|---|---:|
+| Verification requests per client per minute | 20 |
+| Verification requests per client per hour | 120 |
+| Global verification requests per day | 5,000 |
+| Outbound HTTP requests per dealer per minute | 10 |
+| Outbound HTTP requests per dealer per day | 500 |
+| Outbound HTTP requests per dealer per search | 5 |
+| Concurrent browser verification requests | 2 |
+| Overall verification deadline | 30 seconds |
+| Individual verification deadline | 10 seconds |
+| Automatic retries | 0 |
+| Provider consumption warning | 70% |
+| Provider consumption suspension | Before 80% |
+
+The five-request ceiling applies to actual outbound HTTP requests to each dealer within one search, including redirects.
+
+Count every actual outbound request. Preserve shared dealer accounting across environments.
+
+These limits are configurable initial beta values, subject to subsequent owner-approved adjustment informed by operational evidence.
+
+Previously approved admission, authorization and storage limits remain unchanged.
+
+### D48 — Early Cloudflare runtime qualification
+
+Advance isolated Cloudflare runtime qualification immediately following essential authorization remediation and focused independent verification.
+
+An isolated runtime smoke test may use synthetic inputs with dealer egress disabled, under separate owner authorization.
+
+This is an internal engineering activity, not a separate beta release milestone.
+
+Approved implementation and qualification sequence
+
+1. Essential authorization remediation.
+2. Focused independent verification.
+3. Isolated Cloudflare runtime integration and qualification.
+4. HTTP quota coordination design informed by provider findings.
+5. Required HTTP quota implementation and qualification.
+6. Reece’s HTTP verification qualification.
+7. Initial frontend integration in restricted TEST.
+8. High Grade, Superworld and Dale Roberts verification qualification.
+9. Complete four-dealer frontend integration.
+10. HTTP beta acceptance and republication.
+11. Operational measurement.
+12. HipComic authenticated API integration.
+
+Preserve separate owner authorization gates for deployments, live dealer qualification and public republication.
+
+### D49 — Reuse existing dealer access qualification
+
+The owner confirms that permissible dealer access was investigated during original dealer qualification.
+
+Reuse existing accepted dealer research and access qualification evidence.
+
+Do not repeat completed research, permission investigations or dealer outreach without material new evidence warranting reconsideration.
+
+Technical HTTP verification qualification, Cloudflare compatibility and inventory classification accuracy remain required.
+
+Live dealer requests require separate owner authorization.
+
+Respect newly encountered access restrictions.
+
+### D50 — Evidence-driven incremental engineering
+
+Prioritize functional delivery, controlled operational qualification and measured performance.
+
+Introduce additional testing infrastructure where justified by actual risks, recurring defects or demonstrated engineering efficiency.
+
+Do not make a comprehensive new testing framework, exhaustive offline testing initiative or unrelated historical retrospective a prerequisite for the HTTP beta.
+
+Existing T1–T23 and DOC1–DOC12 remain unchanged.
+
 ## Project-wide engineering and regression policy
 
 Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder, starting with #087B-3BR-1. See [execution and evidence](TESTING.md#engineering-policy) and [agent instructions](../AGENTS.md#regression-workflow).

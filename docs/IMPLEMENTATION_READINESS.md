@@ -2,7 +2,7 @@
 
 ## Gateway readiness
 
-This assessment owns prerequisites and evidence gaps. See [current progress](PROJECT_STATUS.md#current-engineering-milestone) and [development authorization](DECISIONS.md#087b-1-gateway-implementation-authorization). Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and [D37–D42](DECISIONS.md#gateway-capacity-ceilings) before activation. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
+This assessment owns prerequisites and evidence gaps. See [current progress](PROJECT_STATUS.md#current-engineering-milestone) and [development authorization](DECISIONS.md#087b-1-gateway-implementation-authorization). Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and [D37–D42](DECISIONS.md#gateway-capacity-ceilings) before activating the applicable capabilities. Apply [D43–D50](DECISIONS.md#http-beta-decisions) including the trust and API deferrals. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
 
 | Evidence class | Finding and remaining work |
 | --- | --- |
@@ -12,7 +12,7 @@ This assessment owns prerequisites and evidence gaps. See [current progress](PRO
 | Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability after provider integration, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
 | Open interface details | Apply [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas). Qualify storage topology and resolve [free-tier evidence gaps](GATEWAY_COORDINATION.md#free-tier-gate) before TEST. |
 
-**Authorization prerequisite.** [Independent verification](TESTING.md#087b-3cr-2-independent-verification) found stale authority and early replay. Keep quota coordination design on hold pending remediation, verification and owner acceptance. Existing [port requirements](GATEWAY_COORDINATION.md#http-and-ports), [accounting](GATEWAY_COORDINATION.md#atomic-accounting) and [feedback](GATEWAY_COORDINATION.md#dealer-feedback) remain open.
+**Authorization prerequisite.** [Independent verification](TESTING.md#087b-3cr-4-independent-maintenance-verification) confirms the reference corrections. After acceptance and separate authorization, qualify isolated Cloudflare behavior with synthetic inputs and dealer egress disabled before HTTP quota design. Existing [port requirements](GATEWAY_COORDINATION.md#http-and-ports), [accounting](GATEWAY_COORDINATION.md#atomic-accounting) and [feedback](GATEWAY_COORDINATION.md#dealer-feedback) remain open.
 
 **Authorization sizing qualification.** Verify the [approved body limits](ARCHITECTURE.md#initial-operating-budgets) at and above each boundary. Confirm worst-case encoded criteria, token and permitted link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links.
 
@@ -20,14 +20,14 @@ This assessment owns prerequisites and evidence gaps. See [current progress](PRO
 
 ### Dealer authorization queue
 
-The [owner’s local #086A observations](ROADMAP.md#dealer-search-result-verification-feasibility) establish technical feasibility only. Operational authorization remains outstanding for all four, in priority order.
+The [owner’s local #086A observations](ROADMAP.md#dealer-search-result-verification-feasibility) establish technical feasibility only. Reuse accepted access evidence under D49. Reopen research, permission checks or outreach only on material new evidence. Each dealer still requires separate live authorization, Cloudflare compatibility and classification checks in priority order.
 
 1. Reece’s Rare Comics
 2. High Grade Comics
 3. Superworld Comics
-4. Dale Roberts Comics, including separate redirect permission
+4. Dale Roberts Comics, including verification of redirect scope against accepted evidence
 
-Record permitted interface, methods, restrictions, volume, evidence and continuing permission in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. HipCommerce confirmed [read-only access terms](research/dealers/hipcomic.md#hipcommerce-access). Key issuance, commercial-use clarification and operational qualification remain open. No new access follows from this assessment.
+Respect new restrictions and record material changes in the individual dealer report. No permission transfers from browser link acceptance. QualityComix remains blocked following HTTP 403. The authorized API opportunity for We The Collectors is deferred. HipCommerce confirmed [read-only access terms](research/dealers/hipcomic.md#hipcommerce-access). Key issuance, commercial-use clarification and operational qualification remain open. No new access follows from this assessment.
 
 ## Historical Phase 1 assessment
 

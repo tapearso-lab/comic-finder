@@ -130,7 +130,7 @@ Maintain explicit dealer permission independently of navigation capability metad
 | --- | --- |
 | Verification per IP | 20/minute and 120/hour |
 | Global verification | 5,000/day |
-| HTML outbound per dealer, including redirects | 10/minute and 500/day. Proposed 5/search |
+| HTML outbound per dealer, including redirects | 10/minute, 500/day and [5/search](DECISIONS.md#http-beta-decisions) |
 | HipComic API outbound, provisional and inactive | 5/second, 120/minute, 5,000/day, 60/user search across all invocations, zero retries |
 | Browser scheduling | Two concurrent verifications, 30 seconds overall per search |
 | CPU per verification | Preferred 5 ms, hard 10 ms |
