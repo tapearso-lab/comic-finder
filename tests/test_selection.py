@@ -17,7 +17,10 @@ def main():
         parser.error('Enable Python assertions')
     data = json.loads(subprocess.check_output(
         [args.node, 'tests/suite.mjs', '--development-inventory'], cwd=ROOT))
+    # #087B-3T. Both inventory forms register only, even for Node-capable cases.
+    listed = json.loads(subprocess.check_output([args.node, 'tests/suite.mjs', '--list-tests'], cwd=ROOT))
     cases = data['cases']
+    assert listed == list(cases) and data['executed'] == 0
     selections = data['selections']
     browser = {name for name, item in cases.items() if item['browserOnly']}
     sentinels = {name for name, item in cases.items() if item['group'] == 'sentinel'}
@@ -54,7 +57,29 @@ def main():
     for paths in [[], ['unknown'], ['js/criteria.mjs'], ['tests/suite.mjs'],
                   ['docs/TESTING.md'], ['docs/research/report.md'], ['docs/research/options.json'], ['js/hipcomic.mjs', 'js/logger.mjs']]:
         assert scope(paths) == {'full'}, paths
+    # #087B-3T. Pin the isolated commands and their union against comprehensive coverage.
     full = plan({'full'})
+    for path in ('AGENTS.md', 'tests/AGENTS.md', 'docs/AGENTS.md', 'js/AGENTS.md',
+                 'js/activity/AGENTS.md', 'gateway/AGENTS.md', 'data/AGENTS.md', 'docs/CONTEXT.md'):
+        assert scope([path]) == {'docs'}
+        assert scope([path, 'tests/run_regression.py']) == {'full'}
+        assert scope([path, 'js/view.mjs']) == {'docs', 'ui'}
+    for path in ('gateway/other.md', 'tests/AGENTS.md.py', 'data/dealers.json', 'docs/tool.py'):
+        assert scope([path]) == {'full'}
+    for target, filename in [('gateway-core', 'gateway'), ('authorization', 'authorization'), ('grants', 'grants')]:
+        assert plan({target}) == {'gateway': [args.node, '--test', f'tests/{filename}.test.mjs']}
+    components = {'gateway-integration': ['gateway'], 'selection': ['selection'], 'automation': ['automation'],
+                  'repository': ['repository', 'whitespace'], 'metadata': ['repository', 'freshness', 'asset versions']}
+    for target, names in components.items():
+        assert plan({target}) == {name: full[name] for name in names}
+    assert plan(set(components) | {'gateway-core', 'grants', 'authorization'}) == {
+        name: full[name] for names in components.values() for name in names}
+    assert plan({'grants', 'ui'}) == {**plan({'ui'}), **plan({'grants'})}
+    assert plan({'grants', 'authorization'})['gateway'] == full['gateway'][:2] + full['gateway'][3:]
+    assert set(full) == {'CLI + trace', 'repository', 'whitespace', 'selection', 'automation', 'gateway',
+                         'freshness', 'asset versions', 'browser', 'crypto', 'batches', 'fragmentation',
+                         'hpke', 'storage', 'capture', 'workspace'}
+    assert dict(jobs({'full'}, args.node, 'chrome', ci=True)).keys() == full.keys()
     # #087B-3C-1 / T9. Lifecycle and gateway fixtures travel together in full and hosted plans.
     for hosted in (False, True):
         for path in ['gateway/admission.mjs', 'gateway/transactions.mjs', 'tests/authorization.test.mjs',
@@ -81,6 +106,7 @@ def main():
         status = execute([('synthetic', [sys.executable, '-c', 'print("first failure");raise SystemExit(17)']),
                           ('unexpected', [])])
     assert status == 17 and b'first failure' in error.buffer.getvalue()
+    print(f'{len(cases)} registered, 0 suite bodies executed.')
     print('Passed selection coverage, dependency mapping, qualification isolation and failure propagation.')
 
 

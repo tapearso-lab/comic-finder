@@ -16,7 +16,12 @@ DEALERS = {'reeces', 'dale-roberts', 'high-grade-comics', 'qualitycomix', 'super
            'mycomicshop', 'comicconnect', 'comiclink', 'worldwide-comics',
            'heritage-auctions', 'hipcomic', 'wtc-comics'}
 ADAPTERS = {f'js/{name}.mjs' for name in DEALERS}
-TARGETS = DEALERS | {'docs', 'ui', 'activity', 'security', 'smoke-ui', 'startup'}
+GATEWAY = {'gateway-core': 'tests/gateway.test.mjs', 'authorization': 'tests/authorization.test.mjs',
+           'grants': 'tests/grants.test.mjs'}
+COMPONENTS = set(GATEWAY) | {'gateway-integration', 'selection', 'automation', 'repository', 'metadata'}
+DOC_PATHS = {'README.md', 'CHANGELOG.md', 'AGENTS.md', 'tests/AGENTS.md', 'gateway/AGENTS.md', 'data/AGENTS.md',
+                'js/AGENTS.md', 'js/activity/AGENTS.md'}
+TARGETS = COMPONENTS | DEALERS | {'docs', 'ui', 'activity', 'security', 'smoke-ui', 'startup'}
 SECURITY = ('crypto', 'batches', 'fragmentation', 'hpke')
 
 
@@ -54,7 +59,7 @@ def scope(paths):
         elif path.startswith('docs/research/') or path == 'docs/TESTING.md':
             # These include inputs read by the suite, even in Markdown.
             return {'full'}
-        elif path in {'README.md', 'CHANGELOG.md'} or (path.startswith('docs/') and path.endswith('.md')):
+        elif path in DOC_PATHS or (path.startswith('docs/') and path.endswith('.md')):
             targets.add('docs')
         else:
             return {'full'}
@@ -71,16 +76,24 @@ def resolve_targets(tier, targets):
 def jobs(targets, node, chrome, base="HEAD", reliability=False, ci=False):
     python = sys.executable
     full = 'full' in targets
-    yield 'CLI + trace', [python, 'tests/run_cli.py', '--node', node]
-    if full or 'docs' in targets:
+    legacy = targets - COMPONENTS  # Existing tiers and targets always include CLI + trace.
+    if legacy:
+        yield 'CLI + trace', [python, 'tests/run_cli.py', '--node', node]
+    repository = full or bool(targets & {'docs', 'repository'})
+    if repository or 'metadata' in targets:
         yield 'repository', [python, 'tests/validate_repository.py', base]
+    if repository:
         yield 'whitespace', ['git', 'diff', '--check', base, '--']
-    if full:
+    if full or 'selection' in targets:
         yield 'selection', [python, 'tests/test_selection.py', '--node', node]
+    if full or 'automation' in targets:
         yield 'automation', [python, 'tests/test_automation.py']
-        yield 'gateway', [node, '--test', 'tests/gateway.test.mjs', 'tests/authorization.test.mjs', 'tests/grants.test.mjs']
+    files = [path for key, path in GATEWAY.items() if full or 'gateway-integration' in targets or key in targets]
+    if files:
+        yield 'gateway', [node, '--test', *files]
+    if full or 'metadata' in targets:
         yield 'freshness', [node, 'tools/generate-runtime-directory.mjs', '--check']
-    if targets - {'docs', 'security', 'smoke'}:
+    if 'metadata' in targets or legacy - {'docs', 'security', 'smoke'}:
         yield 'asset versions', [node, 'tools/version-assets.mjs', '--check']
     groups = {'original' if d in {'reeces', 'dale-roberts'} else d for d in DEALERS & targets}
     if 'startup' in targets:
@@ -115,6 +128,17 @@ def jobs(targets, node, chrome, base="HEAD", reliability=False, ci=False):
 
 def concise(name, raw):
     text = raw.decode(errors='replace').strip()
+    if name == 'gateway':
+        totals = re.findall(r'^(?:#|ℹ) (tests|pass|fail|cancelled|skipped|todo) ([0-9]+)$', text, re.M)
+        return ', '.join(f'{count} {label}' for label, count in totals) or 'passed'
+    if name in ('storage', 'capture', 'workspace'):
+        counts = re.findall(r'^\{(?:"stage":"[a-z]+",)?"passed":([0-9]+)\b', text, re.M)
+        if counts:
+            return f'{sum(map(int, counts))} checks passed'
+    if name == 'selection':
+        inventory = re.search(r'^\d+ registered, 0 suite bodies executed\.$', text, re.M)
+        if inventory:
+            return inventory.group()
     if name == 'reliability':
         return text
     if name == 'CLI + trace':
@@ -152,7 +176,9 @@ def failure_report(path, name, result):
 
 
 def execute(plan, verbose=False, artifact=None):
-    for name, cmd in plan:
+    plan = list(plan)
+    beginning = perf_counter()
+    for index, (name, cmd) in enumerate(plan):
         started = perf_counter()
         try:
             if None in cmd:
@@ -161,7 +187,8 @@ def execute(plan, verbose=False, artifact=None):
         except OSError as error:
             result = subprocess.CompletedProcess(cmd, 2, stdout=str(error).encode())
         if result.returncode:
-            print(f'{name} failed ({result.returncode})', file=sys.stderr, flush=True)
+            print(f'{name} failed ({result.returncode}) after {perf_counter() - started:.2f}s. '
+                  f'Jobs passed: {index}, {len(plan) - index - 1} not run after failure.', file=sys.stderr, flush=True)
             if artifact:
                 try:
                     failure_report(artifact, name, result)
@@ -171,7 +198,9 @@ def execute(plan, verbose=False, artifact=None):
                 sys.stderr.buffer.write(result.stdout)
             return result.returncode if result.returncode > 0 else 128 - result.returncode
         detail = result.stdout.decode(errors='replace').strip() if verbose else concise(name, result.stdout)
-        print(f'{name} {perf_counter() - started:.2f}s  {detail}', flush=True)
+        suffix = '' if detail == 'passed' else f'  {detail}'
+        print(f'{name} {perf_counter() - started:.2f}s  passed{suffix}', flush=True)
+    print(f'Jobs passed: {len(plan)} in {perf_counter() - beginning:.2f}s.', flush=True)
     return 0
 
 
@@ -181,7 +210,7 @@ def main():
     parser.add_argument('--reliability', action='store_true', help='Full local release review only')
     parser.add_argument('--devtools-startup', action='store_true', help='CI diagnostic only: one real-clock pair')
     parser.add_argument('--failure-report', type=Path, help='CI-only shareable failure metadata')
-    parser.add_argument('--target', action='append', default=[], help=', '.join(sorted(TARGETS)))
+    parser.add_argument('--target', action='append', default=[], choices=sorted(TARGETS))
     parser.add_argument('--base', help='Infer targets from merge base and current working tree')
     parser.add_argument('--verbose', action='store_true', help='Show successful child output including Activity reports')
     parser.add_argument('--plan', action='store_true', help='Show commands without executing them')
@@ -224,7 +253,13 @@ def main():
     else:
         print(f'{args.tier} regression — ' + ', '.join(sorted(targets)), flush=True)
         plan = list(jobs(targets, args.node, find_chrome(args.chrome), base, args.reliability, ci=args.tier == 'ci'))
+    selected = dict(plan)
+    omitted = [name for name, _ in jobs({'full'}, args.node, args.chrome) if name not in selected]
+    print(f'Jobs selected: {len(plan)}. No evidence reused.', flush=True)
+    if omitted:
+        print('Standard jobs omitted by scope or substitution — ' + ', '.join(omitted), flush=True)
     if args.plan:
+        print('Plan only — 0 jobs executed.')
         for name, cmd in plan:
             print(name, *cmd)
         return 0

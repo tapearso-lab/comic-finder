@@ -51,7 +51,8 @@ const assert = (condition, message = 'Assertion failed') => { if (!condition) th
 const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.stringify(expected),
   `Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
 // Development groups never affect the unfiltered CLI or qualification commands.
-const inventory = !browser && process.argv.includes('--development-inventory');
+const listTests = !browser && process.argv.includes('--list-tests');
+const inventory = listTests || (!browser && process.argv.includes('--development-inventory'));
 const development = diagnosticQuery.getAll('development');
 const groups = new Map();
 function selectedForDevelopment(group, targets) {
@@ -3388,14 +3389,16 @@ await test('Runtime startup uses only the pinned projection and recovers after r
   });
 }, true, 'startup');
 
-if (inventory) {
+if (listTests) {
+  console.log(JSON.stringify([...testIds]));
+} else if (inventory) {
   const targets = new Set(['ui', ...[...groups.values()].map(item => item.group).filter(Boolean)]);
   const selections = {};
   for (const target of targets) {
     selections[target] = [...groups].filter(([, item]) => selectedForDevelopment(item.group, [target]))
       .map(([name]) => name);
   }
-  console.log(JSON.stringify({ cases: Object.fromEntries(groups), selections }));
+  console.log(JSON.stringify({ cases: Object.fromEntries(groups), selections, executed: passed + failures.length }));
 } else if (development.length) {
   const available = new Set([...groups.values()].map(item => item.group));
   for (const value of development) {
@@ -3403,7 +3406,7 @@ if (inventory) {
   }
   if (!passed && !failures.length) failures.push('Empty development selection');
 }
-if (!browser && process.argv.includes('--list-tests')) console.log(JSON.stringify([...testIds]));
+if (!browser && !inventory && process.argv.includes('--run-with-ids')) console.log(JSON.stringify([...testIds]));
 const summary = (development.length ? `Development: ${filtered} filtered. ` : '') + `${passed} passed, ${failures.length} failed, ${skipped} skipped.`;
 const paritySummary = `${parityComparisons} exact model comparisons, ${parityQueries.size} distinct inputs.`;
 if (browser) {

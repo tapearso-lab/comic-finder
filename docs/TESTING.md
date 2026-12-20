@@ -13,7 +13,7 @@ Apply the owner-approved [T1–T23 engineering policy](DECISIONS.md#project-wide
 
 ### Execution matrix
 
-Name targets and dependencies in the assignment. Use the [runner plan](#084e-local-and-ci-orchestration) to check selection. These are coverage levels. Existing commands and suites can span levels. Independent runner targets are deferred to #087B-3T.
+Name targets and dependencies in the assignment. Use the [runner plan](#084e-local-and-ci-orchestration) to check selection. These are coverage levels. Existing commands and suites can span levels. Use the [independent targets](#087b-3t-component-targets) for focused execution.
 
 | Target | L1 individual tests and defect reproduction | L2 affected component regression | L3 affected cross-component integration |
 | --- | --- | --- | --- |
@@ -654,6 +654,27 @@ Use one command for the current need. Run from the repository root. The [runner]
 | Direct work, no usable CI or local integration evidence required | Run `python3 tests/run_regression.py full --verbose` when full coverage is due. A canceled, skipped, failed, stale or docs-only job provides no full pass. Preserve the original failure before a targeted investigation. |
 | Authorized release review | Use `python3 tests/run_regression.py full --reliability --verbose` on comparable local hardware. This substitutes the [bounded round](PERFORMANCE.md#084e-reliability-reporting) for the ordinary browser job so the standard pair runs once. Coordinate already scheduled work. Performance, physical device, hosted, platform and owner procedures remain separate. |
 
+#### #087B-3T component targets
+
+Run `python3 tests/run_regression.py targeted --target gateway-core` from the root. Substitute a target below or repeat `--target` for a union. Shared commands and gateway files run once per invocation. These targets alone omit CLI, browser, reliability, security and Activity storage suites. Existing targets such as `docs` still include CLI and traceability. Adding `--base` also selects inferred dependencies and can widen to full. Invalid explicit names or use outside targeted mode exit 2 before execution.
+
+| Target | Existing coverage |
+| --- | --- |
+| `gateway-core` | Node gateway.test.mjs including planner, wire and fake transport |
+| `authorization` | Node authorization.test.mjs including admission, transactions and claims |
+| `grants` | Node grants.test.mjs including issuance, redemption and integrated flows |
+| `gateway-integration` | All three files in the full offline Node command |
+| `selection` | test_selection.py checks actual registrations, groups, dependencies and target isolation |
+| `automation` | test_automation.py checks offline orchestration, failure handling and report safety |
+| `repository` | validate_repository.py including privacy, references, dealer evidence preservation and untracked whitespace, plus Git diff whitespace |
+| `metadata` | Same validator plus runtime directory and asset version freshness. Add CLI and browser parity checks separately when changing metadata. |
+
+Append `--plan` for commands only. A plan launches zero jobs. For registration only use `node tests/suite.mjs --list-tests` (JSON IDs) or `--development-inventory` (cases and groups). Both load fixtures and skip callbacks. The selection job executes Python assertions, reporting shared suite registrations separately. For execution with IDs use the [CLI runner](../tests/run_cli.py).
+
+Read job durations separately from test counts. A passing validator or Python assertion script counts as one job. The runner lists omitted standard jobs, stops on failure and reports remaining jobs as unrun. It never imports prior evidence. Report external reuse separately with revision, scope and unchanged inputs. Full and hosted plans retain all components. A plan cannot satisfy hosted acceptance.
+
+**December 19, 2026 local evidence.** Starting from accepted `2e704ad`, the new inventory check initially failed parsing extra execution output and the plan check failed on missing nonexecution labeling. Both passed after correction. Selection (0.30 s, 368 registrations and zero shared callbacks) and automation (0.16 s) passed. Node 24.24.0 passed 68 core (0.12 s), 49 authorization (0.09 s) and 34 grant tests (0.13 s) independently. Integration passed the same 151 tests in 0.14 s without skips. The CLI and trace job (0.72 s) passed 344 cases with 24 browser skips, 1,833 comparisons across 813 inputs and 288/288 locally complete traces. Repository validation preserved all 303 prior evidence records. Whitespace and both freshness checks passed. Auto and CI plans selected 16 jobs each. No hosted execution or live qualification.
+
 #### Main branch checks and cost
 
 When enabled, the [workflow](../.github/workflows/regression.yml) follows GitHub Desktop pushes to `main`. One qualifying push, including a multi-commit push or merged PR, schedules one Ubuntu job. The initial PR trigger was removed to avoid duplicate pre-merge and post-merge runs. There is no automatic coverage of unmerged branches. No tag, schedule, `pages-beta` or deployment trigger. Manual dispatch runs the job only on `main`. Push and dispatch share a per-ref concurrency group. A newer run cancels superseded work. Do not dispatch alongside a pending or successful matching run.
@@ -754,7 +775,7 @@ Smoke and targeted results never confer acceptance. Use full regression before a
 
 #### Change mapping
 
-The runner compares the current tree and index to the merge base, includes nonignored untracked paths and represents renames as deletion plus addition. It tests the working tree. Inspect `--plan` for scope before running. Unresolved bases, empty scopes, unknown targets or paths and any broad dependency select full regression. This includes harness, configuration, shell, directory, shared criteria, planner, disclosure, logging, storage and crypto infrastructure, research inputs and this file. A missing expected group during execution is a failure requiring investigation.
+The runner compares the current tree and index to the merge base, includes nonignored untracked paths and represents renames as deletion plus addition. It tests the working tree. Inspect `--plan` for scope before running. Unresolved local bases, empty scopes, unknown paths and any broad dependency select full regression. This includes harness, configuration, shell, directory, shared criteria, planner, disclosure, logging, storage and crypto infrastructure, research inputs and this file. A missing expected group during execution is a failure requiring investigation.
 
 | Path or explicit target | Additional checks beyond CLI and trace |
 | --- | --- |
@@ -764,7 +785,7 @@ The runner compares the current tree and index to the merge base, includes nonig
 | `startup` | Favicon and pinned startup failure/reload checks on both mounts. Functional feedback only. |
 | `security` | v1, batches, fragmentation and v4 HPKE. |
 | Activity panels, workspace, query or export modules, or `activity` | Security plus storage, capture and workspace. |
-| README, changelog and ordinary docs Markdown, or `docs` | Repository validation against HEAD and diff whitespace. Research and testing Markdown are suite inputs and widen inferred scope to full. |
+| Root and six current scoped AGENTS.md files, README, changelog and ordinary docs Markdown, or `docs` | Repository validation against HEAD and diff whitespace. Research and testing Markdown are suite inputs and widen inferred scope to full. |
 
 The [suite](../tests/suite.mjs) tags all browser-only cases as shared by default. Narrow a tag only after checking cross-component dependencies. Keep the four shared browser checks for native URL generation, clipboard behavior, logger storage isolation and cross-dealer parity. The UI target filters 338 shared cases already executed by the same callbacks in Node. The two generator cases are Node-only. The complete pair remains necessary for browser engine equivalence at acceptance. Filtered cases are reported separately from skips and passes. The browser runner rejects selection with CDP, instrumentation, pressure, cold-cache and WTC diagnostics. Single-mount selection requires a development group.
 
@@ -801,7 +822,7 @@ python3 tests/validate_repository.py HEAD
 git diff --check
 ```
 
-For routine CLI feedback run only the first command. The [CLI runner](../tests/run_cli.py) invokes Node once with `--list-tests`, checks the totals and passes the original output to the traceability reporter. Use `--node` for an alternate executable. Choose `--tables` for breakdowns or `--details` for JSON with the CLI summary on stderr instead of running a second suite. Keep Python assertions enabled. A failed producer stops the runner before reporting. Preserve stderr and the exit status from either stage. Check each command before proceeding.
+For routine CLI feedback run only the first command. The [CLI runner](../tests/run_cli.py) invokes Node once with `--run-with-ids`, checks the totals and passes the original output to the traceability reporter. Use `--node` for an alternate executable. Choose `--tables` for breakdowns or `--details` for JSON with the CLI summary on stderr instead of running a second suite. Keep Python assertions enabled. A failed producer stops the runner before reporting. Preserve stderr and the exit status from either stage. Check each command before proceeding.
 
 For full regression keep both standard browser mounts, repository checks and all applicable Activity, security, generation and performance checks. The [bounded release protocol](PERFORMANCE.md#disposition-and-bounded-release-gate) remains unchanged.
 

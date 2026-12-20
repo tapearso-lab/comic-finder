@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from run_browser import FAILURE_LINE, LIFECYCLE_LINE, browser_evidence, completion_result, run
-from run_regression import execute, jobs, resolve_targets, scope
+from run_regression import main as runner, concise, execute, jobs, resolve_targets, scope
 from run_reliability import MOUNTS, PAIRS, command, round_report, summarize
 
 
@@ -110,9 +110,52 @@ def check_completion(folder):
     assert b'PRIVATE_FIXTURE' not in errors.buffer.getvalue()
 
 
+def check_targets():
+    # #087B-3T. Guard the CLI boundary without launching real suites or browsers.
+    with patch('run_regression.execute') as launch:
+        for args in (['targeted', '--target', 'grants'], ['full'], ['auto'], ['ci', '--base', 'HEAD']):
+            with patch.object(sys, 'argv', ['runner', *args, '--plan']), redirect_stdout(StringIO()) as output:
+                with patch('run_regression.changed', return_value={'tests/run_regression.py'}):
+                    assert runner() == 0
+                assert 'Plan only' in output.getvalue() and '0 jobs executed' in output.getvalue()
+        for args in (['targeted', '--target', ''], ['targeted', '--target', 'unknown'],
+                     ['targeted', '--target', 'grants', '--target', 'full'], ['auto', '--target', 'metadata'],
+                     ['targeted', '--target', 'automation', '--reliability']):
+            with patch.object(sys, 'argv', ['runner', *args]), redirect_stderr(StringIO()):
+                try:
+                    runner()
+                except SystemExit as error:
+                    assert error.code == 2
+                else:
+                    raise AssertionError(args)
+        launch.assert_not_called()
+    assert resolve_targets('ci', scope(['tests/AGENTS.md', 'js/view.mjs'])) == {'full'}
+    assert resolve_targets('auto', scope(['tests/AGENTS.md'])) == {'docs'}
+    assert resolve_targets('targeted', set()) == {'full'}
+    assert resolve_targets('targeted', {'grants', 'full'}) == {'full'}
+    assert concise('gateway', b'# tests 4\n# pass 3\n# fail 0\n# skipped 1') == '4 tests, 3 pass, 0 fail, 1 skipped'
+    assert concise('gateway', 'ℹ tests 1\nℹ pass 1'.encode()) == '1 tests, 1 pass'
+    assert concise('storage', b'{"stage":"prepare","passed":2}\n{"passed":109}') == '111 checks passed'
+    with patch.object(sys, 'argv', ['runner', 'targeted', '--target', 'grants']), \
+            patch('run_regression.subprocess.run', return_value=subprocess.CompletedProcess([], 0, b'# pass 3')) as child, \
+            redirect_stdout(StringIO()) as output:
+        assert runner() == 0 and child.call_count == 1
+        assert child.call_args.args[0] == ['node', '--test', 'tests/grants.test.mjs']
+        summary = output.getvalue()
+        assert '3 pass' in summary and 'Jobs passed: 1 in ' in summary and 'Plan only' not in summary
+        assert 'No evidence reused' in summary and 'omitted' in summary and 'browser' in summary
+    errors = TextIOWrapper(BytesIO())
+    with patch.object(sys, 'argv', ['runner', 'targeted', '--target', 'grants', '--target', 'metadata']), \
+            patch('run_regression.subprocess.run', return_value=subprocess.CompletedProcess([], 19, b'first')) as child, \
+            redirect_stdout(StringIO()), redirect_stderr(errors):
+        assert runner() == 19 and child.call_count == 1
+        assert b'first' in errors.buffer.getvalue() and b'not run' in errors.buffer.getvalue()
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Enable assertions')
+    check_targets()
     assert resolve_targets('auto', {'hipcomic'}) == {'docs', 'hipcomic'}
     assert resolve_targets('ci', scope(['README.md'])) == {'docs'}
     for paths in ([], ['js/view.mjs'], ['tests/run_browser.py'], ['.github/workflows/regression.yml']):

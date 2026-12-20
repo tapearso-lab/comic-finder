@@ -20,7 +20,7 @@ def main():
         parser.error('Traceability requires Python assertions. Disable optimization.')
 
     # Inherit stderr so the original failure details survive even a partial run.
-    suite = subprocess.run([args.node, HERE / 'suite.mjs', '--list-tests'], stdout=subprocess.PIPE)
+    suite = subprocess.run([args.node, HERE / 'suite.mjs', '--run-with-ids'], stdout=subprocess.PIPE)
     if suite.returncode:
         # Leave the summary visible without dumping hundreds of registered IDs.
         first, separator, rest = suite.stdout.partition(b'\n')
