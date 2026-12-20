@@ -23,6 +23,8 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 ### #086B-3 portable gateway architecture
 
+**Owner-directed next major milestone.** Republish the existing beta with live HTTP verification for [all four candidates](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) before authenticated HipComic integration. Favor incremental operational evidence within the existing safeguards. [Assessment and proposed sequence](HTTP_BETA_READINESS.md) await owner decisions.
+
 The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability assessment. The [delivery plan](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery) separates [gateway development from live dealer permission](IMPLEMENTATION_READINESS.md#gateway-readiness).
 
 | Order | Sequence and gates |
@@ -30,7 +32,7 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 | #086D | Closed after [final owner approval](DECISIONS.md#086d-gateway-baseline) |
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
 | **#087B** | [Portable planning, authorization and grants](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates), then separately gated trusted sessions and configuration (#087B-3C-3), quota accounting (#087B-3D) and provider work |
-| #087C | First authorized dealer integration in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
+| #087C | Four separately authorized HTTP integrations in [candidate order](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) |
 | #087D | Frontend verification integration |
 | #088 | Dealer selection, bulk copy and visit tracking |
 | #089 | Saved searches and favorites |

@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop for owner acceptance of #087B-3CR-1.** Started clean on main at `90835bec30ed75656525e93e17174e182008fa75`. [Offline remediation and evidence](TESTING.md#087b-3cr-1-authorization-remediation) remain uncommitted. No live access, push or deployment. Hosted regression outstanding.
+**Stop for #087B-3CR-3A owner decisions.** Main at `7f1ec5a4360314ee540754dd415467ee079abe57` began with four uncommitted #087B-3CR-2 documentation changes. No accepted review hash supplied. [Independent evidence](TESTING.md#087b-3cr-2-independent-verification) and [HTTP assessment](HTTP_BETA_READINESS.md) remain uncommitted. No live work.
 
 ## Next assignment
 
-**#087B-3CR-2 independent remediation verification.** Recheck B1, S1–S3 and M1 against the [authorization contract](GATEWAY_COORDINATION.md#transaction-ownership). Keep external trust disabled and hold quota coordination until independent verification and owner acceptance.
+Reconcile the baseline and resolve the [owner decisions](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). Hold quota design pending authorized remediation, independent verification and acceptance. Keep external trust disabled.
 
 ## Continuity
 

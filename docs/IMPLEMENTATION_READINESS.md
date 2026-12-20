@@ -12,7 +12,11 @@ This assessment owns prerequisites and evidence gaps. See [current progress](PRO
 | Unmeasured assumptions | CPU headroom for parsing, response sizes, dual planner fit, quota coordinator throughput, portability after provider integration, recovery times and zero-cost capacity remain unproven. AWS compatibility is untested and deferred. |
 | Open interface details | Apply [D11–D20](DECISIONS.md#087b-3a-authorization-and-quotas). Qualify storage topology and resolve [free-tier evidence gaps](GATEWAY_COORDINATION.md#free-tier-gate) before TEST. |
 
+**Authorization prerequisite.** [Independent verification](TESTING.md#087b-3cr-2-independent-verification) found stale authority and early replay. Keep quota coordination design on hold pending remediation, verification and owner acceptance. Existing [port requirements](GATEWAY_COORDINATION.md#http-and-ports), [accounting](GATEWAY_COORDINATION.md#atomic-accounting) and [feedback](GATEWAY_COORDINATION.md#dealer-feedback) remain open.
+
 **Authorization sizing qualification.** Verify the [approved body limits](ARCHITECTURE.md#initial-operating-budgets) at and above each boundary. Confirm worst-case encoded criteria, token and permitted link set fit. Reject oversize requests without truncation, skip verification and retain ordinary links.
+
+[HTTP beta assessment](HTTP_BETA_READINESS.md) separates restricted synthetic TEST, authorized dealer qualification and public release prerequisites.
 
 ### Dealer authorization queue
 
