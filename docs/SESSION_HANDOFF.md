@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at owner acceptance for #087B-3CR-4.** Clean main on entry at accepted `53d2462011ae7dbb94999d2d149e18aa73a1a477`. Owner confirms comprehensive hosted pass. [Independent findings and focused checks](TESTING.md#087b-3cr-4-independent-maintenance-verification) recorded. Only documentation changed locally.
+**Stop at #087B-4A owner acceptance.** Entered clean main at accepted `898e806ea19fe76cbf40d9b7f1188d5a8df81bbc`. Local uncommitted [TEST adapter](ARCHITECTURE.md#isolated-test-adapter), [focused evidence](TESTING.md#087b-4a-isolated-runtime) and [durable proposal](GATEWAY_COORDINATION.md#d48-durable-integration-proposal). No provider access or new dependencies.
 
 ## Next assignment
 
-Recorded [D43–D50](DECISIONS.md#http-beta-decisions). D48 places isolated runtime qualification before HTTP quota design. Await owner acceptance and separate authorization for [isolated synthetic Cloudflare qualification](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). Use synthetic inputs with dealer egress disabled. Reuse accepted dealer access evidence. Keep trust disabled, S5 deferred and live traffic on hold.
+Obtain separate approval for commit/push and hosted acceptance, pinned Wrangler validation and the [D48 gated procedure](HTTP_BETA_READINESS.md#d48-test-procedure). Resolve private invocation and hard caps before provisioning. Durable integration and operational evidence remain outstanding before HTTP quota design. Keep trust disabled, S5 deferred and dealer traffic off. Reuse accepted dealer research.
 
 ## Continuity
 

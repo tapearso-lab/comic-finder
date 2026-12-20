@@ -28,6 +28,22 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## #087B-4A isolated runtime
+
+December 20, 2026. Local Node 24.24.0 on accepted base `898e806`. Four D48 cases in [gateway tests](../tests/gateway.test.mjs) run through gateway-core, gateway-integration and hosted full discovery. A scoped Node loader models Wrangler Data with exact bytes. Tested module entry, closed configuration, concurrent cold health and suspended capabilities, absent/wrong stage, corrupt package, revisions, both POST contracts, split UTF-8 at both ceilings ±1 byte, cancellation, malformed streams, sanitized failures and zero fetch calls. No provider execution. Suspended requests load and validate the directory without executing plan generation. Existing offline planner and fake transport fixtures cover that separate boundary.
+
+L0 plan inferred full. Scoped L1–L3 gateway-integration, docs and metadata passed six jobs in 2.17 s including 209/209 gateway tests in 0.24 s, CLI 344 passed with 24 existing skips, 1,833 comparisons, traceability, repository privacy, whitespace and both generated checks. Unchanged browser and Activity outside scope. Retain prior hosted evidence only for unchanged inputs. Candidate L4 pending authorized push. L5 requires [separate approval](HTTP_BETA_READINESS.md#d48-test-procedure).
+
+**Portability inventory.** Follow static imports once from worker.mjs, count nonblank handwritten module lines excluding comment-only lines, tests, configuration and generated JSON. Count both provider files in full even where Web APIs are standard. Exclude unreachable reference stores and authority modules. Raw JS 143,419 bytes plus 101,031 directory bytes before bundling.
+
+| Classification | Module stems and lines | Total |
+| --- | --- | ---: |
+| Provider | worker 3, adapter 52 | 55 |
+| Independent gateway | core 152, contracts 75, dispatch 89, results 72, scope 106, configuration 39 | 533 |
+| Shared | criteria 103, planner-core 139, runtime-directory 9, high-grade-comics 177, dale-roberts 154, qualitycomix 127, reeces 146, mycomicshop 127, comicconnect 141, comiclink 151, superworld 118, wtc-comics 118, hipcomic 124, heritage-auctions 132, worldwide-comics 91 | 1,857 |
+
+Application 2,390/2,445 (97.75%). Gateway only 533/588 (90.65%). Both meet [90%](#gateway-qualification) for this graph. Recount with durable integration.
+
 ## #087B-3CR-4 independent maintenance verification
 
 December 20, 2026. Clean main at accepted `53d2462011ae7dbb94999d2d149e18aa73a1a477`. Compared admission, grants, core and the append-only grant test diff with `3378621`, [prior failures](#087b-3cr-2-independent-verification) and [reference guarantees](GATEWAY_COORDINATION.md#transaction-ownership). Node 24.24.0 L1 grant names B2/B3/S4/S5 passed 26/26 in 0.10 s. Targeted gateway-integration passed 205/205 in 0.25 s, zero skips. Reused owner-confirmed comprehensive hosted L4 for this HEAD with executable inputs unchanged. No live checks.

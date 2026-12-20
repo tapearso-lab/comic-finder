@@ -1,3 +1,5 @@
+import { registerHooks } from 'node:module';
+import { testWorker } from '../gateway/cloudflare/adapter.mjs';
 import { decodeScope, identity } from '../gateway/scope.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -607,4 +609,100 @@ test('M1/D20 maximum-width release, revision and dealer capability fields', asyn
   const caps = await f.handle(get('/v1/capabilities'));
   assert.equal(Buffer.byteLength(caps.body), 1208);
   assert.deepEqual(JSON.parse(caps.body).dealers, ids.map(id => [id, 3, 3]));
+});
+
+// #087B-4A D48. Model Wrangler's Data module with exact bytes, without a provider dependency.
+const stage = { STAGE: 'TEST' };
+const request = ({ path, method, body }) => new Request('https://test.invalid' + path,
+  { method, body: method === 'GET' ? undefined : body });
+async function loadWorker() {
+  const hook = registerHooks({
+    load(url, context, next) {
+      if (url !== new URL('../data/dealers.runtime.json', import.meta.url).href) return next(url, context);
+      return { format: 'module', shortCircuit: true,
+        source: `export default Uint8Array.from(atob('${data.toString('base64')}'), c => c.charCodeAt(0)).buffer;` };
+    },
+  });
+  try { return (await import('../gateway/cloudflare/worker.mjs')).default; }
+  finally { hook.deregister(); }
+}
+const worker = await loadWorker();
+
+async function checkResponse(pending, status, expected) {
+  const result = await pending;
+  assert.equal(result.status, status);
+  assert.equal(result.headers.get('Cache-Control'), 'no-store');
+  assert.equal(result.headers.get('Content-Type'), 'application/json');
+  assert.equal(result.headers.get('Access-Control-Allow-Origin'), null);
+  assert.deepEqual(await result.json(), expected);
+}
+
+test('D48 isolated configuration and cold Worker package', async () => {
+  const config = JSON.parse(read('gateway/cloudflare/wrangler.jsonc'));
+  assert.deepEqual(config, {
+    name: 'comic-finder-d48-test', main: 'worker.mjs', compatibility_date: '2026-01-01',
+    workers_dev: false, preview_urls: false, observability: { enabled: false },
+    vars: stage, rules: [{ type: 'Data', globs: ['**/dealers.runtime.json'], fallthrough: true }],
+  });
+  const health = request(get('/health'));
+  await Promise.all([
+    checkResponse(worker.fetch(health, stage), 200, { ok: true }),
+    checkResponse(worker.fetch(request(get('/v1/capabilities')), stage), 200,
+      { release: 'd48-test-1', apiVersion: 1, plannerRevisions: ['planner-898e806'], suspended: true, dealers: [] }),
+  ]);
+  for (const env of [undefined, {}, { STAGE: 'PROD' }])
+    await checkResponse(worker.fetch(health, env), 403, { reason: 'denied' });
+  for (const bad of [data.subarray(1), {}, undefined])
+    await checkResponse(testWorker(bad).fetch(health, stage), 503, { reason: 'unavailable' });
+});
+
+test('D48 suspended wire contracts and raw UTF-8 ceilings', async () => {
+  for (const [value, path, limit] of [[issue, '/v1/authorize', 8192], [verify, '/v1/verify', 4096]]) {
+    await checkResponse(worker.fetch(request(post(value, path)), stage), 409, { reason: 'incompatible-planner' });
+    const json = JSON.stringify({ ...value, plannerRevision: 'planner-898e806',
+      criteria: { ...criteria, title: 'Café' } });
+    for (const size of [limit - 1, limit, limit + 1]) {
+      const body = Buffer.from(json + ' '.repeat(size - Buffer.byteLength(json)));
+      const split = body.indexOf(0xc3) + 1;
+      const stream = new ReadableStream({ start(controller) {
+        controller.enqueue(body.subarray(0, split));
+        controller.enqueue(body.subarray(split, limit));
+        controller.enqueue(body.subarray(limit));
+        controller.close();
+      } });
+      const input = new Request('https://test.invalid' + path, { method: 'POST', body: stream, duplex: 'half' });
+      await checkResponse(worker.fetch(input, stage), size > limit ? 413 : 503,
+        { reason: size > limit ? 'request-too-large' : 'suspended' });
+    }
+  }
+});
+
+test('D48 rejects malformed envelopes and stream failures without reflection', async () => {
+  const broken = new ReadableStream({ pull(controller) { controller.error(new Error('private')); } });
+  for (const input of [request(get('/health?private')), request(get('/unknown')), request(post({})),
+    new Request('https://test.invalid/health', { method: 'OPTIONS' }),
+    new Request('http://test.invalid/health'),
+    new Request('https://test.invalid/health', { headers: { 'Content-Encoding': 'gzip' } }),
+    ...[broken, Uint8Array.of(255)].map(body => new Request('https://test.invalid/v1/verify',
+      { method: 'POST', body, duplex: 'half' }))])
+    await checkResponse(worker.fetch(input, stage), 400, { reason: 'invalid-request' });
+});
+
+test('D48 stops oversized streams without waiting for EOF or making subrequests', async t => {
+  const outbound = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected egress'); });
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(4097)); },
+    cancel() { cancelled = true; },
+  });
+  const input = new Request('https://test.invalid/v1/verify', { method: 'POST', body, duplex: 'half' });
+  await checkResponse(worker.fetch(input, stage), 413, { reason: 'request-too-large' });
+  assert.equal(cancelled, true);
+  const cold = testWorker(data);
+  for (const value of [issue, verify]) {
+    const path = value === issue ? '/v1/authorize' : '/v1/verify';
+    const synthetic = post({ ...value, plannerRevision: 'planner-898e806' }, path);
+    await checkResponse(cold.fetch(request(synthetic), stage), 503, { reason: 'suspended' });
+  }
+  assert.equal(outbound.mock.callCount(), 0);
 });

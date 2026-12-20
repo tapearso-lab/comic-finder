@@ -288,6 +288,14 @@ Before TEST validate exact account-wide Worker daily requests, CPU and memory, s
 
 For each dimension compare observed plus reserved and projected unreported usage against its verified allowance. Warn at 70%, suspend before reaching 80%, including headroom for lag, denied traffic, alerts and cleanup. For illustration 18,000 coordinator calls require more than 22,500 available units at one unit per call before margin. Local configured application ceilings remain separate from these provider thresholds. Use native metrics and conservative internal counters. An application cannot prevent untrusted traffic reaching provider ingress. Require a free provider backstop. Fail closed when financial safety or usage visibility is uncertain. Restore only after trusted reconciliation. Manual global and dealer disables survive restart and automatic recovery.
 
+## D48 durable integration proposal
+
+Deferred beyond the [suspended adapter](ARCHITECTURE.md#isolated-test-adapter). Use one fixed TEST-only SQLite Durable Object identity and a reviewed new SQLite class migration. No caller-selected name or production namespace. Run portable authority operations inside the object. Send closed data commands over a private binding. Callbacks, local fences and mutable maps cannot cross RPC as shared state. Reconstruct trusted policy locally and recheck generation and absolute deadlines at publication. Keep external validation outside transactions.
+
+Implement [transaction ownership](#transaction-ownership) with [transactionSync](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and a detached synchronous record view. Validate prior state before cleanup. Persist only changed enforcement rows, spent bits and control watermark atomically, including committed denials. Throw on invalid callbacks or results. Await durable confirmation before returning the exact acknowledgement. Distinguish unavailable before execution, known rollback and uncertain completion. Deny on all three without retries or refunds. Quarantine uncertain clock state across isolates and restarts. Never initialize missing operational state as fresh capacity.
+
+An indexed SQL table alone cannot optimize existing whole-map iteration. Measure scans, serialization, indexed expiry, cleanup and write amplification before choosing a production representation. At 2,177 rows even one full scan per 2,300 operations costs 5,007,100 reads before overhead. Prove equivalent integrity checks before changing the store interface. This isolated namespace cannot enforce future cross-environment budgets. Leave that design for the next approved phase.
+
 ## Failure analysis
 
 | Threat or failure | Containment and residual risk |
