@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-3D-B1 awaits owner acceptance.** Design accepted at `f11de80`. [Portable HTTP accounting](GATEWAY_COORDINATION.md#portable-http-reference) and synthetic integration passed [focused regression](TESTING.md#087b-3d-b1-portable-http-accounting). Hosted acceptance, SQLite parity, AC1 storage accounting, AC2 contention, CPU and latency, and four dealer gates remain open. No operations authorized.
+**#087B-3D-B2 awaits owner acceptance.** B1 accepted at `4b6adaf` with owner-confirmed hosted regression. [SQLite stage 3](GATEWAY_COORDINATION.md#local-sqlite-writer) passed [local parity and restart checks](TESTING.md#087b-3d-b2-sqlite-parity). Hosted B2 acceptance, AC1 provider accounting, AC2 contention, CPU and latency, and four dealer gates remain open. No operations authorized.
 
 **#087B-4A-OP accepted at `e03d4c2`.** Owner confirms comprehensive hosted regression passed. [Suspended TEST](TESTING.md#087b-4a-op-remote-qualification) passed 20/20 probes. Driver removed. Only inaccessible TEST remains.
 

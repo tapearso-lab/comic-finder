@@ -4,11 +4,11 @@ December 21, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at #087B-3D-B1 owner acceptance.** Entered clean main at accepted `f11de80381e60b05e1643557ab40a9f17e98ce1e`. Resumed on the same revision with all uncommitted changes intact. Fixed overlapping manual and automatic dealer stop acknowledgements. Uncommitted [portable HTTP accounting](GATEWAY_COORDINATION.md#portable-http-reference), permanent fixtures and [local evidence](TESTING.md#087b-3d-b1-portable-http-accounting). No commit, push, deployment or live requests. Preserve the [previous exercise](TESTING.md#087b-4a-op-remote-qualification) ledger of 20 probes and 65 invocations. Do not restart it.
+**Stop at #087B-3D-B2 owner acceptance.** Entered clean main at accepted `4b6adaf47be924384d5d522ad2c97d38e2ba422c`. Uncommitted [local SQLite writer](GATEWAY_COORDINATION.md#local-sqlite-writer), fixtures and [focused evidence](TESTING.md#087b-3d-b2-sqlite-parity). No push, deployment, resource creation or live traffic. Preserve the [previous exercise](TESTING.md#087b-4a-op-remote-qualification) ledger of 20 probes and 65 invocations and the isolated TEST Worker.
 
 ## Next assignment
 
-Await owner review and separate authorization. Comprehensive hosted regression remains required for executable acceptance. Follow [stages 3–4](GATEWAY_COORDINATION.md#implementation-and-acceptance-order) for SQLite parity and separately authorized restricted qualification. Preserve both portability thresholds, AC1 and AC2. Keep external sessions, S5, API and live work deferred.
+Await owner review. Hosted regression is required for executable acceptance. Obtain separate authorization before [restricted stage 4](TESTING.md#087b-3d-b2-sqlite-parity). Carry forward both portability thresholds, AC1 and AC2, especially cold CPU and repeated authorization scans. Keep external sessions, S5, API, HipComic feedback and live work disabled.
 
 ## Continuity
 

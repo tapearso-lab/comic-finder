@@ -91,7 +91,8 @@ export function validateQuotas(q, tx, control) {
     (!resource.envelopes || !projected(resource, resource.envelopes, stopPercent)) &&
     schema(manifest, ['clients', 'searches']) && schema(q.get('global'), ['times']) &&
     dealers.every(id => q.has(id)));
-  let clients = 0, searches = 0;
+  // Indexed drafts count untouched rows validated at wake separately.
+  let { clients, searches } = q.untouched?.() ?? { clients: 0, searches: 0 };
   for (const [key, row] of q) {
     requireState(typeof key === 'string');
     if (key === 'manifest' || key === 'resource') continue;
@@ -115,7 +116,7 @@ export function validateQuotas(q, tx, control) {
 
 export function sweepQuotas(q, time, batch) {
   const expired = [];
-  for (const [key, row] of q) {
+  for (const [key, row] of q.expiring?.(time, batch) ?? q) {
     const end = key.startsWith('client:') ? row.times.at(-1) + hour : row.expires;
     if (end <= time) expired.push([end, key]);
   }

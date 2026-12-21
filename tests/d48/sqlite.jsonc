@@ -1,0 +1,12 @@
+{
+  "name": "comic-finder-local-sqlite",
+  "main": "sqlite.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "STAGE": "LOCAL", "STEP": "inspect" },
+  "durable_objects": { "bindings": [{ "name": "WRITER", "class_name": "Coordinator" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Coordinator"] }],
+  "rules": [{ "type": "Data", "globs": ["**/dealers.runtime.json"], "fallthrough": true }]
+}

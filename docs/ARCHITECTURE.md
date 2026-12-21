@@ -83,6 +83,10 @@ Pass the checkbox state as one search criterion. Keep dealer-specific edition ru
 
 [Approved design](DECISIONS.md#086d-gateway-baseline), pending [qualification](TESTING.md#gateway-qualification). GitHub Pages owns local link generation and Activity. Verification runs separately on Workers Free. Keep gateway-only code outside the frontend asset and publication graph. Apply the [two 90% portability gates](TESTING.md#gateway-qualification) to the whole application scope of the gateway and separately to gateway-only source. Isolate provider transport, security including Turnstile, quota storage, secrets and monitoring behind provider-independent interfaces.
 
+### Local SQLite coordinator
+
+The [single writer](GATEWAY_COORDINATION.md#local-sqlite-writer) uses a separate [local Wrangler entry](../tests/d48/sqlite.jsonc). Only the [Cloudflare bridge](../gateway/cloudflare/coordinator.mjs) handles namespace identity, synchronous transactions and the durability barrier. The same [SQLite implementation](../gateway/sqlite.mjs) runs against Node’s built-in SQLite. Core, admission and the synthetic final send stay inside the object. No browser integration, external validation, real transport or changes to the isolated TEST deployment.
+
 ### Isolated TEST adapter
 
 [#087B-4A entry](../gateway/cloudflare/worker.mjs) uses a dedicated [Wrangler configuration](../gateway/cloudflare/wrangler.jsonc) with no routes, preview URLs, workers.dev, observability or service/storage bindings. TEST is a fixed deployment variable, never authentication. The [adapter](../gateway/cloudflare/adapter.mjs) supplies only release and planner to the existing core. No installed policies, authority, session enrollment, budget, validation, persistence, transport or caller-selected service. The provider still has network capability. There is no application egress path. The browser has no dependency on this service.

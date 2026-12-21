@@ -32,6 +32,28 @@ function validClient(context) {
   return handleToken(context?.clientId) && identifier(context.environment);
 }
 
+function controlFor(tx, { http, policy }) {
+  if (!tx.has('control')) {
+    if (http || !tx.entries().next().done) throw new Error('missing-control');
+    return { time: 0, generation: 0, suspended: false, policy };
+  }
+  const control = tx.get('control');
+  if (!exact(control, ['time', 'generation', 'suspended', 'policy']) || control.policy !== policy ||
+      !Number.isSafeInteger(control.time) || control.time < 0 || !Number.isSafeInteger(control.generation) ||
+      control.generation < 0 || control.generation >= Number.MAX_SAFE_INTEGER ||
+      typeof control.suspended !== 'boolean') throw new Error('control');
+  for (const [, row] of tx.entries()) {
+    if (row?.generation > control.generation) throw new Error('future-generation');
+  }
+  return control;
+}
+
+export function validateAuthorization(tx, settings) {
+  const control = controlFor(tx, settings);
+  checkRows(tx, settings, control.time);
+  return control;
+}
+
 function checkRows(tx, { limits, maxGrants = 0, maxSessions, sessionMs }, time) {
   const watermark = tx.get('control')?.time ?? 0;
   const recorded = n => Number.isSafeInteger(n) && n >= 0 && n <= watermark;
@@ -217,21 +239,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
   }
 
-  function readControl(tx) {
-    if (!tx.has('control')) {
-      if (http || !tx.entries().next().done) throw new Error('missing-control');
-      return { time: 0, generation: 0, suspended: false, policy };
-    }
-    const control = tx.get('control');
-    if (!exact(control, ['time', 'generation', 'suspended', 'policy']) || control.policy !== policy ||
-        !Number.isSafeInteger(control.time) || control.time < 0 || !Number.isSafeInteger(control.generation) ||
-        control.generation < 0 || control.generation >= Number.MAX_SAFE_INTEGER ||
-        typeof control.suspended !== 'boolean') throw new Error('control');
-    for (const [, row] of tx.entries()) {
-      if (row?.generation > control.generation) throw new Error('future-generation');
-    }
-    return control;
-  }
+  const readControl = tx => controlFor(tx, settings);
 
   async function timed(change, ingress = 0, ticket) {
     let cutoff, quarantine, current, sessionExpiry;

@@ -1759,3 +1759,322 @@ test('QP5 overlapping confirmed manual and automatic stops release independently
   assert.deepEqual(await f.service.reconcileDealer(dealerId), { suspended: false });
   assert.equal((await g.begin()).issued.scope[0], 'h');
 });
+
+// #087B-3D-B2. Exercise the same SQL and synchronous callback contract on local SQLite.
+import { DatabaseSync } from 'node:sqlite';
+import { sqliteStore } from '../gateway/sqlite.mjs';
+const sqlProfile = { environments: ['dev', 'test'], http: { delayMs: 100 } };
+function database(t) {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  const port = {
+    writes: 0, reads: 0,
+    exec(sql, ...args) {
+      const rows = db.prepare(sql).all(...args);
+      port.reads += rows.length;
+      if (/^(INSERT|UPDATE|DELETE)/.test(sql)) {
+        port.writes += db.prepare('SELECT changes() AS n').get().n;
+        if (port.fail === port.writes) throw Error('rollback');
+      }
+      return rows;
+    },
+    atomic(run) {
+      db.exec('BEGIN');
+      try {
+        const result = run();
+        db.exec('COMMIT');
+        return result;
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+    },
+    async sync() { if (port.lost) throw Error('unknown'); },
+  };
+  return port;
+}
+
+test('B2 identical redemption, replay and redirect traces with row deltas', async t => {
+  for (const redirectFirst of [false, true]) {
+    const db = database(t);
+    async function trace(store) {
+      let now = 1000, sends = 0;
+      const f = httpSetup({}, { now: () => ++now, store });
+      await boot(f);
+      const g = responder(f, () => ++sends === 1 && redirectFirst ? redirect : ok);
+      const costs = [];
+      function record() {
+        costs.push([db.reads, db.writes]);
+        db.reads = db.writes = 0;
+      }
+      record();
+      const { issued } = await g.begin();
+      record();
+      const outcome = await verified(g, issued.grant);
+      record();
+      const replay = await g.verify(issued.grant);
+      record();
+      return { outcome, replay, costs, sends };
+    }
+    const expected = await trace(memoryStore());
+    const actual = await trace(sqliteStore(db, sqlProfile, true));
+    assert.deepEqual({ ...actual, costs: [] }, { ...expected, costs: [] });
+    assert.deepEqual(actual.costs.slice(1).map(c => c[1]), [13, redirectFirst ? 20 : 15, 4]);
+    t.diagnostic(JSON.stringify(actual.costs));
+  }
+});
+
+test('B2 workerd SQLite cold restart and fixed writer routing', async t => {
+  const { createRequire } = await import('node:module');
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, cpSync, readdirSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { basename, join } = await import('node:path');
+  const require = createRequire(import.meta.url);
+  const { Miniflare, convertV4MiniflareOptions: convert } = createRequire(require.resolve('wrangler'))('miniflare');
+  const cwd = mkdtempSync(join(tmpdir(), 'writer-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const file of ['gateway', 'js', 'tests/d48', 'data/dealers.runtime.json'])
+    cpSync(new URL('../' + file, import.meta.url), join(cwd, file), {
+      recursive: true, filter: path => !basename(path).startsWith('.'),
+    });
+  const config = 'tests/d48/sqlite.jsonc', settings = JSON.parse(read(config));
+  const out = join(cwd, 'out');
+  const cli = join(require.resolve('wrangler/package.json'), '..', 'bin', 'wrangler.js');
+  execFileSync(process.execPath, [cli, 'deploy', '--dry-run', '--config', config, '--outdir', out], {
+    cwd, env: { PATH: process.env.PATH, HOME: cwd, WRANGLER_SEND_METRICS: 'false' },
+  });
+  const binary = readdirSync(out).find(name => name.endsWith('.runtime.json'));
+  const [{ name, class_name: className }] = settings.durable_objects.bindings;
+  assert.deepEqual(settings.migrations, [{ tag: 'v1', new_sqlite_classes: [className] }]);
+  let outbound = 0;
+  async function run(STEP) {
+    const runtime = new Miniflare({ ...convert({
+      cf: false, host: '127.0.0.1', compatibilityDate: settings.compatibility_date,
+      bindings: { ...settings.vars, STEP }, modulesRoot: out, modules: [
+        { type: 'ESModule', path: join(out, 'sqlite.js') }, { type: 'Data', path: join(out, binary) },
+      ], durableObjects: { [name]: { className, useSQLite: true } },
+      outboundService() { outbound++; throw Error('egress'); },
+    }), resourcePersistencePath: join(cwd, 'state') });
+    try {
+      const response = await runtime.dispatchFetch('https://test.invalid/?step=ignored');
+      return response.ok ? response.json() : response.status;
+    } finally { await runtime.dispose(); }
+  }
+  assert.equal(await run('inspect'), 503);
+  assert.deepEqual(await run('install'), [false, 200, false, true, true]);
+  assert.deepEqual(await run('inspect'), [false, 200, false, true, true]);
+  for (const expected of [1, 0]) {
+    const result = await run('race');
+    t.diagnostic(JSON.stringify(result));
+    assert.equal(result.sends, expected);
+    assert.deepEqual(result.statuses, [200, 403]);
+    assert.ok(result.costs.every(([r, w]) => r >= 0 && w > 0));
+  }
+  assert.deepEqual(await run('stop'), [true, 200, true, true, true]);
+  assert.deepEqual(await run('inspect'), [true, 200, true, true, true]);
+  assert.equal(outbound, 0);
+});
+
+function reopen(db, install = false, profile = sqlProfile) {
+  return httpSetup({}, { store: sqliteStore(db, profile, install), profile });
+}
+function quotaRow(db, key) {
+  return JSON.parse(db.exec('SELECT body FROM quota WHERE k=?', key)[0].body);
+}
+const spentRows = db => db.exec("SELECT body FROM authority WHERE k LIKE 'grant:%'").map(r => JSON.parse(r.body).spent);
+
+test('B2 competing redemption and shared last dealer reservation across environments', async t => {
+  const db = database(t);
+  const profile = { ...sqlProfile, http: { delayMs: 100, minute: 1, search: 1 } };
+  const f = reopen(db, true, profile), a = await boot(f);
+  const b = integrated(f, { policies: [htmlRoute], authority: f.service.authorityFor({ ...client, environment: 'test' }) });
+  const [one, two] = await Promise.all([a.begin(), b.begin()]);
+  const replies = await Promise.all([a.verify(one.issued.grant), a.verify(one.issued.grant), b.verify(two.issued.grant)]);
+  assert.equal(replies.filter(r => r.status === 403).length, 1);
+  assert.equal(a.sends.length + b.sends.length, 1);
+  assert.equal(quotaRow(db, 'global').times.length, 2);
+  assert.equal(quotaRow(db, dealerId).times.length, 1);
+  assert.equal(spentRows(db).filter(s => s.endsWith('1')).length, 2);
+  const next = reopen(db, false, profile);
+  const g = integrated(next, { policies: [htmlRoute] });
+  for (const elapsed of [60099, 60100, 60101]) {
+    next.clock(1000 + elapsed);
+    await g.verify((await g.begin()).issued.grant);
+    assert.equal(g.sends.length, Number(elapsed >= 60100));
+  }
+});
+
+test('B2 rollback and lost confirmation at consume and reserve never send or split charges', async t => {
+  for (const phase of [3, 5]) for (const lost of [false, true]) {
+    const db = database(t);
+    let counter = 0;
+    const store = sqliteStore(db, sqlProfile, true);
+    const f = httpSetup({}, { store: { transact(callback) {
+      if (++counter === phase) {
+        db.fail = db.writes + 2;
+        if (lost) { db.fail = undefined; db.lost = true; }
+      }
+      return store.transact(callback);
+    } } });
+    counter = -100;
+    const g = await boot(f), { issued } = await g.begin();
+    counter = 0;
+    await g.verify(issued.grant);
+    db.lost = false;
+    db.fail = undefined;
+    assert.equal(g.sends.length, 0);
+    const consumed = lost || phase === 5;
+    assert.equal(quotaRow(db, 'global').times.length, Number(consumed));
+    assert.equal(spentRows(db)[0].endsWith('1'), consumed);
+    assert.equal(quotaRow(db, dealerId).times.length, Number(lost && phase === 5));
+    assert.equal(quotaRow(db, 'manifest').searches, Number(lost && phase === 5));
+    assert.equal((await g.verify(issued.grant)).status, consumed ? 403 : 200);
+    assert.equal(quotaRow(db, 'resource').envelopes, 4);
+  }
+});
+
+test('B2 cold validation rejects partial, malformed and incompatible storage before sweep', async t => {
+  for (const sql of [
+    "DELETE FROM authority WHERE k='control'", "DELETE FROM authority WHERE k LIKE 'start:%'",
+    "DELETE FROM quota WHERE k='manifest'", "DELETE FROM quota WHERE k='resource'",
+    "DELETE FROM quota WHERE k LIKE 'client:%'", "DELETE FROM quota WHERE k='global'",
+    "UPDATE quota SET body='{}' WHERE k LIKE 'search:%'", "UPDATE quota SET end=0 WHERE k LIKE 'client:%'",
+    "UPDATE authority SET body='{' WHERE k LIKE 'grant:%'", 'DROP TABLE schema_version',
+    'DELETE FROM schema_version', 'DROP INDEX expiry',
+  ]) {
+    const db = database(t), g = await boot(reopen(db, true));
+    await g.verify((await g.begin()).issued.grant);
+    db.exec(sql);
+    const f = reopen(db);
+    f.clock(4000000);
+    const before = db.writes;
+    assert.deepEqual(await f.service.inspect(), unavailable, sql);
+    assert.deepEqual(await f.service.cleanup(), unavailable, sql);
+    assert.deepEqual(await reopen(db, true).service.install(seed()), unavailable);
+    assert.equal(db.writes, before);
+  }
+});
+
+test('B2 retained references, invalid results, sync ordering and interrupted confirmation', async t => {
+  const db = database(t), f = reopen(db, true);
+  await boot(f);
+  const store = f.options.store;
+  for (const fn of [async () => true, () => Promise.reject(Error()), () => ({}), () => false,
+    tx => { tx.delete('control'); return true; }, (_, q) => { q.set('extra', {}); return true; }])
+    assert.deepEqual(await store.transact(fn), { status: 'aborted' });
+  let release, retained, second = false;
+  const barrier = Promise.withResolvers();
+  db.sync = () => new Promise(resolve => { release = resolve; barrier.resolve(); });
+  const first = store.transact(tx => { retained = tx.get('control'); return true; });
+  const next = store.transact(() => { second = true; return true; });
+  await barrier.promise;
+  assert.equal(second, false);
+  retained.suspended = true;
+  db.sync = async () => {};
+  release();
+  assert.deepEqual(await first, { status: 'committed', value: true });
+  assert.deepEqual(await next, { status: 'committed', value: true });
+  assert.deepEqual(await f.service.inspect(), { suspended: false });
+});
+
+test('B2 exact logical expiry and shared bounded drain survive wake', async t => {
+  const db = database(t), f = reopen(db, true), g = await boot(f);
+  await g.verify((await g.begin()).issued.grant);
+  const { issued } = await g.begin();
+  f.clock(31000);
+  assert.equal((await g.verify(issued.grant)).status, 403);
+  assert.deepEqual(await f.options.store.transact((_, q) => {
+    for (let i = 0; i < 65; i++) q.set('client:' + ids[i], { v: 1, times: [0] });
+    q.get('manifest').clients += 65;
+    return true;
+  }), { status: 'committed', value: true });
+  const next = reopen(db);
+  next.clock(3599999);
+  assert.deepEqual(await next.service.cleanup(), { removed: 7 });
+  next.clock(3600000);
+  db.reads = db.writes = 0;
+  assert.deepEqual(await next.service.cleanup(), { removed: 64 });
+  assert.deepEqual([db.reads, db.writes], [64, 66]);
+  assert.deepEqual(await next.service.cleanup(), { removed: 1 });
+  next.clock(3601000);
+  assert.deepEqual(await next.service.cleanup(), { removed: 1 });
+  assert.deepEqual(quotaRow(db, 'manifest'), { v: 1, clients: 0, searches: 0 });
+  assert.equal(quotaRow(db, dealerId).times.length, 1);
+});
+
+test('B2 restart preserves independent stops, generation, stale policy rejection and resource latch', async t => {
+  const db = database(t), f = reopen(db, true);
+  await boot(f);
+  const g = responder(f, () => ({ ...ok, status: 429 }));
+  const old = await g.begin();
+  await g.verify((await g.begin()).issued.grant);
+  await f.service.suspendDealer(dealerId, true);
+  await f.service.suspend(true);
+  const cold = reopen(db);
+  assert.deepEqual(await cold.service.inspect(), { suspended: true });
+  assert.deepEqual(await cold.service.reconcileDealer(dealerId), { suspended: true });
+  assert.deepEqual(await cold.service.suspendDealer(dealerId, false), { suspended: false });
+  const http = { delayMs: 100, day: 499 };
+  assert.ok((await cold.service.replaceLimits(http)).generation);
+  assert.deepEqual(await reopen(db).service.inspect(), unavailable);
+  const current = reopen(db, false, { ...sqlProfile, http });
+  assert.deepEqual(await current.service.suspend(false), { suspended: false });
+  assert.equal((await integrated(current, { policies: [htmlRoute] }).verify(old.issued.grant)).status, 403);
+  assert.equal(quotaRow(db, dealerId).times.length, 1);
+  current.clock(2000000000000);
+  await current.port.open(2000000000000);
+  assert.equal(quotaRow(db, 'resource').stopped, true);
+  assert.deepEqual(await reopen(db, false, { ...sqlProfile, http }).service.suspend(false), unavailable);
+});
+
+test('B2 maximum authorization population loads once, warm inspection avoids SQL rescans', async t => {
+  const db = database(t), f = reopen(db, true), g = await boot(f);
+  await g.begin();
+  const populated = await f.options.store.transact(tx => {
+    const row = kind => [...tx.values()].find(r => r.kind === kind);
+    const start = row('start'), claim = row('claim'), grant = row('grant');
+    const id = n => n.toString(16).padStart(64, '0');
+    for (let i = 1; i < 1920; i++) {
+      const startKey = 'start:' + id(i);
+      tx.set(startKey, { ...start });
+      if (i < 128) {
+        tx.set('challenge:' + id(i), { ...claim, startKey });
+        tx.set('grant:' + id(i), { ...grant, startKey, searchId: id(i).slice(-43), keys: ids.slice(0, 64) });
+      }
+    }
+    return tx.size === 2177;
+  });
+  assert.equal(populated.status, 'committed');
+  const cold = reopen(db);
+  for (const label of ['wake', 'warm']) {
+    db.reads = db.writes = 0;
+    const before = process.cpuUsage(), start = performance.now();
+    assert.deepEqual(await cold.service.inspect(), { suspended: false });
+    const elapsed = performance.now() - start, cpu = process.cpuUsage(before);
+    t.diagnostic(JSON.stringify({ label, elapsed, cpu, rows: [db.reads, db.writes] }));
+    assert.equal(db.reads, label === 'wake' ? 2177 + 7 + 5 : 0);
+    assert.equal(db.writes, 0);
+  }
+});
+
+test('B2 ambiguous transaction return reloads before reuse and never publishes a decision', async t => {
+  const db = database(t), f = reopen(db, true);
+  const g = await boot(f);
+  const { issued, input } = await g.begin();
+  const atomic = db.atomic;
+  db.atomic = change => { atomic(change); throw Error('after commit'); };
+  assert.deepEqual(await f.options.store.transact((_, q) => {
+    q.get('resource').envelopes++;
+    return true;
+  }), { status: 'uncertain' });
+  db.atomic = atomic;
+  db.reads = 0;
+  assert.deepEqual(await f.service.inspect(), { suspended: false });
+  assert.ok(db.reads > 0);
+  await g.verify(issued.grant);
+  assert.equal(quotaRow(db, 'resource').envelopes, 4);
+  const persisted = JSON.stringify(db.exec('SELECT * FROM authority UNION ALL SELECT * FROM quota'));
+  for (const marker of [input.challenge, issued.grant, input.start, client.clientId, criteria.title, link.url])
+    assert.ok(!persisted.includes(marker));
+});
