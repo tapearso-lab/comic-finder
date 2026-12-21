@@ -706,3 +706,81 @@ test('D48 stops oversized streams without waiting for EOF or making subrequests'
   }
   assert.equal(outbound.mock.callCount(), 0);
 });
+
+// #087B-4A-1. Execute the actual dry-run artifacts with Wrangler's locked runtime.
+test('D48 workerd package and suspended HTTP contract', async t => {
+  const { createRequire } = await import('node:module');
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, mkdirSync, cpSync, readdirSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { basename, join } = await import('node:path');
+  const require = createRequire(import.meta.url);
+  const { Miniflare, convertV4MiniflareOptions: convert } = createRequire(require.resolve('wrangler'))('miniflare');
+  const cwd = mkdtempSync(join(tmpdir(), 'd48-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const config = 'gateway/cloudflare/wrangler.jsonc';
+  const settings = JSON.parse(read(config));
+  const out = join(cwd, 'out');
+  mkdirSync(out);
+  for (const file of ['gateway', 'js', 'data/dealers.runtime.json']) {
+    cpSync(new URL('../' + file, import.meta.url), join(cwd, file), {
+      recursive: true, filter: path => !basename(path).startsWith('.'),
+    });
+  }
+  const cli = join(require.resolve('wrangler/package.json'), '..', 'bin', 'wrangler.js');
+  execFileSync(process.execPath, [cli,
+    'deploy', '--dry-run', '--config', config, '--outdir', out], {
+    cwd, env: { PATH: process.env.PATH, HOME: cwd, WRANGLER_SEND_METRICS: 'false' },
+  });
+  const names = readdirSync(out);
+  const binary = names.find(name => /^[a-f0-9]+-dealers\.runtime\.json$/.test(name));
+  assert.ok(binary);
+  assert.deepEqual(names.sort(), [binary, 'README.md', 'worker.js', 'worker.js.map'].sort());
+  const bytes = readFileSync(join(out, binary));
+  assert.deepEqual(bytes, data);
+  const source = readFileSync(join(out, 'worker.js'));
+  let outbound = 0;
+  const options = {
+    cf: false, host: '127.0.0.1', compatibilityDate: settings.compatibility_date,
+    bindings: settings.vars, modulesRoot: out, modules: [
+      { type: 'ESModule', path: join(out, 'worker.js'), contents: source.toString() },
+      { type: 'Data', path: join(out, binary), contents: bytes },
+    ],
+    outboundService() { outbound++; throw new Error('unexpected egress'); },
+  };
+  const runtime = new Miniflare(convert(options));
+  try {
+    await runtime.ready;
+    const send = (path, body) => runtime.dispatchFetch('https://test.invalid' + path,
+      body === undefined ? {} : { method: 'POST', body });
+    const health = () => checkResponse(send('/health'), 200, { ok: true });
+    const start = performance.now();
+    await Promise.all([health(), checkResponse(send('/v1/capabilities'), 200,
+      { release: 'd48-test-1', apiVersion: 1, plannerRevisions: ['planner-898e806'], suspended: true, dealers: [] })]);
+    const first = performance.now() - start;
+    const warm = [];
+    for (let i = 0; i < 20; i++) {
+      const before = performance.now();
+      await health();
+      warm.push(performance.now() - before);
+    }
+    warm.sort((a, b) => a - b);
+    t.diagnostic(`First pair ${first.toFixed(2)} ms, warm median ${((warm[9] + warm[10]) / 2).toFixed(2)} ms, p95 ${warm[18].toFixed(2)} ms`);
+    for (const [value, path, limit] of [[issue, '/v1/authorize', 8192], [verify, '/v1/verify', 4096]]) {
+      await checkResponse(send(path, JSON.stringify(value)), 409, { reason: 'incompatible-planner' });
+      await checkResponse(send(path, 'bad'), 400, { reason: 'invalid-request' });
+      const json = JSON.stringify({ ...value, plannerRevision: 'planner-898e806' });
+      for (const size of [limit - 1, limit, limit + 1]) {
+        const body = json + ' '.repeat(size - Buffer.byteLength(json));
+        await checkResponse(send(path, body), size > limit ? 413 : 503,
+          { reason: size > limit ? 'request-too-large' : 'suspended' });
+      }
+    }
+    await runtime.setOptions(convert({ ...options, bindings: { STAGE: 'PROD' } }));
+    await checkResponse(send('/health'), 403, { reason: 'denied' });
+    await runtime.setOptions(convert({ ...options, modules: [options.modules[0],
+      { ...options.modules[1], contents: bytes.subarray(1) }] }));
+    await checkResponse(send('/health'), 503, { reason: 'unavailable' });
+    assert.equal(outbound, 0);
+  } finally { await runtime.dispose(); }
+});

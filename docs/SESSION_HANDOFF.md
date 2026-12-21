@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at #087B-4A owner acceptance.** Entered clean main at accepted `898e806ea19fe76cbf40d9b7f1188d5a8df81bbc`. Local uncommitted [TEST adapter](ARCHITECTURE.md#isolated-test-adapter), [focused evidence](TESTING.md#087b-4a-isolated-runtime) and [durable proposal](GATEWAY_COORDINATION.md#d48-durable-integration-proposal). No provider access or new dependencies.
+**Stop at #087B-4A-1 owner acceptance.** Entered clean main at accepted `5f960b905cc747f576d945dd4e963eb05bb5b1bf` with owner-confirmed hosted pass. Uncommitted tooling, [local evidence](TESTING.md#087b-4a-1-local-workerd) and documentation only. No adapter changes or remote operations.
 
 ## Next assignment
 
-Obtain separate approval for commit/push and hosted acceptance, pinned Wrangler validation and the [D48 gated procedure](HTTP_BETA_READINESS.md#d48-test-procedure). Resolve private invocation and hard caps before provisioning. Durable integration and operational evidence remain outstanding before HTTP quota design. Keep trust disabled, S5 deferred and dealer traffic off. Reuse accepted dealer research.
+Obtain owner acceptance and separate commit/push authorization, then verify comprehensive hosted regression. Before any provisioning obtain approval for the [D48 checklist](HTTP_BETA_READINESS.md#d48-test-procedure) including owner-only invocation, hard caps and rollback. Durable integration and operational evidence remain outstanding before HTTP quota design. Trust disabled, S5 deferred, dealer traffic off. Reuse accepted dealer research.
 
 ## Continuity
 

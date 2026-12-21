@@ -64,3 +64,7 @@ venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local Workers development
+.wrangler/
+.dev.vars*

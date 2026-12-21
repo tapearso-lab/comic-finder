@@ -41,6 +41,7 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check main revision
         id: checks
         env:

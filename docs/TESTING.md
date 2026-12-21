@@ -28,6 +28,18 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## #087B-4A-1 local workerd
+
+December 20, 2026. Owner confirmed hosted pass for accepted `5f960b9`. Local ARM64 Node 24.24.0, npm 11.21.3. Clean [locked install](#local-regression-workflow) succeeded with a transitive node-domexception deprecation warning. Production dependency tree empty. Wrangler 4.176.0 dry run twice produced the same 136,682-byte worker.js (SHA-256 `fb3d3b1633b4554bd1d2f80642bc50eb76cad3c39442ede59e13b904660bc35f`) and exact 101,031-byte Data input (SHA-256 `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`). Only STAGE=TEST, compatibility date 2026-01-01. Estimated upload 232.14 KiB, gzip 38.34 KiB. No upload.
+
+One new [gateway-core test](../tests/gateway.test.mjs) runs the emitted modules through Wrangler’s locked Miniflare 5.20261216.0 and workerd 1.20261216.1. Explicit Data mapping, isolated dry run and outbound interception. Concurrent first health and capabilities passed, API v1 suspended with empty dealers. Both POSTs rejected stale revisions, malformed JSON and overflows, returning suspended at and just below 8/4 KiB. Wrong stage denied and corrupt Data unavailable. No outbound fetch, grant or enrollment. No authority or transport wired. Harness setup required Wrangler’s exported package path, Miniflare option conversion and loopback permission. No adapter defect. Existing [stream and planner evidence](#087b-4a-isolated-runtime) retained. Suspended paths validate the package without generating plans.
+
+One focused run after runtime readiness measured 13.09 ms for the first concurrent pair and 20 sequential health probes at 0.64 ms median, 1.11 ms nearest-rank p95 including local dispatch and assertions. Host time tool reported 1.73 s elapsed, 0.88 s user, 0.18 s system and 343,228,416 bytes maximum RSS for the test command including tooling. These are local observations only. No provider CPU, isolate memory, startup, billing or capacity inference.
+
+Recounted the [same import graph and classifications](#087b-4a-isolated-runtime), 55 provider, 533 independent gateway and 1,857 shared lines. Overall 2,390/2,445 (97.75%), gateway only 533/588 (90.65%). Both pass 90%.
+
+L0 auto and CI plans widened to full. L1–L3 targeted gateway-integration, docs, metadata, selection and automation. First integration attempt stopped at an incorrect D48 heading link. Corrected the anchor and reran all eight jobs successfully in 3.91 s. Gateway 210/210 in 1.52 s, CLI 344 passed with 24 existing browser skips, 1,833 comparisons, 288/288 traceability, repository privacy and portability, whitespace, orchestration and both generated checks passed. Unchanged browser and Activity excluded locally. Candidate L4 awaits authorized push. L5 remains behind the [owner gate](HTTP_BETA_READINESS.md#d48-test-procedure).
+
 ## #087B-4A isolated runtime
 
 December 20, 2026. Local Node 24.24.0 on accepted base `898e806`. Four D48 cases in [gateway tests](../tests/gateway.test.mjs) run through gateway-core, gateway-integration and hosted full discovery. A scoped Node loader models Wrangler Data with exact bytes. Tested module entry, closed configuration, concurrent cold health and suspended capabilities, absent/wrong stage, corrupt package, revisions, both POST contracts, split UTF-8 at both ceilings ±1 byte, cancellation, malformed streams, sanitized failures and zero fetch calls. No provider execution. Suspended requests load and validate the directory without executing plan generation. Existing offline planner and fake transport fixtures cover that separate boundary.
@@ -699,6 +711,8 @@ The owner passed nine of nine groups on December 7, 2026, including the expressl
 [Scoped December 7 dealer evidence](research/dealers/dale-roberts-comics.md#december-7-closeout-evidence) · [Defect closeout](ACCEPTANCE_REGISTER.md#056-owner-closeout)
 
 ## Local regression workflow
+
+Before gateway-core, gateway-integration or full runs, install the locked development tools with `npm ci --ignore-scripts --no-audit --no-fund` on Node 24.24.0. Repeat on lock changes. Allow loopback for workerd. [Hosted regression](../.github/workflows/regression.yml) installs the same graph. Run just the artifact test with `node --test --test-name-pattern="D48 workerd" tests/gateway.test.mjs`.
 
 ### #085 local usability checks
 

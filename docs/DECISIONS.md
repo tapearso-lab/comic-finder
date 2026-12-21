@@ -153,6 +153,8 @@ Previously approved admission, authorization and storage limits remain unchanged
 
 ### D48 — Early Cloudflare runtime qualification
 
+**#087B-4A-1, December 20, 2026.** Owner approved [Wrangler](ARCHITECTURE.md#approved-dependency-policy) for local synthetic qualification only, with an exact development pin and lockfile, no additional direct dependencies and both portability gates retained. Remote actions require separate approval.
+
 Advance isolated Cloudflare runtime qualification immediately following essential authorization remediation and focused independent verification.
 
 An isolated runtime smoke test may use synthetic inputs with dealer egress disabled, under separate owner authorization.

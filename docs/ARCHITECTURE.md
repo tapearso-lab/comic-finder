@@ -18,6 +18,8 @@ Use vanilla HTML, CSS and JavaScript and native browser capabilities wherever pr
 
 Prefer established, actively maintained, appropriately licensed libraries and local bundles over CDN hosting. For every introduced dependency, record purpose, version, license, security implications, cost, alternatives considered, and whether it is runtime or development-only. Paid APIs, subscriptions, infrastructure and other paid services require separate product owner approval. The Phase 1 operating cost target is $0.
 
+[D48 approval](DECISIONS.md#d48--early-cloudflare-runtime-qualification) covers Wrangler 4.176.0 (MIT OR Apache-2.0), the sole [development dependency](../package.json). Its [locked graph](../package-lock.json) provides bundling and local workerd via Miniflare at $0. Node fixtures alone cannot verify emitted Data modules or isolate execution. Treat native binaries and deployment capability as privileged. Disable install scripts, isolate credentials, disable telemetry and restrict [regression](TESTING.md#local-regression-workflow) to dry runs and loopback. No application imports or production dependencies.
+
 Future phases may use external dependencies justified by approved requirements. The [verification gateway](#portable-verification-gateway) has a scoped provider and quota store. Other backend, database, automation and commercial service choices remain open.
 
 ## Proposed module boundaries
