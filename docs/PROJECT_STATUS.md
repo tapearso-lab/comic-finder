@@ -8,7 +8,9 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-4A-OP awaits owner acceptance.** [Remote suspended TEST qualification](TESTING.md#087b-4a-op-remote-qualification) passed 20/20 sequential probes under [OP1–OP10](DECISIONS.md#d48--early-cloudflare-runtime-qualification). Driver removed. Only isolated TEST remains. No further operations authorized. Hosted acceptance of new test tooling, durable integration and HTTP quota work remain open.
+**#087B-3D-A awaits owner acceptance.** [HTTP coordination design](GATEWAY_COORDINATION.md#http-beta-coordination) only. Durable implementation, active CPU and resource qualification and four dealer gates remain open. No operations authorized.
+
+**#087B-4A-OP accepted at `e03d4c2`.** Owner confirms comprehensive hosted regression passed. [Suspended TEST](TESTING.md#087b-4a-op-remote-qualification) passed 20/20 probes. Driver removed. Only inaccessible TEST remains.
 
 **#087B-3CR-4 accepted at `898e806`.** At accepted `53d2462` the owner confirms hosted regression passed. [Independent verification](TESTING.md#087b-3cr-4-independent-maintenance-verification) closes B2, B3 and S4 for the reference store. S5 stays deferred with HTTP trust disabled. [D43–D50](DECISIONS.md#http-beta-decisions) are recorded. Isolated Cloudflare qualification precedes quota design. See [runtime gate](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). No operational work authorized.
 

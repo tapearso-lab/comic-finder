@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at #087B-4A-OP owner acceptance.** Entered clean main at accepted `86c2609f12d4526d595cd178369387f8f72f64b7`. Uncommitted driver source, caller, regression and documentation. [Remote evidence and cleanup](TESTING.md#087b-4a-op-remote-qualification) recorded. Only inaccessible TEST remains. Preserve cumulative operator charges of 20 probes and 65 invocations. Do not restart the exercise.
+**Stop at #087B-3D-A owner acceptance.** Entered clean main at accepted `e03d4c2497a612134613aefe8d11d336424d167a`. Owner confirms comprehensive hosted regression passed there. Uncommitted [HTTP coordination design](GATEWAY_COORDINATION.md#http-beta-coordination), D47 threshold alignment, status and handoff only. QP1–QP6 are review references. No executable or remote changes. Preserve the [prior exercise](TESTING.md#087b-4a-op-remote-qualification) ledger of 20 probes and 65 invocations. Do not restart it.
 
 ## Next assignment
 
-Await owner acceptance and separate commit/push authorization before hosted verification of the new fixtures. Keep [remaining D48 gates](HTTP_BETA_READINESS.md#d48-test-procedure), S5, authority, durable and HTTP work separate. No dealer traffic or further deployment.
+Await owner acceptance and separate implementation authorization. Begin with portable quota transitions and memory fixtures under the [implementation order](GATEWAY_COORDINATION.md#implementation-and-acceptance-order). Active CPU, write amplification, retention, shared routing and recovery remain unqualified. Keep S5 and API work deferred. No commit, push, deployment or dealer traffic authorized.
 
 ## Continuity
 
