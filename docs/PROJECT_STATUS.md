@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 20, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 21, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-3D-A awaits owner acceptance.** [HTTP coordination design](GATEWAY_COORDINATION.md#http-beta-coordination) only. Durable implementation, active CPU and resource qualification and four dealer gates remain open. No operations authorized.
+**#087B-3D-B1 awaits owner acceptance.** Design accepted at `f11de80`. [Portable HTTP accounting](GATEWAY_COORDINATION.md#portable-http-reference) and synthetic integration passed [focused regression](TESTING.md#087b-3d-b1-portable-http-accounting). Hosted acceptance, SQLite parity, AC1 storage accounting, AC2 contention, CPU and latency, and four dealer gates remain open. No operations authorized.
 
 **#087B-4A-OP accepted at `e03d4c2`.** Owner confirms comprehensive hosted regression passed. [Suspended TEST](TESTING.md#087b-4a-op-remote-qualification) passed 20/20 probes. Driver removed. Only inaccessible TEST remains.
 

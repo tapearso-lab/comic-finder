@@ -68,7 +68,7 @@ export function publish(tx, prepared, context, remainingMs) {
   return { grant, remainingMs };
 }
 
-export async function redeem(input, context, key, timed, recheck, clients) {
+export async function redeem(input, context, key, timed, recheck, clients, http) {
   const { grant, plannerRevision, binding, method, generation: version, searchId } = input;
   if (!handleToken(grant) || !identifier(plannerRevision) || !hash(binding) ||
       !['api', 'html'].includes(method) || !generation(version)) return denied;
@@ -76,8 +76,10 @@ export async function redeem(input, context, key, timed, recheck, clients) {
     const id = await key('grant', grant);
     const client = await clients(context.clientId);
     const environmentKey = await key('environment', context.environment);
-    const expected = await bindingKey(key, [binding, method, version]);
-    return await timed((tx, time, control, publishBefore) => {
+    const entry = [binding, method, version];
+    if (http) entry.push(input.dealerId, http.epoch);
+    const expected = await bindingKey(key, entry);
+    return await timed((tx, time, control, publishBefore, q) => {
       if (control.suspended) return { reason: 'suspended' };
       const row = tx.get(id);
       if (row?.kind !== 'grant' || !client.matches(row.client) || row.environmentKey !== environmentKey ||
@@ -87,12 +89,15 @@ export async function redeem(input, context, key, timed, recheck, clients) {
       if (index < 0) return denied;
       const bit = 1n << BigInt(index);
       const spent = BigInt('0x' + row.spent);
+      if (http && (!http.current(q) || time >= http.cutoff || !client.fresh(time))) return unavailable;
       if (recheck) {
         if (row.searchId !== searchId || !(spent & bit)) return denied;
-        publishBefore(row.expires);
+        if (http?.reservation) return http.reservation(q, row, id, index, time);
+        publishBefore(http ? Math.min(http.cutoff, row.expires) : row.expires);
         return { suspended: false };
       }
       if (spent & bit) return denied;
+      if (http && !http.charge(q, client, time)) return { reason: 'rate-limited' };
       tx.set(id, { ...row, spent: (spent | bit).toString(16).padStart(16, '0') });
       return { searchId: row.searchId, deadline: row.expires };
     });

@@ -16,7 +16,7 @@ export async function identities(key, client, time) {
   const derive = day => key('client', JSON.stringify([day, client]));
   const current = await derive(today), previous = await derive(today - 1);
   if (current === previous) throw new Error('rotation');
-  return { current, matches(value) { return value === current || value === previous; },
+  return { current, previous, matches(value) { return value === current || value === previous; },
     fresh(end) { return epoch(end) === today; } };
 }
 

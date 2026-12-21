@@ -1,8 +1,9 @@
+import { htmlLimits } from './configuration.mjs';
 import { bytes, identifier } from './contracts.mjs';
 import { normalizeResult, unknown } from './results.mjs';
 
 const maxBytes = 1024 * 1024;
-const htmlLimits = { minute: 10, day: 500 };
+
 const forbidden = /method|override|token|auth|credential|secret|password|key|signature$|cookie|redirect|url|callback/i;
 
 export function eligible(policy) {
@@ -64,16 +65,24 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
     if (ports.now() >= deadline) return fail('timeout');
     if (hop && !await ports.available()) return fail('unavailable');
     if (!ports.current()) return fail('unavailable');
-    if (await ports.budget.reserve(charge) !== true) return fail('budget');
+    if (await ports.budget.reserve(charge, hop) !== true) return fail('budget');
     if (ports.now() >= deadline) return fail('timeout');
     if (!await ports.available()) return fail('unavailable');
     if (ports.now() >= deadline) return fail('timeout');
     if (!ports.current()) return fail('unavailable');
+    if (ports.budget.take && !ports.budget.take(hop)) return fail('budget');
     // The transport must disable automatic redirects and retries, and enforce streaming limits.
     const response = await ports.sendOnce({
       dealerId, url, method: 'GET', authentication: api ? 'header' : 'none',
       redirect: 'manual', credentials: 'omit', deadline, maxBytes,
     });
+    if (ports.budget.restrict && (!Number.isInteger(response?.status) || response.status < 100 ||
+        response.status > 599 || [401, 403, 407, 429, 503].includes(response.status) ||
+        response.restricted !== undefined && response.restricted !== false ||
+        response.remaining !== undefined || response.retryAfter !== undefined)) {
+      await ports.budget.restrict();
+      return fail('restricted-or-failed');
+    }
     if (ports.now() >= deadline) return fail('timeout');
     if (policy.quotaQualified === true && response.remaining !== undefined) {
       if (!Number.isSafeInteger(response.remaining) || response.remaining < 0 ||

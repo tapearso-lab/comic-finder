@@ -18,7 +18,7 @@ export function configuration(profile, input, grants) {
     if (input !== undefined || grants !== undefined || !profile ||
         Object.getPrototypeOf(profile) !== Object.prototype ||
         !Reflect.ownKeys(profile).every(k => [...names, 'environments', 'maxGrants', 'maxSessions',
-          'sessionMs'].includes(k) && Object.getOwnPropertyDescriptor(profile, k).enumerable &&
+          'sessionMs', 'http'].includes(k) && Object.getOwnPropertyDescriptor(profile, k).enumerable &&
           Object.hasOwn(Object.getOwnPropertyDescriptor(profile, k), 'value'))) invalid();
     const p = { maxGrants: 128, maxSessions, sessionMs, ...profile };
     if (!Array.isArray(p.environments) || !p.environments.length ||
@@ -38,6 +38,48 @@ export function configuration(profile, input, grants) {
       (k === 'replayMs' || input[k] <= defaults[k])) || input.replayMs < safeguards.searchMs) invalid();
   if (input.maxRows + (grants ?? 0) + maxSessions + 1 > 3201) invalid();
   const limits = Object.freeze({ ...input });
-  const policy = configured ? JSON.stringify([environments, limits, grants, maxSessions, sessionMs]) : null;
-  return Object.freeze({ limits, maxGrants: grants, environments, maxSessions, sessionMs, policy });
+  const http = configured && Object.hasOwn(profile, 'http') ? httpSettings(profile.http, maxSessions) : null;
+  const policy = configured ? JSON.stringify([environments, limits, grants, maxSessions, sessionMs, http]) : null;
+  return Object.freeze({ limits, maxGrants: grants, environments, maxSessions, sessionMs, policy, http });
+}
+
+export const dealers = Object.freeze(['reeces-rare-comics', 'high-grade-comics',
+  'superworld-comics', 'dale-roberts-comics']);
+export const htmlLimits = Object.freeze({ minute: 10, day: 500, search: 5 });
+export const ceilings = Object.freeze({ ipMinute: safeguards.ipMinute, ipHour: safeguards.ipHour,
+  globalDay: safeguards.globalDay, ...htmlLimits, delayMs: verificationMs });
+
+function httpSettings(input, sessions) {
+  if (sessions || !input || !exact(input, Object.keys(input)) ||
+      !Object.keys(input).every(k => Object.hasOwn(ceilings, k)) || !positive(input.delayMs)) invalid();
+  const settings = { ...ceilings, ...input };
+  if (Object.entries(settings).some(([k, n]) => !positive(n) || n > ceilings[k]) ||
+      settings.ipMinute > settings.ipHour || settings.ipHour > settings.globalDay ||
+      settings.minute > settings.day || settings.search > settings.minute) invalid();
+  return Object.freeze(settings);
+}
+
+export const dimensions = Object.freeze(['requests', 'invocations', 'cpu', 'duration',
+  'reads', 'writes', 'storage', 'monitoring']);
+export const warningPercent = 70, stopPercent = 80;
+
+// Trusted upper bounds, not measurements. CPU is in microseconds.
+export function validBounds(bounds) {
+  return exact(bounds, ['from', 'until', 'visibleUntil', 'invocation', 'resources']) &&
+    positive(bounds.visibleUntil) && bounds.visibleUntil > bounds.from && bounds.visibleUntil <= bounds.until &&
+    exact(bounds.invocation, ['cpu', 'memory', 'subrequests']) &&
+    ['cpu', 'memory', 'subrequests'].every(name => {
+      const pair = bounds.invocation[name];
+      return exact(pair, ['maximum', 'cost']) && positive(pair.maximum) &&
+        positive(pair.cost) && pair.cost <= pair.maximum;
+    }) && bounds.invocation.cpu.maximum <= 10000 && Number.isSafeInteger(bounds.from) &&
+    bounds.from >= 0 && positive(bounds.until) && bounds.until > bounds.from &&
+    exact(bounds.resources, dimensions) && dimensions.every(name => {
+      const r = bounds.resources[name];
+      return exact(r, ['allowance', 'opening', 'external', 'margin', 'cost', 'carry']) &&
+        [r.allowance, r.margin, r.cost, r.external].every(positive) &&
+        Number.isSafeInteger(r.opening) && r.opening >= 0 &&
+        Number.isSafeInteger(r.carry) && r.carry >= 0 &&
+        (name !== 'cpu' || r.cost >= bounds.invocation.cpu.cost);
+    });
 }

@@ -1233,3 +1233,529 @@ test('S4 disposition checks retained timing against the original pending claim',
   assert.deepEqual(await f.port.issue(input), unavailable);
   assert.ok(!(await f.rows()).some(([, row]) => row.kind === 'grant'));
 });
+
+// #087B-3D-B1. The only HTTP transport here is integrated()'s synthetic recorder.
+const htmlRoute = { ...policy, method: 'html', endpoint: link.url.split('?')[0],
+  redirectEndpoint: 'https://reececomics.com/next', limits: { minute: 10, day: 500, search: 5 },
+  parameters: Object.fromEntries([...new URL(link.url).searchParams].map(([k, v]) => [k, { accept: x => x === v }])) };
+function httpSetup(http = {}, options = {}) {
+  const profile = { environments: ['dev', 'test'], http: { delayMs: 100, ...http } };
+  return setup({ limits: undefined, maxGrants: undefined, profile, ...options });
+}
+const dimensions = ['requests', 'invocations', 'cpu', 'duration', 'reads', 'writes', 'storage', 'monitoring'];
+function seed(opening = 0, until = 2000000000000) {
+  const resources = Object.fromEntries(dimensions.map(k => [k, { allowance: 100000, opening,
+    external: 1, margin: 1, cost: 1, carry: 0 }]));
+  return { from: 0, until, visibleUntil: until, resources, invocation: {
+    cpu: { maximum: 10000, cost: 1 }, memory: { maximum: 100, cost: 10 },
+    subrequests: { maximum: 2, cost: 2 },
+  } };
+}
+async function boot(f, bounds = seed()) {
+  assert.deepEqual(await f.service.install(bounds), { suspended: true });
+  assert.deepEqual(await f.service.suspend(false), { suspended: false });
+  return integrated(f, { policies: [htmlRoute] });
+}
+const ledger = async f => (await f.options.store.transact((_, q) => [...q])).value;
+test('QP1 last global unit spends exactly one grant across environments', async () => {
+  const f = httpSetup({ globalDay: 1, ipMinute: 1, ipHour: 1 });
+  const a = await boot(f);
+  const b = integrated(f, { policies: [htmlRoute], authority: f.service.authorityFor({
+    clientId: 'b'.repeat(43), environment: 'test' }) });
+  const grants = await Promise.all([a.begin(), b.begin()]);
+  const results = await Promise.all([a, b].map((g, i) => g.verify(grants[i].issued.grant)));
+  assert.deepEqual(results.map(r => r.status).sort(), [200, 429]);
+  assert.equal(a.sends.length + b.sends.length, 1);
+  assert.deepEqual((await f.rows()).filter(([, r]) => r.kind === 'grant').map(([, r]) => r.spent).sort(),
+    ['0000000000000000', '0000000000000001']);
+});
+
+test('QP2 precharge time does not replace ingress or cause a false rollback', async () => {
+  let now = 1000;
+  const f = httpSetup({}, { now: () => ++now });
+  const g = await boot(f);
+  const { issued } = await g.begin();
+  assert.ok(issued.grant);
+  assert.equal((await g.verify(issued.grant)).status, 200);
+  assert.equal(g.sends.length, 1);
+});
+
+test('QP5 aborted stop cannot restore old grants through release', async () => {
+  let fail;
+  const f = httpSetup({}, { store: memoryStore({ fault: () => fail }) });
+  const g = await boot(f);
+  const { issued } = await g.begin();
+  fail = 'aborted';
+  assert.deepEqual(await f.service.suspendDealer(dealerId, true), unavailable);
+  fail = null;
+  await f.service.suspendDealer(dealerId, false);
+  await g.verify(issued.grant);
+  assert.equal(g.sends.length, 0);
+});
+
+const quotaMap = async f => new Map(await ledger(f));
+const editQuota = async (f, edit) => {
+  const result = await f.options.store.transact((tx, q) => { edit(q, tx); return true; });
+  assert.equal(result.status, 'committed');
+};
+const verified = async (g, grant) => JSON.parse((await g.verify(grant)).body);
+const ok = { status: 200, body: 'ok', complete: true, transferred: 2, decoded: 2 };
+const redirect = { ...ok, status: 302, location: htmlRoute.redirectEndpoint + new URL(link.url).search };
+function responder(f, sendOnce, route = htmlRoute) {
+  return integrated(f, { policies: [route], sendOnce });
+}
+
+test('QP2 closed configuration and resource seed, HTTP-only admission', async () => {
+  for (const [key, max] of Object.entries({ minute: 10, day: 500, search: 5, ipMinute: 20,
+    ipHour: 120, globalDay: 5000, delayMs: 10000 })) {
+    for (const n of [max - 1, max]) assert.ok(httpSetup({ [key]: n }));
+    for (const n of [max + 1, 0, NaN, -1, 1.5, '1', Number.MAX_SAFE_INTEGER + 1])
+      assert.throws(() => httpSetup({ [key]: n }));
+  }
+  for (const patch of [{ unknown: true }, { ipHour: 19 }, { globalDay: 119 }, { day: 9 }, { minute: 4 }])
+    assert.throws(() => httpSetup(patch));
+  assert.throws(() => httpSetup({}, { profile: { environments: ['dev'], maxSessions: 1, http: { delayMs: 1 } } }));
+  const f = httpSetup();
+  assert.deepEqual(await f.service.inspect(), unavailable);
+  for (const patch of [{ from: -1 }, { until: 0 }, { resources: {} }, { extra: 1 }])
+    assert.deepEqual(await f.service.install({ ...seed(), ...patch }), unavailable);
+  await boot(f);
+  assert.deepEqual(await f.service.install(seed()), unavailable);
+  assert.equal((await integrated(f).begin()).caps.suspended, true);
+  assert.equal(f.port.issueWithSession, undefined);
+  const other = createAdmission({ ...f.options, profile: { ...f.options.profile, http: { delayMs: 101 } } });
+  assert.deepEqual(await other.inspect(), unavailable);
+});
+
+for (const [family, max, window] of [['ipMinute', 20, 60000], ['ipHour', 120, 3600000],
+  ['globalDay', 5000, 86400000], ['minute', 10, 60100], ['day', 500, 86400100]]) {
+  test('QP1/QP3 last unit and reset -1/0/+1 ' + family, async () => {
+    const f = httpSetup(), g = await boot(f);
+    const at = Date.parse('2026-12-20T11:00:00Z');
+    f.clock(at);
+    const initial = await g.begin();
+    await g.verify(initial.issued.grant);
+    const clientKey = [...(await quotaMap(f)).keys()].find(k => k.startsWith('client:'));
+    const outbound = ['minute', 'day'].includes(family);
+    const key = outbound ? dealerId : family === 'globalDay' ? 'global' : clientKey;
+    await editQuota(f, q => {
+      const times = Array(max - 1).fill(at);
+      // Place older units outside the shorter subwindow.
+      if (family === 'ipHour' || family === 'day') times.fill(at - 61000, 0, max - 2);
+      q.get(key).times = times;
+    });
+    const a = await g.begin(), b = await g.begin();
+    const results = await Promise.all([a, b].map(x => g.verify(x.issued.grant)));
+    assert.equal(g.sends.length, 2);
+    assert.equal((await quotaMap(f)).get(key).times.length, max);
+    assert.equal(results.filter(r => outbound ? JSON.parse(r.body).reason === 'budget' : r.status === 429).length, 1);
+    const reset = at + window - (family === 'ipHour' || family === 'day' ? 61000 : 0);
+    for (const delta of [-1, 0, 1]) {
+      f.clock(reset + delta);
+      const { issued } = await g.begin();
+      const before = g.sends.length;
+      await g.verify(issued.grant);
+      assert.equal(g.sends.length - before, Number(delta >= 0));
+    }
+  });
+}
+
+test('QP6 verification counts cross both Chicago DST rotations without identity disclosure', async () => {
+  for (const at of [Date.parse('2026-03-08T08:00Z'), Date.parse('2026-11-01T09:00Z')]) {
+    const f = httpSetup({ ipMinute: 1 }), g = await boot(f);
+    f.clock(at - 1);
+    const a = await g.begin(), b = await g.begin();
+    assert.equal((await g.verify(a.issued.grant)).status, 200);
+    f.clock(at);
+    assert.equal((await g.verify(b.issued.grant)).status, 429);
+    assert.equal(g.sends.length, 1);
+    const stored = JSON.stringify([await ledger(f), await f.rows(), g.diagnostics]);
+    for (const marker of [a.input.start, a.input.challenge, a.issued.grant, link.url, client.clientId, criteria.title])
+      assert.equal(stored.includes(marker), false);
+  }
+});
+
+test('QP3 hop charging, exact redirect, duplicate operation, no refund and five per search', async () => {
+  const f = httpSetup();
+  await boot(f);
+  let sends = 0;
+  const g = responder(f, () => ++sends % 2 ? redirect : ok);
+  const { issued } = await g.begin();
+  assert.equal((await verified(g, issued.grant)).outcome, 'confirmed-zero');
+  assert.equal((await g.verify(issued.grant)).status, 403);
+  assert.equal(sends, 2);
+  const q = await quotaMap(f);
+  assert.equal(q.get('global').times.length, 1);
+  assert.equal(q.get(dealerId).times.length, 2);
+  const search = [...q.values()].find(r => r.operations);
+  assert.deepEqual(search.operations.map(o => o.hop), [0, 1]);
+  const { reserve } = await import('../gateway/quotas.mjs');
+  const row = new Map(await f.rows()).get(search.grant);
+  const limits = { ...htmlRoute.limits, delayMs: 100 };
+  const attempt = (slot, hop) => reserve(q, row, { dealerId, grant: search.grant, epoch: 0,
+    slot, hop, cutoff: 11000, policy: limits }, 1000, limits);
+  row.keys = ids.slice(0, 6);
+  row.spent = '000000000000003f';
+  assert.equal(attempt(0, 0), false);
+  assert.equal(attempt(0, 1), false);
+  assert.equal(attempt(1, 1), false);
+  for (let slot = 1; slot <= 4; slot++) assert.equal(attempt(slot, 0), slot < 4);
+  assert.equal(q.get(dealerId).times.length, 5);
+  const bad = responder(f, () => ({ ...redirect, location: redirect.location + '&bad=1' }));
+  assert.equal((await verified(bad, (await bad.begin()).issued.grant)).reason, 'redirect');
+  assert.equal((await quotaMap(f)).get(dealerId).times.length, 3);
+});
+
+// Verification transaction ordinals: precharge, inspect, redeem, membership, reserve,
+// membership, publication. Delay acknowledgement without interrupting the writer.
+function intercepted() {
+  let action, count = 0, mode;
+  const backing = memoryStore({ fault: () => mode });
+  const f = httpSetup({}, { store: { async transact(change) {
+    const event = action?.(++count);
+    mode = event?.mode;
+    const result = await backing.transact(change);
+    mode = undefined;
+    await event?.after?.();
+    return result;
+  } } });
+  return { f, at(n, event) { count = 0; action = i => i === n ? event : undefined; } };
+}
+
+for (const boundary of [1, 3, 5]) {
+  for (const mode of ['aborted', 'uncertain']) {
+    test('QP1/QP3 atomic ' + mode + ' at ' + boundary, async () => {
+      const { f, at } = intercepted(), g = await boot(f);
+      const { issued } = await g.begin();
+      at(boundary, { mode });
+      const response = await g.verify(issued.grant);
+      assert.equal(response.status, boundary === 5 ? 200 : 503);
+      if (boundary === 5) assert.equal(JSON.parse(response.body).outcome, 'unverified');
+      assert.equal(g.sends.length, 0);
+      const q = await quotaMap(f);
+      const spent = boundary > 3 || (boundary === 3 && mode === 'uncertain');
+      assert.equal(q.get('resource').envelopes, boundary === 1 && mode === 'aborted' ? 2 : 3);
+      assert.equal(q.get('global').times.length, Number(spent));
+      assert.equal([...q.keys()].filter(k => k.startsWith('client:')).length, Number(spent));
+      assert.equal(q.get(dealerId).times.length, Number(boundary === 5 && mode === 'uncertain'));
+      assert.equal((await g.verify(issued.grant)).status, spent ? 403 : 200);
+    });
+  }
+}
+
+for (const boundary of [1, 2, 3, 4, 5, 6, 7]) {
+  test('QP5 independent stop/release during verification ' + boundary, async () => {
+    const { f, at } = intercepted(), g = await boot(f);
+    const { issued } = await g.begin();
+    const peer = createAdmission(f.options);
+    at(boundary, { async after() {
+      await peer.suspendDealer(dealerId, true);
+      await peer.suspendDealer(dealerId, false);
+    } });
+    const result = await verified(g, issued.grant);
+    assert.notEqual(result.outcome, 'confirmed-zero');
+    assert.equal(g.sends.length, Number(boundary === 7));
+    assert.equal((await g.verify(issued.grant)).status, 403);
+    assert.equal((await g.verify((await g.begin()).issued.grant)).status, 200);
+  });
+}
+
+test('QP3 abandon delayed permit, retain charges and bound both body measures', async () => {
+  for (const delay of [99, 100, 101]) {
+    const { f, at } = intercepted(), g = await boot(f);
+    const { issued } = await g.begin();
+    at(6, { after: () => f.clock(1000 + delay) });
+    const result = await verified(g, issued.grant);
+    assert.equal(result.outcome, delay === 99 ? 'confirmed-zero' : 'unverified');
+    assert.equal(g.sends.length, Number(delay === 99));
+    assert.equal((await quotaMap(f)).get(dealerId).times.length, 1);
+  }
+  for (const field of ['transferred', 'decoded']) {
+    for (const n of [1048575, 1048576, 1048577]) {
+      const f = httpSetup();
+      await boot(f);
+      const g = responder(f, () => ({ ...ok, [field]: n, body: field === 'decoded' ? 'x'.repeat(n) : 'ok' }));
+      assert.equal((await verified(g, (await g.begin()).issued.grant)).outcome,
+        n <= 1048576 ? 'confirmed-zero' : 'unverified');
+    }
+  }
+});
+
+test('QP4 restrictions precede redirects and evidence, independent manual and automatic holds', async () => {
+  for (const response of [{ ...redirect, restricted: true }, { ...ok, status: 429 },
+    { ...ok, remaining: -1 }, { ...ok, retryAfter: '?' }, { ...ok, status: 403 }]) {
+    const f = httpSetup();
+    await boot(f);
+    let sends = 0;
+    const g = responder(f, () => { sends++; return response; });
+    const { issued } = await g.begin();
+    await f.service.suspendDealer('superworld-comics', true);
+    assert.equal((await verified(g, issued.grant)).outcome, 'unverified');
+    assert.equal(sends, 1);
+    assert.equal((await g.begin()).issued.scope[0], 's');
+    await f.service.suspendDealer(dealerId, true);
+    assert.deepEqual(await f.service.reconcileDealer(dealerId), { suspended: true });
+    assert.equal((await g.begin()).caps.dealers[0][2], 0);
+    await f.service.suspendDealer(dealerId, false);
+    assert.equal((await g.begin()).caps.dealers[0][2], 1);
+  }
+});
+
+test('QP2 warning/stop projected on every envelope, latched until verified rollover', async () => {
+  for (const projected of [69999, 70000, 70001, 79999, 80000, 80001]) {
+    const f = httpSetup(), bounds = seed(0, 2000);
+    bounds.resources.writes.opening = projected - 3;
+    const g = integrated(f, { policies: [htmlRoute] });
+    assert.deepEqual(await f.service.install(bounds), { suspended: true });
+    assert.deepEqual(await f.service.suspend(false), projected >= 80000 ? unavailable : { suspended: false });
+    assert.equal((await g.handle({})).status, projected >= 80000 ? 503 : 400);
+    assert.equal(g.diagnostics.includes('resource-warning'), projected >= 70000 && projected < 80000);
+    const row = (await quotaMap(f)).get('resource');
+    assert.equal(row.envelopes, Number(projected < 80000));
+    assert.equal(row.stopped, projected >= 80000);
+    f.clock(2000);
+    assert.equal((await g.handle({})).status, 503);
+    assert.deepEqual(await f.service.suspend(false), unavailable);
+    assert.deepEqual(await f.service.rollover(seed()), denied);
+    assert.deepEqual(await f.service.rollover({ ...seed(10), from: 2000 }, true), { suspended: true });
+    assert.deepEqual(await f.service.inspect(), { suspended: true });
+    await f.service.suspend(false);
+    assert.equal((await g.handle({})).status, 400);
+  }
+});
+
+test('QP2 reject corrupt quota state before cleanup, including expired rows', async () => {
+  for (const corrupt of [
+    q => q.delete('resource'), q => q.get('manifest').clients++, q => q.get('global').v++,
+    q => q.get(dealerId).times.push(1001), q => q.get('global').times.push(999),
+    q => q.set('unknown', {}), q => q.get('resource').bounds.resources.cpu.margin = 0,
+    q => q.get(dealerId).extra = true, q => q.get(dealerId).epoch = -1,
+    (_, tx) => tx.clear(), (_, tx) => [...tx.values()].find(r => r.kind === 'grant').spent = '0000000000000000',
+    (q, _, r) => r.operations.push(r.operations[0]), (q, _, r) => r.operations[0].slot = 64,
+    (q, _, r) => r.operations[0].hop = 1, (q, _, r) => r.operations[0].cutoff = 1000,
+  ]) {
+    const f = httpSetup(), g = await boot(f);
+    await g.verify((await g.begin()).issued.grant);
+    await editQuota(f, (q, tx) => corrupt(q, tx, [...q.values()].find(r => r.operations)));
+    f.clock(4000000);
+    assert.deepEqual(await f.service.cleanup(), unavailable);
+  }
+});
+
+test('QP2 shared 64-row drain, expired dependent after grant cleanup and idle pseudonyms', async () => {
+  const f = httpSetup(), g = await boot(f);
+  await g.verify((await g.begin()).issued.grant);
+  await editQuota(f, q => {
+    for (let i = 0; i < 63; i++) q.set('client:' + ids[i], { v: 1, times: [0] });
+    q.get('manifest').clients += 63;
+  });
+  f.clock(3601000);
+  assert.deepEqual(await f.service.cleanup(), { removed: 64 });
+  assert.deepEqual(await f.service.cleanup(), { removed: 4 });
+  const q = await quotaMap(f);
+  assert.deepEqual(q.get('manifest'), { v: 1, clients: 0, searches: 0 });
+  assert.equal(q.get('global').times.length, 1);
+  assert.equal(q.get(dealerId).times.length, 1);
+});
+
+test('QP2 missing control cannot reinitialize an installed quota store', async () => {
+  const f = httpSetup();
+  await boot(f);
+  await editQuota(f, (_, tx) => tx.clear());
+  assert.deepEqual(await f.service.inspect(), unavailable);
+});
+
+test('QP2 resource stop races for final unit and manual hold survives period reset', async () => {
+  const f = httpSetup(), g = await boot(f, seed(79996, 2000));
+  const results = await Promise.all([g.handle({}), g.handle({})]);
+  // The second projection fences even the first pending acknowledgement.
+  assert.deepEqual(results.map(r => r.status), [503, 503]);
+  assert.equal((await quotaMap(f)).get('resource').envelopes, 1);
+  await f.service.suspend(true);
+  f.clock(2000);
+  await f.service.rollover({ ...seed(), from: 2000 }, true);
+  assert.deepEqual(await f.service.inspect(), { suspended: true });
+});
+
+test('QP5 switch during validation or transport never publishes stale evidence', async () => {
+  for (const phase of ['validation', 'send', 'throw', 'timeout']) {
+    const f = httpSetup({}, { async validate() {
+      if (phase === 'validation') await f.service.suspendDealer(dealerId, true);
+      return { valid: true };
+    } });
+    await boot(f);
+    const g = responder(f, async () => {
+      if (phase === 'throw') throw Error('private-marker');
+      if (phase === 'timeout') f.clock(11000);
+      if (phase === 'send') await f.service.suspend(true);
+      return ok;
+    });
+    const { issued } = await g.begin();
+    if (phase === 'validation') assert.deepEqual(issued, unavailable);
+    else {
+      const result = await verified(g, issued.grant);
+      assert.equal(result.outcome, 'unverified');
+      assert.equal(result.count, null);
+      assert.equal((await quotaMap(f)).get(dealerId).times.length, 1);
+    }
+  }
+});
+
+test('QP2 held limit replacement preserves history and invalidates previous policy', async () => {
+  const f = httpSetup(), g = await boot(f);
+  const next = { delayMs: 100, ipMinute: 1 };
+  await g.verify((await g.begin()).issued.grant);
+  assert.deepEqual(await f.service.replaceLimits(next), denied);
+  await f.service.suspend(true);
+  assert.deepEqual(await f.service.replaceLimits({ delayMs: 99 }), denied);
+  assert.deepEqual(await f.service.replaceLimits(next), { generation: 2 });
+  assert.deepEqual(await f.service.suspend(false), unavailable);
+  const peer = createAdmission({ ...f.options, profile: { ...f.options.profile, http: next } });
+  assert.deepEqual(await peer.suspend(false), { suspended: false });
+  const h = integrated(f, { authority: peer.authorityFor(client), policies: [htmlRoute] });
+  assert.equal((await h.verify((await h.begin()).issued.grant)).status, 429);
+  assert.equal((await quotaMap(f)).get(dealerId).times.length, 1);
+});
+
+test('QP2 logical mutations by transaction, no refunds and one ledger increment per envelope', async () => {
+  for (const redirectFirst of [false, true]) {
+    let now = 1000, sends = 0;
+    const backing = memoryStore(), counts = [];
+    const f = httpSetup({}, { now: () => ++now, store: { transact(change) {
+      return backing.transact((tx, q) => {
+        const before = structuredClone(new Map([...tx, ...q]));
+        const result = change(tx, q);
+        const after = new Map([...tx, ...q]);
+        const keys = new Set([...before.keys(), ...after.keys()]);
+        counts.push([...keys].filter(k => JSON.stringify(before.get(k)) !== JSON.stringify(after.get(k))).length);
+        return result;
+      });
+    } } });
+    await boot(f);
+    const g = responder(f, () => ++sends === 1 && redirectFirst ? redirect : ok);
+    counts.length = 0;
+    const { issued } = await g.begin();
+    assert.deepEqual(counts.splice(0), [2, 2, 2, 1, 3, 3]);
+    assert.equal((await verified(g, issued.grant)).outcome, 'confirmed-zero');
+    assert.deepEqual(counts.splice(0), [2, 1, 5, 1, 4, 1, ...redirectFirst ? [1, 3, 1] : [], 1]);
+    assert.equal((await g.verify(issued.grant)).status, 403);
+    assert.deepEqual(counts.splice(0), [2, 1, 1]);
+    assert.equal((await quotaMap(f)).get('resource').envelopes, 4);
+  }
+});
+
+test('QP5 validation cannot start after dealer revocation during claim acknowledgement', async () => {
+  const { f, at } = intercepted(), g = await boot(f);
+  at(5, { after: () => f.service.suspendDealer(dealerId, true) });
+  assert.deepEqual((await g.begin()).issued, unavailable);
+  assert.equal(f.calls.length, 0);
+});
+
+test('QP4 uncertain restriction acknowledgement holds until confirmed reconciliation', async () => {
+  const { f, at } = intercepted();
+  await boot(f);
+  const g = responder(f, () => ({ ...ok, status: 429 }));
+  const { issued } = await g.begin();
+  at(7, { mode: 'uncertain' });
+  assert.equal((await verified(g, issued.grant)).outcome, 'unverified');
+  assert.equal((await g.begin()).issued.scope[0], 's');
+  assert.deepEqual(await f.service.reconcileDealer(dealerId), { suspended: false });
+  assert.equal((await g.begin()).issued.scope[0], 'h');
+});
+
+test('QP3 six bindings compete for five sends in one search, replay cannot claim another slot', async () => {
+  const f = httpSetup();
+  await boot(f);
+  const synthetic = { revision: 'p1', plan: () => ({ dealers: [{ dealerId, links: Array(6).fill(link) }] }) };
+  const g = integrated(f, { planners: [synthetic], policies: [htmlRoute] });
+  const { issued } = await g.begin();
+  assert.deepEqual(issued.scope, ['hhhhhh']);
+  const verifySlot = linkIndex => g.handle({ method: 'POST', path: '/v1/verify',
+    body: JSON.stringify({ apiVersion: 1, plannerRevision: 'p1', criteria, dealerId, linkIndex,
+      linkDigest, grant: issued.grant }) });
+  const results = await Promise.all([0, 0, 1, 2, 3, 4, 5].map(verifySlot));
+  assert.equal(results.filter(r => r.status === 403).length, 1);
+  assert.equal(results.filter(r => JSON.parse(r.body).outcome === 'confirmed-zero').length, 5);
+  assert.equal(results.filter(r => JSON.parse(r.body).reason === 'budget').length, 1);
+  assert.equal(g.sends.length, 5);
+  const q = await quotaMap(f);
+  assert.equal(q.get('global').times.length, 6);
+  assert.equal(q.get(dealerId).times.length, 5);
+  assert.equal(q.get('manifest').searches, 1);
+});
+
+test('QP1 verify receipt deadline includes precharge queue and preserves unspent authority', async () => {
+  for (const delay of [9999, 10000, 10001]) {
+    const { f, at } = intercepted(), g = await boot(f);
+    const { issued } = await g.begin();
+    at(1, { after: () => f.clock(1000 + delay) });
+    await g.verify(issued.grant);
+    assert.equal(g.sends.length, Number(delay === 9999));
+    assert.equal((await quotaMap(f)).get('global').times.length, Number(delay === 9999));
+  }
+});
+
+test('QP2 retained client rows at the physical cap reject allocation until expiry', async () => {
+  const f = httpSetup(), g = await boot(f);
+  await editQuota(f, q => {
+    for (let i = 0; i < 5000; i++) q.set('client:' + i.toString(16).padStart(64, '0'), { v: 1, times: [0] });
+    q.get('manifest').clients = 5000;
+  });
+  assert.equal((await g.verify((await g.begin()).issued.grant)).status, 429);
+  f.clock(3600000);
+  assert.deepEqual(await f.service.cleanup(), { removed: 64 });
+  assert.equal((await g.verify((await g.begin()).issued.grant)).status, 200);
+  assert.equal(g.sends.length, 1);
+});
+
+test('QP2 synthetic invocation ceilings, stale visibility and carry on verified rollover', async () => {
+  for (const key of ['cpu', 'memory', 'subrequests']) {
+    for (const delta of [-1, 0, 1]) {
+      const f = httpSetup(), bounds = seed();
+      const pair = bounds.invocation[key];
+      pair.cost = pair.maximum + delta;
+      bounds.resources.cpu.cost = bounds.invocation.cpu.cost;
+      assert.deepEqual(await f.service.install(bounds), delta > 0 ? unavailable : { suspended: true });
+    }
+  }
+  const f = httpSetup(), g = await boot(f, { ...seed(0, 3000), visibleUntil: 2000 });
+  f.clock(1999);
+  assert.equal((await g.handle({})).status, 400);
+  f.clock(2000);
+  assert.equal((await g.handle({})).status, 503);
+  f.clock(3000);
+  const next = { ...seed(), from: 3000 };
+  next.resources.storage.carry = 79997;
+  assert.deepEqual(await f.service.rollover(next), denied);
+  assert.deepEqual(await f.service.rollover(next, true), { suspended: true });
+  assert.deepEqual(await f.service.suspend(false), unavailable);
+  assert.equal((await g.handle({})).status, 503);
+});
+
+test('QP2 rollback revokes HTTP grants and persists a hold through clock recovery', async () => {
+  const f = httpSetup(), g = await boot(f);
+  const { issued } = await g.begin();
+  f.clock(999);
+  assert.equal((await g.verify(issued.grant)).status, 503);
+  f.clock(1001);
+  assert.deepEqual(await f.service.inspect(), { suspended: true });
+  await f.service.suspend(false);
+  assert.equal((await g.verify(issued.grant)).status, 403);
+  assert.equal(g.sends.length, 0);
+});
+
+test('QP5 overlapping confirmed manual and automatic stops release independently', async () => {
+  const f = httpSetup();
+  await boot(f);
+  let manual;
+  const g = responder(f, () => {
+    manual = f.service.suspendDealer(dealerId, true);
+    return { ...ok, status: 429 };
+  });
+  assert.equal((await verified(g, (await g.begin()).issued.grant)).outcome, 'unverified');
+  assert.deepEqual(await manual, { suspended: true });
+  assert.deepEqual(await f.service.suspendDealer(dealerId, false), { suspended: true });
+  assert.equal((await g.begin()).issued.scope[0], 's');
+  assert.deepEqual(await f.service.reconcileDealer(dealerId), { suspended: false });
+  assert.equal((await g.begin()).issued.scope[0], 'h');
+});

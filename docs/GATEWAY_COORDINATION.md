@@ -229,7 +229,7 @@ The following #087B-3C-2 estimates preserve the original proposals. D37 leaves 1
 
 ## Atomic accounting
 
-**Current HTTP proposal.** [#087B-3D-A](#http-beta-coordination) specializes this earlier multi-method model and replaces the illustrative demand estimates for beta. [D43–D50](DECISIONS.md#http-beta-decisions) control scope.
+**HTTP beta design.** [#087B-3D-A](#http-beta-coordination) specializes this earlier multi-method model and replaces the illustrative demand estimates for beta. [D43–D50](DECISIONS.md#http-beta-decisions) control scope.
 
 Use one logical SQLite-backed Durable Object for all environments drawing on shared allowances. Bind environments to it through trusted service configuration. Namespace grant and configuration state per environment. Key shared counters by actual allowance owner, dealer and method independently of deployment name, policy revision and secret rotation. If cross-environment routing cannot guarantee one writer, block activation. DEV fixtures remain isolated.
 
@@ -296,9 +296,19 @@ The following design supersedes the preliminary TEST-only proposal for shared ac
 
 ## HTTP beta coordination
 
-**#087B-3D-A · design for acceptance.** Implement only the four [D43 dealers](DECISIONS.md#http-beta-decisions), HTML GET and challenge-only v1 with zero session slots. The following implements the six [readiness obligations](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). Keep [wire responses](#http-and-ports), [grant semantics](#portable-search-grants) and the [failure rules](#failure-analysis).
+**#087B-3D-A accepted at `f11de80`.** Implement only the four [D43 dealers](DECISIONS.md#http-beta-decisions), HTML GET and challenge-only v1 with zero session slots. The following implements the six [readiness obligations](HTTP_BETA_READINESS.md#operational-evidence-and-owner-gate). Keep [wire responses](#http-and-ports), [grant semantics](#portable-search-grants) and the [failure rules](#failure-analysis).
 
 Review trace (tracking only). QP1 maps to consume below, QP2 to the transaction and row contracts, QP3 to the durable reservation, QP5 to independent route epochs and QP6 to [rotation overlap](#trusted-sessions-and-configuration). For QP4 use the existing [sequence, allowance owner and reset epoch rules](#dealer-feedback) for applicable HTTP constraints. API feedback remains deferred.
+
+### Portable HTTP reference
+
+**#087B-3D-B1, stages 1–2.** [Offline evidence](TESTING.md#087b-3d-b1-portable-http-accounting). Use the trusted [HTTP profile](../gateway/configuration.mjs) with zero sessions, one shared environment set and an explicit reservation delay bound. The older standalone ports remain isolated fixtures. No persistent migration, dealer transport or Worker activation. The [memory store](../gateway/transactions.mjs) commits two detached maps together. Authorization iteration excludes the versioned [quota rows](../gateway/quotas.mjs) and their physical-count manifest. The reference scans both bounded maps and clones full values. A logical mutation count cannot estimate indexed storage costs.
+
+Install once under suspension with an explicit resource seed. Release requires safe headroom. Change count limits under suspension with `replaceLimits`, then construct a matching authority. This advances generation and preserves charges, including queues above a newly reduced limit. Keep the delay margin fixed across that transition. On clock rollback the HTTP profile retains a global hold after quarantine. Confirm an interrupted manual stop before release. Separate dealer reconciliation clears only the automatic hold and fences prior authority even after a failed restriction write.
+
+[Core](../gateway/core.mjs) opens one private [admission context](../gateway/admission.mjs) per envelope before parsing. The common worst-case vector covers the most expensive enabled path. Its multiplier increments once, including health and malformed requests. Include guard entry, failed transactions and maintenance in reserved external headroom. Bounds include a visibility cutoff, invocation ceilings, verified opening usage, unresolved carry, external and lag exposure, and safety reserves. Use disjoint amounts. Rollover requires suspension, explicit operator reconciliation and a fresh nonoverlapping period with outstanding liabilities supplied as carry. No automatic credits. These are trusted fixture inputs. Measurement, upstream enforcement, actual per-invocation limits and independent shutdown remain operational gates.
+
+The protected [grant entry](../gateway/grants.mjs) additionally binds dealer and route epoch. The public digest and wire shape stay unchanged. Only confirmed consumption creates the invocation's single-use budget. [Dispatch](../gateway/dispatch.mjs) validates the exact destination, supplies each hop internally and consumes the local reservation after the final membership check. The HTTP profile excludes API and qualified-header policies. No HTTP balance or reset semantics have been qualified. Treat block status, ambiguous restriction indicators, retry instructions or unexpected quota reports as a dealer hold before redirect or evidence. Never infer a reset from a response. Apply the [feedback rules](#dealer-feedback) before enabling any future qualified balance observations.
 
 ### Writer and transaction boundary
 

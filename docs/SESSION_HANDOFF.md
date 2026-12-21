@@ -1,14 +1,14 @@
 # Session handoff
 
-December 20, 2026 (US Central)
+December 21, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at #087B-3D-A owner acceptance.** Entered clean main at accepted `e03d4c2497a612134613aefe8d11d336424d167a`. Owner confirms comprehensive hosted regression passed there. Uncommitted [HTTP coordination design](GATEWAY_COORDINATION.md#http-beta-coordination), D47 threshold alignment, status and handoff only. QP1–QP6 are review references. No executable or remote changes. Preserve the [prior exercise](TESTING.md#087b-4a-op-remote-qualification) ledger of 20 probes and 65 invocations. Do not restart it.
+**Stop at #087B-3D-B1 owner acceptance.** Entered clean main at accepted `f11de80381e60b05e1643557ab40a9f17e98ce1e`. Resumed on the same revision with all uncommitted changes intact. Fixed overlapping manual and automatic dealer stop acknowledgements. Uncommitted [portable HTTP accounting](GATEWAY_COORDINATION.md#portable-http-reference), permanent fixtures and [local evidence](TESTING.md#087b-3d-b1-portable-http-accounting). No commit, push, deployment or live requests. Preserve the [previous exercise](TESTING.md#087b-4a-op-remote-qualification) ledger of 20 probes and 65 invocations. Do not restart it.
 
 ## Next assignment
 
-Await owner acceptance and separate implementation authorization. Begin with portable quota transitions and memory fixtures under the [implementation order](GATEWAY_COORDINATION.md#implementation-and-acceptance-order). Active CPU, write amplification, retention, shared routing and recovery remain unqualified. Keep S5 and API work deferred. No commit, push, deployment or dealer traffic authorized.
+Await owner review and separate authorization. Comprehensive hosted regression remains required for executable acceptance. Follow [stages 3–4](GATEWAY_COORDINATION.md#implementation-and-acceptance-order) for SQLite parity and separately authorized restricted qualification. Preserve both portability thresholds, AC1 and AC2. Keep external sessions, S5, API and live work deferred.
 
 ## Continuity
 

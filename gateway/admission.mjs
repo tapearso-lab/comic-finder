@@ -1,7 +1,9 @@
 import { grantPlan, grantSlots, prepareGrant, publish, redeem, validGrantRow } from './grants.mjs';
 import { digest, exact, handleToken, identifier } from './contracts.mjs';
 
-import { configuration, safeguards } from './configuration.mjs';
+import { charge, covered, headroom, held, initialize, precharge, reserve, resetResources,
+  sweepQuotas, validateQuotas } from './quotas.mjs';
+import { configuration, dealers, safeguards, validBounds, verificationMs } from './configuration.mjs';
 import { identities, validSession } from './sessions.mjs';
 
 const { searchMs } = safeguards;
@@ -153,7 +155,7 @@ async function validation(validate, schedule, input, remaining) {
 export function createAdmission({ store, limits: input, now, protect, validate, maxGrants: grants, profile,
   randomBytes = () => crypto.getRandomValues(new Uint8Array(32)), schedule = scheduleTimeout }) {
   const settings = configuration(profile, input, grants);
-  const { limits, maxGrants, environments, maxSessions, sessionMs, policy } = settings;
+  const { http, limits, maxGrants, environments, maxSessions, sessionMs, policy } = settings;
   const allowed = context => validClient(context) && (!environments || environments.includes(context.environment));
   if (![store?.transact, now, protect, validate, randomBytes, schedule]
       .every(port => typeof port === 'function')) throw new Error('invalid-admission-configuration');
@@ -162,7 +164,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
 
   // Remember observations even while storage is unavailable or key derivation is pending.
   // All admission instances using this reference store share outstanding decisions.
-  const domain = clockDomains.get(store) ?? { latest: 0, anomaly: null, epoch: {} };
+  const domain = clockDomains.get(store) ?? { latest: 0, anomaly: null, epoch: {}, routes: new Map(), blocked: new Map() };
   clockDomains.set(store, domain);
   function fence() {
     const epoch = domain.epoch;
@@ -203,9 +205,9 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     try {
       // Keep publication material local. Only an acknowledgement crosses the store interface.
       let decision, calls = 0;
-      const result = await store.transact(tx => {
+      const result = await store.transact((tx, q) => {
         if (++calls !== 1) throw new Error('repeated-transaction');
-        decision = change(tx);
+        decision = change(tx, q);
         return true;
       });
       return exact(result, ['status', 'value']) && result.status === 'committed' &&
@@ -217,7 +219,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
 
   function readControl(tx) {
     if (!tx.has('control')) {
-      if (!tx.entries().next().done) throw new Error('missing-control');
+      if (http || !tx.entries().next().done) throw new Error('missing-control');
       return { time: 0, generation: 0, suspended: false, policy };
     }
     const control = tx.get('control');
@@ -231,22 +233,26 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     return control;
   }
 
-  async function timed(change, ingress = 0) {
+  async function timed(change, ingress = 0, ticket) {
     let cutoff, quarantine, current, sessionExpiry;
-    const result = await commit(tx => {
+    const result = await commit((tx, q) => {
       const control = readControl(tx);
+      if (http) validateQuotas(q, tx, control);
       const time = readTime();
       if (domain.anomaly || time === null || ingress === null || time < control.time || time < ingress) {
         quarantineClock();
         quarantine = domain.anomaly;
         // Quarantine previously open starts. Neither cleanup nor recovery resets the watermark.
-        tx.set('control', { ...control, time: Math.max(control.time, domain.latest), generation: control.generation + 1 });
+        tx.set('control', { ...control, suspended: Boolean(http) || control.suspended,
+          time: Math.max(control.time, domain.latest), generation: control.generation + 1 });
         return quarantine;
       }
       checkRows(tx, settings, time);
       tx.set('control', { ...control, time });
       current = fence();
-      const value = change(tx, time, control, deadline => { cutoff = deadline; });
+      if (ticket && (!ticket.live() || ticket.period !== q.get('resource').bounds.from ||
+          !covered(q.get('resource'), time))) return unavailable;
+      const value = change(tx, time, control, deadline => { cutoff = deadline; }, q);
       if (value.session) sessionExpiry = time + sessionMs;
       if (value.grant) cutoff = time + value.remainingMs;
       else if (value.start) cutoff = ingress + searchMs;
@@ -268,12 +274,12 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     return result;
   }
 
-  async function issueStart(context, received) {
+  async function issueStart(context, received, transact = timed) {
     if (!allowed(context)) return denied;
     const observed = readTime();
     const ingress = received === undefined ? observed : received;
     if (observed === null || !Number.isSafeInteger(ingress) || ingress < 0 || ingress > observed)
-      return timed(() => unavailable, null);
+      return transact(() => unavailable, null);
     const { clientId, environment } = context;
     try {
       const start = await opaque(randomBytes, 'start', ingress);
@@ -281,7 +287,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       const client = await identities(key, clientId, observed);
       const environmentKey = await key('environment', environment);
       const deadline = ingress + searchMs;
-      return timed((tx, time, control) => {
+      return transact((tx, time, control) => {
         if (control.suspended) return suspended;
         if (time >= deadline) return denied;
         if (!client.fresh(time) || tx.has(id)) return unavailable;
@@ -297,12 +303,12 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
   }
 
-  async function processChallenge(context, plan, enroll, reportDeadline) {
+  async function processChallenge(context, plan, enroll, reportDeadline, transact = timed) {
     if (!allowed(context) || !handleToken(context.start)) return denied;
     const { challenge, start, clientId, environment } = context;
     if (typeof challenge !== 'string' || !/^[!-~]{1,2048}$/.test(challenge)) return denied;
     const ingress = readTime();
-    if (ingress === null) return timed(() => unavailable, ingress);
+    if (ingress === null) return transact(() => unavailable, ingress);
     try {
       const id = await key('start', start);
       const client = await identities(key, clientId, ingress);
@@ -310,7 +316,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       // The replay key intentionally spans all environments sharing this store.
       const replay = await key('challenge', challenge);
       const owner = await opaque(randomBytes, 'claim', ingress);
-      const claim = await timed((tx, time, control) => {
+      const claim = await transact((tx, time, control) => {
         if (control.suspended) return suspended;
         const row = tx.get(id);
         if (!row || row.kind !== 'start' || row.spent || row.deadline <= time ||
@@ -334,7 +340,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
           claim.deadline <= claim.time || claim.deadline > claim.time + searchMs) return unavailable;
       reportDeadline?.(claim.deadline);
       const time = readTime();
-      const outcome = time === null || time < claim.time ? 'uncertain' :
+      const outcome = time === null || time < claim.time || (plan && !plan.current()) ? 'uncertain' :
         await validation(validate, schedule, { challenge, environment, deadline: claim.until }, claim.until - time);
       // A preparatory failure leaves a spent pending claim, never an exchangeable marker.
       const prepared = plan && outcome === 'validated' ?
@@ -343,7 +349,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       const sessionKey = session && await key('session', session);
       const preparedAt = session ? readTime() : time;
       const issuance = session && preparedAt !== null && await identities(key, clientId, preparedAt);
-      return await timed((tx, end, control) => {
+      return await transact((tx, end, control) => {
         const row = tx.get(replay);
         if (!row || row.state !== 'pending' || row.owner !== owner || row.startKey !== id ||
             row.claimed !== claim.time || row.expires <= end) return unavailable;
@@ -408,17 +414,162 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
   }
 
+  // Installation is explicit. A missing singleton on a subsequent request never seeds a new pool.
+  function install(seed) {
+    if (!validBounds(seed)) return Promise.resolve(unavailable);
+    const bounds = structuredClone(seed);
+    return commit((tx, q) => {
+      const time = readTime();
+      if (tx.size || time === null || domain.anomaly) return unavailable;
+      initialize(q, bounds);
+      tx.set('control', { policy, time, generation: 0, suspended: true });
+      return { suspended: true };
+    });
+  }
+
+  // Only swap quota ceilings while stopped. Reopen through a new matching authority.
+  function replaceLimits(next) {
+    const replacement = configuration({ ...limits, maxGrants, environments, http: next });
+    return timed((tx, time, control) => {
+      if (!control.suspended || replacement.http.delayMs !== http.delayMs) return denied;
+      domain.epoch = {};
+      const generation = control.generation + 1;
+      tx.set('control', { ...control, time, generation, policy: replacement.policy });
+      return { generation };
+    });
+  }
+
+  function rollover(seed, reconciled) {
+    if (!validBounds(seed)) return Promise.resolve(unavailable);
+    const bounds = structuredClone(seed);
+    return timed((tx, time, control, _, q) => {
+      if (!control.suspended || reconciled !== true || bounds.from < q.get('resource').bounds.until ||
+          bounds.from > time || bounds.visibleUntil <= time) return denied;
+      // The operator-supplied carry vector captures outstanding liabilities after reconciliation.
+      resetResources(q, bounds);
+      return { suspended: true };
+    });
+  }
+
+  function globalSwitch(value) {
+    if (value) {
+      domain.epoch = {};
+      domain.pendingStop = true;
+    }
+    const epoch = domain.epoch;
+    return timed((tx, time, control, _, q) => {
+      if (!value && (domain.pendingStop || !headroom(q.get('resource'), time) || domain.anomaly)) return unavailable;
+      tx.set('control', { ...control, time, suspended: value, generation: control.generation + Number(value) });
+      return { suspended: value };
+    }).then(result => {
+      if (result.suspended === true && epoch === domain.epoch) domain.pendingStop = false;
+      return result;
+    });
+  }
+
+  async function switchDealer(id, value, automatic) {
+    if (!dealers.includes(id) || typeof value !== 'boolean') return denied;
+    const kind = automatic ? 'automatic' : 'manual';
+    const marker = id + ':' + kind;
+    if (value) {
+      domain.routes.set(id, {});
+      // Either stop fences the route. Each acknowledgement clears only its own pending hold.
+      domain.blocked.set(marker, domain.routes.get(id));
+    }
+    const token = domain.blocked.get(marker);
+    const result = await timed((_tx, _time, _control, _, q) => {
+      const route = q.get(id);
+      // Reconciliation must also revoke the old epoch if a required hold write aborted.
+      if (!value && !automatic && domain.blocked.has(marker)) return unavailable;
+      if (value || domain.blocked.has(marker)) {
+        if (!Number.isSafeInteger(route.epoch + 1)) throw new Error('epoch');
+        route.epoch++;
+      }
+      route[kind] = value;
+      return { suspended: held(route) };
+    });
+    if (!result.reason && token === domain.blocked.get(marker)) domain.blocked.delete(marker);
+    return result;
+  }
+
+  async function open(context, ingress) {
+    if (!observe(ingress)) return timed(() => unavailable, null);
+    const current = fence(), markers = new Map(domain.routes);
+    const paid = await timed((tx, time, control, _, q) => {
+      const result = precharge(q, time);
+      if (result.reason) {
+        domain.epoch = {};
+        if (!control.suspended)
+          tx.set('control', { ...control, time, suspended: true, generation: control.generation + 1 });
+        return result;
+      }
+      const epochs = new Map(dealers.filter(id => !held(q.get(id))).map(id => [id, q.get(id).epoch]));
+      return { ...result, epochs, until: q.get('resource').bounds.visibleUntil };
+    }, ingress);
+    if (paid.reason || !current()) return paid.reason ? paid : unavailable;
+    const { epochs, period, until } = paid;
+    const live = () => current(until) && !domain.pendingStop;
+    const active = id => epochs.has(id) && markers.get(id) === domain.routes.get(id) &&
+      !domain.blocked.has(id + ':manual') && !domain.blocked.has(id + ':automatic') && live();
+    return { authority: authorityFor(context, { epochs, period, live, active, cutoff: ingress + verificationMs }),
+      warning: paid.warning };
+  }
+
+  function budgetFor(input, ticket, check) {
+    let next = 0, permit;
+    const { dealerId } = input;
+    return Object.freeze({
+      async reserve(charge, hop) {
+        if (hop !== next || permit || charge.dealerId !== dealerId || charge.method !== 'html' ||
+            charge.searchId !== input.searchId || !ticket.active(dealerId)) return false;
+        next = -1;
+        const result = await check(input, true, (q, row, grant, slot, time) => {
+          const cutoff = Math.min(row.expires, ticket.cutoff);
+          if (charge.deadline !== cutoff) return denied;
+          sweepQuotas(q, time, limits.cleanupBatch);
+          if (!reserve(q, row, { dealerId, grant, slot, hop, cutoff, policy: charge.limits,
+              epoch: ticket.epochs.get(dealerId) }, time, http)) return limited;
+          return { hop, end: Math.min(cutoff, time + http.delayMs) };
+        });
+        if (!result.end || !ticket.active(dealerId)) return false;
+        permit = result;
+        return true;
+      },
+      take(hop) {
+        const saved = permit;
+        permit = null;
+        const time = readTime();
+        if (!saved || saved.hop !== hop || time === null || !ticket.active(dealerId) || domain.latest >= saved.end) return false;
+        next = hop + 1;
+        return true;
+      },
+      restrict: () => switchDealer(dealerId, true, true),
+    });
+  }
+
   const inspect = () => timed((_tx, _time, control) => ({ suspended: control.suspended }));
 
   // Bind trusted ingress context outside request JSON. The standalone marker is never accepted.
-  function authorityFor(context) {
+  function authorityFor(context, ticket) {
     if (!maxGrants || !allowed(context)) throw new Error('invalid-authority-context');
     const trusted = Object.freeze({ clientId: context.clientId, environment: context.environment });
-    function check(input, recheck) {
+    if (http && !ticket) return Object.freeze({ open: ingress => open(trusted, ingress) });
+    const transact = (change, ingress) => timed(change, ingress, ticket);
+    let winner;
+    function check(input, recheck, reservation) {
       const ingress = readTime();
-      if (ingress === null) return timed(() => unavailable, null);
-      return redeem(input, trusted, key, change => timed(change, ingress), recheck,
-        id => identities(key, id, ingress));
+      if (ingress === null) return transact(() => unavailable, null);
+      if (ticket && (typeof input.current !== 'function' || input.method !== 'html' || !ticket.active(input.dealerId))) return denied;
+      const route = ticket && { epoch: ticket.epochs.get(input.dealerId), cutoff: ticket.cutoff,
+        current: q => ticket.active(input.dealerId) && input.current() &&
+          !held(q.get(input.dealerId)) && q.get(input.dealerId).epoch === ticket.epochs.get(input.dealerId),
+        reservation,
+        charge(q, client, time) {
+          sweepQuotas(q, time, limits.cleanupBatch);
+          return charge(q, client, time, http);
+        } };
+      return redeem(input, trusted, key, change => transact(change, ingress), recheck,
+        id => identities(key, id, ingress), route);
     }
     async function issue(input, enroll, session) {
       const plan = input && grantPlan(input);
@@ -426,22 +577,38 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       if (!plan.entries.length) return { grant: null, remainingMs: 0 };
       const current = input.current ?? (() => true);
       if (typeof current !== 'function') return denied;
-      const checked = { ...plan, current: () => current() === true };
+      if (ticket) {
+        if (!Array.isArray(input.routes) || input.routes.length !== plan.entries.length) return denied;
+        for (const [i, entry] of plan.entries.entries()) {
+          const id = input.routes[i];
+          if (entry[1] !== 'html' || !ticket.active(id)) return denied;
+          entry.push(id, ticket.epochs.get(id));
+        }
+      }
+      const checked = { ...plan, current: () => current() === true &&
+        (!ticket || input.routes.every(ticket.active)) };
       if (session !== undefined) return trustedAction(trusted, session, input.start, checked);
       return processChallenge({ ...trusted, start: input.start, challenge: input.challenge },
-        checked, enroll, input.reportDeadline);
+        checked, enroll, input.reportDeadline, transact);
     }
     return Object.freeze({
       observe, fence,
+      ...(ticket && { active: ticket.active, live: ticket.live,
+        budget() {
+          if (!winner) throw new Error('no-consumption');
+          const budget = budgetFor(winner, ticket, check);
+          winner = undefined;
+          return budget;
+        } }),
       async recordRejected(time) {
         const valid = observe(time);
         await timed(() => unavailable, valid ? time : null);
       },
       async available({ path, redemption, ingress }) {
-        if (ingress !== undefined && !observe(ingress)) return timed(() => unavailable, null);
+        if (!ticket && ingress !== undefined && !observe(ingress)) return transact(() => unavailable, null);
         if (path !== '/v1/capabilities')
-          return redemption ? check(redemption, true) : inspect();
-        const result = await issueStart(trusted, ingress);
+          return redemption ? check(redemption, true) : transact((_tx, _time, control) => ({ suspended: control.suspended }));
+        const result = await issueStart(trusted, ingress, transact);
         if (result.reason === 'suspended') return { suspended: true };
         if (result.reason) return result;
         return exact(result, ['start']) && handleToken(result.start) ?
@@ -451,12 +618,19 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       issueWithSession: input => maxSessions ? issue(input, true) : Promise.resolve(denied),
       issueTrusted: (input, session) => issue(input, false, session ?? null),
       invalidate: session => trustedAction(trusted, session),
-      consume: input => check(input, false),
+      async consume(input) {
+        const result = await check(input, false);
+        if (ticket && result.searchId) winner = Object.freeze({ ...input, searchId: result.searchId });
+        return result;
+      },
     });
   }
 
   return {
-    issueStart, checkChallenge: context => processChallenge(context), authorityFor, inspect,
+    ...(!http && { issueStart, checkChallenge: context => processChallenge(context) }),
+    ...(http && { install, replaceLimits, suspendDealer: (id, value) => switchDealer(id, value, false),
+      reconcileDealer: id => switchDealer(id, false, true), rollover }),
+    authorityFor: context => authorityFor(context), inspect,
     advancePolicy: () => timed((tx, time, control) => {
       domain.epoch = {};
       const generation = control.generation + 1;
@@ -465,6 +639,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }),
     suspend(value) {
       if (typeof value !== 'boolean') return Promise.resolve(denied);
+      if (http) return globalSwitch(value);
       return commit(tx => {
         const control = readControl(tx);
         if (value) domain.epoch = {};
@@ -472,6 +647,9 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         return { suspended: value };
       });
     },
-    cleanup: () => timed((tx, time) => sweep(tx, time, limits.cleanupBatch)),
+    cleanup: () => timed((tx, time, control, _, q) => {
+      const { removed } = sweep(tx, time, limits.cleanupBatch);
+      return { removed: removed + (http ? sweepQuotas(q, time, limits.cleanupBatch - removed) : 0) };
+    }),
   };
 }
