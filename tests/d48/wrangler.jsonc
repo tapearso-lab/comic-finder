@@ -1,0 +1,10 @@
+{
+  "name": "comic-finder-d48-driver",
+  "main": "driver.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "STAGE": "TEST", "CLOSE_MS": "0" },
+  "services": [{ "binding": "TARGET", "service": "comic-finder-d48-test" }]
+}

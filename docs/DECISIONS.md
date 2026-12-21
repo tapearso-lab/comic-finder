@@ -155,6 +155,18 @@ Previously approved admission, authorization and storage limits remain unchanged
 
 **#087B-4A-1, December 20, 2026.** Owner approved [Wrangler](ARCHITECTURE.md#approved-dependency-policy) for local synthetic qualification only, with an exact development pin and lockfile, no additional direct dependencies and both portability gates retained. Remote actions require separate approval.
 
+**#087B-4A-OP, December 20, 2026.** Owner authorized OP1 one isolated Cloudflare Free TEST Worker, OP2 one temporary private synthetic driver if necessary, OP3 deployment of the accepted TEST adapter, OP4 at most 100 synthetic probes and 200 total Worker invocations including driver calls, OP5 aggregate performance and resource measurements and OP6 rollback or removal of temporary TEST resources. Apply the [D48 checklist](HTTP_BETA_READINESS.md#d48-test-procedure). Confirm Free status, isolation, private invocation, baseline and enforceable limits before deployment. Warn at 70% and suspend before 80%. No paid upgrades, public routes or previews, dealer traffic, persistent storage, secrets, production bindings, grants or enrollment. New executable changes and dependencies require separate approval.
+
+**OP7, December 20, 2026.** Owner approved the minimal temporary synthetic [driver](HTTP_BETA_READINESS.md#d48-test-procedure) with a private Cloudflare service binding and permanent source and regression coverage. Remove the deployed driver after qualification. The 100-probe and 200-invocation ceilings are cumulative over the entire exercise, across instances and restarts, including driver calls. No new dependencies, persistent storage or public endpoints. Verify actual account Workers Free entitlement before deployment. OP1–OP6 otherwise unchanged.
+
+**OP7 entitlement evidence, December 20, 2026.** The owner accepts the [authenticated dashboard observations and API evidence](TESTING.md#087b-4a-op-preflight) as sufficient evidence of Workers Free for this account and exercise. The dashboard did not explicitly name the plan. This closes only the entitlement prerequisite. All OP1–OP7 restrictions remain in force.
+
+**OP8–OP10, December 20, 2026.** For this isolated exercise only the owner approved the following amendments to OP1–OP7. Other restrictions remain. These choices establish no beta or production policy.
+
+- OP8 permits one additional temporary Cloudflare-managed preview proxy subject to verified private access, lifecycle control and resource accounting.
+- OP9 permits a conservative local operator ledger in place of distributed restart-resistant admission. Precharge attempted calls including driver and proxy hops. Run sequentially with fixed workloads, no automatic retries and stop on uncertain accounting.
+- OP10 sets the initial target at 20 synthetic probes. The cumulative ceilings remain 100 probes and 200 total Worker invocations. See [remote evidence](TESTING.md#087b-4a-op-remote-qualification).
+
 Advance isolated Cloudflare runtime qualification immediately following essential authorization remediation and focused independent verification.
 
 An isolated runtime smoke test may use synthetic inputs with dealer egress disabled, under separate owner authorization.

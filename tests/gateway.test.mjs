@@ -2,6 +2,7 @@ import { registerHooks } from 'node:module';
 import { testWorker } from '../gateway/cloudflare/adapter.mjs';
 import { decodeScope, identity } from '../gateway/scope.mjs';
 import test from 'node:test';
+import { reserveExercise } from './d48/exercise.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeCriteria } from '../js/criteria.mjs';
@@ -781,6 +782,122 @@ test('D48 workerd package and suspended HTTP contract', async t => {
     await runtime.setOptions(convert({ ...options, modules: [options.modules[0],
       { ...options.modules[1], contents: bytes.subarray(1) }] }));
     await checkResponse(send('/health'), 503, { reason: 'unavailable' });
+    // OP7. Run both Workers in workerd with a real private service binding.
+    const driver = JSON.parse(read('tests/d48/wrangler.jsonc'));
+    assert.deepEqual(driver, {
+      name: 'comic-finder-d48-driver', main: 'driver.mjs', compatibility_date: settings.compatibility_date,
+      workers_dev: false, preview_urls: false, observability: { enabled: false },
+      vars: { STAGE: 'TEST', CLOSE_MS: '0' }, services: [{ binding: 'TARGET', service: settings.name }],
+    });
+    const { cf, host, ...gateway } = options;
+    const pair = bindings => convert({ cf, host, workers: [
+      { name: driver.name, compatibilityDate: driver.compatibility_date, bindings,
+        modules: [{ type: 'ESModule', path: driver.main, contents: read('tests/d48/driver.mjs').toString() }],
+        serviceBindings: { TARGET: settings.name }, outboundService: options.outboundService },
+      { ...gateway, name: settings.name },
+    ] });
+    const probe = index => runtime.dispatchFetch('https://driver.invalid/' + index);
+    await runtime.setOptions(pair(driver.vars));
+    assert.equal((await probe(0)).status, 403);
+    await runtime.setOptions(pair({ ...driver.vars, CLOSE_MS: String(Date.now() + 60000) }));
+    let completed = 0;
+    const exercise = reserveExercise(async index => {
+      assert.equal(index, completed);
+      const result = await probe(index);
+      assert.equal(result.status, 204, 'OP7 fixture ' + index);
+      assert.equal(result.headers.get('Cache-Control'), 'no-store');
+      assert.equal(await result.clone().text(), '');
+      completed++;
+      return result;
+    }, () => true);
+    await exercise();
+    assert.equal(completed, 12);
+    await runtime.setOptions(pair(driver.vars));
+    await assert.rejects(exercise(), /reservation spent/);
+    assert.equal((await probe(11)).status, 403);
     assert.equal(outbound, 0);
   } finally { await runtime.dispose(); }
+});
+
+// #087B-4A-OP OP7. No remote account or remote binding in regression.
+test('OP7 private driver rejects bad ingress and never retries or reflects failures', async t => {
+  const { default: driver } = await import('./d48/driver.mjs');
+  t.mock.method(Date, 'now', () => 100000);
+  let calls = 0;
+  const env = { STAGE: 'TEST', CLOSE_MS: '160000', TARGET: { fetch() { calls++; throw Error('private'); } } };
+  const input = (suffix = '0', init = {}) => new Request('https://driver.invalid/' + suffix, init);
+  for (const request of [input('12'), input('13'), input('-1'), input('00'), input('0?x'), input('0', { method: 'POST' }),
+    input('0', { method: 'POST', body: 'private' }), new Request('https://other.invalid/0')])
+    assert.equal((await driver.fetch(request, env)).status, 403);
+  for (const overrides of [{ STAGE: 'PROD' }, ...['99999', '100000', '160001', 'bad', '0'].map(CLOSE_MS => ({ CLOSE_MS }))])
+    assert.equal((await driver.fetch(input(), { ...env, ...overrides })).status, 403);
+  assert.equal(calls, 0);
+  for (const CLOSE_MS of ['100001', '159999', '160000']) {
+    const result = await driver.fetch(input(), { ...env, CLOSE_MS });
+    assert.equal(result.status, 502);
+    assert.equal(await result.text(), '');
+  }
+  assert.equal(calls, 3);
+  const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+  for (const response of [new Response('private', { headers }), Response.redirect('https://other.invalid'),
+    new Response('{"ok":true}', { headers: { ...headers, 'Set-Cookie': 'private' } })]) {
+    const TARGET = { fetch(request) {
+      assert.equal(request.redirect, 'manual');
+      return response;
+    } };
+    assert.equal((await driver.fetch(input(), { ...env, TARGET })).status, 502);
+  }
+});
+
+test('OP7 single caller burns the whole reservation before asynchronous dispatch', async () => {
+  assert.throws(() => reserveExercise(null), /missing transport/);
+  for (const failure of [null, 0, 5, 11]) {
+    const calls = [];
+    const run = reserveExercise(async index => {
+      calls.push(index);
+      if (index === failure) throw Error('lost acknowledgement');
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+    }, () => true);
+    const pending = run();
+    await assert.rejects(run(), /reservation spent/);
+    if (failure === null) await pending;
+    else await assert.rejects(pending, /lost acknowledgement/);
+    await assert.rejects(run(), /reservation spent/);
+    assert.deepEqual(calls, Array.from({ length: failure === null ? 12 : failure + 1 }, (_, i) => i));
+  }
+  for (const response of [new Response(null, { status: 502 }), new Response(null, { status: 204 })]) {
+    let calls = 0;
+    const run = reserveExercise(() => { calls++; return response; }, () => true);
+    await assert.rejects(run(), /qualification failed/);
+    await assert.rejects(run(), /reservation spent/);
+    assert.equal(calls, 1);
+  }
+});
+
+test('OP7 requires external admission across callers, restarts and uncertain outcomes', async () => {
+  let spent = false;
+  let calls = 0;
+  // Local substitute only. Neither Worker owns this decision.
+  async function spendOnce(...args) {
+    assert.deepEqual(args, ['087B-4A-OP', 12, 24]);
+    if (spent) return false;
+    spent = true;
+    return true;
+  }
+  const probe = () => {
+    assert.ok(spent);
+    calls++;
+    return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  };
+  assert.throws(() => reserveExercise(probe), /missing admission/);
+  const first = reserveExercise(probe, spendOnce)();
+  await assert.rejects(reserveExercise(probe, spendOnce)(), /admission denied/);
+  await first;
+  await assert.rejects(reserveExercise(probe, spendOnce)(), /admission denied/);
+  for (const answer of [false, null, undefined, 1, 'true'])
+    await assert.rejects(reserveExercise(probe, () => answer)(), /admission denied/);
+  const ambiguous = reserveExercise(probe, async () => { throw Error('lost admission'); });
+  await assert.rejects(ambiguous(), /lost admission/);
+  await assert.rejects(ambiguous(), /reservation spent/);
+  assert.equal(calls, 12);
 });

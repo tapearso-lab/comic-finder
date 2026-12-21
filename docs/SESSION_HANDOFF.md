@@ -4,11 +4,11 @@ December 20, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at #087B-4A-1 owner acceptance.** Entered clean main at accepted `5f960b905cc747f576d945dd4e963eb05bb5b1bf` with owner-confirmed hosted pass. Uncommitted tooling, [local evidence](TESTING.md#087b-4a-1-local-workerd) and documentation only. No adapter changes or remote operations.
+**Stop at #087B-4A-OP owner acceptance.** Entered clean main at accepted `86c2609f12d4526d595cd178369387f8f72f64b7`. Uncommitted driver source, caller, regression and documentation. [Remote evidence and cleanup](TESTING.md#087b-4a-op-remote-qualification) recorded. Only inaccessible TEST remains. Preserve cumulative operator charges of 20 probes and 65 invocations. Do not restart the exercise.
 
 ## Next assignment
 
-Obtain owner acceptance and separate commit/push authorization, then verify comprehensive hosted regression. Before any provisioning obtain approval for the [D48 checklist](HTTP_BETA_READINESS.md#d48-test-procedure) including owner-only invocation, hard caps and rollback. Durable integration and operational evidence remain outstanding before HTTP quota design. Trust disabled, S5 deferred, dealer traffic off. Reuse accepted dealer research.
+Await owner acceptance and separate commit/push authorization before hosted verification of the new fixtures. Keep [remaining D48 gates](HTTP_BETA_READINESS.md#d48-test-procedure), S5, authority, durable and HTTP work separate. No dealer traffic or further deployment.
 
 ## Continuity
 
