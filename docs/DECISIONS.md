@@ -280,6 +280,15 @@ Owner-approved additions recorded in #087B-3DOC-B2 extend T1–T11. The [executi
 | T22 | Provide independently executable component targets through existing regression infrastructure. Runner changes belong to #087B-3T. |
 | T23 | Report available execution counts and durations without disproportionate administration. |
 
+Owner-approved additions for [#087C-TEST-1](TESTING.md#087c-test-1-hosted-browser-startup), December 22, 2026.
+
+| ID | Mandatory policy |
+| --- | --- |
+| T24 | Establish browser and DevTools readiness before executing hosted application tests. |
+| T25 | Allow one automatic startup retry for recognized transient infrastructure failures before application execution. |
+| T26 | Preserve diagnostics for every attempt and explicitly report recovered infrastructure failures even on success. |
+| T27 | Never automatically retry failed application assertions to obtain a pass. Exhausted startup retries fail hosted acceptance. |
+
 Maintain comprehensive test coverage. Use focused checks during development and remediation. Preserve comprehensive hosted regression at acceptance milestones. Repeat unaffected comprehensive suites only when governance or a specific documented risk requires it.
 
 ## #087B-3A authorization and quotas

@@ -110,6 +110,63 @@ def check_completion(folder):
     assert b'PRIVATE_FIXTURE' not in errors.buffer.getvalue()
 
 
+    # #087C-TEST-1 / T24–T27. Simulate the driver boundary before navigation.
+    server.document_status = server.module_status = 0
+    server.metadata_responses = {}
+    server.server_port = 1234
+    options = SimpleNamespace(completion=True, cdp_clock='real', node='node', development=None,
+                              instrument_startup=False, only_wtc=False, warm_wtc=False,
+                              devtools_startup=False, startup_retry_delay=2)
+    stalled = dict(stage='devtools-launch', chromeExit='running', diagnostic='Chrome did not expose CDP',
+                   startup=dict(discoveryEndMs=9000, polls=4, missing=4, empty=0, denied=0, other=0,
+                                processError=0, finalExit=0, stderrLines=1))
+    failed = dict(success, status='failed', progress=dict(progress, failed=1, passed=365))
+
+    def simulate(results, expected, attempts, stderr='dbus/bus.cc PRIVATE_FIXTURE\n'):
+        profiles = []
+
+        def launch(cmd, **kwargs):
+            assert kwargs['timeout'] == 30
+            profile = Path(cmd[3])
+            assert profile.is_dir() and profile not in profiles and not any(p.exists() for p in profiles)
+            data = results[len(profiles)]
+            profiles.append(profile)
+            return subprocess.CompletedProcess(cmd, int(data != success), json.dumps(data), stderr)
+
+        with redirect_stdout(StringIO()) as log, patch('run_browser.subprocess.run', launch), \
+                patch('time.sleep') as pause:
+            assert run('chrome', server, server.test_path, options) is expected
+        assert len(profiles) == attempts and not any(p.exists() for p in profiles)
+        if attempts == 2:
+            pause.assert_called_once_with(2)
+        else:
+            pause.assert_not_called()
+        return log.getvalue()
+
+    simulate([success], True, 1)
+    recovered = simulate([stalled, success], True, 2)
+    assert 'PRIVATE_FIXTURE' not in recovered and 'signature=dbus' in recovered
+    assert 'recovered' in recovered and summary in recovered and 'attempt=2' in recovered
+    exhausted = simulate([stalled, stalled], False, 2)
+    assert len(FAILURE_LINE.findall(exhausted)) == len(LIFECYCLE_LINE.findall(exhausted)) == 2
+    assert 'exhausted' in exhausted and 'recovered' not in exhausted
+    with redirect_stderr(TextIOWrapper(BytesIO())):
+        child = [sys.executable, '-c', f'print({exhausted!r}); raise SystemExit(1)']
+        assert execute([('browser', child)], artifact=report) == 1
+    evidence = json.loads(report.read_text())['browserEvidence']
+    assert len(evidence) == 8 and 'attempt=1' in evidence[3] and 'exhausted' in evidence[-1]
+    assert 'PRIVATE_FIXTURE' not in report.read_text()
+    assert 'recovered' in concise('browser', recovered.encode())
+    for failure in (failed, {}, dict(stalled, diagnostic='unknown'), dict(stalled, stage='navigation'),
+                    dict(stalled, progress=progress), dict(stalled, chromeExit=1),
+                    dict(stalled, startup=dict(stalled['startup'], denied=1)),
+                    dict(stalled, startup=dict(stalled['startup'], finalExit=1)),
+                    dict(stalled, startup=dict(stalled['startup'], discoveryEndMs=8999))):
+        simulate([failure], False, 1)
+    simulate([stalled], False, 1, 'No usable sandbox!')
+    simulate([dict(stalled, startup=dict(stalled['startup'], discoveryEndMs=9001)), failed], False, 2)
+
+
 def check_targets():
     # #087B-3T. Guard the CLI boundary without launching real suites or browsers.
     with patch('run_regression.execute') as launch:

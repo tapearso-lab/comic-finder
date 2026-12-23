@@ -17,7 +17,7 @@ if (target.hostname !== '127.0.0.1' || target.protocol !== 'http:' || !target.po
   throw Error('Use a local regression endpoint and real or virtual clock.');
 }
 
-const startup = observe ? {
+const startup = completion ? {
   polls: 0, missing: 0, denied: 0, empty: 0, other: 0, processError: 0, stderrLines: 0,
 } : null;
 const started = performance.now();
@@ -29,7 +29,7 @@ const child = spawn(chrome, [
   `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank',
 ], { stdio: completion ? ['ignore', 'ignore', 'pipe'] : 'ignore' });
 if (completion) child.stderr.pipe(process.stderr, { end: false });
-if (observe) {
+if (startup) {
   child.once('spawn', () => { startup.spawnMs = elapsed(); });
   child.once('error', () => { startup.processError = 1; });
   child.once('exit', () => { startup.exitMs = elapsed(); });
@@ -121,7 +121,7 @@ try {
   const devtoolsFile = await waitFor(async () => {
     if (child.exitCode !== null) throw Error('Chrome exited before CDP was ready');
     const path = join(profile, 'DevToolsActivePort');
-    if (!observe) return readFile(path, 'utf8').catch(() => null);
+    if (!startup) return readFile(path, 'utf8').catch(() => null);
     if (child.signalCode || startup.processError) throw Error('Chrome unavailable');
     startup.polls++;
     try {
@@ -135,21 +135,21 @@ try {
       return null;
     }
   }, started + (observe ? 15000 : 9000));
-  if (observe) {
+  if (startup) {
     startup.discoveryEndMs = elapsed();
-    if (devtoolsFile && startup.discoveryEndMs < 15000) {
+    if (devtoolsFile && startup.discoveryEndMs < (observe ? 15000 : 9000)) {
       startup.portMs = startup.discoveryEndMs;
       late = startup.portMs >= 9000;
-    } else {
+    } else if (observe) {
       throw Error('Chrome did not expose CDP within observation window');
     }
   }
-  if (!devtoolsFile) throw Error('Chrome did not expose CDP');
+  if (!devtoolsFile || (startup && startup.portMs === undefined)) throw Error('Chrome did not expose CDP');
   stage = 'cdp-attach';
   const port = Number(devtoolsFile.split('\n')[0]);
   const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json();
   client = await connect(pages.find(page => page.type === 'page').webSocketDebuggerUrl, { timeout: 3000, onEvent });
-  if (observe) startup.attachedMs = elapsed();
+  if (startup) startup.attachedMs = elapsed();
   const { call } = client;
   await call('Page.enable');
   await call('Runtime.enable');
@@ -164,9 +164,9 @@ try {
   }
   stage = 'navigation';
   stageTime = performance.now();
-  if (observe) startup.navigateMs = Math.floor(stageTime - started);
+  if (startup) startup.navigateMs = Math.floor(stageTime - started);
   const navigation = await call('Page.navigate', { url: target.href });
-  if (observe) startup.navigateReplyMs = elapsed();
+  if (startup) startup.navigateReplyMs = elapsed();
   if (navigation.errorText) throw Error('Test document navigation failed');
   if (clockMode === 'virtual') {
     await call('Emulation.setVirtualTimePolicy', { policy: 'pauseIfNetworkFetchesPending', budget: 10000 });
@@ -195,7 +195,7 @@ try {
 } catch (error) {
   outcome = { ...(completion ? latest : {}), stage, diagnostic: error.message };
 } finally {
-  if (observe) {
+  if (startup) {
     startup.discoveryEndMs ??= elapsed();
     startup.cleanupMs = elapsed();
     outcome.startup = startup;
@@ -205,7 +205,7 @@ try {
   client?.close();
   if (child.exitCode === null) child.kill();
   await closed;
-  if (observe) startup.finalExit = child.exitCode ?? (child.signalCode ? 'signal' : 'unknown');
+  if (startup) startup.finalExit = child.exitCode ?? (child.signalCode ? 'signal' : 'unknown');
 }
 process.stdout.write(JSON.stringify({ clockMode, ...outcome, events }) + '\n');
 process.exitCode = outcome.status === 'passed' && !late ? 0 : 1;

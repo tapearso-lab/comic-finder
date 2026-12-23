@@ -9,7 +9,7 @@ import subprocess
 import sys
 from time import perf_counter
 
-from run_browser import FAILURE_LINE, LIFECYCLE_LINE, STARTUP_LINE, find_chrome
+from run_browser import ATTEMPT_LINE, FAILURE_LINE, LIFECYCLE_LINE, STARTUP_LINE, find_chrome
 
 ROOT = Path(__file__).resolve().parents[1]
 DEALERS = {'reeces', 'dale-roberts', 'high-grade-comics', 'qualitycomix', 'superworld',
@@ -165,10 +165,11 @@ def failure_report(path, name, result):
         'reproduce': 'python3 tests/run_regression.py full --verbose',
     }
     if name == 'browser':
-        report['browserEvidence'] = FAILURE_LINE.findall(text) + LIFECYCLE_LINE.findall(text)
+        fields = (FAILURE_LINE, LIFECYCLE_LINE, STARTUP_LINE, ATTEMPT_LINE)
+        report['browserEvidence'] = [line for line in text.splitlines()
+                                     if any(field.fullmatch(line) for field in fields)]
         report['reproduce'] = 'python3 tests/run_browser.py --chrome google-chrome --completion --timings'
         if '--devtools-startup' in result.args:
-            report['browserEvidence'].extend(STARTUP_LINE.findall(text))
             report['reproduce'] += ' --devtools-startup'
         for line in report['browserEvidence']:
             print(line, file=sys.stderr, flush=True)

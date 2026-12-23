@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from threading import Thread
 from time import perf_counter
 from urllib.parse import urlencode
@@ -80,17 +81,21 @@ def startup_evidence(path, data, stderr):
     return state == 'within'
 
 
-def completion_result(server, completed, observe=False):
+def completion_result(server, completed, observe=False, *, data=None, restricted=False):
     """Require a terminal, unfiltered suite result. Never treat a browser exit as a pass."""
-    try:
-        data = json.loads(completed.stdout)
-    except ValueError:
-        data = {}
+    if data is None:
+        try:
+            data = json.loads(completed.stdout)
+        except ValueError:
+            data = {}
     progress = data.get('progress') or {}
     summary = data.get('summary') or ''
     totals = re.fullmatch(r'([1-9]\d*) passed, 0 failed, 0 skipped\. [1-9]\d* exact model comparisons, [1-9]\d* distinct inputs\.', summary)
     path = server.test_path
-    on_time = not observe or startup_evidence(path, data, completed.stderr)
+    on_time = True
+    if observe or restricted:
+        within = startup_evidence(path, data, completed.stderr)
+        on_time = not observe or within
     if (on_time and not completed.returncode and data.get('stage') == 'suite' and data.get('status') == 'passed'
             and not data.get('diagnostic') and not data.get('failures') and totals
             and progress.get('registered') == progress.get('passed') == int(totals[1])
@@ -100,7 +105,7 @@ def completion_result(server, completed, observe=False):
 
     status = data.get('status')
     dom = status if status in ('passed', 'failed') else 'pending' if summary else 'empty'
-    if observe and not totals:
+    if (observe or restricted) and not totals:
         summary = 'Running…' if summary == 'Running…' else ''
     print(f'{path} {summary or "No test summary"}', flush=True)
     print(browser_evidence(server, completed.returncode, completed.stdout, completed.stderr, dom), flush=True)
@@ -115,7 +120,7 @@ def completion_result(server, completed, observe=False):
           f"exceptions={events['exception']} networkFailures={events['loadingFailed']} "
           f"errors={sum(':ERROR:' in line for line in stderr)} warnings={sum(':WARNING:' in line for line in stderr)} "
           f"unclassified={unknown}", flush=True)
-    if not observe:
+    if not observe and not restricted:
         print(completed.stdout, completed.stderr)
     return False
 
@@ -171,6 +176,65 @@ class Handler(SimpleHTTPRequestHandler):
             self.server.missing_favicons.append(str(args[0]))
 
 
+ATTEMPT_LINE = re.compile(
+    r'^/(?:comic-finder/)?tests/ infrastructure: attempt=[12] '
+    r'result=(?:port-timeout-retrying|recovered|exhausted|started|failed)$', re.M)
+
+
+def port_timeout(server, completed, data):
+    stats = data.get('startup') or {}
+    if not (completed.returncode == 1 and data.get('stage') == 'devtools-launch'
+            and data.get('diagnostic') == 'Chrome did not expose CDP'
+            and data.get('chromeExit') == 'running' and stats.get('finalExit') == 0
+            and not any(key in data for key in ('progress', 'status', 'summary', 'failures'))
+            and not server.document_status and not server.module_status and not server.metadata_responses
+            and not any(key in stats for key in ('portMs', 'attachedMs', 'navigateMs'))):
+        return False
+    counters = ('discoveryEndMs', 'polls', 'missing', 'empty', 'denied', 'other', 'processError')
+    if not all(type(stats.get(k)) is int and stats[k] >= 0 for k in counters):
+        return False
+    return (stats['discoveryEndMs'] >= 9000 and stats['polls'] > 0
+            and stats['polls'] == stats['missing'] + stats['empty']
+            and not (stats['denied'] or stats['other'] or stats['processError'])
+            and not any(re.search(STARTUP_SIGNATURES[k], completed.stderr, re.I) for k in
+                        ('sandbox', 'namespace', 'library', 'display', 'profile', 'resources', 'crash', 'bind')))
+
+
+def run_cdp(chrome, server, url, options):
+    path = server.test_path
+    observe = options.devtools_startup
+    for attempt in (1, 2):
+        with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
+            completed = subprocess.run([
+                options.node, str(Path(__file__).with_name('browser-cdp.mjs')),
+                chrome, profile, url, options.cdp_clock,
+                *(['--devtools-startup'] if observe else []),
+            ], capture_output=True, text=True, timeout=36 if observe else 30)
+        if not options.completion:
+            print(f'{path} CDP {completed.stdout.strip()}', flush=True)
+            if completed.stderr and completed.returncode:
+                print(completed.stderr, flush=True)
+            return completed.returncode == 0
+        if observe:
+            return completion_result(server, completed, observe)
+        try:
+            data = json.loads(completed.stdout)
+        except ValueError:
+            data = {}
+        passed = completion_result(server, completed, data=data, restricted=True)
+        retryable = not passed and port_timeout(server, completed, data)
+        if retryable:
+            result = 'port-timeout-retrying' if attempt == 1 else 'exhausted'
+        elif passed:
+            result = 'started' if attempt == 1 else 'recovered'
+        else:
+            result = 'failed'
+        print(f'{path} infrastructure: attempt={attempt} result={result}', flush=True)
+        if not retryable or attempt == 2:
+            return passed
+        time.sleep(options.startup_retry_delay)
+
+
 def run(chrome, server, path, options):
     query = {}
     if options.completion:
@@ -186,20 +250,9 @@ def run(chrome, server, path, options):
     url = f'http://127.0.0.1:{server.server_port}{path}'
     if query:
         url += '?' + urlencode(query, doseq=True)
+    if options.cdp_clock:
+        return run_cdp(chrome, server, url, options)
     with tempfile.TemporaryDirectory(prefix='comic-finder-chrome-') as profile:
-        if options.cdp_clock:
-            observe = options.devtools_startup
-            completed = subprocess.run([
-                options.node, str(Path(__file__).with_name('browser-cdp.mjs')),
-                chrome, profile, url, options.cdp_clock,
-                *(['--devtools-startup'] if observe else []),
-            ], capture_output=True, text=True, timeout=36 if observe else 30)
-            if options.completion:
-                return completion_result(server, completed, observe)
-            print(f'{path} CDP {completed.stdout.strip()}', flush=True)
-            if completed.stderr and completed.returncode:
-                print(completed.stderr, flush=True)
-            return completed.returncode == 0
         completed = subprocess.run([
             chrome, '--headless', '--disable-gpu', '--no-first-run',
             '--no-default-browser-check', '--disable-background-networking',
@@ -271,6 +324,8 @@ def main():
     parser.add_argument('--cold-cache', action='store_true', help='Disable HTTP storage for this diagnostic run')
     parser.add_argument('--warm-wtc', action='store_true', help='Preload the app before the isolated WTC case')
     parser.add_argument('--cdp-clock', choices=('real', 'virtual'), help='Run the full suite via CDP under the selected clock')
+    parser.add_argument('--startup-retry-delay', type=int, choices=range(6), default=2,
+                        help='Seconds before a completion startup retry (default 2)')
     parser.add_argument('--completion', action='store_true', help='Hosted functional pair using real-clock CDP completion')
     parser.add_argument('--devtools-startup', action='store_true', help='Observe discovery to 15 s, still fail at 9 s')
     parser.add_argument('--node', default=os.environ.get('BROWSER_NODE') or shutil.which('node'))
