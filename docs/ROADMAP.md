@@ -23,7 +23,7 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 ### #086B-3 portable gateway architecture
 
-**Owner-directed next major milestone.** Republish the existing beta with live HTTP verification for [all four candidates](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) before authenticated HipComic integration. Favor incremental operational evidence within the existing safeguards. [D43–D50](DECISIONS.md#http-beta-decisions) govern the [readiness gates](HTTP_BETA_READINESS.md).
+**Owner-directed next major milestone.** Qualify Reece’s alone for incremental public verification, then continue the remaining [HTTP candidates](IMPLEMENTATION_READINESS.md#dealer-authorization-queue) before authenticated HipComic integration. Favor incremental operational evidence within the existing safeguards. [D43–D50](DECISIONS.md#http-beta-decisions) govern the [readiness gates](HTTP_BETA_READINESS.md).
 
 The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability assessment. The [delivery plan](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery) separates [gateway development from live dealer permission](IMPLEMENTATION_READINESS.md#gateway-readiness).
 

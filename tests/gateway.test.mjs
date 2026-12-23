@@ -1125,3 +1125,59 @@ test('087C-FE-2 Siteverify binds start, action and hostname and never follows or
   }), /validation/);
   assert.equal(calls, 1);
 });
+
+import { clientIdentity } from '../gateway/browser.mjs';
+import { searches as qualified, rawSearches as rawQualified } from '../gateway/reeces-cases.mjs';
+
+test('FE-3 anonymous edge identity, TEST restriction and exact JSON preflight', async () => {
+  const key = 'c'.repeat(64);
+  const client = await clientIdentity('2001:db8::1', key);
+  assert.match(client, /^[a-zA-Z0-9_-]{43}$/);
+  assert.equal(await clientIdentity('2001:0db8:0:0:0:0:0:1', key), client);
+  assert.notEqual(await clientIdentity('2001:db8::2', key), client);
+  assert.notEqual(await clientIdentity('2001:db8::1', 'd'.repeat(64)), client);
+  for (const value of ['', null, '127.1', '300.2.3.4', '192.0.2.1,192.0.2.2', '::g'])
+    await assert.rejects(clientIdentity(value, key));
+  for (const length of [63, 65]) await assert.rejects(clientIdentity('192.0.2.2', 'c'.repeat(length)));
+  const env = { STAGE: 'TEST', APP_ORIGIN: 'https://app.invalid', GATEWAY_ORIGIN: 'https://gateway.invalid',
+    SITE_KEY: 'public', TURNSTILE_SECRET: 'private', CLIENT_KEY: key, TEST_CLIENT: client };
+  const headers = { Origin: env.APP_ORIGIN, 'CF-Connecting-IP': '2001:db8::1',
+    'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' };
+  const pre = (change, config) => ingress(new Request(env.GATEWAY_ORIGIN + '/v1/verify',
+    { method: 'OPTIONS', headers: { ...headers, ...change } }), { ...env, ...config }, assert.fail);
+  for (const change of [{ 'CF-Worker': 'other' }, { 'CF-Connecting-IP': '2001:db8::2' },
+    { Origin: 'https://other.invalid' }, { 'Access-Control-Request-Headers': 'authorization,content-type' }])
+    assert.equal((await pre(change)).status, 403);
+  assert.equal((await pre({}, { TEST_CLIENT: '' })).status, 403);
+  for (const STAGE of ['TEST', 'BETA']) {
+    const r = await pre({}, { STAGE });
+    assert.equal(r.status, 204);
+    assert.equal(r.headers.get('Access-Control-Allow-Headers'), 'content-type');
+    assert.equal(r.headers.get('Access-Control-Allow-Origin'), env.APP_ORIGIN);
+  }
+});
+
+test('FE-3 reviewed shapes, independent titles and issues, no price or grade-only expansion', () => {
+  const permit = input => permitted({ method: 'POST', path: '/v1/authorize',
+    body: JSON.stringify({ ...issue, plannerRevision: 'http-1b', criteria: normalizeCriteria(input).criteria }) }, true);
+  for (const input of [...qualified, ...rawQualified, { title: 'Batman', issue: '412' }]) assert(permit(input));
+  for (const change of [{ issue: '' }, { issue: '1A' }, { title: '' }, { includeForeign: false },
+    { priceMin: '10' }, { certification: 'certified' }, { gradeMode: 'exact', gradeMin: '9.8' }])
+    assert(!permit({ ...qualified[0], ...change }));
+});
+
+import { deployment, windowFor } from '../gateway/configuration.mjs';
+
+test('FE-3 deployment period stays within a UTC day independently of operator credentials', () => {
+  const env = { STAGE: 'BETA', GATEWAY_ORIGIN: 'https://gateway.invalid', BUDGET_FROM_MS: '1000' };
+  for (const end of [86399999, 86400000, 86400001]) {
+    const budget = deployment({ ...env, BUDGET_UNTIL_MS: String(end) });
+    assert.equal(windowFor(env, budget).closes, end <= 86400000 ? end : undefined);
+  }
+  for (const duration of [899999, 900000, 900001])
+    assert.equal(windowFor({ ...env, START_MS: '1', END_MS: String(duration + 1) }).closes,
+      duration <= 900000 ? 240001 : undefined);
+  for (const from of [-1, 1000, 1001, NaN])
+    assert.deepEqual(windowFor(env, { from, until: 1000 }), {});
+  assert.deepEqual(windowFor(env), {});
+});

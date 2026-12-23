@@ -19,9 +19,11 @@ export function reecePolicy(link) {
       graders.some(g => !['CGC', 'CBCS'].includes(g))) throw Error('invalid-route');
   const parameters = Object.fromEntries(names.map(k => [k, { accept: v => v === query.get(k) }]));
   if (graders.length) parameters['grading_company[]'] = { repeat: true, accept: v => graders.includes(v) };
-  return { authorized: true, qualified: true, method: 'html', methodId: 'advanced',
-    dealerId, generation: 1, endpoint, limits: htmlLimits, parameters, classify: classifyReece };
+  return { ...route, parameters };
 }
+
+const route = { authorized: true, qualified: true, method: 'html', methodId: 'advanced',
+    dealerId, generation: 1, endpoint, limits: htmlLimits, classify: classifyReece };
 
 export function reeceTransport(link, signal, request = fetch) {
   return async ({ url, deadline, maxBytes }) => {
@@ -135,6 +137,19 @@ export function qualificationGateway({ stage, planner, criteria, authority, sign
     throw Error('restricted-qualification');
   if (![...searches, ...rawSearches].some(input => JSON.stringify(normalizeCriteria(input).criteria) === JSON.stringify(criteria)))
     throw Error('unreviewed-search');
+  return reecesGateway({ planner, criteria, authority, signal, request, now });
+}
+
+// Capabilities needs only the route descriptor. Every POST binds a freshly planned link.
+export function reecesGateway({ planner, criteria, authority, signal, request, now }) {
+  if (!criteria) {
+    const caps = createGateway({ release: 'reeces-1a', planners: [planner], policies: [route], authority,
+      now, sendOnce: () => { throw Error('capabilities-only'); } });
+    return envelope => {
+      if (envelope.path !== '/v1/capabilities') throw Error('missing-criteria');
+      return caps(envelope);
+    };
+  }
   const [link] = planner.plan(criteria).dealers.find(d => d.dealerId === dealerId).links;
   const policy = reecePolicy(link);
   return createGateway({ release: 'reeces-1a', planners: [planner], policies: [policy], authority,

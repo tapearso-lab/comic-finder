@@ -84,3 +84,19 @@ export function validBounds(bounds) {
         (name !== 'cpu' || r.cost >= bounds.invocation.cpu.cost);
     });
 }
+
+// Browser availability follows the reconciled accounting period. Private commands
+// still require a separate short-lived capability, including for suspension.
+export function deployment(env) {
+  if (env.GATEWAY_ORIGIN === undefined) return;
+  return { stage: env.STAGE, from: Number(env.BUDGET_FROM_MS), until: Number(env.BUDGET_UNTIL_MS) };
+}
+export function windowFor(env, live) {
+  const from = live ? live.from : Number(env.START_MS);
+  const until = live ? live.until : Number(env.END_MS);
+  if (!(env.STAGE === 'TEST' || env.STAGE === 'BETA' && env.GATEWAY_ORIGIN) ||
+      !Number.isSafeInteger(from) || !Number.isSafeInteger(until) || from < 0 || from >= until ||
+      (live ? Math.floor(from / 86400000) !== Math.floor((until - 1) / 86400000) : until - from > 900000))
+    return {};
+  return { from, until, closes: live ? until : Math.min(until, from + 240000) };
+}

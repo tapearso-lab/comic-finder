@@ -4,11 +4,11 @@ December 23, 2026 (US Central)
 
 ## Most recent working session
 
-Main at `0b432062811522e9006f248721aea0f5095f800c`. FE-2 and T28–T33 uncommitted. [Local evidence](TESTING.md#087c-fe-2-restricted-browser). Owner reports hosted FE-1 remediation passed. Retain [OP20](TESTING.md#op20-functional-qualification) and suspended TEST state. No deployment or live traffic.
+Main at `8d6accfb26ba5351044c4e1918dc74b2005f5174`. FE-3 uncommitted. Owner reports hosted FE-2 passed. [Local evidence](TESTING.md#087c-fe-3-release-composition). Preserve [OP20](TESTING.md#op20-functional-qualification), suspended TEST and default OFF shell. No remote operations.
 
 ## Next assignment
 
-Stop for owner acceptance. Commit and push need authorization before hosted FE-2 verification. Then obtain separate approval for the [one-search browser window](HTTP_BETA_READINESS.md#restricted-browser-window). Real widget, CORS, latency, accounting and browser outcome remain unqualified. Public admission, expanded scope and activation are outstanding.
+Stop for owner acceptance and capture timing disposition. Obtain commit and push authorization before hosted regression. Follow [release procedure](HTTP_BETA_READINESS.md#reeces-release-composition) for separately authorized live TEST, then BETA promotion and publication. Header trust, widget, capacity, privacy, recovery and public release checks remain open.
 
 ## Continuity
 

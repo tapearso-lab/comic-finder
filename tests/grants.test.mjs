@@ -2201,7 +2201,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
   let sends = 0;
   const bindings = { ...settings.vars, START_MS: String(now), END_MS: String(now + 900000),
     OPERATOR_DIGEST: await digest(token) };
-  let challengeStart, validations = 0;
+  let challengeStart, validations = 0, widget = 'widget-token';
   async function launch() {
     const runtime = new Miniflare({ ...convert({
       cf: false, host: '127.0.0.1', compatibilityDate: settings.compatibility_date, bindings,
@@ -2213,7 +2213,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
           validations++;
           const form = new URLSearchParams(await req.text());
           assert.equal(form.get('secret'), 'server-only');
-          assert.equal(form.get('response'), 'widget-token');
+          assert.equal(form.get('response'), widget);
           return Response.json({ success: true, hostname: 'gateway.invalid', action: 'reeces', cdata: challengeStart });
         }
         sends++;
@@ -2236,7 +2236,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
       const body = await response.json();
       return [response.status, response.ok ? body.data : body];
     }
-    return { call, receipt, browser: (path, init) => runtime.dispatchFetch(bindings.TEST_GATEWAY + path, init), close: () => runtime.dispose() };
+    return { call, receipt, browser: (path, init) => runtime.dispatchFetch((bindings.GATEWAY_ORIGIN ?? bindings.TEST_GATEWAY) + path, init), close: () => runtime.dispose() };
   }
   const a = await launch();
   try {
@@ -2309,6 +2309,69 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
   bindings.END_MS = String(now + 900001);
   const c = await launch();
   try { assert.equal(await c.call('open'), 403); } finally { await c.close(); }
+  // FE-3. Promote the same bundle and existing private ledger. No fresh install.
+  const { clientIdentity } = await import('../gateway/browser.mjs');
+  delete bindings.TEST_GATEWAY;
+  delete bindings.TESTER_DIGEST;
+  Object.assign(bindings, { APP_ORIGIN: headers.Origin, GATEWAY_ORIGIN: 'https://gateway.invalid',
+    CLIENT_KEY: 'f'.repeat(64), BUDGET_FROM_MS: String(now),
+    BUDGET_UNTIL_MS: String(Math.min(now + 900000, Math.ceil(now / 86400000) * 86400000)),
+    END_MS: String(now + 900000) });
+  const ip = '192.0.2.9';
+  bindings.TEST_CLIENT = await clientIdentity(ip, bindings.CLIENT_KEY);
+  const regular = { Origin: headers.Origin, 'CF-Connecting-IP': ip };
+  const liveCriteria = normalizeCriteria(searches[0]).criteria;
+  const liveDealer = planner.plan(liveCriteria).dealers.find(d => d.dealerId === dealerId);
+  async function search(worker) {
+    const seen = [];
+    const answer = await verifyDealer(liveDealer, liveCriteria, { plannerRevision: 'http-1b',
+      challenge(start) { challengeStart = start; return widget; },
+      async send({ method, path, body }) {
+        const response = await worker.browser(path, { method, headers: { ...regular,
+          ...(body && { 'Content-Type': 'application/json' }) }, body: body || undefined });
+        seen.push([path, response.status]);
+        return { status: response.status, body: await response.text() };
+      } }, new AbortController().signal);
+    return { answer, seen };
+  }
+  for (const stage of ['TEST', 'BETA']) {
+    bindings.STAGE = stage;
+    const control = await launch();
+    try {
+      assert.deepEqual(await control.call('inspect'), { suspended: true });
+      assert.equal((await control.browser(caps, { headers })).status, 403);
+      if (stage === 'TEST') assert.equal((await control.browser(caps,
+        { headers: { ...regular, 'CF-Connecting-IP': '192.0.2.8' } })).status, 403);
+      assert.deepEqual(await control.call('open'), { suspended: false });
+    } finally { await control.close(); }
+    delete bindings.START_MS;
+    delete bindings.END_MS;
+    const ordinary = await launch();
+    try {
+      assert.equal(await ordinary.call('open'), 403);
+      await new Promise(resolve => setTimeout(resolve, 1050));
+      widget = 'unique-' + stage;
+      const first = await search(ordinary);
+      assert.equal(first.answer.matching, '1', JSON.stringify(first));
+      const replay = await search(ordinary);
+      assert.equal(replay.seen.at(-1)[1], 403, JSON.stringify(replay));
+      assert.equal(replay.answer.outcome, 'unverified');
+      if (stage === 'BETA') {
+        await new Promise(resolve => setTimeout(resolve, 1050));
+        widget += '-second';
+        const next = await search(ordinary);
+        assert.equal(next.answer.matching, '1', JSON.stringify(next));
+      }
+    } finally { await ordinary.close(); }
+    Object.assign(bindings, { START_MS: String(now), END_MS: String(now + 900000) });
+    const stop = await launch();
+    try {
+      assert.deepEqual(await stop.call('stop'), { suspended: true });
+      assert.equal((await search(stop)).seen.length, 1);
+    } finally { await stop.close(); }
+  }
+  assert.equal(validations, 4);
+  assert.equal(sends, 5);
 });
 
 import { advanceBrowser, round } from '../gateway/test-round.mjs';
@@ -2413,4 +2476,37 @@ test('087C-FE-1 local Reece gateway with SQLite and synthetic HTML', async t => 
     assert.equal(result.outcome, raw ? (empty ? 'partial' : 'potential-positive') :
       (empty ? 'confirmed-zero' : 'exact-positive'));
   }
+});
+
+import { compose } from '../gateway/test-round.mjs';
+
+test('FE-3 charged ingress, client and stage isolation, transit and independent budget rollover', async t => {
+  const db = database(t);
+  const now = Date.UTC(2026, 11, 23, 12);
+  t.mock.method(Date, 'now', () => now);
+  const loader = () => loadPlanner('http-1b', read('data/dealers.runtime.json'), pin);
+  const admin = round(db, loader, true, assert.fail);
+  await admin('install', now - 100000, now - 1);
+  const zero = Object.fromEntries(dimensions.map(k => [k, 0]));
+  const usage = { from: now, until: now + 600000, opening: { ...zero, storage: 32768 }, carry: zero };
+  let calls = 0;
+  const host = (stage, from = now) => compose(db, loader, false, assert.fail, JSON.stringify(usage),
+    () => { calls++; return { valid: true }; }, { stage, from, until: usage.until });
+  const first = host('TEST');
+  assert.deepEqual(await first.operator('rollover', now, now + 30000), { suspended: true });
+  assert.deepEqual(await first.operator('open', now, now + 30000), { suspended: false });
+  const caps = { path: '/v1/capabilities', method: 'GET', body: '' };
+  const client = 'a'.repeat(43);
+  const { start } = JSON.parse((await first.handle(caps, client, now + 9000)).body);
+  const issue = { path: '/v1/authorize', method: 'POST', body: JSON.stringify({ start, challenge: 'one',
+    apiVersion: 1, plannerRevision: 'http-1b', dealerIds: [dealerId],
+    criteria: normalizeCriteria({ title: 'Batman', issue: '412' }).criteria }) };
+  assert.equal((await first.handle(issue, 'b'.repeat(43), now + 10000)).status, 403);
+  assert.equal((await host('BETA').handle(issue, client, now + 10000)).status, 403);
+  assert.equal(calls, 0);
+  const grant = await host('TEST').handle(issue, client, now + 10000);
+  assert.equal(JSON.parse(grant.body).remainingMs, 29000);
+  assert.equal(calls, 1);
+  assert.equal((await host('TEST', now - 1).handle(caps, client, now + 10000)).status, 503);
+  assert.equal(quotaRow(db, 'resource').envelopes, 5);
 });

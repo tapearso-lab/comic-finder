@@ -516,6 +516,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }, ingress);
     if (paid.reason || !current()) return paid.reason ? paid : unavailable;
     const { epochs, period, until } = paid;
+    if (context.period !== undefined && context.period !== period) return unavailable;
     const live = () => current(until) && !domain.pendingStop;
     const active = id => epochs.has(id) && markers.get(id) === domain.routes.get(id) &&
       !domain.blocked.has(id + ':manual') && !domain.blocked.has(id + ':automatic') && live();
@@ -560,7 +561,8 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
   // Bind trusted ingress context outside request JSON. The standalone marker is never accepted.
   function authorityFor(context, ticket) {
     if (!maxGrants || !allowed(context)) throw new Error('invalid-authority-context');
-    const trusted = Object.freeze({ clientId: context.clientId, environment: context.environment });
+    const trusted = Object.freeze({ clientId: context.clientId, environment: context.environment,
+      received: context.received, period: context.period });
     if (http && !ticket) return Object.freeze({ open: ingress => open(trusted, ingress) });
     const transact = (change, ingress) => timed(change, ingress, ticket);
     let winner;
@@ -616,7 +618,9 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         if (!ticket && ingress !== undefined && !observe(ingress)) return transact(() => unavailable, null);
         if (path !== '/v1/capabilities')
           return redemption ? check(redemption, true) : transact((_tx, _time, control) => ({ suspended: control.suspended }));
-        const result = await issueStart(trusted, ingress, transact);
+        // The host may shorten the start lifetime by charging transit to the writer.
+        const received = trusted.received === undefined ? ingress : Math.min(ingress, trusted.received);
+        const result = await issueStart(trusted, received, transact);
         if (result.reason === 'suspended') return { suspended: true };
         if (result.reason) return result;
         return exact(result, ['start']) && handleToken(result.start) ?

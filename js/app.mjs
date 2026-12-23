@@ -1,4 +1,4 @@
-import { testGateway } from './test-gateway.mjs';
+import { browserGateway, configuredGateway } from './browser-gateway.mjs';
 import { companies, grades, normalizeCriteria } from './criteria.mjs';
 import { generateSearch, loadDirectory } from './search.mjs';
 import { describeCoverage, renderResults } from './view.mjs';
@@ -49,6 +49,8 @@ function syncControls() {
   document.querySelector('#grade-min-label').textContent = mode === 'exact' ? 'Exact grade' : 'Minimum grade';
 }
 
+const gatewayConfig = document.querySelector('meta[name="verification-gateway"]');
+if (configuredGateway(gatewayConfig)) document.querySelector('#verification-notice').hidden = false;
 let verification;
 function clearResults() {
   verification?.abort();
@@ -161,7 +163,7 @@ form.addEventListener('submit', event => {
   }
   finishSubmission({ submittedAt, criteria, result, generationMs, state: 'planned' });
   verification = new AbortController();
-  const gateway = testGateway(result.requested);
+  const gateway = browserGateway(result.requested, gatewayConfig);
   renderResults(content, result, { gateway, signal: verification.signal, started: start });
   heading.textContent = describeCoverage(result);
   expand.hidden = !content.querySelector('details');

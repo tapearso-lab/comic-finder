@@ -73,7 +73,7 @@ def main():
     for path in ('js/app.mjs', 'js/view.mjs', 'index.html', 'styles.css'):
         assert {'browser', 'capture', 'workspace'} <= plan(scope([path])).keys(), path
     # Shared FE-1 inputs retain full browser and gateway coverage.
-    for path in ('js/test-gateway.mjs', 'gateway/browser.mjs', 'gateway/http.mjs',
+    for path in ('js/browser-gateway.mjs', 'js/reeces-scope.mjs', 'js/test-gateway.mjs', 'gateway/browser.mjs', 'gateway/http.mjs',
                  'gateway/cloudflare/browser.mjs', 'js/verification.mjs', 'js/verification-wire.mjs', 'js/verification-results.mjs',
                  'gateway/contracts.mjs', 'gateway/results.mjs', 'gateway/scope.mjs',
                  'gateway/configuration.mjs', 'tests/verification-fixture.mjs'):

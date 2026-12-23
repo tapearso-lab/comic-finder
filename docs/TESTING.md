@@ -29,6 +29,14 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## 087C-FE-3 release composition
+
+December 23, 2026 on main at `8d6accf`. Owner confirms comprehensive hosted FE-2 regression passed. L0 inferred full (16 jobs). T28–T33 review followed application submit, render, Activity profiling and startup markers, both browser mounts, versioned imports, shared scope and wire, authority context, clocks, quota store, private control fixtures, bundled writer, selection and hosted discovery. Retained both registered verification IDs and extended shared-input inference. Focused L1–L3 used existing suites. No local repetition of unrelated dealer, crypto, vault storage or pressure runs. Hosted FE-3 and [live gates](HTTP_BETA_READINESS.md#reeces-release-composition) outstanding.
+
+- Gateway, authorization and grants 286/286. Same workerd bundle and persisted ledger in restricted TEST and BETA, synthetic widget verification and dealer HTML, independent searches without operator credentials, challenge replay denial, cross-client and stage rejection, suspension, ordered private controls, period mismatch, precharge, transit deduction, rotation inputs, CORS and all nine previously qualified shapes. The browser and Worker fixtures use separate simulated network boundaries. Actual provider headers, Turnstile, inventory and operational capacity remain unverified.
+- UI 30/30 at each mount including both credential-free configurations, counts and immediate links. Isolated instrumented WTC passed both mounts with no recovery. Activity capture 935 checks, 35 saved, workspace 87 checks. Paired submit p95 **2.2 ms against 2 ms**, maximum 2.3 ms, two over. Open and Copy 0.1 and 0.2 ms. Preserve the warning for owner beta disposition and production qualification. Selection (370 registered), offline orchestration and both freshness checks passed.
+- Static executable portability per B2. Portable 2,125 including shared scope 9, configuration 90 and browser ingress 69. Provider 146 including two header-specific ingress lines, functional Worker 114 and widget 30. Functional gateway 2,125/2,271 (93.57%), with planner 3,982/4,128 (96.46%). Union adds memory 31 and earlier provider paths 87, giving 2,156/2,389 (90.25%) and 4,013/4,246 (94.51%).
+
 ## 087C-FE-2 restricted browser
 
 December 23, 2026 on main at `0b43206`. Owner reports comprehensive hosted success for FE-1 including R2. The [browser port](../js/test-gateway.mjs) and [functional Worker](../gateway/cloudflare/functional.mjs) are qualified offline only. No remote operations.

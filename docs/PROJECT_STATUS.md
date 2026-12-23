@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087C-FE-2 awaits owner acceptance.** Owner reports comprehensive hosted FE-1 and remediation passes at the supplied baseline. [Offline browser and Worker checks](TESTING.md#087c-fe-2-restricted-browser) passed locally. TEST remains suspended and the ordinary shell has no credentials or activation. [One restricted browser window](HTTP_BETA_READINESS.md#restricted-browser-window) requires hosted acceptance, configuration and separate operational approval. [Owner sequencing](DECISIONS.md#hosted-live-regression) still defers dedicated regression ingress.
+**#087C-FE-3 awaits owner acceptance.** Owner confirms hosted FE-2 passed. [Local release composition](TESTING.md#087c-fe-3-release-composition) passed focused functional checks. Submit capture p95 2.2 ms requires disposition. Shell OFF, TEST retained suspended. [Reece’s first](DECISIONS.md#d43--http-first-beta-release) can proceed independently after hosted acceptance, [restricted live qualification and operational approval](HTTP_BETA_READINESS.md#reeces-release-composition). No activation authorized. Dedicated regression ingress remains deferred.
 
 **#087C-TEST-1 included in accepted baseline `87adad0`.** [Startup recovery](TESTING.md#087c-test-1-hosted-browser-startup) passed focused local checks. Hosted run details were not supplied with baseline acceptance.
 

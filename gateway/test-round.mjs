@@ -1,11 +1,11 @@
-import { criteria, permitted } from './browser.mjs';
+import { permitted } from './browser.mjs';
 import { dimensions, safeguards, validBounds, verificationMs } from './configuration.mjs';
 import { createAdmission } from './admission.mjs';
 import { precharge } from './quotas.mjs';
-import { digest, exact } from './contracts.mjs';
+import { digest, exact, parseRequest } from './contracts.mjs';
 import { sqliteStore } from './sqlite.mjs';
 import { exercise } from './qualification.mjs';
-import { qualificationGateway } from './reeces.mjs';
+import { qualificationGateway, reecesGateway } from './reeces.mjs';
 import { normalizeCriteria } from '../js/criteria.mjs';
 import { searches } from './reeces-cases.mjs';
 
@@ -49,23 +49,23 @@ function reconciledBounds(raw, from, until) {
   if (precharge(preview, Date.now()).warning === false) return seed;
 }
 
-export function round(db, getPlanner, install, request, reconciledUsage, validateBrowser) {
+export function round(...args) {
+  return compose(...args).operator;
+}
+
+export function compose(db, getPlanner, install, request, reconciledUsage, validateBrowser, deployment) {
   const challenges = new Set();
-  let busy = false, browserDeadline;
-  const service = createAdmission({ profile, store: sqliteStore(db, profile, install), now: Date.now,
-    protect: (purpose, data) => digest(JSON.stringify([purpose, data])),
-    validate(input) {
-      if (!validateBrowser) return { valid: challenges.delete(input.challenge) };
-      const remaining = browserDeadline - Date.now();
-      if (!(remaining > 0)) throw Error('expired');
-      return validateBrowser({ ...input, signal: AbortSignal.any([input.signal, AbortSignal.timeout(remaining)]) });
-    } });
+  let busy = false;
+  const store = sqliteStore(db, profile, install);
+  const protect = (purpose, data) => digest(JSON.stringify([purpose, data]));
+  const service = createAdmission({ profile, store, now: Date.now, protect,
+    validate: ({ challenge }) => ({ valid: challenges.delete(challenge) }) });
   const authority = service.authorityFor({ environment: 'test', clientId: 'q'.repeat(43) });
   const ports = { stage: 'TEST', authority };
-  return async (command, from, until, token, cutoff, envelope) => {
-    if (command === 'install') return service.install(bounds(from, until));
+  async function operator(command, from, until, token, cutoff) {
+    if (command === 'install' && !deployment) return service.install(bounds(from, until));
     if (command === 'rollover') {
-      const seed = reconciledBounds(reconciledUsage, from, until);
+      const seed = reconciledBounds(reconciledUsage, deployment?.from ?? from, deployment?.until ?? until);
       return seed ? service.rollover(seed, true) : { reason: 'denied' };
     }
     if (command === 'stop') return service.suspend(true);
@@ -81,26 +81,6 @@ export function round(db, getPlanner, install, request, reconciledUsage, validat
       return { rejected: rejected.status };
     }
     if (busy) throw Error('busy');
-    if (command === 'browser' && validateBrowser && permitted(envelope)) {
-      if (!Number.isSafeInteger(cutoff) || cutoff > closes || cutoff <= Date.now()) throw Error('expired');
-      busy = true;
-      try {
-        cutoff = browserDeadline = advanceBrowser(db, from, envelope.path, cutoff, Date.now());
-        await db.sync();
-        const signal = AbortSignal.timeout(cutoff - Date.now());
-        const planner = await getPlanner();
-        signal.throwIfAborted();
-        if (Date.now() >= cutoff) throw Error('expired');
-        const handle = qualificationGateway({ ...ports, planner, criteria, signal,
-          request(url, init) {
-            if (Date.now() >= cutoff) throw Error('expired');
-            return request(url, init);
-          } });
-        const result = await handle(envelope);
-        if (Date.now() >= cutoff) throw Error('expired');
-        return result;
-      } finally { busy = false; browserDeadline = undefined; }
-    }
     if (validateBrowser) throw Error('restricted');
     if (!/^case[0-8]$/.test(command)) throw Error('command');
     const index = Number(command.at(-1));
@@ -124,7 +104,42 @@ export function round(db, getPlanner, install, request, reconciledUsage, validat
         } }, challenge, index === 0);
       return { ...result, sends, status };
     } finally { busy = false; challenges.delete(challenge); }
-  };
+  }
+
+  // Both browser deployments share the writer, policy fingerprint, quotas and clock
+  // domain. Only the earlier single-attempt qualification uses the extra SQLite gate.
+  async function handle(envelope, clientId, cutoff, from) {
+    if (!validateBrowser || !permitted(envelope, Boolean(deployment)) ||
+        !Number.isSafeInteger(cutoff) || cutoff <= Date.now()) throw Error('restricted');
+    const received = cutoff - verificationMs;
+    if (!deployment) {
+      cutoff = advanceBrowser(db, from, envelope.path, cutoff, Date.now());
+      await db.sync();
+    }
+    const signal = AbortSignal.timeout(cutoff - Date.now());
+    const planner = await getPlanner();
+    // The retained schema calls its sole accounting realm "test". Domain-separate
+    // live environments without changing or resetting the existing quota ledger.
+    const admission = createAdmission({ profile, store, now: Date.now,
+      protect: (purpose, data) => protect(purpose, purpose === 'environment' && deployment ?
+        [deployment.stage, data] : data),
+      validate(input) {
+        if (Date.now() >= cutoff) throw Error('expired');
+        return validateBrowser({ ...input, signal: AbortSignal.any([signal, input.signal]) });
+      } });
+    const scoped = admission.authorityFor({ environment: 'test', received, period: deployment?.from,
+      clientId: deployment ? clientId : 'q'.repeat(43) });
+    const handle = reecesGateway({ planner, criteria: parseRequest(envelope).criteria, authority: scoped, signal,
+      request(url, init) {
+        if (Date.now() >= cutoff) throw Error('expired');
+        return request(url, init);
+      } });
+    if (Date.now() >= cutoff) throw Error('expired');
+    const result = await handle(envelope);
+    if (Date.now() >= cutoff) throw Error('expired');
+    return result;
+  }
+  return { operator, handle };
 }
 
 // D58–60. The object sample occurred after Worker ingress. Charging the whole

@@ -79,7 +79,9 @@ Owner approved D43–D50 on December 20, 2026. These decisions supersede conflic
 
 ### D43 — HTTP-first beta release
 
-The next functional Comic Finder beta release shall include live HTTP verification for all four dealers.
+**FE-3 owner revision, December 23, 2026.** Permit incremental public beta delivery starting with Reece’s alone once its release gates pass. The other three dealers no longer block this increment. Keep D44–D50 safeguards, HipComic deferral and separate owner approval for public activation. [Release procedure](HTTP_BETA_READINESS.md#reeces-release-composition).
+
+**Original sequence, superseded for incremental delivery.** The next functional Comic Finder beta release shall include live HTTP verification for all four dealers.
 
 1. Reece’s Rare Comics.
 2. High Grade Comics.

@@ -647,6 +647,13 @@ for (const width of [1024, 390]) {
       assert(!testGateway(built.requested, field, new URL('https://other.invalid')));
       const port = testGateway(built.requested, field, page);
       equal(field.value, '');
+      const { browserGateway } = await import('../js/browser-gateway.mjs');
+      const meta = document.createElement('meta');
+      meta.content = field.dataset.gateway;
+      meta.dataset.origin = page.origin;
+      meta.dataset.stage = 'BETA';
+      assert(!browserGateway(criteria({ title: 'Batman' }), meta, page));
+      assert(!browserGateway(built.requested, meta, new URL('https://other.invalid')));
       const saved = window.fetch;
       const fixture = fixtureGateway(dealer, 'exact-positive', 3);
       const paths = [];
@@ -680,6 +687,29 @@ for (const width of [1024, 390]) {
         equal(status(), '3 matching listings reported');
         equal(paths, ['/v1/capabilities', '/v1/authorize', '/v1/verify']);
         assert(!challengeFrame.isConnected);
+        const originalFetch = window.fetch;
+        meta.after = field.after;
+        for (const stage of ['TEST', 'BETA']) {
+          meta.dataset.stage = stage;
+          const gateway = browserGateway(built.requested, meta, page);
+          const requests = [];
+          window.fetch = async (url, init) => {
+            assert(!('Authorization' in init.headers) && init.credentials === 'omit' && init.redirect === 'error');
+            const path = new URL(url).pathname;
+            requests.push(path);
+            const reply = await fixture.send({ path, body: init.body });
+            const data = JSON.parse(reply.body);
+            if (data.release) Object.assign(data, { release: gateway.release, plannerRevisions: [gateway.plannerRevision] });
+            return Response.json(data);
+          };
+          const task = renderResults(container, built, { gateway, signal: new AbortController().signal });
+          equal(links(), original);
+          await task;
+          equal(status(), '3 matching listings reported');
+          equal(requests, paths);
+          equal(links(), original);
+        }
+        window.fetch = originalFetch;
         for (const size of [2047, 2048]) {
           window.fetch = () => new Response('x'.repeat(size), { headers: { 'Content-Type': 'application/json' } });
           equal((await port.send({ path: '/v1/capabilities', method: 'GET' }, new AbortController().signal)).body.length, size);

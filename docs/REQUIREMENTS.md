@@ -18,7 +18,9 @@ Phase 1 launches searches and includes the approved [verification extension](#de
 
 ## Dealer result verification
 
-Approved future behavior under [#086D](DECISIONS.md#086d-gateway-baseline). The deployed browser search remains independent. Render ordinary links immediately. Keep every selected card visible in alphabetical order, with Open and Copy available for every generated link through pending, empty, suspended and failed states. Preserve link bytes, existing criterion assessments and search-fidelity caveats.
+The [incremental beta decision](DECISIONS.md#d43--http-first-beta-release) starts with Reece’s advanced searches only. Use the same [qualified shapes](../js/reeces-scope.mjs) in browser and gateway. Leave all other searches native-only. Anonymous public use requires no tester credential. Show the automated search and abuse-control notice before submission when enabled.
+
+Approved behavior under [#086D](DECISIONS.md#086d-gateway-baseline). The deployed browser search remains independent. Render ordinary links immediately. Keep every selected card visible in alphabetical order, with Open and Copy available for every generated link through pending, empty, suspended and failed states. Preserve link bytes, existing criterion assessments and search-fidelity caveats.
 
 Automatically verify authorized, qualified dealers asynchronously. [Subset authorization](DECISIONS.md#087b-3a-authorization-and-quotas) must retain eligible links when others are excluded. Treat exclusions as unresolved coverage. Require search-specific superset evidence whenever fidelity varies. No opt-in, toggle, new settings menu or first-use dialog. Cancel queued and outstanding work on a new search and ignore stale responses. Stop sending verification requests during suspension, avoid repeated availability polling and skip third-party security scripts when verification is known to be disabled. A gateway outage, denial, timeout or version mismatch must leave search and encrypted local Activity fully usable, with existing retention and exports unchanged.
 
