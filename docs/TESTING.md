@@ -28,6 +28,16 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
 
+## 087C-FE-1 frontend verification
+
+**M1, December 22.** [Reported counts](DECISIONS.md#inventory-count-presentation) passed five focused Node tests in 0.11 s including the nine local gateway cases. Aggregation covers combined and mixed counts, incomplete totals, duplicate bindings and invalid input. Browser verification passed 17/17 at each mount (0.806 s root, 0.757 s nested) with singular, plural, missing, broadened, partial, confirmed-zero and failed cases at both widths. Synthetic responses only. No additional dealer access.
+
+December 22, 2026 on main at `87adad0` plus uncommitted changes. L0 inferred full. Owner requested focused L1–L3 only. [Client boundary](ARCHITECTURE.md#frontend-verification-checkpoint).
+
+- Gateway, authorization and grants passed 279/279 in 2.32 s. [Frontend failures and scheduling](../tests/gateway.test.mjs) cover suspension, malformed and conflicting responses, denial, cancellation, timeouts and concurrency. [Local functional integration](../tests/grants.test.mjs) ran all nine reviewed cases with the actual qualification gateway, SQLite authority and synthetic HTML. No dealer access.
+- `python3 tests/run_browser.py --development verification --timings` passed 17/17 per mount (0.798 s root, 0.737 s nested). [Browser fixtures](../tests/suite.mjs) exercise immediate links, unchanged order, focus, stale updates and card outcomes at 390 and 1024 px. The app itself uses the unavailable state. Injected responses exercise pending and completed rendering.
+- Sandbox initially denied loopback before browser startup and in three Worker fixtures (275/278 passed). With loopback permitted all three passed, both mounts passed without startup recovery and final affected suites above passed after scope and deadline hardening. No hosted L4, physical device or restricted live L5 evidence. Preserve [OP20](#op20-functional-qualification) independently.
+
 ## #087B-3D-B2 SQLite parity
 
 December 21, 2026. Clean main at `4b6adaf47be924384d5d522ad2c97d38e2ba422c`. Owner confirmed comprehensive hosted acceptance for B1 only. [Writer contract](GATEWAY_COORDINATION.md#local-sqlite-writer). Ten permanent cases in [grants](../tests/grants.test.mjs) run through grants, gateway-integration and hosted full discovery. Node 24.24.0 SQLite and pinned Wrangler 4.176.0 with local workerd, temporary persistence and egress blocked.

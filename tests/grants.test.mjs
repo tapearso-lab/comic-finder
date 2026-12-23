@@ -2319,3 +2319,31 @@ test('D59 earlier Worker window remains binding across sample and dispatch', () 
   assert.equal(caseDeadline(900, 25, 976, 90000, 100).reason, 'expired');
   assert.equal(caseDeadline(900, 0, 900, 90000, 10001).reason, 'clock');
 });
+
+import { verifyDealer } from '../js/verification.mjs';
+
+test('087C-FE-1 local Reece gateway with SQLite and synthetic HTML', async t => {
+  for (const input of [...searches, ...rawSearches]) {
+    const c = normalizeCriteria(input).criteria;
+    const dealer = planner.plan(c).dealers.find(d => d.dealerId === dealerId);
+    const f = httpSetup({}, { store: sqliteStore(database(t), sqlProfile, true), now: Date.now });
+    await boot(f);
+    const empty = c.issue === '999999';
+    const raw = c.certification === 'raw';
+    let calls = 0;
+    const send = qualificationGateway({ stage: 'LOCAL', planner, criteria: c, authority: f.port,
+      request() {
+        calls++;
+        const labels = empty ? [] : raw ? ['THOR #148 6.5'] :
+          ['ACTION COMICS #520 ' + (c.companies[0] ?? 'CGC') + ' 9.8 WHITE PAGES'];
+        return new Response(reecePage(c, labels), { headers: { 'Content-Type': 'text/html' } });
+      } });
+    const result = await verifyDealer(dealer, c, { send, plannerRevision: 'p1',
+      challenge: start => 'fixture-' + start }, new AbortController().signal);
+    assert.equal(calls, 1);
+    assert.equal(result.matching, !empty && !raw ? '1' : undefined);
+    assert.equal(result.potential, !empty && raw ? '1' : undefined);
+    assert.equal(result.outcome, raw ? (empty ? 'partial' : 'potential-positive') :
+      (empty ? 'confirmed-zero' : 'exact-positive'));
+  }
+});

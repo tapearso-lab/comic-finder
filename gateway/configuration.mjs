@@ -1,7 +1,8 @@
+import { searchMs, verificationMs } from '../js/verification-wire.mjs';
 import { exact, identifier } from './contracts.mjs';
 
-export const safeguards = Object.freeze({ ipMinute: 20, ipHour: 120, globalDay: 5000, searchMs: 30000 });
-export const verificationMs = 10000;
+export const safeguards = Object.freeze({ ipMinute: 20, ipHour: 120, globalDay: 5000, searchMs });
+export { verificationMs } from '../js/verification-wire.mjs';
 const defaults = Object.freeze({ windowMs: 60000, clientStarts: 20, globalStarts: 120,
   clientOpen: 5, globalOpen: 50, maxRows: 2048, cleanupBatch: 64, replayMs: 360000,
   validationMs: 10000 });

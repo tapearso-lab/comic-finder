@@ -1,5 +1,6 @@
-import { safeguards } from './configuration.mjs';
-import { canonical, dealerCeiling, digest, exact, handleToken, identifier, maxDealers } from './contracts.mjs';
+import { dealerCeiling } from './contracts.mjs';
+import { identity, linksFor } from '../js/verification-wire.mjs';
+export { identity, decodeScope } from '../js/verification-wire.mjs';
 import { eligible } from './dispatch.mjs';
 
 export function capabilities(policies, available, dealerLimit) {
@@ -30,20 +31,6 @@ export function choose(link, policies, id) {
   return 'q';
 }
 
-export async function identity({ plannerRevision, criteria }, id, index, link, method) {
-  const normalized = canonical(criteria);
-  if (!normalized) throw new Error('invalid-criteria');
-  const linkDigest = await digest(link.url);
-  const binding = await digest(JSON.stringify([1, plannerRevision, normalized, id, index, linkDigest, method]));
-  return { binding, linkDigest };
-}
-
-function linksFor(dealers, id) {
-  const matches = dealers.filter(d => d.dealerId === id);
-  if (matches.length > 1) throw new Error('ambiguous-plan');
-  return matches[0]?.links;
-}
-
 export async function partition(dealers, request, policies) {
   const scope = [], bindings = [], generations = [], selections = [];
   for (const id of request.dealerIds) {
@@ -63,53 +50,4 @@ export async function partition(dealers, request, policies) {
     scope.push(row + (links?.length > 64 ? '+' : ''));
   }
   return { scope, bindings, generations, selections };
-}
-
-// Dealer masks are necessary for decoding but never authorize individual links.
-function advertised(rows) {
-  if (!Array.isArray(rows) || rows.length > maxDealers) return;
-  const masks = new Map();
-  for (const row of rows) {
-    if (!Array.isArray(row) || row.length !== 3) return;
-    const [id, configured, available] = row;
-    if (!identifier(id) || masks.has(id) || ![1, 2, 3].includes(configured) ||
-        ![0, 1, 2, 3].includes(available) || (available & configured) !== available) return;
-    masks.set(id, available);
-  }
-  return masks;
-}
-
-// Rebuild expected identities locally. Null slots keep excluded links unresolved.
-export async function decodeScope(dealers, request, response, rows) {
-  const masks = advertised(rows);
-  if (!masks || !canonical(request.criteria) || !exact(response, ['grant', 'remainingMs', 'scope'])) return;
-  const { grant, remainingMs, scope } = response ?? {};
-  if (!Array.isArray(scope) || scope.length !== request.dealerIds.length) return;
-  let count = 0;
-  const expected = [];
-  for (const [n, id] of request.dealerIds.entries()) {
-    const links = linksFor(dealers, id);
-    const row = scope[n];
-    if (!links?.length) {
-      if (row !== (links ? '-' : '!')) return;
-      expected.push([]);
-      continue;
-    }
-    const length = Math.min(64, links.length);
-    if (typeof row !== 'string' || row.length !== length + Number(links.length > 64) ||
-        row.endsWith('+') !== (links.length > 64)) return;
-    const slots = Array(links.length).fill(null);
-    for (let i = 0; i < length; i++) {
-      const code = row[i];
-      if ('xpsq'.includes(code) || (code === 'b' && count === 64)) continue;
-      if (!'ah'.includes(code) || ++count > 64 || links[i].kind !== 'nativeGet') return;
-      if (!(masks.get(id) & (code === 'a' ? 2 : 1))) return;
-      const method = code === 'a' ? 'api' : 'html';
-      const { binding } = await identity(request, id, i, links[i], method);
-      slots[i] = Object.freeze({ binding, method });
-    }
-    expected.push(slots);
-  }
-  if (count ? handleToken(grant) && Number.isInteger(remainingMs) && remainingMs > 0 && remainingMs <= safeguards.searchMs
-    : grant === null && remainingMs === 0) return expected;
 }

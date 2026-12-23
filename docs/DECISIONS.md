@@ -245,6 +245,28 @@ OP18 authorizes the corrected restricted TEST artifact on the existing Worker, p
 
 December 22, 2026. D58 distinguishes backward time within the authoritative domain from differences between isolates. D59 requires a qualified cross-isolate strategy retaining the original deadlines, replay protection, session expiry and fail-closed authorization. D60 requires permanent tests for both skew directions, delay and actual rollback. OP20 permits redeploying the locally validated correction to the existing restricted TEST and resuming functional qualification after affected checks. OP17 and all resource and dealer budgets remain in force. [Execution review](GATEWAY_COORDINATION.md#submission-gates).
 
+### Hosted live regression
+
+Owner approved #087C-TEST-2B decisions on December 22, 2026. **Owner sequencing, #087C-FE-1.** Defer the [dedicated endpoint proposal](HTTP_BETA_READINESS.md#hosted-live-regression-proposal) and TEST-2C/2D. D66–D71 remain unapproved proposals. Retain D54 and D61–D65. Revisit automated live regression after functional frontend and four-dealer integration, evaluating the normal gateway path first. No operational authorization.
+
+- **D61** Preserve cumulative accounting. Historical qualification ceilings expire with their assignments. Apply separate recurring budgets without resetting active provider, dealer or replay state.
+- **D62** Hosted regression credentials must grant no general infrastructure deployment or administration rights.
+- **D63** Authorize regression searches independently of gateway administration.
+- **D64** Accommodate hosted runner initialization while preserving individual search deadlines.
+- **D65** Minimize recurring owner intervention through automated bounded execution, accounting and cleanup wherever practical.
+
+Initial allowance per regression covers Reece’s alone, five searches and **100 conservative operational accounting units**. Validate the provisional unit ceiling during operational qualification. Retain [D47](#d47--initial-http-beta-limits) outbound limits, count every outbound request separately, allow zero automatic dealer retries, warn at 70% provider consumption and suspend before 80%. Free plan only.
+
+### Inventory count presentation
+
+Owner revision #087C-FE-1-M1, December 22, 2026. See [verification requirements](REQUIREMENTS.md#dealer-result-verification).
+
+- **D72** Show readily available listing counts from existing verified responses. Keep qualitative status when counts are absent.
+- **D73** Distinguish matching from potential listings. Only confirmed zero may display zero. Preserve authorization and outcome rules.
+- **D74** Allow indicative totals across responses even when listings may overlap. No deduplication, overlap analysis or exhaustive enumeration is required.
+- **D75** Withdrawn.
+- **D76** Do not request more pages or dealer searches for counts. Defer accuracy refinements until operational evidence or user feedback warrants them.
+
 ## Project-wide engineering and regression policy
 
 Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder, starting with #087B-3BR-1. See [execution and evidence](TESTING.md#engineering-policy) and [agent instructions](../AGENTS.md#regression-workflow).

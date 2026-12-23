@@ -48,7 +48,11 @@ function syncControls() {
   document.querySelector('#grade-min-label').textContent = mode === 'exact' ? 'Exact grade' : 'Minimum grade';
 }
 
+// Restricted TEST has no ordinary browser ingress or challenge provider.
+const gateway = null;
+let verification;
 function clearResults() {
+  verification?.abort();
   results.hidden = true;
   content.replaceChildren();
 }
@@ -157,7 +161,8 @@ form.addEventListener('submit', event => {
     logger.emit('search.fallback');
   }
   finishSubmission({ submittedAt, criteria, result, generationMs, state: 'planned' });
-  renderResults(content, result);
+  verification = new AbortController();
+  renderResults(content, result, { gateway, signal: verification.signal, started: start });
   heading.textContent = describeCoverage(result);
   expand.hidden = !content.querySelector('details');
   syncExpansion();

@@ -175,18 +175,29 @@ test('explicit evidence, independent count completeness and qualified supersets'
   assert.equal(result.raw, undefined);
 });
 
-test('no zero on missing, stale, duplicate or partial links and no count summation', () => {
+test('no zero on missing, stale, duplicate or partial links and only validated listing counts', () => {
   const a = { binding: 'a'.repeat(64), ...normalizeResult('api', empty) };
   const b = { ...a, binding: 'b'.repeat(64) };
   const combine = (...values) => aggregate([a, b].map(({ binding, method }) => ({ binding, method })), values);
   assert.equal(combine(a, b).outcome, 'confirmed-zero');
   const broad = { ...exact, fidelity: 'broadened', omitted: ['gradeMin'] };
   const potential = { binding: 'a'.repeat(64), ...normalizeResult('api', broad, true) };
-  assert.deepEqual(combine(potential, b), { outcome: 'potential-positive', partial: false });
+  assert.deepEqual(combine(potential, b), { outcome: 'potential-positive', partial: false, matching: undefined, potential: '3' });
   assert.equal(combine({ ...a, coverageComplete: false }, b).outcome, 'partial');
   for (const values of [[], [a], [a, a], [a, { ...b, binding: 'old' }], [a, { ...b, outcome: 'partial' }]])
     assert.notEqual(combine(...values).outcome, 'confirmed-zero');
-  assert.deepEqual(combine({ ...a, outcome: 'exact-positive', reason: 'match', count: 2 }), { outcome: 'exact-positive', partial: true });
+  assert.deepEqual(combine({ ...a, outcome: 'exact-positive', reason: 'match', count: 2 }), { outcome: 'exact-positive', partial: true, matching: '2', potential: undefined });
+  const first = { binding: a.binding, ...normalizeResult('api', exact) };
+  const second = { ...first, binding: b.binding, count: 4, countComplete: false };
+  assert.equal(combine(first, second).matching, '7');
+  assert.equal(combine(potential, { ...potential, binding: b.binding }).potential, '6');
+  assert.deepEqual(combine(potential, second), {
+    outcome: 'exact-positive', partial: false, matching: '4', potential: '3',
+  });
+  assert.equal(combine(first, { ...second, count: null }).matching, '3');
+  assert.equal(combine(first, { ...second, count: -1 }).matching, '3');
+  assert.equal(combine(first, first).matching, undefined);
+  assert.equal(combine({ ...first, count: Number.MAX_SAFE_INTEGER }, second).matching, '9007199254740995');
 });
 
 test('fail closed on interruption, quota failure, late responses and private errors', async () => {
@@ -976,4 +987,92 @@ test('HTTP-1B-M1 concurrent rejection records both outcomes before teardown', as
     if (bytes < 10000000) await pair;
     else await assert.rejects(pair, /rejection-pair/);
   }
+});
+
+import { verifyDealer } from '../js/verification.mjs';
+
+test('087C-FE-1 rejects failed, malformed, contradictory and stale verification', async () => {
+  const dealer = plan.dealers.find(d => d.dealerId === dealerId);
+  const run = (send, signal = new AbortController().signal, target = dealer, started) =>
+    verifyDealer(target, criteria, { send, plannerRevision: 'current', challenge: () => issue.challenge }, signal, started);
+  let calls = 0;
+  const count = () => { calls++; };
+  await run(count, undefined, { ...dealer, dealerId: 'other' });
+  await run(count, undefined, dealer, performance.now() - 30000);
+  assert.equal(calls, 0);
+  for (const [path, fail] of [
+    ['/v1/capabilities', () => { throw Error('offline'); }],
+    ['/v1/authorize', () => ({ status: 403 })],
+    ['/v1/verify', () => ({ status: 200, body: '{' })],
+    ['/v1/verify', r => ({ ...r, body: r.body.replace('"count":3', '"count":0') })],
+    ['/v1/verify', r => ({ ...r, body: '{"count":0,' + r.body.slice(1) })],
+  ]) {
+    const f = fixture();
+    const paths = [];
+    const result = await run(async request => {
+      paths.push(request.path);
+      const reply = await f.handle(request);
+      return request.path === path ? fail(reply) : reply;
+    });
+    assert.equal(result.outcome, 'unverified');
+    assert.deepEqual(paths, ['/v1/capabilities', '/v1/authorize', '/v1/verify'].slice(0, paths.indexOf(path) + 1));
+  }
+  const abort = new AbortController();
+  const late = Promise.withResolvers();
+  let active;
+  const pending = run((_, signal) => { active = signal; return late.promise; }, abort.signal);
+  abort.abort();
+  assert.ok(active.aborted);
+  assert.equal((await pending).outcome, 'unverified');
+  late.resolve(await fixture().handle(get('/v1/capabilities')));
+});
+
+test('087C-FE-1 individual timeout and two active verification slots', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const dealer = { dealerId, links: [link, link, link] };
+  const signals = [];
+  const ready = Promise.withResolvers();
+  const f = fixture();
+  const result = verifyDealer(dealer, criteria, { plannerRevision: 'current', challenge: () => issue.challenge,
+    async send(request, signal) {
+      if (request.path === '/v1/capabilities') return f.handle(request);
+      if (request.path === '/v1/authorize') return { status: 200,
+        body: JSON.stringify({ grant: verify.grant, remainingMs: 30000, scope: ['hhh'] }) };
+      signals.push(signal);
+      if (signals.length === 2) ready.resolve();
+      if (signals.length === 3) throw Error('offline');
+      return new Promise(() => {});
+    } }, new AbortController().signal);
+  await ready.promise;
+  t.mock.timers.tick(9999);
+  assert.equal(signals.length, 2);
+  assert.ok(signals.every(s => !s.aborted));
+  t.mock.timers.tick(1);
+  assert.ok(signals.every(s => s.aborted));
+  assert.equal((await result).outcome, 'unverified');
+  assert.equal(signals.length, 3);
+});
+
+test('087C-FE-1 suspended capabilities skip challenge and overall deadline stops stalled authorization', async t => {
+  const dealer = plan.dealers.find(d => d.dealerId === dealerId);
+  const parent = new AbortController();
+  let challenges = 0;
+  const gateway = { plannerRevision: 'current', send: fixture([]).handle, challenge() { challenges++; } };
+  assert.equal((await verifyDealer(dealer, criteria, gateway, parent.signal)).outcome, 'unverified');
+  assert.equal(challenges, 0);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const started = Promise.withResolvers();
+  gateway.send = fixture().handle;
+  gateway.challenge = (_, signal) => {
+    started.resolve(signal);
+    return new Promise(() => {});
+  };
+  const result = verifyDealer(dealer, criteria, gateway, parent.signal);
+  const signal = await started.promise;
+  t.mock.timers.tick(29999);
+  assert.ok(!signal.aborted);
+  t.mock.timers.tick(1);
+  assert.ok(signal.aborted);
+  t.mock.timers.tick(1);
+  assert.equal((await result).outcome, 'unverified');
 });

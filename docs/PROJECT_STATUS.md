@@ -8,7 +8,9 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087C-TEST-1 awaits owner acceptance.** [Startup recovery](TESTING.md#087c-test-1-hosted-browser-startup) passed focused local checks. Comprehensive hosted deterministic regression remains pending after owner commit and push.
+**#087C-FE-1 and M1 await owner acceptance.** [Reported listing counts](DECISIONS.md#inventory-count-presentation) passed focused fixture checks. Reece’s card and browser client passed [focused offline checks](TESTING.md#087c-fe-1-frontend-verification). [Browser ingress and challenge](ARCHITECTURE.md#frontend-verification-checkpoint) remain unconfigured. TEST remains suspended. [Owner sequencing](DECISIONS.md#hosted-live-regression) defers TEST-2C/2D and dedicated regression ingress.
+
+**#087C-TEST-1 included in accepted baseline `87adad0`.** [Startup recovery](TESTING.md#087c-test-1-hosted-browser-startup) passed focused local checks. Hosted run details were not supplied with baseline acceptance.
 
 **#087C-HTTP-1B-OP2 accepted at `4fb3b87`.** Owner confirms unchanged hosted rerun passed and restricted Reece’s qualification remains accepted. [OP20](TESTING.md#op20-functional-qualification) passed the affected clock, suspension, concurrent rejection and functional checks. Five standard and four conservative raw cases qualified in restricted TEST. OP2-R reconciled all 24 outcomes. AC1 and AC2 passed for this bounded workload only. Cumulative dealer use 17/20 local, 9/20 remote. Private caller closed, retained TEST suspended. [Hosted prerequisites](HTTP_BETA_READINESS.md#first-functional-test-promotion) and broader release acceptance remain open.
 

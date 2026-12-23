@@ -1,0 +1,95 @@
+import { advertised, bytes, canonical, decodeScope, digest, exact, handleToken, identifier,
+  searchMs, token, verificationMs } from './verification-wire.mjs';
+import { aggregate } from './verification-results.mjs';
+
+const dealerId = 'reeces-rare-comics';
+export function eligibleDealer(dealer) {
+  return dealer.dealerId === dealerId && dealer.links.some(link =>
+    link.kind === 'nativeGet' && link.methodId === 'advanced');
+}
+
+const unavailable = { outcome: 'unverified', partial: true };
+
+// Race even a non-cooperative port. A delayed timer must never extend authority.
+async function bounded(parent, deadline, run) {
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const stop = () => controller.abort();
+  const remaining = deadline - performance.now();
+  if (parent.aborted || remaining <= 0) throw Error('expired');
+  parent.addEventListener('abort', stop, { once: true });
+  const timer = setTimeout(stop, Math.ceil(remaining));
+  try {
+    const interrupted = new Promise((_, reject) =>
+      signal.addEventListener('abort', () => reject(Error('cancelled')), { once: true }));
+    const value = await Promise.race([interrupted, run(signal)]);
+    if (signal.aborted || performance.now() >= deadline) throw Error('expired');
+    return value;
+  } finally {
+    clearTimeout(timer);
+    parent.removeEventListener('abort', stop);
+    stop();
+  }
+}
+
+// The host supplies the v1 envelope transport and challenge. No public ingress configured.
+export async function verifyDealer(dealer, criteria, gateway, parent, started = performance.now()) {
+  if (!gateway || !eligibleDealer(dealer) || !canonical(criteria)) return unavailable;
+  const deadline = started + searchMs;
+  const { plannerRevision } = gateway;
+  const base = { apiVersion: 1, plannerRevision, criteria };
+  async function request(signal, path, value) {
+    signal.throwIfAborted();
+    const envelope = { path, method: value ? 'POST' : 'GET', body: value ? JSON.stringify(value) : '' };
+    const { status, body } = await gateway.send(envelope, signal);
+    signal.throwIfAborted();
+    if (status !== 200 || typeof body !== 'string' || body.length > 2048 || bytes(body) > 2048)
+      throw Error('unavailable');
+    const parsed = JSON.parse(body);
+    // Successful v1 responses have one flat object and arrays of scalars or rows.
+    if (!parsed || (body.match(/"(?:[^"\\]|\\.)*"\s*:?/g)?.filter(s => s.endsWith(':')).length ?? 0)
+        !== Object.keys(parsed).length) throw Error('invalid-response');
+    return parsed;
+  }
+  try {
+    return await bounded(parent, deadline, async signal => {
+      const caps = await request(signal, '/v1/capabilities');
+      if (!exact(caps, ['release', 'apiVersion', 'plannerRevisions', 'suspended', 'dealers', 'start']) ||
+          caps.suspended !== false || !handleToken(caps.start) || !identifier(caps.release) ||
+          caps.apiVersion !== 1 || !Array.isArray(caps.plannerRevisions) ||
+          caps.plannerRevisions.length > 2 || new Set(caps.plannerRevisions).size !== caps.plannerRevisions.length ||
+          !caps.plannerRevisions.every(identifier) || !caps.plannerRevisions.includes(plannerRevision) ||
+          !(advertised(caps.dealers)?.get(dealerId) & 1)) return unavailable;
+      if (performance.now() >= deadline) return unavailable;
+      const challenge = await gateway.challenge(caps.start, signal);
+      if (performance.now() >= deadline || !token(challenge, 2048)) return unavailable;
+      const issue = { ...base, start: caps.start, dealerIds: [dealerId], challenge };
+      const sent = performance.now();
+      const authorization = await request(signal, '/v1/authorize', issue);
+      const [expected] = await decodeScope([dealer], issue, authorization, caps.dealers) ?? [];
+      if (!expected?.some(Boolean) || expected.some((slot, i) => slot &&
+          (slot.method !== 'html' || dealer.links[i].methodId !== 'advanced'))) return unavailable;
+      const expiry = Math.min(deadline, sent + authorization.remainingMs);
+      const results = [];
+      let next = 0;
+      async function worker() {
+        while (!signal.aborted && next < expected.length && performance.now() < expiry) {
+          const linkIndex = next++;
+          if (!expected[linkIndex]) continue;
+          try {
+            const limit = Math.min(expiry, performance.now() + verificationMs);
+            const result = await bounded(signal, limit,
+              async child => {
+                const linkDigest = await digest(dealer.links[linkIndex].url);
+                if (performance.now() >= limit) throw Error('expired');
+                return request(child, '/v1/verify', { ...base, dealerId, linkIndex, linkDigest, grant: authorization.grant });
+              });
+            results.push(result);
+          } catch { /* Missing slots stay unresolved. Never retry. */ }
+        }
+      }
+      await Promise.all([worker(), worker()]);
+      return aggregate(expected, results);
+    });
+  } catch { return unavailable; }
+}

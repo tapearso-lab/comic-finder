@@ -596,6 +596,54 @@ async function withLocalApp(width, run, label) {
 }
 
 for (const width of [1024, 390]) {
+  await test(`087C-FE-1 immediate native links and verification at ${width}px`, async () => {
+    const { fixtureGateway } = await import('./verification-fixture.mjs');
+    await withLocalApp(width, async ({ doc, form, update }) => {
+      update('title', 'Action Comics');
+      update('issue', '520');
+      form.requestSubmit();
+      const container = doc.querySelector('#result-content');
+      const built = result({ title: 'Action Comics', issue: '520' });
+      const dealer = built.dealers.find(d => d.dealerId === 'reeces-rare-comics');
+      const status = () => container.querySelector('.verification').textContent;
+      equal(status(), 'Verification unavailable');
+      const links = () => [...container.querySelectorAll('a')].map(a => a.href);
+      const original = links();
+      for (const [outcome, label, count] of [
+        ['exact-positive', '87 matching listings reported'],
+        ['exact-positive', '1 matching listing reported', 1],
+        ['exact-positive', 'Verified matches', null],
+        ['potential-positive', '87 potential matches reported · Partial coverage'],
+        ['potential-positive', '1 potential match reported · Partial coverage', 1],
+        ['potential-positive', 'Potential matches · Partial coverage', null],
+        ['confirmed-zero', '0 matches in the verified search'],
+        ['partial', 'Partial check · Inventory uncertain'],
+        ['unverified', 'Verification unavailable'],
+      ]) {
+        const controller = new AbortController();
+        const pending = renderResults(container, built, { signal: controller.signal, gateway: fixtureGateway(dealer, outcome, count) });
+        equal(status(), 'Checking inventory…');
+        equal(links(), original);
+        equal(container.querySelectorAll('.verification').length, 1);
+        const anchor = cardFor(container, dealer.dealerId).querySelector('a');
+        anchor.focus();
+        await pending;
+        equal(status(), label);
+        equal(links(), original);
+        assert(doc.activeElement === anchor);
+        assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+      }
+      const controller = new AbortController();
+      const stale = renderResults(container, built, { signal: controller.signal, gateway: fixtureGateway(dealer, 'confirmed-zero') });
+      controller.abort();
+      update('title', 'Batman');
+      form.requestSubmit();
+      await stale;
+      equal(status(), 'Verification unavailable');
+      assert(cardFor(container, dealer.dealerId).querySelector('a').href.includes('Batman'));
+    });
+  }, true, 'verification');
+
   await test(`Local validation and recovery at ${width}px`, async () => {
     await withLocalApp(width, async ({ doc, form, update, window }) => {
       const summary = doc.querySelector('#validation-summary');

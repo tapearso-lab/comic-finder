@@ -1,26 +1,7 @@
-import { normalizeCriteria } from '../js/criteria.mjs';
 import { generateSearch, validateDirectory } from '../js/planner-core.mjs';
 import { validateRuntimeContract } from '../js/runtime-directory.mjs';
-
-const utf8 = new TextEncoder();
-export const bytes = text => utf8.encode(text).length;
-export const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value);
-export const fields = Object.freeze(Object.keys(normalizeCriteria({}).criteria));
-export const exact = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj) &&
-  Object.getPrototypeOf(obj) === Object.prototype && Reflect.ownKeys(obj).length === keys.length &&
-  keys.every(key => {
-    const field = Object.getOwnPropertyDescriptor(obj, key);
-    return field?.enumerable && Object.hasOwn(field, 'value');
-  });
-const token = (value, max) => typeof value === 'string' && value.length <= max && /^[!-~]+$/.test(value);
-
-async function hash(data) {
-  return new Uint8Array(await crypto.subtle.digest('SHA-256', data));
-}
-
-export async function digest(text) {
-  return Array.from(await hash(utf8.encode(text)), n => n.toString(16).padStart(2, '0')).join('');
-}
+import { bytes, canonical, exact, fields, handleToken, hash, identifier, maxDealers, token } from '../js/verification-wire.mjs';
+export { bytes, canonical, digest, exact, fields, handleToken, identifier, maxDealers } from '../js/verification-wire.mjs';
 
 // Package a revision with its own immutable inputs. Never select a planner by proximity.
 export async function loadPlanner(revision, data, pin) {
@@ -30,24 +11,6 @@ export async function loadPlanner(revision, data, pin) {
   const directory = validateDirectory(validateRuntimeContract(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(copy))));
   return { revision, plan: criteria => generateSearch(criteria, directory) };
 }
-
-export function canonical(input) {
-  if (!exact(input, fields) || bytes(JSON.stringify(input)) > 2048 ||
-      typeof input.includeForeign !== 'boolean' || !Array.isArray(input.companies) ||
-      input.companies.length > 5 || !input.companies.every(v => typeof v === 'string')) return;
-  for (const key of fields) {
-    if (key === 'companies' || key === 'includeForeign') continue;
-    const value = input[key];
-    if (value === null && ['gradeMin', 'gradeMax', 'priceMin', 'priceMax'].includes(key)) continue;
-    if (typeof value !== 'string' || !value.isWellFormed() || bytes(value) > (key === 'title' ? 512 : 64)) return;
-  }
-  const { criteria } = normalizeCriteria(input);
-  if (!criteria || !fields.every(key => JSON.stringify(criteria[key]) === JSON.stringify(input[key]))) return;
-  if (criteria.title || criteria.issue || criteria.certification !== 'any' || criteria.gradeMode !== 'any' ||
-      criteria.priceMin !== null || criteria.priceMax !== null || !criteria.includeForeign) return criteria;
-}
-
-export const maxDealers = 12;
 
 export function dealerCeiling(value = maxDealers) {
   if (!Number.isInteger(value) || value < 1 || value > maxDealers) throw new Error('dealer-limit');
@@ -83,5 +46,3 @@ export function parseRequest(request, dealerLimit) {
 }
 
 export const validGrant = value => token(value, 1024);
-
-export const handleToken = value => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value);

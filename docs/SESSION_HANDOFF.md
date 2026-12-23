@@ -4,11 +4,11 @@ December 22, 2026 (US Central)
 
 ## Most recent working session
 
-Main at accepted `4fb3b87a0d1b3c874af2ea2758bf0e23a2bd047a`. [#087C-TEST-1](TESTING.md#087c-test-1-hosted-browser-startup) implemented locally and uncommitted. No push or hosted run. Restricted [OP20](TESTING.md#op20-functional-qualification) remains accepted. Preserve the operator ledger and artifact references. Caller closed and TEST suspended. No new operational authorization.
+Main at accepted `87adad0eb75c09ef21492b77ac48241f3824b51f`. Preserved uncommitted #087C-TEST-2B documentation and added [#087C-FE-1](TESTING.md#087c-fe-1-frontend-verification), including [M1 count presentation](DECISIONS.md#inventory-count-presentation), all uncommitted. [D61–D65](DECISIONS.md#hosted-live-regression) recorded. Preserve the [OP20 ledger and evidence](TESTING.md#op20-functional-qualification). Caller closed and TEST suspended. No provider changes or live execution.
 
 ## Next assignment
 
-Stop for owner acceptance. After owner commit and push, [verify hosted deterministic regression](TESTING.md#084f-github-desktop-verification) for the exact revision, both mounts and any recovery records. Preserve first failure evidence. Release and live checks require separate authorization.
+Stop for owner acceptance of the offline frontend checkpoint. Review [restricted browser blockers](ARCHITECTURE.md#frontend-verification-checkpoint) before connecting any live port. Follow [owner sequencing](DECISIONS.md#hosted-live-regression) for deferred regression. Hosted acceptance, operational work, commit and push remain outstanding and unauthorized.
 
 ## Continuity
 
