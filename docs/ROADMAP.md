@@ -47,7 +47,7 @@ The [owner decision](DECISIONS.md#accelerated-phase-1-public-beta) changes seque
 
 ### Automated code coverage evaluation
 
-Separate future assignment under [T1–T27](DECISIONS.md#project-wide-engineering-and-regression-policy). Evaluate statement, branch, function and line coverage with emphasis on security-sensitive and correctness-critical gateway decisions, including authorization, dispatch restrictions and false-zero prevention. Requirements traceability measures links to evidence. Executable coverage measures code exercised. Review tooling, implementation and any numerical acceptance thresholds with the owner separately. No tool or target selected.
+Separate future assignment under [T1–T33](DECISIONS.md#project-wide-engineering-and-regression-policy). Evaluate statement, branch, function and line coverage with emphasis on security-sensitive and correctness-critical gateway decisions, including authorization, dispatch restrictions and false-zero prevention. Requirements traceability measures links to evidence. Executable coverage measures code exercised. Review tooling, implementation and any numerical acceptance thresholds with the owner separately. No tool or target selected.
 
 ### Beta refinement backlog
 

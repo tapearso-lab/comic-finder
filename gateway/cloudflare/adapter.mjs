@@ -1,3 +1,4 @@
+import { readBody } from '../http.mjs';
 import { createGateway } from '../core.mjs';
 import { loadPlanner } from '../contracts.mjs';
 
@@ -6,24 +7,6 @@ const response = (status, body) => new Response(body, {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
 });
 const invalid = () => response(400, '{"reason":"invalid-request"}');
-
-async function readBody(request, limit) {
-  const reader = request.body?.getReader();
-  if (!reader) return '';
-  const bytes = new Uint8Array(limit);
-  let size = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (size + value.byteLength > limit) {
-      reader.cancel().catch(() => {});
-      return null;
-    }
-    bytes.set(value, size);
-    size += value.byteLength;
-  }
-  return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes.subarray(0, size));
-}
 
 export function testWorker(directory) {
   let handle;

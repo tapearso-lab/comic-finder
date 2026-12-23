@@ -149,7 +149,7 @@ function capacity(tx, limits, time, client) {
     localOpen < limits.clientOpen && recent < limits.globalStarts && localRecent < limits.clientStarts;
 }
 
-// A bounded synthetic validation takes place strictly between claim and disposition commits.
+// A bounded validation takes place strictly between claim and disposition commits.
 async function validation(validate, schedule, input, remaining) {
   if (remaining <= 0) return 'uncertain';
   const controller = new AbortController();
@@ -349,7 +349,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       reportDeadline?.(claim.deadline);
       const time = readTime();
       const outcome = time === null || time < claim.time || (plan && !plan.current()) ? 'uncertain' :
-        await validation(validate, schedule, { challenge, environment, deadline: claim.until }, claim.until - time);
+        await validation(validate, schedule, { challenge, start, environment, deadline: claim.until }, claim.until - time);
       // A preparatory failure leaves a spent pending claim, never an exchangeable marker.
       const prepared = plan && outcome === 'validated' ?
         await prepareGrant(plan, key, purpose => opaque(randomBytes, purpose, ingress)) : undefined;

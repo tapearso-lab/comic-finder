@@ -16,9 +16,9 @@
 
 ## Regression workflow
 
-Follow the permanent [owner-approved T1–T27 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
+Follow the permanent [owner-approved T1–T33 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
 
-- Identify affected [targets and levels](docs/TESTING.md#execution-matrix) per assignment. Apply T12–T27, including evidence reuse limits, local full-run justification, hosted acceptance and separate live authorization.
+- Identify affected [targets and levels](docs/TESTING.md#execution-matrix) per assignment. Apply T12–T33, including evidence reuse limits, local full-run justification, hosted acceptance and separate live authorization.
 - T24–T27. Require [hosted startup readiness](docs/TESTING.md#087c-test-1-hosted-browser-startup), retain each attempt and report recovery. Retry only one recognized pre-execution startup failure per mount. Fail on exhaustion and never replay failed application tests.
 - T1–T3. Test every new executable behavior alongside implementation. Reproduce defects with failing automated tests before fixing wherever practical, demonstrate passing results afterward and retain those tests permanently.
 - T4–T6. Include success and rejection, malformed input, invalid state and failures. Exercise immediately below, at and above numerical limits. Test applicable races, asynchronous changes, replay and transaction conflicts.

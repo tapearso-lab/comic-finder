@@ -1076,3 +1076,52 @@ test('087C-FE-1 suspended capabilities skip challenge and overall deadline stops
   t.mock.timers.tick(1);
   assert.equal((await result).outcome, 'unverified');
 });
+
+import { ingress, permitted, criteria as reviewed } from '../gateway/browser.mjs';
+import { siteverify } from '../gateway/cloudflare/browser.mjs';
+
+test('087C-FE-2 exact TEST ingress, no administration, sessions or scope expansion', async () => {
+  const key = 'd'.repeat(64);
+  const env = { STAGE: 'TEST', TEST_ORIGIN: 'https://app.invalid', TEST_GATEWAY: 'https://gateway.invalid',
+    SITE_KEY: 'public', TURNSTILE_SECRET: 'private', TESTER_DIGEST: await digest(key) };
+  const headers = { Origin: env.TEST_ORIGIN, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
+  const path = '/v1/authorize';
+  const valid = { ...issue, criteria: reviewed, plannerRevision: 'http-1b' };
+  const envelope = changes => ({ method: 'POST', path, body: JSON.stringify({ ...valid, ...changes }) });
+  assert(permitted(envelope({})));
+  for (const change of [{ criteria }, { dealerIds: ['hipcomic'] }, { dealerIds: [dealerId, 'hipcomic'] },
+    { plannerRevision: 'old' }, { session: 'fake' }]) assert(!permitted(envelope(change)));
+  for (const suffix of ['/open', '/v1/session', path + '?query', '/case0', '/inspect', '/health']) {
+    assert.equal((await ingress(new Request(env.TEST_GATEWAY + suffix,
+      { method: 'POST', body: envelope({}).body, headers }), env, assert.fail)).status, 403);
+  }
+  for (const change of [{ STAGE: 'LIVE' }, { TEST_GATEWAY: env.TEST_ORIGIN }, { TURNSTILE_SECRET: '' },
+    { OPERATOR_DIGEST: env.TESTER_DIGEST }, { TEST_ORIGIN: '*' }]) {
+    assert.equal((await ingress(new Request(env.TEST_GATEWAY + path, { method: 'POST', body: envelope({}).body,
+      headers }), { ...env, ...change }, assert.fail)).status, 403);
+  }
+  for (const names of ['authorization, x-operator', 'content-type']) {
+    assert.equal((await ingress(new Request(env.TEST_GATEWAY + path, { method: 'OPTIONS', headers: {
+      Origin: headers.Origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': names,
+    } }), env, assert.fail)).status, 403);
+  }
+});
+
+test('087C-FE-2 Siteverify binds start, action and hostname and never follows or retries', async () => {
+  const env = { TEST_GATEWAY: 'https://gateway.invalid', TURNSTILE_SECRET: 'secret' };
+  const good = { success: true, cdata: issue.start, hostname: 'gateway.invalid', action: 'reeces' };
+  for (const invalid of [{ success: false }, { cdata: 'different' }, { hostname: 'app.invalid' }, { action: 'other' }])
+    assert.deepEqual(await siteverify(env, issue, () => Response.json({ ...good, ...invalid })), { valid: false });
+  for (const size of [4095, 4096, 4097]) {
+    const check = siteverify(env, issue, () => new Response(JSON.stringify(good).padEnd(size)));
+    if (size > 4096) await assert.rejects(check);
+    else assert.deepEqual(await check, { valid: true });
+  }
+  let calls = 0;
+  await assert.rejects(siteverify(env, issue, (_, init) => {
+    calls++;
+    assert.equal(init.redirect, 'manual');
+    return Response.redirect(env.TEST_GATEWAY);
+  }), /validation/);
+  assert.equal(calls, 1);
+});

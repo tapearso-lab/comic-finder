@@ -76,6 +76,8 @@ Retain the [field limits](ARCHITECTURE.md#offline-gateway-contracts) and configu
 
 ## HTTP and ports
 
+FE-2 adds a [restricted browser composition](ARCHITECTURE.md#frontend-verification-checkpoint) without changing v1 envelopes. Validation receives the claimed start alongside challenge, environment, deadline and abort signal. Never persist either raw token. The same singleton writer applies the existing ledger and clock sample for each browser call. One additive SQLite table `browser_attempt` holds one row with window start, ordered step and original expiry. Advance and sync before handling each step, including failures. Only a newer operator window can replace the attempt. Charge Worker transit against both the step and search budget. Old private code ignores this table. Keep it on rollback. No grant, quota or authority schema changes.
+
 | Status | Proposed reason and action |
 | --- | --- |
 | 200 | Health, capabilities, explicit authorization scope or completed verification including unverified |

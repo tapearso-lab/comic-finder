@@ -2201,19 +2201,27 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
   let sends = 0;
   const bindings = { ...settings.vars, START_MS: String(now), END_MS: String(now + 900000),
     OPERATOR_DIGEST: await digest(token) };
+  let challengeStart, validations = 0;
   async function launch() {
     const runtime = new Miniflare({ ...convert({
       cf: false, host: '127.0.0.1', compatibilityDate: settings.compatibility_date, bindings,
       modulesRoot: out, modules: [
         { type: 'ESModule', path: join(out, 'functional.js') }, { type: 'Data', path: join(out, binary) },
       ], durableObjects: { WRITER: { className: 'Coordinator', useSQLite: true } },
-      outboundService(req) {
+      async outboundService(req) {
+        if (req.url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
+          validations++;
+          const form = new URLSearchParams(await req.text());
+          assert.equal(form.get('secret'), 'server-only');
+          assert.equal(form.get('response'), 'widget-token');
+          return Response.json({ success: true, hostname: 'gateway.invalid', action: 'reeces', cdata: challengeStart });
+        }
         sends++;
         assert.equal(new URL(req.url).hostname, 'reececomics.com');
         const c = normalizeCriteria(searches[0]).criteria;
         return new Response(reecePage(c, ['ACTION COMICS #520 CGC 9.8']), { headers: { 'Content-Type': 'text/html' } });
       },
-    }), resourcePersistencePath: join(cwd, 'state') });
+    }), resourcePersistencePath: join(cwd, bindings.TEST_GATEWAY ? 'browser' : 'state') });
     const call = async (path, key = token) => {
       const r = await runtime.dispatchFetch('https://test.invalid/' + path,
         { method: 'POST', headers: { 'X-Operator': key } });
@@ -2228,7 +2236,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
       const body = await response.json();
       return [response.status, response.ok ? body.data : body];
     }
-    return { call, receipt, close: () => runtime.dispose() };
+    return { call, receipt, browser: (path, init) => runtime.dispatchFetch(bindings.TEST_GATEWAY + path, init), close: () => runtime.dispose() };
   }
   const a = await launch();
   try {
@@ -2257,12 +2265,71 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal((await b.call('cleanup')).removed, 0);
     assert.equal(sends, 1);
   } finally { await b.close(); }
+  // FE-2. Same bundled Worker and writer, isolated TEST state and synthetic outbound ports.
+  const tester = 'c'.repeat(64);
+  Object.assign(bindings, { TEST_GATEWAY: 'https://gateway.invalid', TEST_ORIGIN: 'https://app.invalid',
+    SITE_KEY: 'public', TURNSTILE_SECRET: 'server-only', TESTER_DIGEST: await digest(tester) });
+  const d = await launch();
+  const headers = { Origin: bindings.TEST_ORIGIN, Authorization: 'Bearer ' + tester };
+  const caps = '/v1/capabilities';
+  try {
+    assert.deepEqual(await d.call('install'), { suspended: true });
+    assert.deepEqual(await d.call('open'), { suspended: false });
+    assert.equal(await d.call('case0'), 403);
+    for (const change of [{ Origin: 'https://other.invalid' }, { Authorization: 'Bearer ' + token },
+      { 'X-Operator': token }, { Authorization: '' }])
+      assert.equal((await d.browser(caps, { headers: { ...headers, ...change } })).status, 403);
+    const frame = await d.browser('/challenge');
+    assert.match(frame.headers.get('content-security-policy'), /frame-ancestors https:\/\/app.invalid/);
+    assert.doesNotMatch(await frame.text(), /server-only/);
+    const c = normalizeCriteria(searches[0]).criteria;
+    const dealer = planner.plan(c).dealers.find(d => d.dealerId === dealerId);
+    const result = await verifyDealer(dealer, c, { plannerRevision: 'http-1b',
+      challenge(start) { challengeStart = start; return 'widget-token'; },
+      async send({ method, path, body }) {
+        const pre = await d.browser(path, { method: 'OPTIONS', headers: { Origin: headers.Origin,
+          'Access-Control-Request-Method': method,
+          'Access-Control-Request-Headers': body ? 'authorization, content-type' : 'authorization' } });
+        assert.equal(pre.status, 204);
+        const response = await d.browser(path, { method, headers: { ...headers, 'Content-Type': 'application/json' },
+          body: body || undefined });
+        assert.equal(response.headers.get('Access-Control-Allow-Origin'), headers.Origin);
+        return { status: response.status, body: await response.text() };
+      } }, new AbortController().signal);
+    assert.equal(result.matching, '1', JSON.stringify(result));
+    assert.equal(validations, 1);
+    assert.equal(sends, 2);
+    assert.deepEqual(await d.call('stop'), { suspended: true });
+  } finally { await d.close(); }
+  const restarted = await launch();
+  try {
+    assert.equal((await restarted.browser(caps, { headers })).status, 503);
+    assert.equal(sends, 2);
+  } finally { await restarted.close(); }
   bindings.END_MS = String(now + 900001);
   const c = await launch();
   try { assert.equal(await c.call('open'), 403); } finally { await c.close(); }
 });
 
-import { round } from '../gateway/test-round.mjs';
+import { advanceBrowser, round } from '../gateway/test-round.mjs';
+
+test('087C-FE-2 one durable ordered attempt, original search cutoff and rollover', t => {
+  for (const end of [29999, 30000, 30001]) {
+    const db = database(t);
+    const advance = (path, now, from = 1) => advanceBrowser(db, from, '/v1/' + path, now + 10000, now);
+    assert.throws(() => advance('authorize', 1), /spent/);
+    assert.equal(advance('capabilities', 0), 10000);
+    assert.throws(() => advance('capabilities', 1), /spent/);
+    assert.throws(() => advance('verify', 1), /spent/);
+    assert.equal(advance('authorize', 21000), 30000);
+    if (end < 30000) {
+      assert.equal(advance('verify', end), 30000);
+      assert.throws(() => advance('verify', end), /spent/);
+    } else assert.throws(() => advance('verify', end), /expired/);
+    assert.equal(advance('capabilities', 40000, 40000), 50000);
+    assert.throws(() => advance('capabilities', 41000), /spent/);
+  }
+});
 
 test('HTTP-1B-M1 suspended recovery keeps SQLite state and defers planner work', async t => {
   const db = database(t);

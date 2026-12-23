@@ -310,6 +310,12 @@ Owner-approved additions for [#087C-TEST-1](TESTING.md#087c-test-1-hosted-browse
 | T25 | Allow one automatic startup retry for recognized transient infrastructure failures before application execution. |
 | T26 | Preserve diagnostics for every attempt and explicitly report recovered infrastructure failures even on success. |
 | T27 | Never automatically retry failed application assertions to obtain a pass. Exhausted startup retries fail hosted acceptance. |
+| T28 | Identify affected tests and infrastructure, including indirect dependencies, before executable edits. |
+| T29 | Inspect all consumers of changed shared interfaces, signatures and data structures, including fixtures, tests, mocks and instrumentation. |
+| T30 | Review inventory, registration, selection and discovery when changing tests. |
+| T31 | Review the cumulative diff for missed dependencies and obsolete test assumptions before completion. |
+| T32 | Investigate broader automated recommendations. Run necessary coverage or document why narrower coverage suffices. |
+| T33 | Include impact review in ordinary development. Require a separate assignment only with specific justification. |
 
 Maintain comprehensive test coverage. Use focused checks during development and remediation. Preserve comprehensive hosted regression at acceptance milestones. Repeat unaffected comprehensive suites only when governance or a specific documented risk requires it.
 

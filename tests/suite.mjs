@@ -633,6 +633,79 @@ for (const width of [1024, 390]) {
         assert(doc.activeElement === anchor);
         assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
       }
+      // FE-2. Exercise the actual browser port without loading any external frame or URL.
+      const { testGateway } = await import('../js/test-gateway.mjs');
+      const page = new URL('https://app.invalid');
+      const field = document.createElement('input');
+      field.type = 'password';
+      field.value = 'a'.repeat(64);
+      field.dataset.origin = page.origin;
+      field.dataset.gateway = 'https://gateway.invalid';
+      assert(!testGateway(built.requested, field, page));
+      field.dataset.stage = 'TEST';
+      assert(!testGateway(criteria({ title: 'Batman' }), field, page));
+      assert(!testGateway(built.requested, field, new URL('https://other.invalid')));
+      const port = testGateway(built.requested, field, page);
+      equal(field.value, '');
+      const saved = window.fetch;
+      const fixture = fixtureGateway(dealer, 'exact-positive', 3);
+      const paths = [];
+      let challengeFrame;
+      field.after = frame => {
+        frame.removeAttribute('src');
+        frame.onload = null;
+        document.body.append(frame);
+        challengeFrame = frame;
+        for (const origin of ['https://other.invalid', field.dataset.gateway])
+          window.dispatchEvent(new MessageEvent('message', { source: frame.contentWindow, origin,
+            data: origin === field.dataset.gateway ? 'fixture' : null }));
+      };
+      try {
+        window.fetch = async (url, init) => {
+          const path = new URL(url).pathname;
+          paths.push(path);
+          assert(url === field.dataset.gateway + path && init.credentials === 'omit' &&
+            init.redirect === 'error' && init.referrerPolicy === 'no-referrer' && init.cache === 'no-store' &&
+            init.headers.Authorization === 'Bearer ' + 'a'.repeat(64));
+          if (path === '/v1/authorize') equal(JSON.parse(init.body).challenge, 'fixture');
+          const reply = await fixture.send({ path, body: init.body });
+          const data = JSON.parse(reply.body);
+          if (data.release) Object.assign(data, { release: port.release, plannerRevisions: [port.plannerRevision] });
+          return Response.json(data);
+        };
+        const run = () => renderResults(container, built, { gateway: port, signal: new AbortController().signal });
+        const pending = run();
+        equal(links(), original);
+        await pending;
+        equal(status(), '3 matching listings reported');
+        equal(paths, ['/v1/capabilities', '/v1/authorize', '/v1/verify']);
+        assert(!challengeFrame.isConnected);
+        for (const size of [2047, 2048]) {
+          window.fetch = () => new Response('x'.repeat(size), { headers: { 'Content-Type': 'application/json' } });
+          equal((await port.send({ path: '/v1/capabilities', method: 'GET' }, new AbortController().signal)).body.length, size);
+        }
+        const stop = new AbortController();
+        field.after = frame => {
+          frame.removeAttribute('src');
+          frame.onload = null;
+          document.body.append(frame);
+          challengeFrame = frame;
+        };
+        const waiting = port.challenge('S'.repeat(43), stop.signal);
+        stop.abort();
+        assert(await waiting.then(() => false, () => true));
+        assert(!challengeFrame.isConnected);
+        for (const failure of [() => Response.error(), () => Response.json({ release: 'wrong' }),
+          () => new Response('x'.repeat(2049), { headers: { 'Content-Type': 'application/json' } })]) {
+          window.fetch = failure;
+          await run();
+          equal(status(), 'Verification unavailable');
+          equal(links(), original);
+        }
+      } finally {
+        window.fetch = saved;
+        challengeFrame?.remove();
+      }
       const controller = new AbortController();
       const stale = renderResults(container, built, { signal: controller.signal, gateway: fixtureGateway(dealer, 'confirmed-zero') });
       controller.abort();

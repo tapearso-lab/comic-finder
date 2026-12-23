@@ -1,4 +1,5 @@
-import { dimensions, validBounds } from './configuration.mjs';
+import { criteria, permitted } from './browser.mjs';
+import { dimensions, safeguards, validBounds, verificationMs } from './configuration.mjs';
 import { createAdmission } from './admission.mjs';
 import { precharge } from './quotas.mjs';
 import { digest, exact } from './contracts.mjs';
@@ -48,15 +49,20 @@ function reconciledBounds(raw, from, until) {
   if (precharge(preview, Date.now()).warning === false) return seed;
 }
 
-export function round(db, getPlanner, install, request, reconciledUsage) {
+export function round(db, getPlanner, install, request, reconciledUsage, validateBrowser) {
   const challenges = new Set();
-  let busy = false;
+  let busy = false, browserDeadline;
   const service = createAdmission({ profile, store: sqliteStore(db, profile, install), now: Date.now,
     protect: (purpose, data) => digest(JSON.stringify([purpose, data])),
-    validate: ({ challenge }) => ({ valid: challenges.delete(challenge) }) });
+    validate(input) {
+      if (!validateBrowser) return { valid: challenges.delete(input.challenge) };
+      const remaining = browserDeadline - Date.now();
+      if (!(remaining > 0)) throw Error('expired');
+      return validateBrowser({ ...input, signal: AbortSignal.any([input.signal, AbortSignal.timeout(remaining)]) });
+    } });
   const authority = service.authorityFor({ environment: 'test', clientId: 'q'.repeat(43) });
   const ports = { stage: 'TEST', authority };
-  return async (command, from, until, token, cutoff) => {
+  return async (command, from, until, token, cutoff, envelope) => {
     if (command === 'install') return service.install(bounds(from, until));
     if (command === 'rollover') {
       const seed = reconciledBounds(reconciledUsage, from, until);
@@ -75,6 +81,27 @@ export function round(db, getPlanner, install, request, reconciledUsage) {
       return { rejected: rejected.status };
     }
     if (busy) throw Error('busy');
+    if (command === 'browser' && validateBrowser && permitted(envelope)) {
+      if (!Number.isSafeInteger(cutoff) || cutoff > closes || cutoff <= Date.now()) throw Error('expired');
+      busy = true;
+      try {
+        cutoff = browserDeadline = advanceBrowser(db, from, envelope.path, cutoff, Date.now());
+        await db.sync();
+        const signal = AbortSignal.timeout(cutoff - Date.now());
+        const planner = await getPlanner();
+        signal.throwIfAborted();
+        if (Date.now() >= cutoff) throw Error('expired');
+        const handle = qualificationGateway({ ...ports, planner, criteria, signal,
+          request(url, init) {
+            if (Date.now() >= cutoff) throw Error('expired');
+            return request(url, init);
+          } });
+        const result = await handle(envelope);
+        if (Date.now() >= cutoff) throw Error('expired');
+        return result;
+      } finally { busy = false; browserDeadline = undefined; }
+    }
+    if (validateBrowser) throw Error('restricted');
     if (!/^case[0-8]$/.test(command)) throw Error('command');
     const index = Number(command.at(-1));
     const challenge = await digest(JSON.stringify([token, command, from]));
@@ -107,4 +134,20 @@ export function caseDeadline(anchor, elapsed, observed, closes, budget = 10000) 
       budget > 10000 || anchor <= 0 || elapsed < 0 || observed < anchor) return { reason: 'clock' };
   const deadline = Math.min(anchor + (budget - elapsed), closes);
   return deadline > observed ? { deadline } : { reason: 'expired' };
+}
+
+// Persist a single ordered attempt before I/O. The first sampled deadline already
+// subtracts Worker transit, so extending by only the difference preserves that charge.
+export function advanceBrowser(db, from, path, cutoff, now) {
+  const step = ['/v1/capabilities', '/v1/authorize', '/v1/verify'].indexOf(path);
+  return db.atomic(() => {
+    db.exec('CREATE TABLE IF NOT EXISTS browser_attempt (id INTEGER PRIMARY KEY CHECK(id=1), opened INTEGER NOT NULL, step INTEGER NOT NULL, expires INTEGER NOT NULL)');
+    const [prior] = db.exec('SELECT opened, step, expires FROM browser_attempt WHERE id=1');
+    if (step < 0 || (step === 0 ? prior && prior.opened >= from :
+        prior?.opened !== from || prior.step !== step - 1)) throw Error('spent');
+    const expires = step ? prior.expires : cutoff + safeguards.searchMs - verificationMs;
+    if (!Number.isSafeInteger(expires) || now >= Math.min(expires, cutoff)) throw Error('expired');
+    db.exec('INSERT OR REPLACE INTO browser_attempt VALUES (1, ?, ?, ?)', from, step, expires);
+    return Math.min(expires, cutoff);
+  });
 }

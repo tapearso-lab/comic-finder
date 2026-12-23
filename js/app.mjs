@@ -1,3 +1,4 @@
+import { testGateway } from './test-gateway.mjs';
 import { companies, grades, normalizeCriteria } from './criteria.mjs';
 import { generateSearch, loadDirectory } from './search.mjs';
 import { describeCoverage, renderResults } from './view.mjs';
@@ -48,8 +49,6 @@ function syncControls() {
   document.querySelector('#grade-min-label').textContent = mode === 'exact' ? 'Exact grade' : 'Minimum grade';
 }
 
-// Restricted TEST has no ordinary browser ingress or challenge provider.
-const gateway = null;
 let verification;
 function clearResults() {
   verification?.abort();
@@ -162,6 +161,7 @@ form.addEventListener('submit', event => {
   }
   finishSubmission({ submittedAt, criteria, result, generationMs, state: 'planned' });
   verification = new AbortController();
+  const gateway = testGateway(result.requested);
   renderResults(content, result, { gateway, signal: verification.signal, started: start });
   heading.textContent = describeCoverage(result);
   expand.hidden = !content.querySelector('details');

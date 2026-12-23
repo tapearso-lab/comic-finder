@@ -55,7 +55,7 @@ export async function verifyDealer(dealer, criteria, gateway, parent, started = 
     return await bounded(parent, deadline, async signal => {
       const caps = await request(signal, '/v1/capabilities');
       if (!exact(caps, ['release', 'apiVersion', 'plannerRevisions', 'suspended', 'dealers', 'start']) ||
-          caps.suspended !== false || !handleToken(caps.start) || !identifier(caps.release) ||
+          (gateway.release && caps.release !== gateway.release) || caps.suspended !== false || !handleToken(caps.start) || !identifier(caps.release) ||
           caps.apiVersion !== 1 || !Array.isArray(caps.plannerRevisions) ||
           caps.plannerRevisions.length > 2 || new Set(caps.plannerRevisions).size !== caps.plannerRevisions.length ||
           !caps.plannerRevisions.every(identifier) || !caps.plannerRevisions.includes(plannerRevision) ||

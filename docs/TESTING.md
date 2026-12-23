@@ -2,12 +2,13 @@
 
 ## Engineering policy
 
-Apply the owner-approved [T1–T27 engineering policy](DECISIONS.md#project-wide-engineering-and-regression-policy) to every implementation, including test infrastructure. Maintain comprehensive coverage while selecting focused executions during remediation. Preserve comprehensive hosted checks at acceptance milestones. Document the reason for every comprehensive local run. Repeat unaffected suites only for a specific risk or governance requirement.
+Apply the owner-approved [T1–T33 engineering policy](DECISIONS.md#project-wide-engineering-and-regression-policy) to every implementation, including test infrastructure. Maintain comprehensive coverage while selecting focused executions during remediation. Preserve comprehensive hosted checks at acceptance milestones. Document the reason for every comprehensive local run. Repeat unaffected suites only for a specific risk or governance requirement.
 
 - **T1–T3.** Write automated tests alongside every new behavior. For defects, capture a failing run before correction wherever practical, record the passing rerun and retain each reproducer permanently.
 - **T4–T6.** Exercise valid cases, malformed inputs, denied operations, invalid state and failure propagation. Check numerical thresholds immediately below, at and above. Use deterministic interleaving and clocks for applicable races, asynchronous changes, replay and transaction conflicts.
 - **T7–T9.** Preserve existing assertions and failure visibility. Never weaken, bypass, silently skip or delete checks to pass. Identify relevant requirements, decisions, assignments or defects in tests. Inspect [regression selection](#084e-local-and-ci-orchestration) and ensure automatic inclusion in applicable local and hosted suites.
 - **T10–T11.** If automation is impractical, document why, propose alternative evidence and obtain explicit owner approval. Each completion report must identify tests added or changed, defect coverage, results, automatic regression integration and remaining gaps.
+- **T28–T33.** Map direct and indirect tests and consumers before edits. Check inventory, discovery and selection when editing tests. Revisit the cumulative diff and runner recommendations before completion, run affected coverage and justify omissions in normal evidence.
 
 [Executable code coverage](ROADMAP.md#automated-code-coverage-evaluation) remains a separate future evaluation. Traceability totals do not measure lines or branches executed.
 
@@ -27,6 +28,15 @@ Name targets and dependencies in the assignment. Use the [runner plan](#084e-loc
 - **L5** requires separate owner authorization for live operational qualification. Preserve dealer permissions, platform, performance, privacy, security and release gates.
 
 Report executed checks with available counts and timings, planned checks, omissions with reasons and reused evidence with revision, scope and unchanged inputs under [T21](DECISIONS.md#project-wide-engineering-and-regression-policy).
+
+## 087C-FE-2 restricted browser
+
+December 23, 2026 on main at `0b43206`. Owner reports comprehensive hosted success for FE-1 including R2. The [browser port](../js/test-gateway.mjs) and [functional Worker](../gateway/cloudflare/functional.mjs) are qualified offline only. No remote operations.
+
+- T28–T33 review traced submit, render, profile and startup anchors, original dealer and verification groups, Activity capture and workspace, version map, portable wire, planner, validation callbacks, SQLite, private commands and Wrangler fixtures. Retained existing suite IDs at 390 and 1024 px. Extended selection for new shared paths. Automatic full plan selects 16 jobs. Focused L1–L3 covered changed paths. Unchanged crypto, vault storage, unrelated dealer flows and pressure testing need no local repeat. Hosted L4 remains required. [Live L5](HTTP_BETA_READINESS.md#restricted-browser-window) separately gated.
+- Bundled workerd initially returned 503 at authorization because this compatibility date rejected the error redirect mode. Manual redirect mode with mandatory HTTP 200 passed. Retained redirect rejection, exact origin and scope, wrong tester, challenge binding, size, timing, replay across restart and successful synthetic HTML through SQLite. Gateway, authorization and grants passed 282/282. No skips.
+- UI 30/30 and final original plus verification 18/18 per mount. Synthetic browser transport and frame messages covered release, count, failure, cancellation and immediate links. Real widget and cross-origin network enforcement remain live checks. Isolated instrumented WTC passed both mounts with no recovery. Capture 935 checks, 35 saved, paired p95 submit delta 1.6 ms, Open and Copy 0.1 ms each. One submit exceeded 2 ms (2.6 ms maximum). No change to production acceptance. Workspace 87 passed. Selection (370 registered, no bodies), offline automation and both freshness checks passed.
+- Static executable portability per B2. Functional graph portable 2,055 (including shared verification wire 94, results 79, HTTP reader 17, browser boundary 45 and round 138), provider 141 (functional 112, widget and Siteverify 29). Gateway 2,055/2,196 (93.58%), with inherited planner 3,912/4,053 (96.52%). Union adds memory 31 and earlier provider paths 87, giving 2,086/2,314 (90.15%) and 3,943/4,171 (94.53%).
 
 ## 087C-FE-1 frontend verification
 
