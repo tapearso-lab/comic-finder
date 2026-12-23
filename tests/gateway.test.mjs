@@ -901,3 +901,79 @@ test('OP7 requires external admission across callers, restarts and uncertain out
   await assert.rejects(ambiguous(), /reservation spent/);
   assert.equal(calls, 12);
 });
+
+test('087C HTTP 1A permits only the reviewed Reece’s array key', () => {
+  const key = 'grading_company[]', rules = { [key]: { ...literal('CGC'), repeat: true } };
+  const query = '?grading_company%5B%5D=CGC';
+  assert.ok(allowed(html.endpoint + query, html.endpoint, rules));
+  assert.ok(!allowed(api.endpoint + query, api.endpoint, rules));
+  assert.ok(!allowed(html.endpoint + '?q[]=CGC', html.endpoint, { 'q[]': literal('CGC') }));
+});
+
+import { disposition, liveCases } from './d48/live.mjs';
+
+test('D54 scoped TEST caller stops on incomplete qualification and separates failure categories', async () => {
+  const yes = { sends: 1, status: 200, outcome: 'exact-positive', reason: 'match', count: 42,
+    coverageComplete: true, countComplete: true };
+  const zero = { ...yes, outcome: 'confirmed-zero', reason: 'explicit-empty', count: 0 };
+  const config = JSON.parse(read('tests/d48/live.jsonc'));
+  assert.deepEqual(config.services, [{ binding: 'TARGET', service: 'comic-finder-d48-test', remote: true }]);
+  assert.equal(config.workers_dev, false);
+  assert.equal(config.preview_urls, false);
+  for (const budget of ['0', '6', '05', '', undefined])
+    await assert.rejects(liveCases(budget, assert.fail, assert.fail), /invalid-budget/);
+  for (const budget of ['1', '4', '5']) {
+    const calls = [];
+    await liveCases(budget, async name => {
+      calls.push(name);
+      return Response.json({ data: calls.length % 2 ? yes : zero });
+    }, () => {});
+    assert.deepEqual(calls, Array.from({ length: Number(budget) }, (_, i) => 'case' + i));
+  }
+  for (const [change, category] of [[{ sends: 2 }, 'incomplete'], [{ status: 429 }, 'access-restriction'],
+    [{ status: 503 }, 'external-availability'], [{ outcome: 'partial' }, 'incomplete'],
+    [{ outcome: 'potential-positive' }, 'fidelity-incomplete'], [{ count: 0 }, 'contract-defect']])
+    assert.equal(disposition({ ...yes, ...change }), category);
+  for (const invoke of [() => Response.json({ data: null }), () => new Response(null, { status: 403 }),
+    () => { throw Error('offline'); }]) {
+    const events = [];
+    await assert.rejects(liveCases('5', invoke, (i, status) => events.push([i, status])), /incomplete/);
+    assert.equal(events.length, 2);
+    assert.deepEqual(events[0], [0, 'reserved']);
+    assert.equal(events[1][0], 0);
+  }
+});
+
+import { rejectionPair } from './d48/exercise.mjs';
+
+test('HTTP-1B-M1 concurrent rejection records both outcomes before teardown', async () => {
+  for (const first of [0, 1]) {
+    const events = [];
+    const outcome = rejectionPair(async index => {
+      if (index === first) return Response.json({ reason: 'clock' }, { status: 503 });
+      await new Promise(resolve => setImmediate(resolve));
+      return Response.json({ data: { rejected: 400 }, reads: 12, writes: 30, bytes: 32768 });
+    }, record => events.push(record));
+    await assert.rejects(outcome, /rejection-pair/);
+    assert.deepEqual(events.map(e => e.index), [first, 1 - first]);
+    assert.equal(events[0].reason, 'clock');
+    assert.equal(events[1].rejected, 400);
+  }
+  const records = [];
+  await assert.rejects(rejectionPair(i => {
+    if (i) throw Error('private');
+    return new Response(null, { status: 403 });
+  }, record => records.push(record)), /rejection-pair/);
+  assert.equal(records.length, 2);
+  assert.deepEqual(records.map(r => r.status).sort(), [403, null]);
+  assert.doesNotMatch(JSON.stringify(records), /private/);
+  const ok = { data: { rejected: 400 }, reads: 10, writes: 29, bytes: 32768 };
+  const recorded = [];
+  await rejectionPair(() => Response.json(ok), event => recorded.push(event));
+  assert.equal(recorded.length, 2);
+  for (const bytes of [9999999, 10000000, 10000001]) {
+    const pair = rejectionPair(() => Response.json({ ...ok, bytes }), () => {});
+    if (bytes < 10000000) await pair;
+    else await assert.rejects(pair, /rejection-pair/);
+  }
+});

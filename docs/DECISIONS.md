@@ -214,6 +214,37 @@ Do not make a comprehensive new testing framework, exhaustive offline testing in
 
 Existing T1–T23 and DOC1–DOC12 remain unchanged.
 
+### D51–D54 — Functional qualification and regression
+
+Approved December 21, 2026 for #087C-HTTP-1A. These supersede conflicting synthetic-only sequencing.
+
+- **D51** Implement locally, run focused component and integration checks, obtain owner authorization for restricted Cloudflare TEST promotion, smoke test remotely and require comprehensive hosted acceptance.
+- **D52** Combine first-dealer and infrastructure qualification in the functional Worker. Retire standalone #087B-3D-C.
+- **D53** Both AC1 provider-accounted storage and AC2 representative contention, CPU, latency and recovery remain mandatory on that first deployment.
+- **D54** Routine changes run applicable deterministic checks. Full release acceptance requires separate deterministic and live functional results. Scheduled operational runs check compatibility and availability at a frequency still to be decided. Hosted live traffic must use restricted TEST. Start with a configurable five searches per qualified HTTP dealer per run, counting every outbound request separately under D47. Use inventory-independent assertions. Report outages, access restrictions and defects separately. Incomplete qualification blocks release. Preserve separate live authorization.
+
+### OP11–OP17 — Restricted functional TEST
+
+Owner accepted #087C-HTTP-1A and authorized #087C-HTTP-1B, reaffirmed December 22 for recovery. Preserve cumulative budgets across interruptions. [Operational evidence](TESTING.md#functional-test-recovery).
+
+- OP11 permits isolated functional Reece’s TEST, SQLite namespace, migration and restricted caller.
+- OP12 requires suspended installation and infrastructure checks before enabling Reece’s alone.
+- OP13 permits at most 20 remote dealer HTTP requests including redirects under D47/D49, beginning with the five accepted cases. Local raw work shares the original 20-request local ceiling.
+- OP14 permits bounded replay, rejection, contention, persistence and recovery checks for AC1 and AC2.
+- OP15 retains pinned tooling, accepted Free evidence, conservative accounting and private access. No upgrades.
+- OP16 retains qualified TEST for hosted and frontend work. Remove temporary qualification resources.
+- OP17 requires stop on material failure, unexpected consumption, access restrictions or uncertain accounting. Preserve rollback. No commit, push, public activation, scheduled run or hosted acceptance authorized.
+
+### D55–D57 and OP18–OP19 — Functional TEST resumption
+
+December 22, 2026. Owner accepted HTTP-1B-M1. D55 retains Worker CPU targets of 5 ms preferred and 10 ms hard. D56 removes the inherited 10 ms Durable Object engineering ceiling. Set distinct object targets after representative functional measurement. D57 evaluates object CPU against provider limits alongside end-to-end latency, contention, workload and consumption. Preserve deadlines, resource budgets and Free protections.
+
+OP18 authorizes the corrected restricted TEST artifact on the existing Worker, preserving namespace and migration history. OP19 resumes OP11–OP17 only after affected smoke checks and accounting reconciliation. No budget reset or hosted acceptance authority.
+
+### D58–D60 and OP20 — Clock domains
+
+December 22, 2026. D58 distinguishes backward time within the authoritative domain from differences between isolates. D59 requires a qualified cross-isolate strategy retaining the original deadlines, replay protection, session expiry and fail-closed authorization. D60 requires permanent tests for both skew directions, delay and actual rollback. OP20 permits redeploying the locally validated correction to the existing restricted TEST and resuming functional qualification after affected checks. OP17 and all resource and dealer budgets remain in force. [Execution review](GATEWAY_COORDINATION.md#submission-gates).
+
 ## Project-wide engineering and regression policy
 
 Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder, starting with #087B-3BR-1. See [execution and evidence](TESTING.md#engineering-policy) and [agent instructions](../AGENTS.md#regression-workflow).

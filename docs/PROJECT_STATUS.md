@@ -1,6 +1,6 @@
 # Project status
 
-**As of December 21, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 22, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
@@ -8,7 +8,9 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087B-3D-B2 awaits owner acceptance.** B1 accepted at `4b6adaf` with owner-confirmed hosted regression. [SQLite stage 3](GATEWAY_COORDINATION.md#local-sqlite-writer) passed [local parity and restart checks](TESTING.md#087b-3d-b2-sqlite-parity). Hosted B2 acceptance, AC1 provider accounting, AC2 contention, CPU and latency, and four dealer gates remain open. No operations authorized.
+**#087C-HTTP-1B-OP2 awaits owner acceptance.** [OP20](TESTING.md#op20-functional-qualification) passed the affected clock, suspension, concurrent rejection and functional checks. Five standard and four conservative raw cases qualified in restricted TEST. OP2-R reconciled all 24 outcomes. AC1 and AC2 passed for this bounded workload only. Cumulative dealer use 17/20 local, 9/20 remote. Private caller closed, retained TEST suspended. [Hosted prerequisites](HTTP_BETA_READINESS.md#first-functional-test-promotion) and broader release acceptance remain open.
+
+**Historical B2 checkpoint.** B1 accepted at `4b6adaf` with owner-confirmed hosted regression. [SQLite stage 3](GATEWAY_COORDINATION.md#local-sqlite-writer) passed [local parity and restart checks](TESTING.md#087b-3d-b2-sqlite-parity). Hosted B2 acceptance, AC1 provider accounting, AC2 contention, CPU and latency, and four dealer gates remain open. No operations authorized.
 
 **#087B-4A-OP accepted at `e03d4c2`.** Owner confirms comprehensive hosted regression passed. [Suspended TEST](TESTING.md#087b-4a-op-remote-qualification) passed 20/20 probes. Driver removed. Only inaccessible TEST remains.
 

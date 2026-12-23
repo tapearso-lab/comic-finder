@@ -12,6 +12,14 @@ on:
       - 'docs/research/**/*.tsv'
   workflow_dispatch:
     inputs:
+      release_acceptance:
+        description: 'Full release acceptance with separately authorized restricted TEST checks'
+        type: boolean
+        default: false
+      searches:
+        description: 'Reece’s live search budget (1–5)'
+        type: string
+        default: '5'
       devtools_startup:
         description: 'Diagnostic only: one real-clock root/nested pair (9 s failure, 15 s observation)'
         type: boolean
@@ -21,8 +29,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: regression-${{ github.ref }}
-  cancel-in-progress: true
+  group: regression-${{ github.ref }}-${{ inputs.release_acceptance && 'release' || 'routine' }}
+  cancel-in-progress: ${{ !inputs.release_acceptance }}
 
 jobs:
   regression:
@@ -59,6 +67,9 @@ jobs:
           fi
           echo "Checking $GITHUB_SHA against $BASE_SHA"
           extra=()
+          if [[ "$STARTUP_ONLY" == true && "${{ inputs.release_acceptance }}" == true ]]; then
+            exit 1
+          fi
           if [[ "$STARTUP_ONLY" == true ]]; then
             extra+=(--devtools-startup)
           fi
@@ -71,3 +82,34 @@ jobs:
           path: ${{ runner.temp }}/regression.json
           retention-days: 1
           if-no-files-found: warn
+
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.release_acceptance && github.ref == 'refs/heads/main'
+    needs: regression
+    environment: restricted-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check prequalified private TEST window
+        env:
+          TEST_OPERATOR: ${{ secrets.TEST_OPERATOR }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.TEST_PROXY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.TEST_ACCOUNT_ID }}
+          SEARCH_BUDGET: ${{ inputs.searches }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: node tests/d48/live.mjs
+
+  acceptance:
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.release_acceptance
+    needs: [regression, live]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.regression.result }}" = success && test "${{ needs.live.result }}" = success

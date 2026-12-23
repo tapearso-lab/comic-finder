@@ -186,3 +186,28 @@ The exact CGC 9.9 replay remains scoped evidence. The application carries its re
 ### PSA discovery and December 7 implementation reconciliation
 
 The captured advanced form lists a visible PSA checkbox with value `PSA`. The approved live directory mapping and accepted adapter cover CGC and CBCS. The available evidence does not establish positive PSA filtering, private replay or reliable mixed PSA OR behavior. Retaining CGC and explicitly reporting omitted PSA in Test 7 follows the approved #052 subset policy. This is an intentional evidence limit and does not change existing Reece’s acceptance. If the owner prioritizes PSA, capture a known PSA listing and a non-PSA comparison, verify a PSA-only query, then test a representative mixed selection and fresh replay before considering a mapping change. [Policy](../../DECISIONS.md#052-ir-003-revision-after-owner-acceptance) · [Acceptance](../../TESTING.md#dale-roberts-december-7-owner-acceptance)
+
+## Local HTTP qualification
+
+December 21, 2026. [#087C-HTTP-1A ledger](../../TESTING.md#reeces-functional-qualification). Identity-encoded GET on the advanced route preserved blank defaults. Action Comics #520 returned two product articles, CGC and CBCS 9.8. Exact 9.8 CGC and CBCS separately returned one corresponding listing each. Repeating both grader fields returned both. Both grade selectors reflected 9.8. The CGC checkbox stayed unchecked despite exclusion of the CBCS listing. Use listing evidence for this scoped comparison. Registration scripts elsewhere on the page did not interrupt search. No challenge interaction.
+
+Action Comics #999999 reflected the submitted issue, showed zero in products-sort-results and explicitly stated that the criteria yielded no results. No product listing was present. Final gateway outcomes in case order were exact positive (2), confirmed zero, exact positive (1), exact positive (1), exact positive (2). These are observations only. No inference about future stock, empty grader fidelity, price enforcement, raw intervals, other companies, foreign exclusion, pagination or remote access.
+
+### Raw intent follow-up
+
+December 21, 2026, #087C-HTTP-1B. Before this round the classifier already treated raw certification as omitted but the restricted case list excluded it. Reuse CF052-A/E and Test 09. Four serial HTTP 200 responses through the local SQLite gateway added the following scoped evidence. All native URLs omitted the grader field. Grade selectors reflected the requested bounds when set.
+
+| Raw intent | Product articles | Verification |
+| --- | ---: | --- |
+| thor #148 | 6 | Potential positive |
+| thor #148 exact 6.5 | 2 | Potential positive |
+| thor #148 range 4.0–6.5 | 4 | Potential positive |
+| thor #999999 range 4.0–6.5 | 0 with explicit empty sentence | Partial |
+
+These are native article totals. The responses do not establish a raw-only filter, certification of individual listings, inclusive overlap of raw intervals or exhaustive negative coverage. [Operational ledger](../../TESTING.md#functional-test-recovery).
+
+### Restricted TEST remote evidence
+
+December 22, 2026, [OP20](../../TESTING.md#op20-functional-qualification). Nine advanced GETs through the private Worker and SQLite writer, one outbound 200 per search. Action Comics #520 unrestricted returned two exact listings. #999999 unrestricted yielded an explicit confirmed zero. #520 exact 9.8 CGC, CBCS and both returned one, one and two exact matches respectively. These scope checks use listing labels and grade reflection. Counts alone cannot prove identity or completeness across changing inventories.
+
+Raw intent repeated the four [local cases](#raw-intent-follow-up) in order. Thor #148 unrestricted, exact 6.5 and range 4.0–6.5 yielded potential positives (6, 2, 4). #999999 range 4.0–6.5 yielded partial empty (0). All four reported incomplete coverage. No strict raw-only, interval overlap or broader filter qualification follows.

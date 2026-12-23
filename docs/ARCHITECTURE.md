@@ -136,6 +136,10 @@ Turnstile Free is the initial abuse control. Validate server-side and keep priva
 
 Maintain explicit dealer permission independently of navigation capability metadata. Permit only exact reviewed HTTPS hosts, paths and methods. Allow at most one explicitly authorized redirect, validating and charging the next hop before following it. No automatic retries, secondary inventory requests, dealer session cookies or access-control bypass. Stop on restrictions. Return minimal classification and coverage information.
 
+### Restricted Reece’s verification
+
+[Qualification composition](../gateway/reeces.mjs) requires the accounting authority and a trusted host-selected [case](../gateway/reeces-cases.mjs). The [private Worker](../gateway/cloudflare/functional.mjs) admits only fixed commands over the isolated binding with a time-limited operator capability. Its [TEST round](../gateway/test-round.mjs) uses an internal challenge tied to the operator, case and window. This tests the grant path without exposing general user ingress or external sessions. [Deployment and recovery](HTTP_BETA_READINESS.md#first-functional-test-promotion). Bind the planner URL byte for byte, allowing the repeated grader key only on the advanced endpoint. No redirects. Require bounded identity HTML, matching form echoes, one results total and consistent product articles or the explicit empty sentence. Missing or contradictory structure is unknown. Conservative fidelity applies to incomplete listings, unmatched filters and unchecked grader scope on empty pages. Never infer absence from missing articles. [Observed limits](research/dealers/reeces-rare-comics.md#local-http-qualification).
+
 ### Initial operating budgets
 
 | Scope | Limit |
@@ -145,7 +149,7 @@ Maintain explicit dealer permission independently of navigation capability metad
 | HTML outbound per dealer, including redirects | 10/minute, 500/day and [5/search](DECISIONS.md#http-beta-decisions) |
 | HipComic API outbound, provisional and inactive | 5/second, 120/minute, 5,000/day, 60/user search across all invocations, zero retries |
 | Browser scheduling | Two concurrent verifications, 30 seconds overall per search |
-| CPU per verification | Preferred 5 ms, hard 10 ms |
+| Worker CPU per verification | Preferred 5 ms, hard 10 ms. Assess Durable Objects separately under [D55–D57](DECISIONS.md#d55d57-and-op18op19--functional-test-resumption). |
 | Verification elapsed time including redirects | Preferred 5 seconds, hard 10 seconds |
 | Dealer response, transferred and decoded independently | Preferred 250 KiB, hard 1 MiB for each |
 | `/v1/verify` request / response bodies | 4 KiB / 2 KiB maximum |

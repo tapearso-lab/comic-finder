@@ -1,19 +1,15 @@
 # Session handoff
 
-December 21, 2026 (US Central)
+December 22, 2026 (US Central)
 
 ## Most recent working session
 
-**Stop at #087B-3D-B2 owner acceptance.** Entered clean main at accepted `4b6adaf47be924384d5d522ad2c97d38e2ba422c`. Uncommitted [local SQLite writer](GATEWAY_COORDINATION.md#local-sqlite-writer), fixtures and [focused evidence](TESTING.md#087b-3d-b2-sqlite-parity). No push, deployment, resource creation or live traffic. Preserve the [previous exercise](TESTING.md#087b-4a-op-remote-qualification) ledger of 20 probes and 65 invocations and the isolated TEST Worker.
+Main at accepted `d9b92c00d976f18f685a0381947f74edb665ae33`. All HTTP-1A/B/M1/OP2 work uncommitted. [OP20](TESTING.md#op20-functional-qualification) deployed and verified nine searches. Retained the isolated Worker and SQLite namespace under confirmed suspension. Caller closed after two cleanup passes. OP2-R reconciled all 24 outcomes and 182 cumulative conservative units, verified operator expiry and confirmed no later deployment. AC1 and AC2 passed for this bounded workload only. No commit, push or hosted invocation.
 
 ## Next assignment
 
-Await owner review. Hosted regression is required for executable acceptance. Obtain separate authorization before [restricted stage 4](TESTING.md#087b-3d-b2-sqlite-parity). Carry forward both portability thresholds, AC1 and AC2, especially cold CPU and repeated authorization scans. Keep external sessions, S5, API, HipComic feedback and live work disabled.
+Stop for owner acceptance. Preserve the operator ledger and deployed artifact references. Three local and eleven remote requests unused under the assignment ceilings. No standing authorization for new rounds. Review [submission gates](GATEWAY_COORDINATION.md#submission-gates) and [protected release prerequisites](HTTP_BETA_READINESS.md#first-functional-test-promotion). Obtain separate repository authorization before hosted release acceptance. Public rollout, other dealers, external sessions and schedules remain deferred.
 
 ## Continuity
 
-Testing history extraction and wholesale migration remain deferred. Keep exact evidence blocks and traceability anchors intact. For [reading comparisons](DECISIONS.md#reading-footprint), count applicable scoped files once per sample alongside assignment additions. B3 assumes implementation, tests and documentation for each sample. The combined sample shares those instructions and includes both runtime routes.
-
-For reproducibility, B2 at `d17bb06` measured 2,753 common words. Its Activity, grants and combined totals were 12,971, 15,191 and 24,321 words respectively. Retain the same named sections when comparing the cost of routing changes across revisions.
-
-The [historical handoff](SESSION_HANDOFF_ARCHIVE_ffd0800.md) preserves earlier evidence and exceptions. Retrieve B2 continuity with `git show d17bb06:docs/SESSION_HANDOFF.md`. Existing release, device and dealer gates still apply.
+Keep prior traceability anchors and evidence blocks. Broad testing history extraction remains deferred.

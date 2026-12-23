@@ -1,4 +1,6 @@
 // Local-only scenario chosen by the harness, never the request.
+import { qualificationGateway } from '../../gateway/reeces.mjs';
+import { searches } from '../../gateway/reeces-cases.mjs';
 import { normalizeCriteria } from '../../js/criteria.mjs';
 import directory from '../../data/dealers.runtime.json';
 import { coordinator } from '../../gateway/cloudflare/coordinator.mjs';
@@ -24,7 +26,7 @@ export const Coordinator = coordinator(({ STEP }) => {
     measure(r, w) { reads += r; writes += w; },
     profile: { environments: ['test'], http: { delayMs: 100, minute: 1, search: 1 } },
     ports: { now: Date.now, protect: (purpose, data) => digest(JSON.stringify([purpose, data])), validate: () => ({ valid: true }) },
-    install: STEP === 'install' && seed,
+    install: ['install', 'reeces'].includes(STEP) && seed,
     async run(service, receipt) {
       if (STEP === 'install') {
         await service.suspendDealer(dealers[0], true);
@@ -35,6 +37,10 @@ export const Coordinator = coordinator(({ STEP }) => {
       if (state.reason) return new Response(null, { status: 503 });
       const authority = service.authorityFor({ environment: 'test', clientId: 'a'.repeat(43) });
       const planner = await loadPlanner('local', directory, 'sha256-E/r/GSBTIeNZc7I5UKEjL93blJ8O5lAuV+a1Erji0kU=');
+      if (STEP === 'reeces') {
+        await service.suspend(false);
+        return Response.json(await reeceCheck(planner, authority));
+      }
       if (STEP === 'race') {
         await service.suspendDealer(dealers[0], false);
         const costs = [sample()];
@@ -77,4 +83,31 @@ async function race(planner, authority, costs, sample) {
   const results = await Promise.all([post('/v1/verify', verification), post('/v1/verify', verification)]);
   costs.push(sample());
   return { sends, statuses: results.map(r => r.status).sort() };
+}
+
+async function reeceCheck(planner, authority) {
+  const dealerId = dealers[0], criteria = normalizeCriteria(searches[1]).criteria;
+  const [link] = planner.plan(criteria).dealers.find(d => d.dealerId === dealerId).links;
+  let sends = 0;
+  const handle = qualificationGateway({ stage: 'LOCAL', planner, authority, criteria,
+    request() {
+      sends++;
+      return new Response('<input name="title" id="title" value="Action Comics">' +
+        '<input name="issue_number" id="issue_number" value="999999">' +
+        '<input name="price_min" id="price_min" value=""><input name="price_max" id="price_max" value="">' +
+        '<select name="condition_min"></select><select name="condition_max"></select>' +
+        '<h1 class="products-title text-uppercase">Search Results</h1>' +
+        '<span class="products-sort-results"><strong>0</strong> results</span>' +
+        'Your search criteria did not yield any results. Please check your spelling and/or loosen your criteria then try again.</html>',
+        { headers: { 'Content-Type': 'text/html' } });
+    } });
+  const post = (path, fields) => handle({ method: 'POST', path, body: JSON.stringify({
+    apiVersion: 1, plannerRevision: 'local', criteria, ...fields,
+  }) });
+  const { start } = JSON.parse((await handle({ method: 'GET', path: '/v1/capabilities', body: '' })).body);
+  const { grant } = JSON.parse((await post('/v1/authorize', {
+    start, challenge: 'fixture-' + start, dealerIds: [dealerId],
+  })).body);
+  const result = await post('/v1/verify', { grant, dealerId, linkIndex: 0, linkDigest: await digest(link.url) });
+  return [sends, JSON.parse(result.body).outcome];
 }

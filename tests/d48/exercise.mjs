@@ -16,3 +16,31 @@ export function reserveExercise(probe, spendOnce) {
     }
   };
 }
+
+// HTTP-1B-M1. The operator precharges both calls before entry.
+export async function rejectionPair(invoke, record) {
+  const results = await Promise.allSettled([0, 1].map(async index => {
+    const started = Date.now();
+    const event = { command: 'reject', index, status: null };
+    let valid = false;
+    try {
+      const response = await invoke(index);
+      event.status = response.status;
+      const value = await response.json();
+      if (Number.isSafeInteger(value?.timing?.receiptDeltaMs)) event.receiptDeltaMs = value.timing.receiptDeltaMs;
+      if (response.status === 503 && value?.reason === 'clock') event.reason = 'clock';
+      if (response.status === 200 && value?.data?.rejected === 400) {
+        event.rejected = 400;
+        valid = true;
+        for (const [key, limit] of [['reads', 50000], ['writes', 5000], ['bytes', 10000000]]) {
+          const n = value[key];
+          if (Number.isSafeInteger(n) && n >= 0 && n < limit) event[key] = n;
+          else valid = false;
+        }
+      }
+    } catch { /* No raw exception, payload or credentials in the ledger. */ }
+    await record({ ...event, ms: Date.now() - started });
+    return valid;
+  }));
+  if (results.some(r => r.status !== 'fulfilled' || !r.value)) throw Error('rejection-pair');
+}

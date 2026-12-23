@@ -25,7 +25,8 @@ export function allowed(raw, endpoint, parameters) {
       url.origin + url.pathname !== endpoint || raw !== endpoint + url.search) return false;
   const counts = new Map();
   for (const [key, value] of url.searchParams) {
-    if (!Object.hasOwn(parameters, key) || forbidden.test(key) || !/^[a-zA-Z0-9_-]+$/.test(key) ||
+    const grader = endpoint === 'https://reececomics.com/search' && key === 'grading_company[]';
+    if (!Object.hasOwn(parameters, key) || forbidden.test(key) || (!grader && !/^[a-zA-Z0-9_-]+$/.test(key)) ||
         /[\u0000-\u001f\u007f\ufffd]/.test(value)) return false;
     const rule = parameters[key];
     const n = (counts.get(key) ?? 0) + 1;

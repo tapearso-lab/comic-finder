@@ -1,0 +1,8 @@
+{
+  "name": "comic-finder-private-round",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "services": [{ "binding": "TARGET", "service": "comic-finder-d48-test", "remote": true }]
+}

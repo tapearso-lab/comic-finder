@@ -1855,12 +1855,16 @@ test('B2 workerd SQLite cold restart and fixed writer routing', async t => {
         { type: 'ESModule', path: join(out, 'sqlite.js') }, { type: 'Data', path: join(out, binary) },
       ], durableObjects: { [name]: { className, useSQLite: true } },
       outboundService() { outbound++; throw Error('egress'); },
-    }), resourcePersistencePath: join(cwd, 'state') });
+    }), resourcePersistencePath: join(cwd, STEP === 'reeces' ? 'qualification' : 'state') });
     try {
       const response = await runtime.dispatchFetch('https://test.invalid/?step=ignored');
       return response.ok ? response.json() : response.status;
     } finally { await runtime.dispose(); }
   }
+  const overlay = JSON.parse(read('gateway/cloudflare/reeces-test.overlay.json'));
+  const { main, ...base } = JSON.parse(read('gateway/cloudflare/wrangler.jsonc'));
+  assert.deepEqual(overlay, { ...base, main: "functional.mjs", durable_objects: settings.durable_objects, migrations: settings.migrations });
+  assert.deepEqual(await run('reeces'), [1, 'confirmed-zero']);
   assert.equal(await run('inspect'), 503);
   assert.deepEqual(await run('install'), [false, 200, false, true, true]);
   assert.deepEqual(await run('inspect'), [false, 200, false, true, true]);
@@ -2077,4 +2081,241 @@ test('B2 ambiguous transaction return reloads before reuse and never publishes a
   const persisted = JSON.stringify(db.exec('SELECT * FROM authority UNION ALL SELECT * FROM quota'));
   for (const marker of [input.challenge, issued.grant, input.start, client.clientId, criteria.title, link.url])
     assert.ok(!persisted.includes(marker));
+});
+
+import { searches, rawSearches } from '../gateway/reeces-cases.mjs';
+import { classifyReece, qualificationGateway, reecePolicy, reeceTransport } from '../gateway/reeces.mjs';
+import { normalizeResult as normalizeReece } from '../gateway/results.mjs';
+
+// #087C-HTTP-1A reduced structures from the local HTTP observations.
+function reecePage(c, labels = []) {
+  const inputs = Object.entries({ title: c.title, issue_number: c.issue, price_min: '', price_max: '' })
+    .map(([k,v]) => `<input name="${k}" id="${k}" value="${v}">`).join('');
+  const grades = ['min', 'max'].map(side => `<select name="condition_${side}">` +
+    (c.gradeMin ? '<option value="' + (side === 'min' ? c.gradeMin : c.gradeMax) + '" selected>Grade</option>' : '') + '</select>').join('');
+  const rows = labels.map((label, i) =>
+    `<article class="entry product-entry" sku="${i}" aria-label="${label}">` +
+    `<a href="https://reececomics.com/product/example"><h2 class="entry-title">${label}</h2></a></article>`);
+  return inputs + grades + '<h1 class="products-title text-uppercase">Search Results</h1>' +
+    `<span class="products-sort-results"><strong>${rows.length}</strong> results</span>` +
+    (rows.length ? '<div class="products-listing">' + rows.join('') + '</div>' :
+      'Your search criteria did not yield any results. Please check your spelling and/or loosen your criteria then try again.') +
+    '</html>';
+}
+
+test('087C five standard and four raw gateway searches use SQLite, bounded identity HTML and one redemption each', async t => {
+  for (const input of [...searches, ...rawSearches]) {
+    const c = normalizeCriteria(input).criteria;
+    const f = httpSetup({}, { store: sqliteStore(database(t), sqlProfile, true), now: Date.now });
+    await boot(f);
+    let calls = 0;
+    const [target] = planner.plan(c).dealers.find(d => d.dealerId === dealerId).links;
+    const handle = qualificationGateway({ stage: 'LOCAL', planner, criteria: c, authority: f.port,
+      request(url, options) {
+        calls++;
+        assert.equal(url, target.url);
+        assert.equal(options.redirect, 'manual');
+        assert.equal(options.credentials, 'omit');
+        const labels = c.issue === '999999' ? [] : c.certification === 'raw' ?
+          (c.gradeMin ? ['THOR #148 6.5'] : ['THOR #148 6.5', 'THOR #148 CGC 9.4']) : (c.companies.length ? c.companies : ['CGC', 'CBCS'])
+          .map(g => 'ACTION COMICS #520 ' + g + ' 9.8 WHITE PAGES');
+        return new Response(reecePage(c, labels), { headers: { 'Content-Type': 'text/html' } });
+      } });
+    const post = (path, fields) => handle({ method: 'POST', path, body: JSON.stringify({
+      criteria: c, plannerRevision: 'p1', apiVersion: 1, ...fields }) });
+    const { start } = JSON.parse((await handle({ method: 'GET', path: '/v1/capabilities', body: '' })).body);
+    const { grant } = JSON.parse((await post('/v1/authorize', {
+      start, challenge: 'fixture-' + start, dealerIds: [dealerId] })).body);
+    const payload = { grant, dealerId, linkIndex: 0, linkDigest: await digest(target.url) };
+    const result = await post('/v1/verify', payload);
+    const facts = JSON.parse(result.body);
+    if (c.certification === 'raw') {
+      assert.equal(facts.outcome, c.issue === '999999' ? 'partial' : 'potential-positive');
+      assert.deepEqual(facts.omitted, ['certification']);
+      assert.equal(facts.coverageComplete, false);
+      assert.ok(!target.url.includes('grading_company'));
+    } else assert.equal(facts.outcome, c.issue === '999999' ? 'confirmed-zero' : 'exact-positive', result.body);
+    assert.equal((await post('/v1/verify', payload)).status, 403);
+    assert.equal(calls, 1);
+  }
+});
+
+test('087C ambiguous responses never prove absence or exact grading', () => {
+  const c = normalizeCriteria(searches[0]).criteria, zero = reecePage(c);
+  const outcome = (page, scope = c) => normalizeReece('html', classifyReece(page, scope)).outcome;
+  for (const bad of [zero.slice(0,-1), zero.replace('520','521'), '<!--' + zero + '--></html>',
+    zero.replace('Your search', '<script>Your search').replace('again.', 'again.</script>'), zero.replace('did not','did'),
+    zero.replace('0</strong>', '1</strong>'), 'access denied' + zero, zero + zero,
+    zero.replace('</html>', '<article></article></html>')]) assert.equal(outcome(bad), 'unverified');
+  for (const extra of [{ certification: 'raw' }, { includeForeign: false }, searches[2]]) {
+    const scope = normalizeCriteria({ ...c, ...extra }).criteria;
+    assert.equal(outcome(reecePage(scope), scope), 'partial');
+    assert.equal(outcome(reecePage(scope, ['ACTION COMICS #520 CBCS 9.8']), scope), 'potential-positive');
+  }
+  assert.throws(() => qualificationGateway({ stage: 'PUBLIC' }));
+  assert.throws(() => qualificationGateway({ stage: 'TEST', authority: { open() {} }, criteria }), /unreviewed/);
+  const positive = reecePage(c, ['ACTION COMICS #520 CGC 9.8']);
+  assert.equal(outcome(positive.replace('</article>', '')), 'unverified');
+  assert.equal(outcome(positive.replace('sku=', 'invalid=')), 'unverified');
+  assert.equal(outcome(positive.replace('1</strong>', '2</strong>')), 'potential-positive');
+  assert.throws(() => reecePolicy({ ...link, url: link.url + '&redirect=x' }));
+});
+
+test('087C transport bounds, restricted traffic, encoding, cancellation and destination', async () => {
+  const input = { url: link.url, deadline: Date.now() + 5000, maxBytes: 10 };
+  const send = (body, headers = {}) => reeceTransport(link, null, () =>
+    new Response(body, { headers: { 'Content-Type': 'text/html', ...headers } }))(input);
+  for (const n of [9,10,11]) assert.equal((await send('x'.repeat(n))).complete, n <= 10);
+  assert.ok((await send('', { 'Retry-After': '1' })).restricted);
+  assert.ok(!(await send('', { 'Content-Encoding': 'gzip' })).complete);
+  assert.ok(!(await send('', { 'Content-Length': '1' })).complete);
+  await assert.rejects(send(Uint8Array.of(255)));
+  const blocked = reeceTransport(link, AbortSignal.abort(), () => assert.fail());
+  await assert.rejects(blocked(input), { name: 'AbortError' });
+  await assert.rejects(blocked({ ...input, url: 'https://other.invalid/' }), /invalid-dispatch/);
+});
+
+test('OP11–17 functional TEST package, private gate, SQLite, replay and suspension', async t => {
+  const { createRequire } = await import('node:module');
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, cpSync, readdirSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { basename, join } = await import('node:path');
+  const require = createRequire(import.meta.url);
+  const { Miniflare, convertV4MiniflareOptions: convert } = createRequire(require.resolve('wrangler'))('miniflare');
+  const cwd = mkdtempSync(join(tmpdir(), 'writer-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const file of ['gateway', 'js', 'tests/d48', 'data/dealers.runtime.json'])
+    cpSync(new URL('../' + file, import.meta.url), join(cwd, file), {
+      recursive: true, filter: path => !basename(path).startsWith('.'),
+    });
+  const config = 'gateway/cloudflare/reeces-test.overlay.json', settings = JSON.parse(read(config));
+  const out = join(cwd, 'out');
+  const cli = join(require.resolve('wrangler/package.json'), '..', 'bin', 'wrangler.js');
+  execFileSync(process.execPath, [cli, 'deploy', '--dry-run', '--config', config, '--outdir', out], {
+    cwd, env: { PATH: process.env.PATH, HOME: cwd, WRANGLER_SEND_METRICS: 'false' },
+  });
+  const binary = readdirSync(out).find(name => name.endsWith('.runtime.json'));
+  const token = 'a'.repeat(64);
+  const now = Date.now();
+  let sends = 0;
+  const bindings = { ...settings.vars, START_MS: String(now), END_MS: String(now + 900000),
+    OPERATOR_DIGEST: await digest(token) };
+  async function launch() {
+    const runtime = new Miniflare({ ...convert({
+      cf: false, host: '127.0.0.1', compatibilityDate: settings.compatibility_date, bindings,
+      modulesRoot: out, modules: [
+        { type: 'ESModule', path: join(out, 'functional.js') }, { type: 'Data', path: join(out, binary) },
+      ], durableObjects: { WRITER: { className: 'Coordinator', useSQLite: true } },
+      outboundService(req) {
+        sends++;
+        assert.equal(new URL(req.url).hostname, 'reececomics.com');
+        const c = normalizeCriteria(searches[0]).criteria;
+        return new Response(reecePage(c, ['ACTION COMICS #520 CGC 9.8']), { headers: { 'Content-Type': 'text/html' } });
+      },
+    }), resourcePersistencePath: join(cwd, 'state') });
+    const call = async (path, key = token) => {
+      const r = await runtime.dispatchFetch('https://test.invalid/' + path,
+        { method: 'POST', headers: { 'X-Operator': key } });
+      return r.ok ? (await r.json()).data : r.status;
+    };
+    async function receipt(offset, sameDomain = false) {
+      const namespace = await runtime.getDurableObjectNamespace('WRITER');
+      const stub = namespace.get(namespace.idFromName('shared-http-v1'));
+      const response = await stub.fetch('https://test.invalid/' + (sameDomain ? 'case0' : 'reject'), { method: 'POST',
+        headers: { 'X-Operator': token, 'X-Receipt': String(now + offset),
+          'X-Anchor': String(now + 800000), 'X-Elapsed': '1' } });
+      const body = await response.json();
+      return [response.status, response.ok ? body.data : body];
+    }
+    return { call, receipt, close: () => runtime.dispose() };
+  }
+  const a = await launch();
+  try {
+    assert.equal(await a.call('install', 'b'.repeat(64)), 403);
+    assert.equal(await a.call('case9'), 403);
+    assert.deepEqual(await a.call('install'), { suspended: true });
+    assert.deepEqual(await a.call('rollover'), { reason: 'denied' });
+    assert.deepEqual(await a.call('reject'), { rejected: 400 });
+    assert.deepEqual(await a.receipt(800000), [200, { rejected: 400 }]);
+    assert.deepEqual(await a.receipt(0), [200, { rejected: 400 }]);
+    assert.deepEqual(await a.receipt(0, true), [503, { reason: 'clock' }]);
+    assert.deepEqual(await Promise.allSettled([a.call('reject'), a.call('reject')]),
+      Array.from({ length: 2 }, () => ({ status: 'fulfilled', value: { rejected: 400 } })));
+    assert.equal(await a.call('case0'), 503);
+    assert.equal(sends, 0);
+  } finally { await a.close(); }
+  const b = await launch();
+  try {
+    assert.deepEqual(await b.call('inspect'), { suspended: true });
+    assert.deepEqual(await b.call('open'), { suspended: false });
+    const result = await b.call('case0');
+    assert.equal(result.outcome, 'exact-positive', JSON.stringify(result));
+    assert.equal(result.sends, 1);
+    assert.equal(await b.call('case0'), 503);
+    assert.deepEqual(await b.call('stop'), { suspended: true });
+    assert.equal((await b.call('cleanup')).removed, 0);
+    assert.equal(sends, 1);
+  } finally { await b.close(); }
+  bindings.END_MS = String(now + 900001);
+  const c = await launch();
+  try { assert.equal(await c.call('open'), 403); } finally { await c.close(); }
+});
+
+import { round } from '../gateway/test-round.mjs';
+
+test('HTTP-1B-M1 suspended recovery keeps SQLite state and defers planner work', async t => {
+  const db = database(t);
+  let loads = 0;
+  const load = async () => { loads++; return planner; };
+  const now = Date.UTC(2026, 11, 22, 12);
+  t.mock.method(Date, 'now', () => now);
+  const first = round(db, load, true, assert.fail);
+  assert.deepEqual(await first('install', now - 120000, now - 1), { suspended: true });
+  const prior = quotaRow(db, 'resource');
+  const from = now, until = now + 60000;
+  const zero = Object.fromEntries(dimensions.map(k => [k, 0]));
+  const usage = { from, until, opening: { ...zero, storage: 32768 }, carry: { ...zero, requests: 19 } };
+  const resume = data => round(db, load, false, assert.fail, JSON.stringify(data))('rollover', from, until);
+  for (const input of [undefined, {}, { ...usage, from: from - 1 }, { ...usage, opening: zero },
+    { ...usage, carry: { ...zero, writes: -1 } },
+    ...[49500, 49501, 59499, 59500, 59501].map(writes => ({ ...usage, carry: { ...zero, writes } }))])
+    assert.deepEqual(await resume(input), { reason: 'denied' });
+  assert.deepEqual(quotaRow(db, 'resource'), prior);
+  // 20,000 external + margin, 500 first charge, 49,499 carried = 69,999/100,000.
+  usage.carry.writes = 49499;
+  assert.deepEqual(await resume(usage), { suspended: true });
+  assert.equal(quotaRow(db, 'resource').bounds.resources.requests.carry, 19);
+  assert.deepEqual(await resume(usage), { reason: 'denied' });
+  const restored = round(db, load, false, assert.fail);
+  assert.deepEqual(await restored('inspect'), { suspended: true });
+  assert.deepEqual(await restored('cleanup'), { removed: 0 });
+  assert.equal(loads, 0);
+  assert.deepEqual(await restored('reject'), { rejected: 400 });
+  assert.equal(loads, 1);
+  assert.equal(quotaRow(db, 'resource').envelopes, 1);
+});
+
+import { caseDeadline } from '../gateway/test-round.mjs';
+
+test('D58–60 preflight and delivery delays consume the original case deadline', () => {
+  for (const elapsed of [0, 1, 75, 9999]) {
+    const anchor = 50000, deadline = anchor + 10000 - elapsed;
+    assert.deepEqual(caseDeadline(anchor, elapsed, deadline - 1, 70000), { deadline });
+    for (const time of [deadline, deadline + 1])
+      assert.deepEqual(caseDeadline(anchor, elapsed, time, 70000), { reason: 'expired' });
+  }
+  for (const elapsed of [10000, 10001])
+    assert.equal(caseDeadline(50000, elapsed, 50000, 70000).reason, 'expired');
+  assert.equal(caseDeadline(50000, -1, 50000, 70000).reason, 'clock');
+  assert.equal(caseDeadline(50000, 10, 49999, 70000).reason, 'clock');
+  assert.equal(caseDeadline(50000, 10, 50000, 50001).deadline, 50001);
+  assert.equal(caseDeadline(50000, 10, 50001, 50001).reason, 'expired');
+});
+
+test('D59 earlier Worker window remains binding across sample and dispatch', () => {
+  assert.deepEqual(caseDeadline(900, 25, 974, 90000, 100), { deadline: 975 });
+  assert.equal(caseDeadline(900, 25, 975, 90000, 100).reason, 'expired');
+  assert.equal(caseDeadline(900, 25, 976, 90000, 100).reason, 'expired');
+  assert.equal(caseDeadline(900, 0, 900, 90000, 10001).reason, 'clock');
 });
