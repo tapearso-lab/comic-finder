@@ -8,7 +8,7 @@
 
 **#087A closed December 17.** The owner confirmed [local and hosted acceptance](TESTING.md#087a-affiliate-acceptance) for the [published affiliate beta](PUBLIC_BETA.md#087a-p-publication). Actual commission attribution remains unverified. The [2.8 ms submit exception](DECISIONS.md#087a-p-beta-exception) is beta-only. The 2 ms production limit still applies.
 
-**#087C-FE-1 and M1 await owner acceptance.** [Reported listing counts](DECISIONS.md#inventory-count-presentation) passed focused fixture checks. Reece’s card and browser client passed [focused offline checks](TESTING.md#087c-fe-1-frontend-verification). [Browser ingress and challenge](ARCHITECTURE.md#frontend-verification-checkpoint) remain unconfigured. TEST remains suspended. [Owner sequencing](DECISIONS.md#hosted-live-regression) defers TEST-2C/2D and dedicated regression ingress.
+**#087C-FE-1-R1 awaits owner acceptance.** Hosted selection failed at `9453d87`. The [local selection repair](TESTING.md#087c-fe-1-frontend-verification) passed focused checks. Hosted acceptance remains open. [Reported listing counts](DECISIONS.md#inventory-count-presentation) passed focused fixture checks. Reece’s card and browser client passed [focused offline checks](TESTING.md#087c-fe-1-frontend-verification). [Browser ingress and challenge](ARCHITECTURE.md#frontend-verification-checkpoint) remain unconfigured. TEST remains suspended. [Owner sequencing](DECISIONS.md#hosted-live-regression) defers TEST-2C/2D and dedicated regression ingress.
 
 **#087C-TEST-1 included in accepted baseline `87adad0`.** [Startup recovery](TESTING.md#087c-test-1-hosted-browser-startup) passed focused local checks. Hosted run details were not supplied with baseline acceptance.
 

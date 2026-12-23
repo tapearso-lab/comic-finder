@@ -30,6 +30,10 @@ Report executed checks with available counts and timings, planned checks, omissi
 
 ## 087C-FE-1 frontend verification
 
+**R1 selection repair, December 22.** Owner-reported hosted run `51227316230` failed on `9453d87`. Reproduced exit 1 with `python3 tests/run_regression.py targeted --target selection`. Line 114 called main. Line 27 expected 368 registrations, 24 browser-only and four sentinels. The new 390 and 1024 px verification cases brought these to 370, 26 and four. Correcting the totals exposed a second failure. Both cases were missing from the union of dealer targets.
+
+The [runner](../tests/run_regression.py) now selects original and verification groups for Reece’s. [Selection coverage](../tests/test_selection.py) pins both IDs, checks every group in each dealer command, preserves exact UI union and checks full inference for shared FE-1 inputs. Before repair the new group assertion failed for Reece’s. After repair selection (0.29 s, zero callbacks) and offline automation (0.20 s) passed. Targeted Reece’s passed in 3.10 s with 344 CLI passes, 26 browser skips, 288/288 trace coverage, asset freshness and 18/18 browser cases at each mount. Auto inferred full, plan only. Hosted acceptance remains outstanding.
+
 **M1, December 22.** [Reported counts](DECISIONS.md#inventory-count-presentation) passed five focused Node tests in 0.11 s including the nine local gateway cases. Aggregation covers combined and mixed counts, incomplete totals, duplicate bindings and invalid input. Browser verification passed 17/17 at each mount (0.806 s root, 0.757 s nested) with singular, plural, missing, broadened, partial, confirmed-zero and failed cases at both widths. Synthetic responses only. No additional dealer access.
 
 December 22, 2026 on main at `87adad0` plus uncommitted changes. L0 inferred full. Owner requested focused L1–L3 only. [Client boundary](ARCHITECTURE.md#frontend-verification-checkpoint).

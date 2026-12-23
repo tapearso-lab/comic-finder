@@ -24,7 +24,12 @@ def main():
     selections = data['selections']
     browser = {name for name, item in cases.items() if item['browserOnly']}
     sentinels = {name for name, item in cases.items() if item['group'] == 'sentinel'}
-    assert len(cases) == 368 and len(browser) == 24 and len(sentinels) == 4
+    # #087C-FE-1-R1. Keep the original inventory and pin both added viewport cases.
+    verification = {name for name, item in cases.items() if item['group'] == 'verification'}
+    assert verification == {f'087C-FE-1 immediate native links and verification at {width}px'
+                            for width in (390, 1024)}
+    assert verification <= browser
+    assert len(cases) == 370 and len(browser) == 26 and len(sentinels) == 4
     assert set(selections['ui']) == browser | sentinels
     assert len(selections['smoke']) == 1 and selections['smoke'][0].startswith('Desktop search controls')
     assert {name.split()[0] for name in selections['startup']} == {'CF-006', 'Runtime'}
@@ -41,22 +46,34 @@ def main():
         targets = scope([f'js/{dealer}.mjs'])
         assert targets == {dealer}
         command = plan(targets)['browser']
-        group = command[command.index('--development') + 1]
-        selected = set(selections[group])
-        specific = {name for name, item in cases.items() if item['group'] == group}
-        assert specific and selected == common | sentinels | specific, dealer
+        groups = [command[i + 1] for i, flag in enumerate(command) if flag == '--development']
+        primary = 'original' if dealer in {'reeces', 'dale-roberts'} else dealer
+        assert groups == ([primary, 'verification'] if dealer == 'reeces' else [primary]), dealer
+        selected = set().union(*(selections[group] for group in groups))
+        specific = {name for name, item in cases.items() if item['group'] == primary}
+        expected = common | sentinels | specific
+        if dealer == 'reeces':
+            expected |= verification
+        assert specific and selected == expected, dealer
         union.update(selected)
-    assert union == set(selections['ui'])
+    assert union == set(selections['ui']), set(selections['ui']) ^ union
     assert {'smoke', 'startup', 'ui'} <= selections.keys()
     for target in ('startup', 'ui'):
         assert plan({target})['browser'][-2:] == ['--development', target]
     assert plan({'reeces', 'dale-roberts'})['browser'].count('original') == 1
+    assert plan({'reeces', 'dale-roberts'})['browser'] == plan({'reeces'})['browser']
+    assert plan({'reeces', 'ui'})['browser'] == plan({'ui'})['browser']
     assert scope(['js/view.mjs', 'README.md']) == {'ui', 'docs'}
     assert scope(['styles.css']) == {'activity', 'ui'}
     assert scope(['js/activity/export.mjs']) == {'activity'}
     for paths in [[], ['unknown'], ['js/criteria.mjs'], ['tests/suite.mjs'],
                   ['docs/TESTING.md'], ['docs/research/report.md'], ['docs/research/options.json'], ['js/hipcomic.mjs', 'js/logger.mjs']]:
         assert scope(paths) == {'full'}, paths
+    # Shared FE-1 inputs retain full browser and gateway coverage.
+    for path in ('js/verification.mjs', 'js/verification-wire.mjs', 'js/verification-results.mjs',
+                 'gateway/contracts.mjs', 'gateway/results.mjs', 'gateway/scope.mjs',
+                 'gateway/configuration.mjs', 'tests/verification-fixture.mjs'):
+        assert scope([path]) == {'full'}, path
     # #087B-3T. Pin the isolated commands and their union against comprehensive coverage.
     full = plan({'full'})
     for path in ('AGENTS.md', 'tests/AGENTS.md', 'docs/AGENTS.md', 'js/AGENTS.md',

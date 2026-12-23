@@ -96,6 +96,8 @@ def jobs(targets, node, chrome, base="HEAD", reliability=False, ci=False):
     if 'metadata' in targets or legacy - {'docs', 'security', 'smoke'}:
         yield 'asset versions', [node, 'tools/version-assets.mjs', '--check']
     groups = {'original' if d in {'reeces', 'dale-roberts'} else d for d in DEALERS & targets}
+    if 'reeces' in targets:
+        groups.add('verification')
     if 'startup' in targets:
         groups.add('startup')
     if 'ui' in targets:
