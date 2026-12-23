@@ -63,12 +63,15 @@ def main():
     assert plan({'reeces', 'dale-roberts'})['browser'].count('original') == 1
     assert plan({'reeces', 'dale-roberts'})['browser'] == plan({'reeces'})['browser']
     assert plan({'reeces', 'ui'})['browser'] == plan({'ui'})['browser']
-    assert scope(['js/view.mjs', 'README.md']) == {'ui', 'docs'}
+    assert scope(['js/view.mjs', 'README.md']) == {'ui', 'activity', 'docs'}
     assert scope(['styles.css']) == {'activity', 'ui'}
     assert scope(['js/activity/export.mjs']) == {'activity'}
     for paths in [[], ['unknown'], ['js/criteria.mjs'], ['tests/suite.mjs'],
                   ['docs/TESTING.md'], ['docs/research/report.md'], ['docs/research/options.json'], ['js/hipcomic.mjs', 'js/logger.mjs']]:
         assert scope(paths) == {'full'}, paths
+    # #087C-FE-1-R2. Both Activity fixtures exercise the real search and result cards.
+    for path in ('js/app.mjs', 'js/view.mjs', 'index.html', 'styles.css'):
+        assert {'browser', 'capture', 'workspace'} <= plan(scope([path])).keys(), path
     # Shared FE-1 inputs retain full browser and gateway coverage.
     for path in ('js/verification.mjs', 'js/verification-wire.mjs', 'js/verification-results.mjs',
                  'gateway/contracts.mjs', 'gateway/results.mjs', 'gateway/scope.mjs',
@@ -80,7 +83,7 @@ def main():
                  'js/activity/AGENTS.md', 'gateway/AGENTS.md', 'data/AGENTS.md', 'docs/CONTEXT.md'):
         assert scope([path]) == {'docs'}
         assert scope([path, 'tests/run_regression.py']) == {'full'}
-        assert scope([path, 'js/view.mjs']) == {'docs', 'ui'}
+        assert scope([path, 'js/view.mjs']) == {'docs', 'ui', 'activity'}
     for path in ('gateway/other.md', 'tests/AGENTS.md.py', 'data/dealers.json', 'docs/tool.py'):
         assert scope([path]) == {'full'}
     for target, filename in [('gateway-core', 'gateway'), ('authorization', 'authorization'), ('grants', 'grants')]:

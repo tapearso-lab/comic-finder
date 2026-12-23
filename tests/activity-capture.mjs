@@ -321,7 +321,13 @@ async function handlerChecks(check, keys) {
   const rows = [];
   for (let i = 0; i < 35; i++) {
     await exercise(profile);
-    if (i >= 5) rows.push(profile.doc.defaultView.submitCosts);
+    if (i >= 5) {
+      // FE-1-R2. A missing or stale timing hook must fail at the affected submission.
+      const sample = profile.doc.defaultView.submitCosts;
+      check(sample && sample !== rows.at(-1) && Number.isFinite(sample.outsidePlan),
+        'missing or stale pre-render profile sample at submission ' + (i + 1));
+      rows.push(sample);
+    }
     await pause(40);
   }
   profile.frame.remove();

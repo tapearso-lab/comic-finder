@@ -60,10 +60,10 @@ const server = createServer(async (req, res) => {
           };`).replace('  beginSubmission();', `
           Object.assign(cost, { events: 0, urls: 0, serialization: 0, schedule: 0 });
           const captureStart = performance.now();
-          beginSubmission();`).replace('  renderResults(content, result);', `
+          beginSubmission();`).replace('  renderResults(', `
           cost.outsidePlan = performance.now() - captureStart - generationMs;
           globalThis.submitCosts = { ...cost };
-          renderResults(content, result);`);
+        $&`);
       }
       if (profiling && req.url === '/js/logger.mjs') {
         source = source.replace('const { connect } = await', 'const importStart = performance.now(); const { connect } = await')

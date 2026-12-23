@@ -41,11 +41,11 @@ def diagnostic_source(request_path, file):
             "  logger.emit('app.ready',": 'form-active',
             "  logger.emit('metadata.failed',": 'initialization-rejected',
             '    result = generateSearch(criteria, directory);': 'first-plan-start',
-            '  renderResults(content, result);': 'first-render-start',
+            '  renderResults(': 'first-render-start',
+            '  heading.textContent = describeCoverage(result);': 'render-complete',
         }
         for anchor, stage in phases.items():
             source = insert(source, anchor, prefix=mark(stage) + '\n')
-        source = insert(source, '  renderResults(content, result);', suffix='\n' + mark('render-complete'))
         source = insert(source, "function syncControls() {", suffix='\n' + mark('sync-default-controls'))
         return source, 'text/javascript'
     if request_path.endswith('/js/planner-core.mjs'):

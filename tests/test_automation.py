@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from run_browser import FAILURE_LINE, LIFECYCLE_LINE, browser_evidence, completion_result, run
 from run_regression import main as runner, concise, execute, jobs, resolve_targets, scope
+from startup_probe import diagnostic_source, mark
 from run_reliability import MOUNTS, PAIRS, command, round_report, summarize
 
 
@@ -209,10 +210,23 @@ def check_targets():
         assert b'first' in errors.buffer.getvalue() and b'not run' in errors.buffer.getvalue()
 
 
+def check_render_probe():
+    # #087C-FE-1-R2. Instrument the real entry point without rewriting render arguments.
+    app = Path(__file__).resolve().parents[1] / 'js/app.mjs'
+    original = app.read_text()
+    for mount in ('/', '/comic-finder/'):
+        source, _ = diagnostic_source(mount + 'js/app.mjs', app)
+        start, end = mark('first-render-start'), mark('render-complete')
+        assert source.count(start) == source.count(end) == 1
+        render = source.split(start)[1].split(end)[0].strip()
+        assert render.startswith('renderResults(') and render.endswith(');') and render in original
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Enable assertions')
     check_targets()
+    check_render_probe()
     assert resolve_targets('auto', {'hipcomic'}) == {'docs', 'hipcomic'}
     assert resolve_targets('ci', scope(['README.md'])) == {'docs'}
     for paths in ([], ['js/view.mjs'], ['tests/run_browser.py'], ['.github/workflows/regression.yml']):

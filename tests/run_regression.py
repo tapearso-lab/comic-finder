@@ -49,9 +49,7 @@ def scope(paths):
     for path in paths:
         if path in ADAPTERS:
             targets.add(Path(path).stem)
-        elif path == 'js/view.mjs':
-            targets.add('ui')
-        elif path == 'styles.css':
+        elif path in {'js/view.mjs', 'styles.css'}:
             targets.update(('ui', 'activity'))
         elif path in {'js/activity/panels.mjs', 'js/activity/workspace.mjs',
                       'js/activity/query.mjs', 'js/activity/export.mjs'}:

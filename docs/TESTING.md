@@ -30,6 +30,20 @@ Report executed checks with available counts and timings, planned checks, omissi
 
 ## 087C-FE-1 frontend verification
 
+### R2 Activity capture and dependency review
+
+December 22, 2026. Hosted run `51228224827` at `6d1bf43850665c684809ed4ec0564fc6478399e1` passed 14 jobs, failed capture (exit 1) and stopped before workspace. Reproduced with `node tests/run-activity-storage.mjs "$CHROME_BINARY" --capture`. At [handlerChecks](../tests/activity-capture.mjs) line 328, called from 223, `Object.keys(rows[0])` threw `TypeError: Cannot convert undefined or null to object` before the final assertions. FE-1 added options to the render call. The [profiling frame](../tests/run-activity-storage.mjs) silently missed the old literal and never assigned submitCosts. The [startup probe](../tests/startup_probe.py) independently rejected the same stale anchor. Production Activity code was unchanged.
+
+Both hooks now preserve the actual call. Capture requires a fresh finite pre-render sample on every measured submission. Offline automation verifies the original render statement between both markers at both mounts. Selection and automation failed before correction and passed afterward (0.29 and 0.19 s). The isolated instrumented WTC Open/Copy probe passed once per mount with both markers. No pressure or live checks.
+
+Cumulative diff from `87adad0` through FE-1, M1 and R1 inferred full. Focused local verification and Reece’s selections omitted the Activity consumers of submit, render and link actions. R1 restored dealer coverage only. Standalone view changes also inferred only UI. They now select Activity too, with permanent browser, capture and workspace dependency checks for app, shell, view and CSS.
+
+- Corrected capture passed 935 checks across 14 methods, saved 35 submissions and verified all 30 measured profiles. Paired p95 deltas were 1.9 ms submit, 0.1 ms Open and 0.2 ms Copy. One submit exceeded 2 ms (2.2 ms maximum). No performance acceptance change.
+- Workspace passed 87 checks. Shared Activity harness storage passed 2 preparation and 109 verification checks.
+- Reused hosted evidence for unchanged CLI and trace, gateway (279 passed), asset and directory freshness, browser functionality (368 per mount, first attempt each, no recovery) and four security jobs. Startup instrumentation is separate from hosted completion. No comprehensive local rerun. Hosted acceptance of the repair remains open.
+
+### Earlier frontend evidence
+
 **R1 selection repair, December 22.** Owner-reported hosted run `51227316230` failed on `9453d87`. Reproduced exit 1 with `python3 tests/run_regression.py targeted --target selection`. Line 114 called main. Line 27 expected 368 registrations, 24 browser-only and four sentinels. The new 390 and 1024 px verification cases brought these to 370, 26 and four. Correcting the totals exposed a second failure. Both cases were missing from the union of dealer targets.
 
 The [runner](../tests/run_regression.py) now selects original and verification groups for Reece’s. [Selection coverage](../tests/test_selection.py) pins both IDs, checks every group in each dealer command, preserves exact UI union and checks full inference for shared FE-1 inputs. Before repair the new group assertion failed for Reece’s. After repair selection (0.29 s, zero callbacks) and offline automation (0.20 s) passed. Targeted Reece’s passed in 3.10 s with 344 CLI passes, 26 browser skips, 288/288 trace coverage, asset freshness and 18/18 browser cases at each mount. Auto inferred full, plan only. Hosted acceptance remains outstanding.
@@ -963,8 +977,8 @@ The runner compares the current tree and index to the merge base, includes nonig
 | Path or explicit target | Additional checks beyond CLI and trace |
 | --- | --- |
 | Dealer module in js, target its filename stem | Both mounts with shared DOM regressions, browser-specific sentinels, startup and dealer actions. Reece’s and Dale share owner T3. All grade matrices, cross-dealer fallback, exact URLs and parity remain in the CLI. See `--help` for names. |
-| js/view.mjs or `ui` | Both mounts with every browser-only case and four shared sentinels. |
-| styles.css | Union of UI and Activity including workspace layout. |
+| `ui` | Both mounts with every browser-only case and four shared sentinels. |
+| js/view.mjs or styles.css | Union of UI and Activity including captured link actions and workspace layout. |
 | `startup` | Favicon and pinned startup failure/reload checks on both mounts. Functional feedback only. |
 | `security` | v1, batches, fragmentation and v4 HPKE. |
 | Activity panels, workspace, query or export modules, or `activity` | Security plus storage, capture and workspace. |
