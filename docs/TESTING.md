@@ -368,7 +368,7 @@ On December 15, 2026 the owner reported **13/13 hosted checks passed**, bringing
 
 ## #085B-1 bounded follow-up
 
-December 15, 2026. **Hold for owner review.** Matched all 34 runtime hashes to the original local manifest and verified the [#085B failure](085B_FIRST_FAILURE.json) against its original pair log digest. Reused the [qualification below](#085b-owner-acceptance-and-release-qualification), [paired series](PERFORMANCE.md#085b-paired-comparison), [cache-enabled upgrades](#085a-cache-and-persistence) and both 9/9 owner approvals. No repeated suite, reliability cell, pressure launch or performance matrix. The seven outstanding jobs were selected directly from the full [job plan](../tests/run_regression.py) and executed sequentially. Local outputs and individual exit codes are retained in ignored `build/085b-1/`.
+December 15, 2026. **Hold for owner review.** Matched all 34 runtime hashes to the original local manifest and verified the [#085B failure](085B_FIRST_FAILURE.json) against its original pair log digest. Reused the [qualification below](#085b-owner-acceptance-and-release-qualification), [paired series](PERFORMANCE_HISTORY.md#085b-paired-comparison), [cache-enabled upgrades](#085a-cache-and-persistence) and both 9/9 owner approvals. No repeated suite, reliability cell, pressure launch or performance matrix. The seven outstanding jobs were selected directly from the full [job plan](../tests/run_regression.py) and executed sequentially. Local outputs and individual exit codes are retained in ignored `build/085b-1/`.
 
 | Outstanding job | Result |
 | --- | --- |
@@ -382,7 +382,7 @@ December 15, 2026. **Hold for owner review.** Matched all 34 runtime hashes to t
 
 Source review first. The [HipComic test](../tests/suite.mjs) awaits `withLocalApp` before entering dealer assertions. The parent schedules its 4,000 ms timeout before attaching the frame. After load it polls disabled controls every 25 ms. Rejection captures the snapshot and the finally block removes the frame. In [loadDirectory](../js/search.mjs) the pinned no-store fetch must resolve before the response mark, body read, validation and form activation. There is no application cancellation on that path. The [driver](../tests/browser-cdp.mjs) uses a 10,000 ms virtual budget with `pauseIfNetworkFetchesPending`. CDP event receipt times use the host clock. The parent deadline, suite budget and process limit are separate.
 
-In the original nested failure, frame key 20 maps to CDP frame 21. The 200 response preceded cancellation by four host ms. No loadingFinished, settled fetch, rejection, integrity error or activation was observed for that frame. The suite advanced to later frames before virtual budget expiry. The original driver did not mark removal. Similar [#084D QualityComix incidents](PERFORMANCE.md#two-unforced-qualitycomix-failures) predate these cache changes.
+In the original nested failure, frame key 20 maps to CDP frame 21. The 200 response preceded cancellation by four host ms. No loadingFinished, settled fetch, rejection, integrity error or activation was observed for that frame. The suite advanced to later frames before virtual budget expiry. The original driver did not mark removal. Similar [#084D QualityComix incidents](PERFORMANCE_HISTORY.md#two-unforced-qualitycomix-failures) predate these cache changes.
 
 **Bounded mechanism probe.** One nested virtual diagnostic and one matched real-clock control used isolated copies of the existing parent helper, startup probes and Chrome driver at 390 px without workers. No dealer scenario ran. The loopback server sent 8,192 bytes of the unchanged pinned body, held the rest for 350 host ms, then attempted delivery. The original parent timeout, polling and integrity enforcement stayed in place. Added parent-before-remove and CDP detach observations. [Diagnostic traces and raw log digests](085B_1_DIAGNOSTIC.json) are separate from the release record.
 
@@ -411,13 +411,13 @@ December 14, 2026. **The owner formally accepted all nine #085 usability checks 
 | Virtual clock, six workers | Stopped before launch | Stopped before launch |
 | Real clock, six workers | Stopped before launch | Stopped before launch |
 
-Each completed launch reported 1,848 exact comparisons over 813 inputs and zero skips. The first failed pair returned 1. No retries or timeout adjustments. Four pressure cells and the subsequent four security and three Activity jobs were not run. Prior focused passes and [performance-only measurements](PERFORMANCE.md#085b-paired-comparison) cannot complete that gate. No new browser accessibility, hosted or physical-device sign-off.
+Each completed launch reported 1,848 exact comparisons over 813 inputs and zero skips. The first failed pair returned 1. No retries or timeout adjustments. Four pressure cells and the subsequent four security and three Activity jobs were not run. Prior focused passes and [performance-only measurements](PERFORMANCE_HISTORY.md#085b-paired-comparison) cannot complete that gate. No new browser accessibility, hosted or physical-device sign-off.
 
 ### First failure
 
 The nested HipComic Open/Copy price-route case timed out before its assertions. The [preserved frame trace](085B_FIRST_FAILURE.json) maps harness key 20 to CDP frame 21. At 390 px the document loaded and completed, but after 159 polls and 4,000 virtual ms the form remained disabled. The last directory milestone was fetch start. Request 83 received HTTP 200 at CDP +1,924 ms and recorded cancellation at +1,928 ms. There is no frame evidence of body completion, integrity rejection, validation or activation. Clock domains differ. Parent teardown could account for cancellation. Neither causality nor a cache or adapter defect is established.
 
-Raw logs and exit codes remain locally in ignored `build/reliability-dh964wtg/` and `build/085b/`. The runtime manifest hashes the shell, stylesheet, icon, runtime JSON, then the two groups of top-level and Activity modules in shell glob order with `shasum -a 256`. Inspect [earlier initialization incidents](PERFORMANCE.md#browser-results-and-incident-reconciliation) alongside this trace. Next investigation should correlate frame removal, response body completion and the parent deadline on a common clock. Preserve the original gate and seek separate authorization for a subsequent round.
+Raw logs and exit codes remain locally in ignored `build/reliability-dh964wtg/` and `build/085b/`. The runtime manifest hashes the shell, stylesheet, icon, runtime JSON, then the two groups of top-level and Activity modules in shell glob order with `shasum -a 256`. Inspect [earlier initialization incidents](PERFORMANCE_HISTORY.md#browser-results-and-incident-reconciliation) alongside this trace. Next investigation should correlate frame removal, response body completion and the parent deadline on a common clock. Preserve the original gate and seek separate authorization for a subsequent round.
 
 ## #085A cache and persistence
 
@@ -930,7 +930,7 @@ December 14, 2026. **Second hosted regression failed before terminal results.** 
 | Root | 0 | 200 / 200 | 4 | Pending, 479 bytes | 4,375 bytes, unknown |
 | Nested | 0 | 200 / 200 | 1 | Pending, 480 bytes | 4,375 bytes, unknown |
 
-The parent failed with status 1 about 5.7 s after freshness passed. Both launches together finished before either the 16 s page-load ceiling or 30 s process deadline could expire. CLI passed 344 with 288/288 local traceability. Security and Activity jobs were not reached. Keep this incident separate from the [first failure](#084g-hosted-browser-investigation) and the [initialization register](PERFORMANCE.md#browser-results-and-incident-reconciliation).
+The parent failed with status 1 about 5.7 s after freshness passed. Both launches together finished before either the 16 s page-load ceiling or 30 s process deadline could expire. CLI passed 344 with 288/288 local traceability. Security and Activity jobs were not reached. Keep this incident separate from the [first failure](#084g-hosted-browser-investigation) and the [initialization register](PERFORMANCE_HISTORY.md#browser-results-and-incident-reconciliation).
 
 **Confirmed lifecycle mismatch.** The [Chrome 158 command handler](https://github.com/chromium/chromium/blob/158.0.8127.88/components/headless/command_handler/headless_command.js#L293-L344) races load against the page timeout, then applies a virtual budget with network-aware pausing, captures the requested output and closes the target. Our standard command supplies 10,000 virtual ms. It cannot wait for the application's particular completion signal. The test module awaits fixtures, iframe readiness, submissions and clipboard work. Only the end of the loop writes the summary and data-test-status. Chrome can finish a valid DOM dump while the suite is running. Its exit code reports completion of the browser command.
 
@@ -948,7 +948,7 @@ The parent failed with status 1 about 5.7 s after freshness passed. Both launche
 
 December 14, 2026. **First hosted run 49338406513 failed.** Revision `2cef3b1fe23a3ba89988c599f81bae8e3eac9e25`, base `a469744`, Ubuntu 24.04 image `20261129.29`, Python 3.12.3 and Node 24.24.0. The hosted log shows 344 CLI passes, 24 expected skips, 1,832 comparisons, 288/288 local traceability and passing repository, whitespace, selection, automation and freshness checks. The browser job failed after about 8 s. Later security and Activity jobs were never reached.
 
-**Confirmed evidence.** The downloaded report records browser runner exit 1, 7,940 combined output bytes, SHA-256 `1d8a9f4d10c082b3505744c29dd075990ed6d98995ecc557acbc721ce171b3d3`, no summary at either mount and no matched file locations. This is the wrapper status. Neither browser child's status was recorded. The artifact contains a digest of the original output, not the original bytes. The 30 s process ceiling did not expire. No evidence identifies a failing test or even confirms that the document loaded. Keep this distinct from the [iframe incident register](PERFORMANCE.md#browser-results-and-incident-reconciliation).
+**Confirmed evidence.** The downloaded report records browser runner exit 1, 7,940 combined output bytes, SHA-256 `1d8a9f4d10c082b3505744c29dd075990ed6d98995ecc557acbc721ce171b3d3`, no summary at either mount and no matched file locations. This is the wrapper status. Neither browser child's status was recorded. The artifact contains a digest of the original output, not the original bytes. The 30 s process ceiling did not expire. No evidence identifies a failing test or even confirms that the document loaded. Keep this distinct from the [iframe incident register](PERFORMANCE_HISTORY.md#browser-results-and-incident-reconciliation).
 
 The workflow printed Google Chrome 158.0.8127.88 but supplied no executable to the runner. The [exact image inventory](https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md) also lists Chromium 158.0.8127.0. The [installer](https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/scripts/build/install-google-chrome.sh) exposes the separate Chromium snapshot under both names preferred by local discovery. It sets CHROME_BIN for Chrome while our override is CHROME_BINARY. Under the documented image defaults the harness would therefore select Chromium. The old log does not identify the actual child binary. The workflow now resolves Google Chrome once and uses that same executable for the version and all browser jobs, including Activity. Local discovery is unchanged.
 
@@ -1008,7 +1008,7 @@ Run `python3 tests/test_selection.py` when changing selection. It registers the 
 
 ### #084D focused reliability evaluation
 
-The [bounded experiment](PERFORMANCE.md#084d-focused-initialization-evaluation) recorded two unforced virtual-clock QualityComix timeouts in different cells. The focused and full workloads disagreed in the nested pressure cell. Controlled failures were detected, but equivalent sensitivity remains unproven. Preserve the [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) and keep UI selection limited to development. No release round or acceptance decision occurred.
+The [bounded experiment](PERFORMANCE_HISTORY.md#084d-focused-initialization-evaluation) recorded two unforced virtual-clock QualityComix timeouts in different cells. The focused and full workloads disagreed in the nested pressure cell. Controlled failures were detected, but equivalent sensitivity remains unproven. Preserve the [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate) and keep UI selection limited to development. No release round or acceptance decision occurred.
 
 ### #084C bounded validation
 
@@ -1250,7 +1250,7 @@ Acceptance uses the [existing revision convention](#reece-scoped-owner-acceptanc
 
 ## #071G-A published Chrome recovery
 
-The sanitized published baseline passed 324 Chrome checks at each deployment path on unchanged sequential runs. Two earlier observations remain open for #075A. #071E had a nested-path High Grade Comics initialization timeout. #071G had a root-path ComicConnect Copy URL and research-isolation initialization timeout. Both passed on unchanged sequential reruns. Their causes remain unconfirmed. [Performance investigation](PERFORMANCE.md#075a-browser-initialization-investigation)
+The sanitized published baseline passed 324 Chrome checks at each deployment path on unchanged sequential runs. Two earlier observations remain open for #075A. #071E had a nested-path High Grade Comics initialization timeout. #071G had a root-path ComicConnect Copy URL and research-isolation initialization timeout. Both passed on unchanged sequential reruns. Their causes remain unconfirmed. [Performance investigation](PERFORMANCE_HISTORY.md#075a-browser-initialization-investigation)
 
 ## #073 Heritage Auctions owner cases
 
@@ -1261,7 +1261,7 @@ Reuse the combined historical replay if it suffices for scoped acceptance. Prior
 
 Local regression HA-072-app checks the actual form, Open and Copy equality, raw group-grade and foreign-edition notices, and research isolation. HA-072-url-safety checks a malformed Heritage route without interrupting other cards.
 
-The final #072 local run passed 314 command-line tests with 20 browser-only skips and 332 Chrome tests per path. Exact model comparison counts were 1,517 command line and 1,532 per path. During the first Chrome run the nested-path Heritage Open/Copy check had one initialization timeout. Subsequent sequential runs initialized it with unchanged timeout settings. The cause remains unconfirmed. The deterministic card-count and checkbox test setup failures were corrected before the final run. [Investigation](PERFORMANCE.md#075a-browser-initialization-investigation)
+The final #072 local run passed 314 command-line tests with 20 browser-only skips and 332 Chrome tests per path. Exact model comparison counts were 1,517 command line and 1,532 per path. During the first Chrome run the nested-path Heritage Open/Copy check had one initialization timeout. Subsequent sequential runs initialized it with unchanged timeout settings. The cause remains unconfirmed. The deterministic card-count and checkbox test setup failures were corrected before the final run. [Investigation](PERFORMANCE_HISTORY.md#075a-browser-initialization-investigation)
 
 ## #073 integrated Heritage check after #072B
 
@@ -1290,7 +1290,7 @@ For #075, use **Copy URL** in local Comic Finder and paste into a fresh private 
 
 [Existing exact HC-08 replay](https://www.hipcomic.com/search?keywords=Batman&details_certification=cgc&details_grade=9-8-nm-mt,9-6-nm&listing_type=product&price_min=75&price_max=100) remains the combined Buy It Now case. General user-selectable format and auction-price semantics stay deferred.
 
-Final #074 local validation passed 329 command-line checks with 21 browser-only skips and 348 Chrome checks at each deployment path. Exact comparisons totaled 1,622 command line and 1,637 per Chrome path. The suite added eight command-line passes and one browser-only pass. Both Chrome runs used unchanged timeout settings and completed without an initialization timeout. [Payload and diagnostic scope](PERFORMANCE.md#074-hipcomic-candidate-payload-checkpoint)
+Final #074 local validation passed 329 command-line checks with 21 browser-only skips and 348 Chrome checks at each deployment path. Exact comparisons totaled 1,622 command line and 1,637 per Chrome path. The suite added eight command-line passes and one browser-only pass. Both Chrome runs used unchanged timeout settings and completed without an initialization timeout. [Payload and diagnostic scope](PERFORMANCE_HISTORY.md#074-hipcomic-candidate-payload-checkpoint)
 
 ## #075 HipComic scoped owner acceptance
 
@@ -1300,7 +1300,7 @@ HipComic is available with acceptance passed. Production remains `notReady`. The
 
 The final #075 local run passed 333 command-line tests with 21 browser-only skips and 352 Chrome tests at each deployment path. Exact model comparisons totaled 1,635 on the command line and 1,650 per Chrome path. Three exact fixtures and one lifecycle and evidence-scope check were added. The existing browser test also checks HC-A02 Open and Copy equality. Both paths ran sequentially with unchanged timeouts and no new failures.
 
-For the #075A stability contrast, run `python3 tests/run_browser.py --timings --diagnostics` once normally and `python3 tests/run_browser.py --timings --diagnostics --pressure-workers 6` on an eight-logical-CPU host. Diagnostics probe the local server before browser launch and summarize the browser's first document and metadata responses. The pressure option uses bounded local CPU workers and cleans them up after both paths. Existing iframe and process timeout settings are unchanged. [Stability findings](PERFORMANCE.md#initialization-stability-and-controls)
+For the #075A stability contrast, run `python3 tests/run_browser.py --timings --diagnostics` once normally and `python3 tests/run_browser.py --timings --diagnostics --pressure-workers 6` on an eight-logical-CPU host. Diagnostics probe the local server before browser launch and summarize the browser's first document and metadata responses. The pressure option uses bounded local CPU workers and cleans them up after both paths. Existing iframe and process timeout settings are unchanged. [Stability findings](PERFORMANCE_HISTORY.md#initialization-stability-and-controls)
 
 ## #076 WTC local validation and #077 owner checks
 
@@ -1327,21 +1327,21 @@ The owner confirmed WTC-A02 retained In stock and the other criteria and exclude
 
 Both native routes are available with acceptance passed. Production remains `notReady`. The implementation revision fingerprints the adapter bytes. The metadata revision fingerprints each accepted method configuration as compact UTF-8 JSON with sorted keys and the acceptance object excluded.
 
-Final #077 validation passed 344 CLI tests with 22 browser-only skips and 1,832 exact comparisons. The first Chrome root pass had one WTC Open and Copy initialization timeout. Nested passed. One unchanged sequential confirmation passed 364 tests and 1,847 comparisons per path. The timeout remains recorded for the Batch 4 review. [First-run diagnostics](PERFORMANCE.md#077-wtc-scoped-acceptance-payload-checkpoint)
+Final #077 validation passed 344 CLI tests with 22 browser-only skips and 1,832 exact comparisons. The first Chrome root pass had one WTC Open and Copy initialization timeout. Nested passed. One unchanged sequential confirmation passed 364 tests and 1,847 comparisons per path. The timeout remains recorded for the Batch 4 review. [First-run diagnostics](PERFORMANCE_HISTORY.md#077-wtc-scoped-acceptance-payload-checkpoint)
 
 ## #078 Shortboxed deferral regression
 
-The full CLI retained 344 passes, 22 browser-only skips and 1,832 exact model comparisons. The initial root Chrome run had a WTC Open/Copy initialization timeout and the nested path passed. One unchanged sequential confirmation passed 364 tests with 1,847 exact model comparisons per path. Archive validation reconciled the ten Shortboxed evidence records to their prior live values. The traceability report retains Shortboxed under its deferred portfolio. [Diagnostic record](PERFORMANCE.md#078-batch-4-closeout-payload-and-pending-recheck)
+The full CLI retained 344 passes, 22 browser-only skips and 1,832 exact model comparisons. The initial root Chrome run had a WTC Open/Copy initialization timeout and the nested path passed. One unchanged sequential confirmation passed 364 tests with 1,847 exact model comparisons per path. Archive validation reconciled the ten Shortboxed evidence records to their prior live values. The traceability report retains Shortboxed under its deferred portfolio. [Diagnostic record](PERFORMANCE_HISTORY.md#078-batch-4-closeout-payload-and-pending-recheck)
 
 ## #079A startup diagnostics and fixed-sample runs
 
-The standard Chrome suite and its timeout settings are unchanged. `--instrument-startup` serves temporary instrumented copies of startup sources and reports exact iframe stages, without editing production assets. `--only-wtc` executes the existing WTC Open/Copy case. Add `--cold-cache` for a no-store run or `--warm-wtc` to preload the app in the same profile. `--pressure-workers 6` adds bounded CPU pressure. These flags support a fixed-sample comparison and do not retry or suppress a failed test. Use the exact commands and scope notes in the [investigation methodology](PERFORMANCE.md#079a-batch-4-performance-and-initialization-investigation).
+The standard Chrome suite and its timeout settings are unchanged. `--instrument-startup` serves temporary instrumented copies of startup sources and reports exact iframe stages, without editing production assets. `--only-wtc` executes the existing WTC Open/Copy case. Add `--cold-cache` for a no-store run or `--warm-wtc` to preload the app in the same profile. `--pressure-workers 6` adds bounded CPU pressure. These flags support a fixed-sample comparison and do not retry or suppress a failed test. Use the exact commands and scope notes in the [investigation methodology](PERFORMANCE_HISTORY.md#079a-batch-4-performance-and-initialization-investigation).
 
-One uninstrumented root reference run timed out in the QualityComix Open/Copy iframe. One instrumented pressured nested run timed out before Chrome requested the test document. The WTC case passed in all runs that reached it. Neither failure was discarded or used to change timeouts. [Failure denominators and stages](PERFORMANCE.md#initialization-matrix-results-and-incident-disposition)
+One uninstrumented root reference run timed out in the QualityComix Open/Copy iframe. One instrumented pressured nested run timed out before Chrome requested the test document. The WTC case passed in all runs that reached it. Neither failure was discarded or used to change timeouts. [Failure denominators and stages](PERFORMANCE_HISTORY.md#initialization-matrix-results-and-incident-disposition)
 
 ## #079B matched CDP-clock regression
 
-The full suite can run through `--cdp-clock real` or `--cdp-clock virtual`, with `--node` pointing to a Node runtime with native WebSocket. Combining either mode with `--instrument-startup --diagnostics --timings` records the same stage and frame network evidence. The bounded matrix uses both paths, zero/six CPU workers, and three repetitions per cell. Run the usual sequential Chrome command separately as the production-source regression gate. [Matrix procedure and evidence](PERFORMANCE.md#079b-targeted-browser-reliability-and-mixed-retention)
+The full suite can run through `--cdp-clock real` or `--cdp-clock virtual`, with `--node` pointing to a Node runtime with native WebSocket. Combining either mode with `--instrument-startup --diagnostics --timings` records the same stage and frame network evidence. The bounded matrix uses both paths, zero/six CPU workers, and three repetitions per cell. Run the usual sequential Chrome command separately as the production-source regression gate. [Matrix procedure and evidence](PERFORMANCE_HISTORY.md#079b-targeted-browser-reliability-and-mixed-retention)
 
 All 24 scheduled #079B CDP path launches passed at 364 checks and 1,847 exact comparisons each, with no WTC recurrence. The original uninstrumented root/nested Chrome runs also passed. Release verification follows the bounded gate in the performance review. [Results and release gate](PERFORMANCE.md#disposition-and-bounded-release-gate)
 
@@ -1618,7 +1618,7 @@ Check all, date, filtered and selected records for each category and format. Use
 
 ### Bounded reliability result
 
-One standard sequential pair and exactly one [fixed eight-cell round](PERFORMANCE.md#disposition-and-bounded-release-gate) used the intended revision. Root preceded nested in each pair. The CDP commands followed the [browser experiment](PERFORMANCE.md#browser-experiment) with startup instrumentation, diagnostics, existing deadlines and zero or six pressure workers. Each pair's output and exit status were saved before proceeding. No retry, timeout change or failure trace was required.
+One standard sequential pair and exactly one [fixed eight-cell round](PERFORMANCE.md#disposition-and-bounded-release-gate) used the intended revision. Root preceded nested in each pair. The CDP commands followed the [browser experiment](PERFORMANCE_HISTORY.md#browser-experiment) with startup instrumentation, diagnostics, existing deadlines and zero or six pressure workers. Each pair's output and exit status were saved before proceeding. No retry, timeout change or failure trace was required.
 
 | Scheduled order | Root | Nested |
 | --- | ---: | ---: |

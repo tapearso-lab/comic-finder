@@ -4,7 +4,7 @@ December 24, 2026 (US Central)
 
 ## Most recent working session
 
-Base `65389c98ec3e43a73a5b5515b9e597e53b6bee56` is the committed and pushed documentation cost reduction. Hosted Regression #26 passed there. Owner also reports a passing hosted run for FE-3 at `2891c7c`, with run number and scope not captured. This session recorded that evidence and shortened the T1–T11 bullets in `AGENTS.md`, carried by the revision that follows the base. Older checkpoints live in [Project status history](PROJECT_STATUS_HISTORY.md#checkpoints). The [handoff base check](../tests/check_handoff.py) requires this file to name that parent revision. Preserve [OP20](TESTING.md#op20-functional-qualification), suspended TEST and default OFF shell. No remote operations.
+Base `5f7eaded75dbea6497e8323a9cfae4f9f5253fe3` is the committed and pushed documentation trim. Markdown-only pushes start no hosted run. This session moved dated measurements, payload checkpoints and experiment records verbatim from [Performance](PERFORMANCE.md) into [Performance history](PERFORMANCE_HISTORY.md), carried by the revision that follows the base. Performance went from 24,494 to about 2,900 words. It keeps the method, targets, bounded release gate, reporting procedure and current exceptions. Incoming anchors were rewritten and all local references validate. Preserve [OP20](TESTING.md#op20-functional-qualification), suspended TEST and default OFF shell. No remote operations.
 
 ## Next assignment
 

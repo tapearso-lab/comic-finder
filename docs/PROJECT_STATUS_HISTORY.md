@@ -28,7 +28,7 @@ Dated checkpoint paragraphs moved verbatim from the [current engineering milesto
 
 **#084I closed.** The owner approved permanent [hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) after the ordinary full run passed. The intermittent startup failure remains unexplained. Preserve prior failures and the [release gate](PERFORMANCE.md#disposition-and-bounded-release-gate).
 
-[#084D focused reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) recommends retaining all release cells. Two experimental virtual-clock QualityComix failures and the [#084C root development timeout](TESTING.md#084c-bounded-validation) remain unexplained. Selection remains for development only. No replacement or release change is approved.
+[#084D focused reliability evaluation](PERFORMANCE_HISTORY.md#084d-focused-initialization-evaluation) recommends retaining all release cells. Two experimental virtual-clock QualityComix failures and the [#084C root development timeout](TESTING.md#084c-bounded-validation) remain unexplained. Selection remains for development only. No replacement or release change is approved.
 
 The [#083B initialization timeout](TESTING.md#083b-desktop-acceptance) remains unresolved despite the successful #083C comparison and #083D bounded round. The Activity overhead exception applies only to the public beta.
 

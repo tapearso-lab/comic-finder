@@ -12,11 +12,11 @@ December 14, 2026. **#084 closed for local development.** The owner disabled hos
 | --- | --- | --- |
 | [#084B single pass](TESTING.md#084b-single-pass-validation) | 688 → 344 executions, 1.937 → 1.216 s, 4,186 → 191 bytes | CLI and evidence report |
 | [#084C focused UI](TESTING.md#084c-bounded-validation) | 1,076 → 400 executions, 7.915 → 4.106 s, 388 → 357 bytes | CLI plus both development mounts |
-| [#084D reliability evaluation](PERFORMANCE.md#084d-focused-initialization-evaluation) | 22 ordinary iframe attempts retained per launch. Focused and full results disagreed under pressure. | No replacement adopted |
+| [#084D reliability evaluation](PERFORMANCE_HISTORY.md#084d-focused-initialization-evaluation) | 22 ordinary iframe attempts retained per launch. Focused and full results disagreed under pressure. | No replacement adopted |
 | [#084E reporting](PERFORMANCE.md#084e-reliability-reporting) | 279,187 → 539 displayed bytes, five lines. Historical failure returned 1 with complete output. | Offline replay, no browser time saved |
 | #084F automation | Disabled by owner after two failed hosted runs | Hosted timing, cost and supervision savings unmeasured |
 
-These samples overlap and cannot be added. The [incident register](PERFORMANCE.md#browser-results-and-incident-reconciliation) remains open, including the #084C process timeout and two #084D QualityComix failures. HTTP 200 and cancellation do not establish the cause. Preserve the standard pair and all eight full CDP cells. Defer narrower CLI coverage and any reliability substitution. First correlate iframe removal, parent deadlines and network cancellation. Review actual usage, missed checks and human intervention after ten ordinary changes before further optimization.
+These samples overlap and cannot be added. The [incident register](PERFORMANCE_HISTORY.md#browser-results-and-incident-reconciliation) remains open, including the #084C process timeout and two #084D QualityComix failures. HTTP 200 and cancellation do not establish the cause. Preserve the standard pair and all eight full CDP cells. Defer narrower CLI coverage and any reliability substitution. First correlate iframe removal, parent deadlines and network cancellation. Review actual usage, missed checks and human intervention after ten ordinary changes before further optimization.
 
 ## Inventory and evidence
 
@@ -70,7 +70,7 @@ Emit one short summary per suite with revision, selected/executed/skipped/failed
 
 ## Can startup probes replace full repetitions?
 
-**#084D evaluation.** [Measured exposure, controlled faults and timings](PERFORMANCE.md#084d-focused-initialization-evaluation) support keeping the full release matrix. The focused trial preserved 22 ordinary frames per launch but changed their scheduling and disagreed with one full control. Reporting savings can be pursued independently.
+**#084D evaluation.** [Measured exposure, controlled faults and timings](PERFORMANCE_HISTORY.md#084d-focused-initialization-evaluation) support keeping the full release matrix. The focused trial preserved 22 ordinary frames per launch but changed their scheduling and disagreed with one full control. Reporting savings can be pursued independently.
 
 **Not yet.** [Incident evidence](PERFORMANCE.md#disposition-and-bounded-release-gate) separates #071E High Grade, #071G ComicConnect and #072 Heritage unknown stages, #077 WTC response without proven activation, #078 WTC missing timing, #079A QualityComix loaded with disabled controls, #079A pressure before any document request, #081A-1 ComicLink at 1024 px and #083B HipComic at 390 px. Missing timing cannot establish a missing request. The corrected blank-tab virtual budget and delayed Long Task reporting are separate diagnostic defects. A clean probe cannot close these incidents.
 
