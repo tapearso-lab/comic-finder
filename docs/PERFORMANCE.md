@@ -113,3 +113,19 @@ The [paired evidence](PERFORMANCE_HISTORY.md#085b-paired-comparison) remains the
 December 17, 2026. The runtime directory grew from 100,972 to 101,031 bytes. Changed JavaScript added 613 bytes in total. Shell size was unchanged, for 672 additional uncompressed bytes across the runtime files. Each eligible URL adds 15 ASCII bytes. No added requests.
 
 The [targeted capture fixture](../tests/activity-capture.mjs) saved 35 submissions. After five warmups the 30 paired samples showed submit p95 of 3.1 ms at the fixture baseline and 5.4 ms with capture. Paired p95 was **2.8 ms** against 2 ms, with four pairs over budget. Open and Copy paired p95 were 0.1 and 0.3 ms. This warning compares against the fixture’s historical baseline and cannot measure attribution alone. Preserve the miss for production qualification under the [#087A-P beta-only exception](DECISIONS.md#087a-p-beta-exception). The #085C exception applies only to that earlier release. No release or pressure round ran.
+
+## Activity submit overhead gate
+
+December 24, 2026. The owner-approved [gate](DECISIONS.md#activity-submit-overhead-gate) judges the 2 ms handler overhead as the median of five consecutive paired p95 runs, with no single run above 3 ms. It applies to submit, Open and Copy on unthrottled desktop Chrome. Keep it a release-checkpoint procedure, outside ordinary functional tests.
+
+Run from the repository root on an otherwise idle host and an unchanged revision, with `CHROME_BINARY` set:
+
+```sh
+for run in 1 2 3 4 5; do
+  node tests/run-activity-storage.mjs "$CHROME_BINARY" --capture | grep -o '"submit":{[^}]*}'
+done
+```
+
+Read `pairedDelta` from each line, round to 0.1 ms and take the median. Record all five values and the revision. Do not drop or replace a run.
+
+**December 24 evidence.** Revision `e5d0cec`, whose runtime code matches FE-3 at `2891c7c`. Apple M3, headless Chrome, 13 consecutive runs. Paired submit p95 in order: 2.0, 2.0, 1.8, 2.0, 1.8, 2.0, 2.7, 1.7, 1.7, 1.6, 1.6, 1.5, 1.6 ms. The median was 1.8 ms and the maximum 2.7 ms. Every window of five consecutive runs had a median of at most 2.0 ms, and the first four windows sat at exactly 2.0. Open and Copy stayed at 0.1 to 0.2 ms. Baseline submit p95 was 2.6 to 2.9 ms. Four runs reported 2.0 ms, one of them as 2.0000000298 from timer quantization. The gate passes on this evidence with little margin early in the sequence. Later runs were lower on the same code, so system noise exceeds the margin to the budget. One host, one revision, no throttling or physical device.

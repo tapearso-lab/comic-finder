@@ -373,6 +373,17 @@ The original browser-only, no-backend rule continues for ordinary search. The na
 
 December 17, 2026. Following [owner acceptance](TESTING.md#087a-affiliate-acceptance), the owner approved the [2.8 ms paired p95 Activity submit overhead](PERFORMANCE.md#087a-local-activity-sample) for the [affiliate beta candidate](PUBLIC_BETA.md#087a-p-publication) only. Production still requires ≤2 ms. Causation has not been established. Retain the [#085C exceptions and unresolved reliability dispositions](#085c-desktop-beta-authorization) in their original scope. No new failure is waived and all production qualification requirements remain in force. Publication requires separate authorization.
 
+## Activity submit overhead gate
+
+December 24, 2026. The owner approved a change in how the 2 ms Activity handler overhead is judged. The 2 ms target does not change. A single paired p95 over 30 samples is the second-largest sample and moves with system noise. Thirteen consecutive local runs of unchanged code ranged from 1.5 to 2.7 ms with a 1.8 ms median, and the fixture's 0.1 ms timer can report a 2.0 ms result as 2.0000000298.
+
+- **Statistic.** Run the capture fixture five consecutive times on the same idle host and unchanged revision. Each run keeps its 30 paired samples after five warmups. The median of the five paired p95 values must be at most 2.0 ms, rounded to the 0.1 ms timer resolution.
+- **Ceiling.** No single run may exceed 3.0 ms.
+- **Scope.** Submit, Open and Copy use the same statistic. The gate covers unthrottled desktop Chrome only. No phone or throttled threshold is set. Physical iPhone and Safari measurement remain required before production, and any device threshold follows that measurement.
+- **Evidence.** Preserve all five values and every failed run. Never discard an outlier or replace a run to obtain a pass. A failing median or ceiling needs investigation before approval.
+
+Earlier single-run misses stay recorded. The [#085C](#085c-desktop-beta-authorization) and [#087A-P](#087a-p-beta-exception) exceptions keep their original scope. They are not needed once this gate passes. The gate applies from the next checkpoint. [Procedure and December 24 evidence](PERFORMANCE.md#activity-submit-overhead-gate)
+
 ## #086B gateway direction
 
 The owner selected Cloudflare Workers Free for a future verification gateway, with AWS Lambda as fallback. Retain the GitHub Pages frontend. Target zero recurring infrastructure cost and at least 90% portable application code. Option B accepts structured search criteria. An arbitrary URL proxy is excluded.
