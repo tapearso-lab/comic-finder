@@ -3,6 +3,7 @@
 import collections,datetime,json,re,subprocess,sys
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
+from check_handoff import check_handoff
 def unique(pairs):
  result=dict(pairs); assert len(result)==len(pairs);return result
 def load(s):return json.loads(s,object_pairs_hook=unique)
@@ -60,6 +61,7 @@ for file in files:
  p=Path(file)
  if p.suffix=='.md':
   for ref in re.findall(r'\]\(([^ )\n]+)\)',p.read_text()):link(ref,p,p.parent)
+print(f'Passed: session handoff names base revision {check_handoff()[:12]}.')
 p=Path('data/dealers.json')
 live=load(p.read_text())
 # Pin the reachable historical seed blob so the reference survives commit-history rewrites.

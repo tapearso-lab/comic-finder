@@ -9,6 +9,7 @@ import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from check_handoff import HANDOFF, check_handoff
 from run_browser import FAILURE_LINE, LIFECYCLE_LINE, browser_evidence, completion_result, run
 from run_regression import main as runner, concise, execute, jobs, resolve_targets, scope
 from startup_probe import diagnostic_source, mark
@@ -210,6 +211,48 @@ def check_targets():
         assert b'first' in errors.buffer.getvalue() and b'not run' in errors.buffer.getvalue()
 
 
+def check_handoff_revision():
+    # DOC11. The handoff names the parent of its last commit, or HEAD while it has uncommitted edits.
+    with tempfile.TemporaryDirectory() as tmp:
+        def git(*args):
+            return subprocess.run(['git', '-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@example.com',
+                                   '-c', 'commit.gpgsign=false', *args],
+                                  check=True, capture_output=True, text=True).stdout.strip()
+
+        def rejected(path, text):
+            (Path(tmp) / path).write_text(text)
+            try:
+                check_handoff(tmp, path)
+            except AssertionError:
+                return True
+            return False
+
+        git('init', '-q')
+        (Path(tmp) / 'work.txt').write_text('a')
+        git('add', '.')
+        git('commit', '-qm', 'base')
+        base = git('rev-parse', 'HEAD')
+        handoff = Path(tmp) / HANDOFF
+        handoff.parent.mkdir()
+        handoff.write_text(f'Main at `{base}`.\n')
+        git('add', '.')
+        git('commit', '-qm', 'handoff')
+        assert check_handoff(tmp) == base
+        (Path(tmp) / 'work.txt').write_text('b')
+        git('commit', '-qam', 'later work')
+        assert check_handoff(tmp) == base
+        head = git('rev-parse', 'HEAD')
+        older = f'Main at `{git("rev-parse", "HEAD~1")}`.\n'
+        handoff.write_text(older)
+        git('commit', '-qam', 'handoff naming an older revision')
+        assert rejected(HANDOFF, older)
+        git('reset', '-q', '--hard', head)
+        handoff.write_text(f'Main at `{head}`.\n')
+        assert check_handoff(tmp) == head
+        for text in ('No revision.\n', f'Main at `{base[:12]}`.\n', 'Main at `' + '0' * 40 + '`.\n'):
+            assert rejected(HANDOFF, text), text
+
+
 def check_render_probe():
     # #087C-FE-1-R2. Instrument the real entry point without rewriting render arguments.
     app = Path(__file__).resolve().parents[1] / 'js/app.mjs'
@@ -226,6 +269,7 @@ def main():
     if not __debug__:
         raise RuntimeError('Enable assertions')
     check_targets()
+    check_handoff_revision()
     check_render_probe()
     assert resolve_targets('auto', {'hipcomic'}) == {'docs', 'hipcomic'}
     assert resolve_targets('ci', scope(['README.md'])) == {'docs'}
