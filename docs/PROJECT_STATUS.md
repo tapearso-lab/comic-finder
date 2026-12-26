@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 24, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 26, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**#087C-FE-3 awaits owner acceptance.** Committed and pushed at `2891c7c`. Owner reports a passing [hosted Regression](TESTING.md#087c-fe-3-release-composition) for that commit and for later documentation-tooling commit `65389c9`. Owner confirms hosted FE-2 passed. [Local release composition](TESTING.md#087c-fe-3-release-composition) passed focused functional checks. Submit capture p95 2.2 ms requires disposition. Shell OFF, TEST retained suspended. [Reece’s first](DECISIONS.md#d43--http-first-beta-release) can proceed independently after hosted acceptance, [restricted live qualification and operational approval](HTTP_BETA_READINESS.md#reeces-release-composition). No activation authorized. Dedicated regression ingress remains deferred.
+**#087C-FE-3 accepted December 26.** Owner confirmed comprehensive hosted Regression at executable baseline `2891c7c`. [FE-3 evidence and offline staging](TESTING.md#087c-fe-3-release-composition) support [Reece’s first](HTTP_BETA_READINESS.md#reeces-release-composition). The desktop submit gate passes. FE-3-OP accepted. [OP1 read-only preflight](TESTING.md#op1-suspended-provider-preflight) matched the retained deployment but found no visible zones or widgets. Deployment blocked pending clean baseline, approved origins, direct header trust, access, suspension confirmation, privacy, Free capacity and recovery controls. Shell OFF. Restricted browser and public gates remain open. No activation authorized. Dedicated regression ingress remains deferred.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 
