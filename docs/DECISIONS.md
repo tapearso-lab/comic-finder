@@ -349,6 +349,10 @@ December 18, 2026. Owner decisions based on the [HipCommerce response and outsta
 - **D8.** Keep method, fidelity and count completeness independent. See [coverage semantics](REQUIREMENTS.md#dealer-result-verification).
 - **D9–D10.** Implement required browser attribution in a separate focused change. Defer complex batching until multi-value filtering is qualified.
 
+## DOM-1 permanent domain
+
+December 26, 2026. Owner approved [permanent origins](ARCHITECTURE.md#permanent-origins) with GitHub Pages, GitHub source and Actions, existing Cloudflare Worker and durable accounting unchanged. Move the existing public application first. Keep verification disabled until separately qualified and authorized. Preserve [old-origin access before cutover](PUBLIC_BETA.md#domain-cutover). Historical vault import would need separate approval. No additional service or security exception approved.
+
 ## #087B-1 gateway implementation authorization
 
 December 18, 2026. The owner authorized verification gateway development independently of direct dealer API integration. This supersedes the #087B prerequisite for an authorized useful integration or separate offline proof. HipCommerce access does not block development. This step covers shared planning only. Retain all dealer access restrictions. Require explicit operational authorization for live dealer access and [qualification](TESTING.md#gateway-qualification) before enabling verification. No deployment authority is implied.

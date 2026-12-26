@@ -6,6 +6,12 @@ The [public beta](ROADMAP.md#accelerated-public-beta) is a mobile-first online a
 
 The app will launch searches using native dealer links or external search queries, with evidence-based disclosure for each criterion and will keep dealer-specific behavior in modular adapters. Use project-relative resource and navigation paths so the app can run from the GitHub Pages project subdirectory.
 
+### Permanent origins
+
+[DOM-1](DECISIONS.md#dom-1-permanent-domain) retains the GitHub Pages branch root. Serve the canonical app at `https://mycomicfinder.com` with GitHub handling the www redirect. Support both / and /comic-finder/ through relative paths. The [cutover](PUBLIC_BETA.md#domain-cutover) changes browser origin and Activity namespace. No automatic history transfer or application search state in bookmarks.
+
+Reserve `https://test.mycomicfinder.com` for restricted static FE-3 and `https://gateway.mycomicfinder.com` for the existing Worker. Never alias TEST to the public branch. An approved restricted static serving path and edge enforcement are dependencies. After separate authorization use the exact TEST origin then the canonical apex for APP_ORIGIN and shell data-origin. Use the gateway origin for GATEWAY_ORIGIN and shell content, with matching stage. No paths, ports, wildcards or www fallback. Preserve [FE-3 controls](HTTP_BETA_READINESS.md#reeces-release-composition), credential-free CORS, exact frame source and origin, server-side hostname, action and start binding. Keep the same executable bytes, writer, namespace, migration, replay and counters. Detach TEST before BETA.
+
 ## Online update consistency
 
 The static shell is the release entry point. [Version generation](../tools/version-assets.mjs) hashes sorted module paths and file digests together with the icon, stylesheet and runtime directory. A common 96-bit SHA-256 prefix identifies cache entries. The shell references the entry point, stylesheet and icon directly and maps every local module URL through a relative native import map. This covers transitive imports and delayed Activity imports. A query on the entry point alone would leave relative imports unversioned. Relative resolution preserves both deployment paths. The storage module still derives the same pathname, so the query never enters the vault name or cryptographic context.

@@ -54,6 +54,14 @@ December 26, 2026 around 16:15 UTC. Read-only Cloudflare management API and aggr
 
 Hold deployment pending [release controls](HTTP_BETA_READINESS.md#reeces-release-composition). Preserve D51–D54 live-first sequence after prerequisites.
 
+### DOM-1 domain readiness
+
+December 26, 2026. Clean local and remote main `9a5e5ca`. Read-only GitHub inspection confirmed built pages-beta root `18b708b`, branch publication, HTTPS enforcement and no custom domain. All 34 current public runtime bodies including the project root matched the [published manifest](087A_PUBLICATION.sha256). Verified all 35 Git paths and 42 staged FE-3 OFF paths by digest. Disposable local Chrome profiles loaded each unchanged payload under both / and /comic-finder/. Action Comics 520 generated 13 identical result-area anchor destinations across mounts within each build. No links followed. Reuse [accepted FE-3](#087c-fe-3-release-composition) and [publication evidence](PUBLIC_BETA.md#087a-p-publication). No new executable acceptance or live verification.
+
+Cloudflare API confirmed active Free zone, matching managed widget with pre-clearance disabled, retained OP20 deployment and SQLite identity, and no gateway custom domain binding. This supersedes OP1's empty zone and widget inventory only. Public DNS showed the verification TXT present and no apex A, AAAA or CAA answers. No positive routing answers for www CNAME or TEST and gateway A queries. DNS management and certificate APIs returned 403. Registrar, GitHub ownership verification, Universal SSL and backup certificate status rely on supplied dashboard evidence. No durable state inspection. [Operational gates](#op1-suspended-provider-preflight) still apply.
+
+Local ignored build/087C-DOM-1 contains proposed CNAME and candidate.sha256 (36 paths with LF-terminated hostname). Verify actual GitHub-created bytes at [cutover](PUBLIC_BETA.md#domain-cutover). No pre-cutover evidence establishes future redirects, certificate issuance or old vault access.
+
 ## 087C-FE-2 restricted browser
 
 December 23, 2026 on main at `0b43206`. Owner reports comprehensive hosted success for FE-1 including R2. The [browser port](../js/test-gateway.mjs) and [functional Worker](../gateway/cloudflare/functional.mjs) are qualified offline only. No remote operations.
