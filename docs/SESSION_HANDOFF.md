@@ -4,12 +4,12 @@ December 26, 2026 (US Central)
 
 ## Most recent working session
 
-Main at `9a5e5caa5404def9a0f4fb216c78e0ec13c7146a`, initially clean and synchronized. DOM-1 documentation uncommitted. [Provider and local evidence](TESTING.md#dom-1-domain-readiness) recorded. Ignored candidate manifest stays local. No executable or remote changes. Original Beta active, gateway OFF.
+Main at `5480a44dc4257fd371c645bca101b24c3ff259ab`, initially clean. DOM-3 uncommitted. [Local evidence](TESTING.md#dom-3-integration) and ignored build/087C-DOM-3 staged. [DOM-2](TESTING.md#dom-2-publication) supplied, local pages-beta behind. No remote actions. Gateway OFF.
 
 ## Next assignment
 
-Confirm old-origin preservation or fresh-start acceptance before requesting [Pages and DNS cutover](PUBLIC_BETA.md#domain-cutover) including GitHub's branch commit and rollback. No activation authorized. Verify the permanent domain before dealer work. Restricted static TEST serving path remains unresolved. Preserve the [FE-3 sequence](HTTP_BETA_READINESS.md#reeces-release-composition) and OP20 accounting.
+Obtain explicit commit and push authorization for hosted Regression. Then follow [owner controls](HTTP_BETA_READINESS.md#deployment-and-owner-controls) with separate deployment, Pages, live and activation gates. Preserve [OP20](TESTING.md#op20-functional-qualification). No dedicated TEST host. [Continuous coverage](GATEWAY_COORDINATION.md#operating-controls) still needs trusted reconciliation and renewal authority.
 
 ## Continuity
 
-Keep evidence anchors intact. TESTING.md split remains deferred.
+Preserve audit anchors. TESTING.md split remains deferred.

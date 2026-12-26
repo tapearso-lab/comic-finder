@@ -69,10 +69,17 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
       return seed ? service.rollover(seed, true) : { reason: 'denied' };
     }
     if (command === 'stop') return service.suspend(true);
+    const dealer = 'reeces-rare-comics';
+    if (command === 'status') return service.status(dealer);
+    if (command === 'hold-reeces') return service.suspendDealer(dealer, true);
     if (command === 'inspect') return service.inspect();
     if (command === 'cleanup') return service.cleanup();
     // A single operator window, shorter than the challenge replay horizon.
     const closes = Math.min(until, from + 240000);
+    if (command === 'resume-reeces' || command === 'reconcile-reeces') {
+      if (Date.now() >= closes) return { reason: 'expired' };
+      return command === 'resume-reeces' ? service.suspendDealer(dealer, false) : service.reconcileDealer(dealer);
+    }
     if (command === 'open') return Date.now() < closes ? service.suspend(false) : { reason: 'expired' };
     if (command === 'reject') {
       const handle = qualificationGateway({ ...ports, planner: await getPlanner(), criteria: normalizeCriteria(searches[0]).criteria,

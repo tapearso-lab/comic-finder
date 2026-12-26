@@ -349,6 +349,12 @@ December 18, 2026. Owner decisions based on the [HipCommerce response and outsta
 - **D8.** Keep method, fidelity and count completeness independent. See [coverage semantics](REQUIREMENTS.md#dealer-result-verification).
 - **D9–D10.** Implement required browser attribution in a separate focused change. Defer complex batching until multi-value filtering is qualified.
 
+## DOM-3 public Beta operation
+
+December 26, 2026. The owner accepted fresh Activity at the permanent origin without historical transfer. This closes the DOM-1 preservation gate. With only the owner known to use the application, use one public Beta frontend for bounded functional qualification and normal operation. Defer dedicated TEST hosting and reconsider broader separation before production readiness. No alternate UI, segmentation, extra deployment infrastructure or paid services for hypothetical adoption.
+
+This supersedes separate frontend and restricted static hosting requirements. Retain local deterministic development, hosted Regression, restricted gateway TEST for live qualification, separate live and activation authority, and all [HTTP protections](ARCHITECTURE.md#quotas-and-suspension), including Turnstile, authorization, accounting, privacy, independent holds and native fallback. After acceptance and activation leave verification available for ordinary Beta use, with administrative suspension during extended inactivity or as needed. [Current period limits](GATEWAY_COORDINATION.md#operating-controls) do not authorize unattended budget renewal.
+
 ## DOM-1 permanent domain
 
 December 26, 2026. Owner approved [permanent origins](ARCHITECTURE.md#permanent-origins) with GitHub Pages, GitHub source and Actions, existing Cloudflare Worker and durable accounting unchanged. Move the existing public application first. Keep verification disabled until separately qualified and authorized. Preserve [old-origin access before cutover](PUBLIC_BETA.md#domain-cutover). Historical vault import would need separate approval. No additional service or security exception approved.

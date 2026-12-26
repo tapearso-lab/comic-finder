@@ -15,7 +15,7 @@ export default {
   async fetch(request, env) {
     const receipt = Date.now();
     const token = request.headers.get('X-Operator');
-    const command = /^https:\/\/test\.invalid\/(install|rollover|inspect|open|stop|reject|cleanup|case[0-8])$/.exec(request.url)?.[1];
+    const command = /^https:\/\/test\.invalid\/(install|rollover|inspect|status|hold-reeces|resume-reeces|reconcile-reeces|open|stop|reject|cleanup|case[0-8])$/.exec(request.url)?.[1];
     const live = command ? undefined : deployment(env);
     const { from, until, closes } = windowFor(env, live);
     if (!(from <= receipt && receipt < until)) return deny();

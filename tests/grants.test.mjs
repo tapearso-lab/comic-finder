@@ -1513,6 +1513,11 @@ test('QP2 warning/stop projected on every envelope, latched until verified rollo
     const row = (await quotaMap(f)).get('resource');
     assert.equal(row.envelopes, Number(projected < 80000));
     assert.equal(row.stopped, projected >= 80000);
+    const status = await f.service.status(dealerId);
+    assert.equal(status.warning, projected >= 70000);
+    assert.equal(status.headroom, projected + 1 < 80000);
+    assert.equal(status.stopped, row.stopped);
+    assert.deepEqual(await f.service.status('invalid'), denied);
     f.clock(2000);
     assert.equal((await g.handle({})).status, 503);
     assert.deepEqual(await f.service.suspend(false), unavailable);
@@ -2342,13 +2347,34 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
       assert.equal((await control.browser(caps, { headers })).status, 403);
       if (stage === 'TEST') assert.equal((await control.browser(caps,
         { headers: { ...regular, 'CF-Connecting-IP': '192.0.2.8' } })).status, 403);
+      // DOM-3 private controls must never become public gateway routes.
+      for (const name of ['status', 'hold-reeces', 'resume-reeces', 'reconcile-reeces']) {
+        assert.equal(await control.call(name, 'b'.repeat(64)), 403);
+        assert.equal((await control.browser('/' + name, { method: 'POST', headers: regular })).status, 403);
+      }
+      assert.equal(await control.call('hold-other'), 403);
+      assert.deepEqual(await control.call('hold-reeces'), { suspended: true });
+      assert.deepEqual(await control.call('reconcile-reeces'), { suspended: true });
+      const state = await control.call('status');
+      assert.equal(state.manual, true);
+      assert.equal(state.automatic, false);
+      assert.equal(state.suspended, true);
+      assert.equal(state.warning, false);
+      assert.equal(state.headroom, true);
       assert.deepEqual(await control.call('open'), { suspended: false });
     } finally { await control.close(); }
+    const held = await launch();
+    try {
+      assert.equal((await held.call('status')).manual, true);
+      assert.deepEqual(await held.call('resume-reeces'), { suspended: false });
+      assert.equal((await held.call('status')).manual, false);
+    } finally { await held.close(); }
     delete bindings.START_MS;
     delete bindings.END_MS;
     const ordinary = await launch();
     try {
       assert.equal(await ordinary.call('open'), 403);
+      assert.equal(await ordinary.call('resume-reeces'), 403);
       await new Promise(resolve => setTimeout(resolve, 1050));
       widget = 'unique-' + stage;
       const first = await search(ordinary);
@@ -2493,6 +2519,11 @@ test('FE-3 charged ingress, client and stage isolation, transit and independent 
   const host = (stage, from = now) => compose(db, loader, false, assert.fail, JSON.stringify(usage),
     () => { calls++; return { valid: true }; }, { stage, from, until: usage.until });
   const first = host('TEST');
+  for (const command of ['resume-reeces', 'reconcile-reeces']) {
+    for (const elapsed of [239999, 240000, 240001])
+      assert.deepEqual(await first.operator(command, now - elapsed, now + 30000),
+        elapsed < 240000 ? { suspended: false } : { reason: 'expired' });
+  }
   assert.deepEqual(await first.operator('rollover', now, now + 30000), { suspended: true });
   assert.deepEqual(await first.operator('open', now, now + 30000), { suspended: false });
   const caps = { path: '/v1/capabilities', method: 'GET', body: '' };

@@ -4,6 +4,8 @@
 
 This assessment owns prerequisites and evidence gaps. See [current progress](PROJECT_STATUS.md#current-engineering-milestone) and [development authorization](DECISIONS.md#087b-1-gateway-implementation-authorization). Qualify [D21–D36](DECISIONS.md#087b-3c-2-admission-and-trust-policy) and [D37–D42](DECISIONS.md#gateway-capacity-ceilings) before activating the applicable capabilities. Apply [D43–D50](DECISIONS.md#http-beta-decisions) including the trust and API deferrals. Keep verification disabled until [dealer authorization](#dealer-authorization-queue) and [qualification](TESTING.md#gateway-qualification) pass.
 
+For Reece’s use the [current release gates](HTTP_BETA_READINESS.md#reeces-release-composition) and [OP20 results](TESTING.md#op20-functional-qualification). Earlier synthetic prerequisites below describe the original design sequence. Do not repeat them or require separate static TEST hosting.
+
 | Evidence class | Finding and remaining work |
 | --- | --- |
 | Repository observation | [Shared planning](ARCHITECTURE.md#shared-planning-and-api) runs without the frontend logger or Activity. [Fixture parity](TESTING.md#087b-1-planner-parity) covers existing searches only. Dealer response classification remains unqualified. |

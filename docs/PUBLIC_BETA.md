@@ -1,8 +1,29 @@
 # Public beta publication and hosted checks
 
+## Permanent Beta and FE-3 candidate
+
+[Open Beta](https://mycomicfinder.com/) · [DOM-2 evidence](TESTING.md#dom-2-publication). Published `pages-beta` root `d1f5701f58724440cdec72b272158480fad0487e` is the [36-file rollback checkpoint](DOM2_PUBLICATION.sha256). Preserve the empty .nojekyll and exact 17 ASCII bytes of CNAME (mycomicfinder.com without newline) in every content change. The DOM-1 staged newline is obsolete.
+
+After publication approval start from that verified remote tip, never the older local branch. Check the complete tracked path set and hashes before changing anything. Stage exactly the [TEST manifest](DOM3_TEST.sha256) from accepted `2891c7c9ebc94c1adcab46b32be9262f1b3b1c90` plus both markers. Replace only the OFF meta element in index.html with
+
+```html
+  <meta name="verification-gateway" data-stage="TEST" data-origin="https://mycomicfinder.com" content="https://gateway.mycomicfinder.com">
+```
+
+Compared with DOM-2 this adds browser-gateway, planner-core, reeces-scope, test-gateway and the three verification modules. It changes index.html, styles.css, runtime metadata, app, search and view. No deletions. All 37 versioned modules stay identical across stages. Local ignored build/087C-DOM-3 holds payload directories and sorted SHA-256 manifests (two spaces, relative paths, LF). Verify exact file sets and run `shasum -a 256 -c ../TEST.sha256` from TEST, substituting the matching name for each directory.
+
+| Payload | Paths | Bytes | Manifest SHA-256 |
+| --- | ---: | ---: | --- |
+| DOM2 | 36 | 354370 | `036046fa6c092bd145ae0ddfc4f3046da68dfca26dd8f248dad5b4d52f72886d` |
+| OFF | 43 | 377353 | `bc564311e8a16cb0c4f3d0d1c95962eafdc6eb8305ffcdbe2d8179b1cfd1f8bf` |
+| TEST | 43 | 377412 | `acf45a11db46ef74210ddede81fc5681dd2547fdab8d5aa374c18eff910fa5a7` |
+| BETA | 43 | 377412 | `4a57be52f926f20c34bd0d052b003e84d23ff350ae00a6980ef4f0aa41ffa305` |
+
+BETA replaces TEST in data-stage only after activation approval. OFF restores the accepted unconfigured shell. Publish only payload files, never manifests, maps or private settings. Use a normal forward branch commit, verify Pages deployment, served shell and versioned asset hashes, metadata pin and notice before [authorized submissions](HTTP_BETA_READINESS.md#reeces-release-composition). Restore OFF or exact DOM2 by forward commit under rollback authority. Preserve domain settings and Activity. Stale tabs require server-side isolation.
+
 ## Domain cutover
 
-Use the [approved origins](ARCHITECTURE.md#permanent-origins) and [DOM-1 evidence](TESTING.md#dom-1-domain-readiness). Change only the domain of the existing #087A-P release. Keep the old address active until owner approval. No gateway or TEST activation. Historical exact-file procedures below predate CNAME.
+**Historical procedure, completed.** Owner accepted fresh Activity. Use the [approved origins](ARCHITECTURE.md#permanent-origins) and [DOM-1 evidence](TESTING.md#dom-1-domain-readiness). Change only the domain of the existing #087A-P release. Keep the old address active until owner approval. No gateway or TEST activation. Historical exact-file procedures below predate CNAME.
 
 ### Preserve Activity before saving a custom domain
 
@@ -23,7 +44,7 @@ Notify affected users while the original address works. Allow time to preserve r
 
 **Rollback.** For content-only rollback keep CNAME. To reverse the domain move restore only the prior apex and www DNS state first, retaining ownership verification and the Pages claim during DNS drain to prevent dangling records. Remove the Pages custom domain under authorization, verify removal of CNAME and the original 35 paths, project URL, TLS and served hashes. Check cached redirects separately. Preserve both origins’ data. Rollback cannot merge vaults or guarantee immediate restored access.
 
-**Restricted follow-on.** Keep both reserved hosts unrouted. Before attaching the [Worker Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) require confirmed isolation, suspension, edge restrictions and recovery. Cloudflare creates gateway DNS and TLS. No manual CNAME to workers.dev. Check [client header behavior](https://developers.cloudflare.com/fundamentals/reference/http-headers/), exclude same-zone proxy subrequests, address overwrite, visitor-IP removal, caching, script rewriting and challenge interception. Allow credential-free preflight and the gateway frame only within approved restrictions. Preserve the gateway-only [widget hostname](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/). Resolve restricted TEST hosting before adding DNS. Follow [live qualification](HTTP_BETA_READINESS.md#reeces-release-composition) without additional dealer simulation.
+**Restricted follow-on.** Keep both reserved hosts unrouted. Before attaching the [Worker Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) require confirmed isolation, suspension, edge restrictions and recovery. Cloudflare creates gateway DNS and TLS. No manual CNAME to workers.dev. Check [client header behavior](https://developers.cloudflare.com/fundamentals/reference/http-headers/), exclude same-zone proxy subrequests, address overwrite, visitor-IP removal, caching, script rewriting and challenge interception. Allow credential-free preflight and the gateway frame only within approved restrictions. Preserve the gateway-only [widget hostname](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/). DOM-3 defers the TEST host entirely. Follow [live qualification](HTTP_BETA_READINESS.md#reeces-release-composition) without additional dealer simulation.
 
 ## #087A-P publication
 

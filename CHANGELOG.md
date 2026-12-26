@@ -1,5 +1,9 @@
 # Changelog
 
+## December 26, 2026 · Permanent Beta domain
+
+- [Comic Finder](https://mycomicfinder.com/) now serves the existing affiliate release at the new address. Activity starts fresh there. [Cutover evidence](docs/TESTING.md#dom-2-publication). Verification remains off.
+
 ## December 18, 2026 · Offline verification core (#087B-2)
 
 - Added [gateway contracts](docs/ARCHITECTURE.md#offline-gateway-contracts) and [offline tests](docs/TESTING.md#087b-2-offline-core). Recorded [API and HTML policy](docs/DECISIONS.md#087b-2-verification-policy). No live verification or browser changes.

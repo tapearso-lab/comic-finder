@@ -1,7 +1,7 @@
 import { grantPlan, grantSlots, prepareGrant, publish, redeem, validGrantRow } from './grants.mjs';
 import { digest, exact, handleToken, identifier } from './contracts.mjs';
 
-import { charge, covered, headroom, held, initialize, precharge, reserve, resetResources,
+import { charge, covered, headroom, held, initialize, precharge, reserve, resetResources, resourceStatus,
   sweepQuotas, validateQuotas } from './quotas.mjs';
 import { configuration, dealers, safeguards, validBounds, verificationMs } from './configuration.mjs';
 import { identities, validSession } from './sessions.mjs';
@@ -640,7 +640,12 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
 
   return {
     ...(!http && { issueStart, checkChallenge: context => processChallenge(context) }),
-    ...(http && { install, replaceLimits, suspendDealer: (id, value) => switchDealer(id, value, false),
+    ...(http && { install, replaceLimits,
+      status: id => dealers.includes(id) ? timed((_tx, time, control, _, q) => {
+        const { manual, automatic } = q.get(id);
+        return { suspended: control.suspended, manual, automatic, ...resourceStatus(q.get('resource'), time) };
+      }) : denied,
+      suspendDealer: (id, value) => switchDealer(id, value, false),
       reconcileDealer: id => switchDealer(id, false, true), rollover }),
     authorityFor: context => authorityFor(context), inspect,
     advancePolicy: () => timed((tx, time, control) => {

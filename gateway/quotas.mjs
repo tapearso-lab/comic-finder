@@ -33,6 +33,11 @@ function projected(row, envelopes, percent) {
   });
 }
 
+export function resourceStatus(row, time) {
+  return { from: row.bounds.from, visibleUntil: row.bounds.visibleUntil, envelopes: row.envelopes,
+    stopped: row.stopped, headroom: headroom(row, time), warning: projected(row, row.envelopes, warningPercent) };
+}
+
 export function headroom(row, time) {
   return covered(row, time) && !projected(row, row.envelopes + 1, stopPercent);
 }

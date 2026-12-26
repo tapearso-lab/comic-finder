@@ -18,7 +18,7 @@ Phase 1 launches searches and includes the approved [verification extension](#de
 
 ## Dealer result verification
 
-The [incremental beta decision](DECISIONS.md#d43--http-first-beta-release) starts with Reece’s advanced searches only. Use the same [qualified shapes](../js/reeces-scope.mjs) in browser and gateway. Leave all other searches native-only. Anonymous public use requires no tester credential. Show the automated search and abuse-control notice before submission when enabled.
+The [incremental beta decision](DECISIONS.md#d43--http-first-beta-release) starts with Reece’s advanced searches only. Use the same [qualified shapes](../js/reeces-scope.mjs) in browser and gateway. Leave all other searches native-only. The [shared Beta frontend](DECISIONS.md#dom-3-public-beta-operation) requires no tester credential. Restrict qualification at the gateway. Normal Beta verification is anonymous. Show the automated search and abuse-control notice before submission when enabled.
 
 Approved behavior under [#086D](DECISIONS.md#086d-gateway-baseline). The deployed browser search remains independent. Render ordinary links immediately. Keep every selected card visible in alphabetical order, with Open and Copy available for every generated link through pending, empty, suspended and failed states. Preserve link bytes, existing criterion assessments and search-fidelity caveats.
 

@@ -33,7 +33,7 @@ The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability
 | #084I | Closed with [permanent hosted Regression reactivation](TESTING.md#084i-hosted-regression-closeout) |
 | **#087B** | [Portable planning, authorization and grants](GATEWAY_COORDINATION.md#proposed-work-and-owner-gates), offline configuration and trust only, then isolated Cloudflare qualification before HTTP quota design, implementation and qualification |
 | #087C | Qualify Reece’s under separate authorization |
-| #087D | Initial frontend integration in restricted TEST |
+| #087D | [Public Beta frontend with restricted TEST gateway](HTTP_BETA_READINESS.md#reeces-release-composition) |
 | #087C and #087D | Separately qualify High Grade, Superworld and Dale Roberts, then complete four-dealer frontend integration |
 | HTTP beta | Acceptance and separately authorized republication, operational measurement, then HipComic API integration |
 | #088 | Dealer selection, bulk copy and visit tracking |

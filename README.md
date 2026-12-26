@@ -1,6 +1,6 @@
 # Comic Finder
 
-**[Open the Comic Finder public beta](https://tapearso-lab.github.io&#47;comic-finder/)** · Launched December 13, 2026
+**[Open the Comic Finder public beta](https://mycomicfinder.com/)** · Launched December 13, 2026
 
 Build searches across 12 comic dealers, review which filters each dealer supports and open or copy the generated links. Comic Finder requires an internet connection. Check inventory and prices on the dealer’s site.
 

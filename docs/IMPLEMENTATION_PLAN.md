@@ -7,7 +7,7 @@ Use the [roadmap](ROADMAP.md#086b-3-portable-gateway-architecture) for sequence,
 | Environment | Boundary |
 | --- | --- |
 | DEV | Local, offline fixtures |
-| TEST | Cloud, authorized testers only, reduced limits for qualification |
+| TEST | [Shared public frontend](ARCHITECTURE.md#permanent-origins), restricted gateway access and reduced qualification limits |
 | BETA | Anonymous public early access |
 | PROD | Future separate anonymous production environment |
 
