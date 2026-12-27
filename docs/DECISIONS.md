@@ -271,6 +271,8 @@ Owner revision #087C-FE-1-M1, December 22, 2026. See [verification requirements]
 
 ## Project-wide engineering and regression policy
 
+December 27, 2026 owner clarification. Scale validation to risk. Ordinary read-only inventory searches are low risk within approved access and consumption limits. Target reversible deployment checks to the change and rollback path. Require focused security tests for security-sensitive changes and explicit authorization for destructive operations. Reuse valid evidence and avoid redundant regression or independent audits. Preserve mandatory acceptance and live authorization. Deliver incrementally, observe operation, defer nonblocking improvements and edge cases, and consolidate documentation at meaningful milestones. Minimize token and purchased credit consumption. Reassess after two unsuccessful corrective attempts or sooner under existing stop rules. This grants no retries.
+
 Owner approved December 18, 2026. T1–T11 apply permanently across Comic Finder, starting with #087B-3BR-1. See [execution and evidence](TESTING.md#engineering-policy) and [agent instructions](../AGENTS.md#regression-workflow).
 
 | ID | Mandatory policy |
@@ -353,7 +355,7 @@ December 18, 2026. Owner decisions based on the [HipCommerce response and outsta
 
 December 26, 2026. The owner accepted fresh Activity at the permanent origin without historical transfer. This closes the DOM-1 preservation gate. With only the owner known to use the application, use one public Beta frontend for bounded functional qualification and normal operation. Defer dedicated TEST hosting and reconsider broader separation before production readiness. No alternate UI, segmentation, extra deployment infrastructure or paid services for hypothetical adoption.
 
-This supersedes separate frontend and restricted static hosting requirements. Retain local deterministic development, hosted Regression, restricted gateway TEST for live qualification, separate live and activation authority, and all [HTTP protections](ARCHITECTURE.md#quotas-and-suspension), including Turnstile, authorization, accounting, privacy, independent holds and native fallback. After acceptance and activation leave verification available for ordinary Beta use, with administrative suspension during extended inactivity or as needed. [Current period limits](GATEWAY_COORDINATION.md#operating-controls) do not authorize unattended budget renewal.
+This supersedes separate frontend and restricted static hosting requirements. Retain local deterministic development, hosted Regression, restricted gateway TEST for live qualification, separate live and activation authority, and all [HTTP protections](ARCHITECTURE.md#quotas-and-suspension), including Turnstile, authorization, accounting, privacy, independent holds and native fallback. After acceptance and activation leave verification available for ordinary Beta use, with administrative suspension during extended inactivity or as needed. See the subsequent [DOM-4 decision](#dom-4-attended-beta) for live qualification and renewal authority.
 
 ## DOM-1 permanent domain
 
@@ -615,3 +617,9 @@ On December 13, 2026 the owner accepted #081C **functionally** and prioritized e
 Complete #081D Activity and exports, then essential #081E integration, security and privacy checks. Keep the bounded browser reliability protocol. Move directly from candidate approval to separately authorized Pages publication and hosted smoke checks. Public beta availability is distinct from general production readiness. No dealer lifecycle flags change.
 
 Move Safari and physical mobile validation, extended performance and Firefox responsiveness work, physical storage pressure and suspended-tab investigations, installation and full offline/PWA enhancements to [Phase 2](ROADMAP.md#phase-2-verification-and-offline-work). Continue to block release on actual security, privacy, data integrity or core search failures. No authorization to publish accompanies this decision. [Beta acceptance](TESTING.md#public-beta-acceptance)
+
+## DOM-4 attended beta
+
+On December 27, 2026 the owner ended restricted TEST work and authorized direct public BETA qualification of Reece’s alone, one supervised search, then publication on success. For this attended UTC window only the owner accepts the risk of Free request exhaustion before emergency isolation as an exception to the [upstream bound](GATEWAY_COORDINATION.md#operating-controls). No new edge limiter. Keep existing accounting, warning, cutoff, Turnstile, origin, dealer and application controls, emergency block and rollback. No unattended renewal.
+
+The owner accepted pages-beta e6e4f74 and subsequently authorized continuous unattended operation subject to existing safeguards and consumption limits. This supersedes the administrative deadline. [Technical expiry](GATEWAY_COORDINATION.md#operating-controls) remains enforced. The attended exception does not by itself cover unattended operation.

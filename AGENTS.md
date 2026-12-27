@@ -3,7 +3,7 @@
 - Start with these instructions, the [context index](docs/CONTEXT.md), the current milestone in [project status](docs/PROJECT_STATUS.md) and the active [handoff](docs/SESSION_HANDOFF.md). Identify initial domains in the assignment and follow the index matrix for relevant sections before editing. All applicable obligations remain binding regardless of reading scope.
 - Before editing each path, read applicable AGENTS.md files from the repository root through its parent directory, even when starting elsewhere. Combine scopes across changes. [Component routes](docs/CONTEXT.md#reading-and-updating-matrix) link local guidance. Child instructions supplement all project obligations.
 - Expand through dependencies, security and privacy boundaries, compatibility, migrations, conflicting guidance, ambiguity and relevant historical defects. Resolve material uncertainty before proceeding. Follow [DOC1–DOC12](docs/DECISIONS.md#documentation-governance), including consequential references and generated records. Report significant reading, expansion reasons and changed documents in the completion report.
-- Update project status whenever meaningful status changes. Update the session handoff at the conclusion of each working session. Record incomplete work and unresolved decisions explicitly.
+- Consolidate documentation at meaningful milestones. Update project status for material changes and the handoff at session close when progress, blockers or next actions change. Record incomplete work and unresolved decisions explicitly.
 - Preserve detailed requirements, design decisions and evidence in their authoritative documents. Keep durable project knowledge in the repository and never rely exclusively on conversation history.
 - Record manual browser validation evidence before moving to another dealer. Mark tasks complete only when supporting evidence is recorded.
 - Follow the approved architecture. Keep implementations simple and modular. Follow the [dependency policy](docs/ARCHITECTURE.md#approved-dependency-policy). Obtain approval before adding runtime dependencies, adopting paid services or changing architectural direction. Implement only the approved phase and scope.
@@ -15,6 +15,8 @@
 - Report changed files, tests performed, limitations and recommended next steps after every implementation task.
 
 ## Regression workflow
+
+Apply the [risk-based policy](docs/DECISIONS.md#project-wide-engineering-and-regression-policy). Favor incremental delivery and observation using existing controls. Minimize tokens and purchased credits. Reuse valid evidence, avoid duplicate regression and independent audits, and defer nonblocking improvements and edge cases. After two unsuccessful corrective attempts, reassess the cause and approach before proceeding. Honor earlier stop conditions and retry limits.
 
 Follow the permanent [owner-approved T1–T33 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
 

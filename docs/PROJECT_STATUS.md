@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 26, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 27, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**DOM-4 suspended, public shell OFF.** [Firefox capabilities denial and recovery](TESTING.md#dom-4-firefox-stop) block Reece’s release. [IPv4 edge denial confirmed](TESTING.md#dom-4-dual-stack-correction). Exact dual-stack TEST correction locally validated. Hosted acceptance and restricted requalification pending. Owner prioritizes Reece’s alone and authorizes BETA activation and one public acceptance search only after mandatory gates pass. Preserve hosted Regression #27 and previous ingress evidence. [Unattended rollover](GATEWAY_COORDINATION.md#operating-controls) deferred.
+**Reece’s attended public BETA.** [Firefox verification succeeded](TESTING.md#dom-4-attended-beta). Owner accepted e6e4f74 under the [attended exception](DECISIONS.md#dom-4-attended-beta). Coverage ends December 28 at 00:00 UTC. Unattended operation authorized subject to safeguards. [Trusted rollover](GATEWAY_COORDINATION.md#operating-controls) remains unimplemented. Native links remain available after expiry.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 
