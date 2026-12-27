@@ -2270,6 +2270,22 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal((await b.call('cleanup')).removed, 0);
     assert.equal(sends, 1);
   } finally { await b.close(); }
+  // Reuse the stopped SQLite ledger with one charged send.
+  const priorStage = bindings.STAGE;
+  Object.assign(bindings, { STAGE: 'BETA', GATEWAY_ORIGIN: 'https://gateway.invalid' });
+  const migration = await launch();
+  try {
+    assert.equal(await migration.call('limit-500', 'b'.repeat(64)), 403);
+    assert.equal((await migration.call('status')).dealerDay, 20);
+    assert.ok((await migration.call('limit-500')).generation);
+    const migrated = await migration.call('status');
+    assert.deepEqual([migrated.dealerDay, migrated.dealerUsed, migrated.suspended], [500, 1, true]);
+    assert.ok((await migration.call('limit-20')).generation);
+    assert.equal((await migration.call('status')).dealerDay, 20);
+    assert.equal(sends, 1);
+  } finally { await migration.close(); }
+  bindings.STAGE = priorStage;
+  delete bindings.GATEWAY_ORIGIN;
   // FE-2. Same bundled Worker and writer, isolated TEST state and synthetic outbound ports.
   const tester = 'c'.repeat(64);
   Object.assign(bindings, { TEST_GATEWAY: 'https://gateway.invalid', TEST_ORIGIN: 'https://app.invalid',
@@ -2552,4 +2568,41 @@ test('FE-3 charged ingress, client and stage isolation, transit and independent 
   assert.equal(calls, 1);
   assert.equal((await host('TEST', now - 1).handle(caps, client, now + 10000)).status, 503);
   assert.equal(quotaRow(db, 'resource').envelopes, 5);
+});
+
+test('BETA Reece’s suspended 20 to 500 migration preserves rolling usage and rollback', async t => {
+  const db = database(t);
+  const now = Date.UTC(2026, 11, 27, 12);
+  t.mock.method(Date, 'now', () => now);
+  const from = now - 1000, until = now + 60000;
+  await round(db, assert.fail, true, assert.fail)('install', from, until);
+  const route = quotaRow(db, dealerId);
+  route.times = [now - 86400000, now - 86399999, now - 5000];
+  db.exec('UPDATE quota SET body=? WHERE k=?', JSON.stringify(route), dealerId);
+  const rows = () => db.exec('SELECT * FROM quota ORDER BY ordinal');
+  const prior = rows();
+  const run = (command, stage = 'BETA', start = from) =>
+    compose(db, assert.fail, false, assert.fail, undefined, assert.fail, { stage, from, until })
+      .operator(command, start, until);
+  const check = async (day, suspended) => {
+    const status = await run('status');
+    assert.deepEqual([status.dealerDay, status.dealerUsed, status.suspended], [day, 2, suspended]);
+    assert.deepEqual(rows(), prior);
+  };
+  await check(20, true);
+  assert.deepEqual(await run('limit-500', 'TEST'), denied);
+  assert.deepEqual(await run('limit-500', 'BETA', now - 240000), denied);
+  await run('open');
+  assert.deepEqual(await run('limit-500'), denied);
+  await check(20, false);
+  await run('stop');
+  assert.ok((await run('limit-500')).generation);
+  await check(500, true);
+  assert.deepEqual(await run('limit-500'), denied);
+  await run('open');
+  await check(500, false);
+  assert.deepEqual(await run('limit-20'), denied);
+  await run('stop');
+  assert.ok((await run('limit-20')).generation);
+  await check(20, true);
 });

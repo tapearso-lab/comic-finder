@@ -1,5 +1,5 @@
 import { permitted } from './browser.mjs';
-import { dimensions, safeguards, validBounds, verificationMs } from './configuration.mjs';
+import { configuration, dimensions, safeguards, validBounds, verificationMs } from './configuration.mjs';
 import { createAdmission } from './admission.mjs';
 import { precharge } from './quotas.mjs';
 import { digest, exact, parseRequest } from './contracts.mjs';
@@ -27,8 +27,10 @@ function bounds(from, until) {
   } };
 }
 
-const profile = { environments: ['test'], maxRows: 64, maxGrants: 20, cleanupBatch: 32,
+const qualification = { environments: ['test'], maxRows: 64, maxGrants: 20, cleanupBatch: 32,
   http: { delayMs: 1000, search: 1, day: 20 } };
+
+const beta = { ...qualification, http: { ...qualification.http, day: 500 } };
 
 // Only a reviewed deployment binding can supply the reconciliation. No request data.
 function reconciledBounds(raw, from, until) {
@@ -56,6 +58,12 @@ export function round(...args) {
 export function compose(db, getPlanner, install, request, reconciledUsage, validateBrowser, deployment) {
   const challenges = new Set();
   let busy = false;
+  // Select only a known fingerprint. SQLite validates the full policy again at wake.
+  let profile = qualification;
+  if (!install && deployment?.stage === 'BETA') {
+    const [row] = db.exec("SELECT body FROM authority WHERE k='control'");
+    if (JSON.parse(row.body).policy === configuration(beta).policy) profile = beta;
+  }
   const store = sqliteStore(db, profile, install);
   const protect = (purpose, data) => digest(JSON.stringify([purpose, data]));
   const service = createAdmission({ profile, store, now: Date.now, protect,
@@ -70,12 +78,18 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
     }
     if (command === 'stop') return service.suspend(true);
     const dealer = 'reeces-rare-comics';
+    // A single operator window, shorter than the challenge replay horizon.
+    const closes = Math.min(until, from + 240000);
+    if (command === 'limit-500' || command === 'limit-20') {
+      const next = command === 'limit-500' ? beta : qualification;
+      if (deployment?.stage !== 'BETA' || profile === next || Date.now() >= closes)
+        return { reason: 'denied' };
+      return service.replaceLimits(next.http);
+    }
     if (command === 'status') return service.status(dealer);
     if (command === 'hold-reeces') return service.suspendDealer(dealer, true);
     if (command === 'inspect') return service.inspect();
     if (command === 'cleanup') return service.cleanup();
-    // A single operator window, shorter than the challenge replay horizon.
-    const closes = Math.min(until, from + 240000);
     if (command === 'resume-reeces' || command === 'reconcile-reeces') {
       if (Date.now() >= closes) return { reason: 'expired' };
       return command === 'resume-reeces' ? service.suspendDealer(dealer, false) : service.reconcileDealer(dealer);

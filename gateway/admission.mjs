@@ -642,8 +642,9 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     ...(!http && { issueStart, checkChallenge: context => processChallenge(context) }),
     ...(http && { install, replaceLimits,
       status: id => dealers.includes(id) ? timed((_tx, time, control, _, q) => {
-        const { manual, automatic } = q.get(id);
-        return { suspended: control.suspended, manual, automatic, ...resourceStatus(q.get('resource'), time) };
+        const { manual, automatic, times } = q.get(id);
+        return { suspended: control.suspended, manual, automatic, dealerDay: http.day,
+          dealerUsed: times.filter(t => t > time - 86400000).length, ...resourceStatus(q.get('resource'), time) };
       }) : denied,
       suspendDealer: (id, value) => switchDealer(id, value, false),
       reconcileDealer: id => switchDealer(id, false, true), rollover }),
