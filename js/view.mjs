@@ -1,3 +1,4 @@
+import { eligibleDealer, verifyDealer } from './verification.mjs';
 import { recordAction } from './logger.mjs';
 import { affiliateNotice, operationalNotes, operationalHighlights } from './disclosures.mjs';
 
@@ -123,7 +124,28 @@ function showLink(link) {
 
 export const compareDealerNames = new Intl.Collator('en', { sensitivity: 'base' }).compare;
 
-export function renderResults(container, result) {
+const statuses = {
+  'exact-positive': 'Verified matches',
+  'potential-positive': 'Potential matches',
+  'confirmed-zero': '0 matches in the verified search',
+  partial: 'Partial check · Inventory uncertain',
+  unverified: 'Verification unavailable',
+};
+
+function verificationLabel({ outcome, partial, matching, potential }) {
+  if (!outcome.endsWith('-positive')) return statuses[outcome];
+  const parts = [];
+  if (matching) parts.push(matching + ' matching ' + (matching === '1' ? 'listing' : 'listings') + ' reported');
+  else if (outcome === 'exact-positive') parts.push(statuses[outcome]);
+  if (potential) parts.push(potential + ' potential ' + (potential === '1' ? 'match' : 'matches') + ' reported');
+  else if (outcome === 'potential-positive') parts.push(statuses[outcome]);
+  if (partial) parts.push('Partial coverage');
+  return parts.join(' · ');
+}
+
+export function renderResults(container, result, { gateway, signal, started } = {}) {
+  let check;
+
   const summary = element('p');
   summary.append(element('strong', 'Requested '), document.createTextNode(describeRequest(result.requested)));
   const cards = element('div');
@@ -134,6 +156,16 @@ export function renderResults(container, result) {
   for (const dealer of [...result.dealers].sort((a, b) => compareDealerNames(a.dealerName, b.dealerName))) {
     const card = element('article');
     card.append(element('h3', dealer.dealerName));
+    if (eligibleDealer(dealer)) {
+      const status = element('p', gateway ? 'Checking inventory…' : statuses.unverified);
+      status.setAttribute('role', 'status');
+      status.className = 'verification';
+      card.append(status);
+      if (gateway) check = async () => {
+        const verification = await verifyDealer(dealer, result.requested, gateway, signal, started);
+        if (!signal.aborted) status.textContent = verificationLabel(verification);
+      };
+    }
     if (dealer.status === 'unavailable') {
       card.append(element('p', dealer.reason));
       appendList(card, 'Unenforced', dealer.unenforced ?? []);
@@ -141,4 +173,5 @@ export function renderResults(container, result) {
     for (const link of dealer.links) card.append(showLink(link));
     cards.append(card);
   }
+  if (check) return Promise.resolve().then(check);
 }

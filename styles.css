@@ -124,6 +124,7 @@ main :is(button,.button):hover { filter: brightness(.94); }
 .dealer-cards { display: grid; gap: 1rem; align-items: start; }
 #results article { padding: 1rem 1.15rem; min-width: 0; }
 #results h3 { font-size: 1.2rem; line-height: 1.3; }
+#results .verification { font-size: .93rem; color: var(--muted); font-weight: 600; }
 #results h3 + p { margin-top: .7rem; }
 #results section {
   display: grid; grid-template-columns: minmax(0,1fr) auto;
