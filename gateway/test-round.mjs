@@ -64,15 +64,17 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
     const [row] = db.exec("SELECT body FROM authority WHERE k='control'");
     if (JSON.parse(row.body).policy === configuration(beta).policy) profile = beta;
   }
+  const monitoringOnly = deployment?.stage === 'BETA';
   const store = sqliteStore(db, profile, install);
   const protect = (purpose, data) => digest(JSON.stringify([purpose, data]));
-  const service = createAdmission({ profile, store, now: Date.now, protect,
+  const service = createAdmission({ profile, store, monitoringOnly, now: Date.now, protect,
     validate: ({ challenge }) => ({ valid: challenges.delete(challenge) }) });
   const authority = service.authorityFor({ environment: 'test', clientId: 'q'.repeat(43) });
   const ports = { stage: 'TEST', authority };
   async function operator(command, from, until, token, cutoff) {
     if (command === 'install' && !deployment) return service.install(bounds(from, until));
     if (command === 'rollover') {
+      if (monitoringOnly) return { reason: 'denied' };
       const seed = reconciledBounds(reconciledUsage, deployment?.from ?? from, deployment?.until ?? until);
       return seed ? service.rollover(seed, true) : { reason: 'denied' };
     }
@@ -141,7 +143,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
     const planner = await getPlanner();
     // The retained schema calls its sole accounting realm "test". Domain-separate
     // live environments without changing or resetting the existing quota ledger.
-    const admission = createAdmission({ profile, store, now: Date.now,
+    const admission = createAdmission({ profile, store, monitoringOnly, now: Date.now,
       protect: (purpose, data) => protect(purpose, purpose === 'environment' && deployment ?
         [deployment.stage, data] : data),
       validate(input) {

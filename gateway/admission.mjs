@@ -175,7 +175,7 @@ async function validation(validate, schedule, input, remaining) {
 }
 
 export function createAdmission({ store, limits: input, now, protect, validate, maxGrants: grants, profile,
-  randomBytes = () => crypto.getRandomValues(new Uint8Array(32)), schedule = scheduleTimeout }) {
+  monitoringOnly = false, randomBytes = () => crypto.getRandomValues(new Uint8Array(32)), schedule = scheduleTimeout }) {
   const settings = configuration(profile, input, grants);
   const { http, limits, maxGrants, environments, maxSessions, sessionMs, policy } = settings;
   const allowed = context => validClient(context) && (!environments || environments.includes(context.environment));
@@ -259,7 +259,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       tx.set('control', { ...control, time });
       current = fence();
       if (ticket && (!ticket.live() || ticket.period !== q.get('resource').bounds.from ||
-          !covered(q.get('resource'), time))) return unavailable;
+          (!monitoringOnly && !covered(q.get('resource'), time)))) return unavailable;
       const value = change(tx, time, control, deadline => { cutoff = deadline; }, q);
       if (value.session) sessionExpiry = time + sessionMs;
       if (value.grant) cutoff = time + value.remainingMs;
@@ -466,7 +466,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     }
     const epoch = domain.epoch;
     return timed((tx, time, control, _, q) => {
-      if (!value && (domain.pendingStop || !headroom(q.get('resource'), time) || domain.anomaly)) return unavailable;
+      if (!value && (domain.pendingStop || (!monitoringOnly && !headroom(q.get('resource'), time)) || domain.anomaly)) return unavailable;
       tx.set('control', { ...control, time, suspended: value, generation: control.generation + Number(value) });
       return { suspended: value };
     }).then(result => {
@@ -504,7 +504,9 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     if (!observe(ingress)) return timed(() => unavailable, null);
     const current = fence(), markers = new Map(domain.routes);
     const paid = await timed((tx, time, control, _, q) => {
-      const result = precharge(q, time);
+      // Preserve historical estimates for rollback. BETA uses provider analytics.
+      const resource = q.get('resource');
+      const result = monitoringOnly ? { period: resource.bounds.from, warning: false } : precharge(q, time);
       if (result.reason) {
         domain.epoch = {};
         if (!control.suspended)
@@ -512,7 +514,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         return result;
       }
       const epochs = new Map(dealers.filter(id => !held(q.get(id))).map(id => [id, q.get(id).epoch]));
-      return { ...result, epochs, until: q.get('resource').bounds.visibleUntil };
+      return { ...result, epochs, until: monitoringOnly ? Number.MAX_SAFE_INTEGER : resource.bounds.visibleUntil };
     }, ingress);
     if (paid.reason || !current()) return paid.reason ? paid : unavailable;
     const { epochs, period, until } = paid;
@@ -643,7 +645,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     ...(http && { install, replaceLimits,
       status: id => dealers.includes(id) ? timed((_tx, time, control, _, q) => {
         const { manual, automatic, times } = q.get(id);
-        return { suspended: control.suspended, manual, automatic, dealerDay: http.day,
+        return { suspended: control.suspended, manual, automatic, monitoringOnly, dealerDay: http.day,
           dealerUsed: times.filter(t => t > time - 86400000).length, ...resourceStatus(q.get('resource'), time) };
       }) : denied,
       suspendDealer: (id, value) => switchDealer(id, value, false),

@@ -1191,11 +1191,13 @@ test('FE-3 reviewed shapes, independent titles and issues, no price or grade-onl
 
 import { deployment, windowFor } from '../gateway/configuration.mjs';
 
-test('FE-3 deployment period stays within a UTC day independently of operator credentials', () => {
+test('FE-3 continuous BETA retains private expiry and TEST stays within a UTC day', () => {
   const env = { STAGE: 'BETA', GATEWAY_ORIGIN: 'https://gateway.invalid', BUDGET_FROM_MS: '1000' };
   for (const end of [86399999, 86400000, 86400001]) {
     const budget = deployment({ ...env, BUDGET_UNTIL_MS: String(end) });
-    assert.equal(windowFor(env, budget).closes, end <= 86400000 ? end : undefined);
+    assert.equal(windowFor(env, budget).closes, Number.MAX_SAFE_INTEGER);
+    const restricted = { ...env, STAGE: 'TEST', BUDGET_UNTIL_MS: String(end) };
+    assert.equal(windowFor(restricted, deployment(restricted)).closes, end <= 86400000 ? end : undefined);
   }
   for (const duration of [899999, 900000, 900001])
     assert.equal(windowFor({ ...env, START_MS: '1', END_MS: String(duration + 1) }).closes,

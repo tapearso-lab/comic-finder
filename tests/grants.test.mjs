@@ -2561,13 +2561,15 @@ test('FE-3 charged ingress, client and stage isolation, transit and independent 
     apiVersion: 1, plannerRevision: 'http-1b', dealerIds: [dealerId],
     criteria: normalizeCriteria({ title: 'Batman', issue: '412' }).criteria }) };
   assert.equal((await first.handle(issue, 'b'.repeat(43), now + 10000)).status, 403);
+  const prior = quotaRow(db, 'resource');
   assert.equal((await host('BETA').handle(issue, client, now + 10000)).status, 403);
+  assert.deepEqual(quotaRow(db, 'resource'), prior);
   assert.equal(calls, 0);
   const grant = await host('TEST').handle(issue, client, now + 10000);
   assert.equal(JSON.parse(grant.body).remainingMs, 29000);
   assert.equal(calls, 1);
   assert.equal((await host('TEST', now - 1).handle(caps, client, now + 10000)).status, 503);
-  assert.equal(quotaRow(db, 'resource').envelopes, 5);
+  assert.equal(quotaRow(db, 'resource').envelopes, 4); // Only TEST still reserves.
 });
 
 test('BETA Reece’s suspended 20 to 500 migration preserves rolling usage and rollback', async t => {
@@ -2605,4 +2607,60 @@ test('BETA Reece’s suspended 20 to 500 migration preserves rolling usage and r
   await run('stop');
   assert.ok((await run('limit-20')).generation);
   await check(20, true);
+});
+
+test('BETA 499 additional Reece’s searches cross UTC midnight without budget gating or quota reset', async t => {
+  const db = database(t);
+  const midnight = Date.UTC(2026, 11, 28);
+  const from = midnight - 2100000;
+  let now = from, sends = 0, challenges = 0;
+  t.mock.method(Date, 'now', () => now);
+  const model = await loadPlanner('http-1b', read('data/dealers.runtime.json'), pin);
+  const criteria = normalizeCriteria(searches[0]).criteria;
+  const dealer = model.plan(criteria).dealers.find(d => d.dealerId === dealerId);
+  await round(db, assert.fail, true, assert.fail)('install', from, midnight);
+  const connect = () => compose(db, () => model, false, () => {
+    sends++;
+    return new Response(reecePage(criteria, ['ACTION COMICS #520 CGC 9.8']),
+      { headers: { 'Content-Type': 'text/html' } });
+  }, undefined, () => ({ valid: true }), { stage: 'BETA', from, until: midnight });
+  let host = connect();
+  const command = name => host.operator(name, now, now + 60000);
+  assert.ok((await command('limit-500')).generation);
+  host = connect();
+  assert.deepEqual(await command('open'), { suspended: false });
+  const search = i => verifyDealer(dealer, criteria, { plannerRevision: 'http-1b',
+    challenge: () => 'offline-' + (++challenges),
+    send: envelope => host.handle(envelope, (i % 3 ? 'a' : 'b').repeat(43), now + 10000)
+  }, new AbortController().signal);
+  const legacy = quotaRow(db, 'resource');
+  for (let i = 0; i < 500; i++) {
+    now = from + i * 21000;
+    if (now === midnight) {
+      now--;
+      assert.deepEqual(await command('stop'), { suspended: true });
+      assert.deepEqual(await command('hold-reeces'), { suspended: true });
+      now++;
+      host = connect();
+      assert.deepEqual(await command('rollover'), denied);
+      assert.equal((await command('status')).manual, true);
+      assert.deepEqual(await command('resume-reeces'), { suspended: false });
+      assert.equal((await search(i)).outcome, 'unverified');
+      assert.equal((await command('status')).dealerUsed, i);
+      assert.deepEqual(await command('open'), { suspended: false });
+    }
+    const answer = await search(i);
+    assert.equal(answer.matching, '1', 'search ' + (i + 1) + ' ' + JSON.stringify(answer));
+  }
+  now += 21000;
+  assert.equal((await search(500)).outcome, 'unverified');
+  assert.equal(sends, 500);
+  const status = await command('status');
+  assert.deepEqual([status.dealerUsed, status.suspended, status.monitoringOnly], [500, false, true]);
+  assert.deepEqual(quotaRow(db, 'resource'), legacy);
+  db.exec("DELETE FROM quota WHERE k='global'");
+  host = connect();
+  assert.equal((await command('open')).reason, 'unavailable');
+  assert.equal((await search(501)).outcome, 'unverified');
+  assert.equal(sends, 500);
 });
