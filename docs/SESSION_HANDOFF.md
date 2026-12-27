@@ -4,7 +4,7 @@ December 27, 2026 (US Central)
 
 ## Most recent working session
 
-Main `a22e60f830928df841342bc6c710b204ee457391`. [Hosted acceptance and protected deployment](TESTING.md#dom-4-dual-stack-correction) passed. [Attended BETA](TESTING.md#dom-4-attended-beta) open on 4ac5b9b1, pages-beta e6e4f74. No further qualification submissions.
+Main `b74fde2f0ec037f9ad6696aeb6b24ea0c365be03`. [Reece’s limit migration](TESTING.md#reeces-beta-limit-migration) open on ee471a5f, pages-beta e6e4f74. To revert, stop privately, verify suspension, use limit-20 on the current Worker and confirm policy and usage before restoring 4ac5b9b1. Never restore the old Worker against the 500 policy.
 
 ## Next assignment
 
@@ -12,4 +12,4 @@ Owner accepted e6e4f74. Do not replay qualification or redeploy unchanged code. 
 
 ## Continuity
 
-Reuse accepted engineering and Regression #28. Preserve audit anchors. TESTING.md split deferred.
+Reuse accepted engineering and Regression #29. Preserve audit anchors. TESTING.md split deferred.

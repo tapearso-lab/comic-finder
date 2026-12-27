@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-**Reece’s attended public BETA.** [Firefox verification succeeded](TESTING.md#dom-4-attended-beta). Owner accepted e6e4f74 under the [attended exception](DECISIONS.md#dom-4-attended-beta). Coverage ends December 28 at 00:00 UTC. Unattended operation authorized with owner-managed edge rules and extended upstream exception. [Trusted rollover](GATEWAY_COORDINATION.md#operating-controls) remains unimplemented. Native links remain available after expiry.
+**Reece’s public BETA.** [Rolling dealer ceiling raised to 500](TESTING.md#reeces-beta-limit-migration). Independent resource limits unchanged. [Firefox verification succeeded](TESTING.md#dom-4-attended-beta). Owner accepted e6e4f74 under the [attended exception](DECISIONS.md#dom-4-attended-beta). Coverage ends December 28 at 00:00 UTC. Unattended operation authorized with owner-managed edge rules and extended upstream exception. [Trusted rollover](GATEWAY_COORDINATION.md#operating-controls) remains unimplemented. Native links remain available after expiry.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 
