@@ -2323,7 +2323,9 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     BUDGET_UNTIL_MS: String(Math.min(now + 900000, Math.ceil(now / 86400000) * 86400000)),
     END_MS: String(now + 900000) });
   const ip = '192.0.2.9';
-  bindings.TEST_CLIENT = await clientIdentity(ip, bindings.CLIENT_KEY);
+  const primary = '2001:db8::9', extraKey = 'e'.repeat(64);
+  bindings.TEST_CLIENT = await clientIdentity(primary, bindings.CLIENT_KEY);
+  bindings.TEST_IPV4 = extraKey + ':' + await clientIdentity(ip, extraKey);
   const regular = { Origin: headers.Origin, 'CF-Connecting-IP': ip };
   const liveCriteria = normalizeCriteria(searches[0]).criteria;
   const liveDealer = planner.plan(liveCriteria).dealers.find(d => d.dealerId === dealerId);
@@ -2341,12 +2343,22 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
   }
   for (const stage of ['TEST', 'BETA']) {
     bindings.STAGE = stage;
+    if (stage === 'BETA') {
+      delete bindings.TEST_CLIENT;
+      delete bindings.TEST_IPV4;
+    }
     const control = await launch();
     try {
       assert.deepEqual(await control.call('inspect'), { suspended: true });
       assert.equal((await control.browser(caps, { headers })).status, 403);
       if (stage === 'TEST') assert.equal((await control.browser(caps,
         { headers: { ...regular, 'CF-Connecting-IP': '192.0.2.8' } })).status, 403);
+      for (const address of [primary, ip, '2001:db8::8', '192.0.2.8']) {
+        const preflight = await control.browser('/v1/authorize', { method: 'OPTIONS',
+          headers: { ...regular, 'CF-Connecting-IP': address, 'Access-Control-Request-Method': 'POST',
+            'Access-Control-Request-Headers': 'content-type' } });
+        assert.equal(preflight.status, stage === 'BETA' || [primary, ip].includes(address) ? 204 : 403);
+      }
       // DOM-3 private controls must never become public gateway routes.
       for (const name of ['status', 'hold-reeces', 'resume-reeces', 'reconcile-reeces']) {
         assert.equal(await control.call(name, 'b'.repeat(64)), 403);

@@ -1149,6 +1149,29 @@ test('FE-3 anonymous edge identity, TEST restriction and exact JSON preflight', 
     { Origin: 'https://other.invalid' }, { 'Access-Control-Request-Headers': 'authorization,content-type' }])
     assert.equal((await pre(change)).status, 403);
   assert.equal((await pre({}, { TEST_CLIENT: '' })).status, 403);
+  // DOM-4: one additional exact IPv4 address alongside the original IPv6 identity.
+  const address = '192.0.2.19', secret = 'a'.repeat(64);
+  const ipv4 = { 'CF-Connecting-IP': address };
+  const binding = secret + ':' + await clientIdentity(address, secret);
+  const dual = { TEST_IPV4: binding };
+  assert.equal((await pre(ipv4)).status, 403);
+  assert.equal((await pre(ipv4, dual)).status, 204);
+  assert.equal((await pre({}, dual)).status, 204);
+  for (const other of ['192.0.2.18', '192.0.2.20', '2001:db8::2', '::ffff:192.0.2.19', '192.0.2.19/32'])
+    assert.equal((await pre({ 'CF-Connecting-IP': other, 'X-Forwarded-For': address }, dual)).status, 403);
+  for (const bad of ['', binding.slice(1), binding + 'a', binding + ':' + binding, binding.replace(':', ',')])
+    assert.equal((await pre(ipv4, { TEST_IPV4: bad })).status, 403);
+  assert.equal((await pre(ipv4, { ...dual, TEST_CLIENT: '' })).status, 403);
+  assert.equal((await pre({ ...ipv4, 'CF-Worker': 'other' }, dual)).status, 403);
+  const caps = new Request(env.GATEWAY_ORIGIN + '/v1/capabilities', { headers: { Origin: env.APP_ORIGIN, ...ipv4 } });
+  const expected = await clientIdentity(address, key);
+  for (const STAGE of ['TEST', 'BETA']) {
+    const answer = await ingress(caps, { ...env, ...dual, STAGE }, (_, identity) => {
+      assert.equal(identity, expected);
+      return { status: 200, body: '{}' };
+    });
+    assert.equal(answer.status, 200);
+  }
   for (const STAGE of ['TEST', 'BETA']) {
     const r = await pre({}, { STAGE });
     assert.equal(r.status, 204);

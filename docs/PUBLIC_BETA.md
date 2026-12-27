@@ -2,7 +2,7 @@
 
 ## Permanent Beta and FE-3 candidate
 
-[Open Beta](https://mycomicfinder.com/) · [DOM-2 evidence](TESTING.md#dom-2-publication). Published `pages-beta` root `d1f5701f58724440cdec72b272158480fad0487e` is the [36-file rollback checkpoint](DOM2_PUBLICATION.sha256). Preserve the empty .nojekyll and exact 17 ASCII bytes of CNAME (mycomicfinder.com without newline) in every content change. The DOM-1 staged newline is obsolete.
+[Open Beta](https://mycomicfinder.com/) · [DOM-2 evidence](TESTING.md#dom-2-publication). [OFF recovery](TESTING.md#dom-4-firefox-stop) published at `c778909637361a1e7977d20fc22639d1a6466f10` after the first Firefox attempt. Restricted TEST shell `1e562720d083ef9aa1ab0c34f183768ef1b3adf3` published December 27 UTC via [Pages run #6](TESTING.md#dom-4-ingress-and-test-publication). Keep gateway suspension independent of shell stage. Previous `pages-beta` root `d1f5701f58724440cdec72b272158480fad0487e` is the [36-file rollback checkpoint](DOM2_PUBLICATION.sha256). Preserve the empty .nojekyll and exact 17 ASCII bytes of CNAME (mycomicfinder.com without newline) in every content change. The DOM-1 staged newline is obsolete.
 
 After publication approval start from that verified remote tip, never the older local branch. Check the complete tracked path set and hashes before changing anything. Stage exactly the [TEST manifest](DOM3_TEST.sha256) from accepted `2891c7c9ebc94c1adcab46b32be9262f1b3b1c90` plus both markers. Replace only the OFF meta element in index.html with
 

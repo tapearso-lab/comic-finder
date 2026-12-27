@@ -49,9 +49,18 @@ export async function ingress(request, env, forward, frame) {
   let clientId;
   if (normal) {
     if (headers.has('Authorization') || headers.has('CF-Worker') || env.TEST_GATEWAY) return denied();
-    try { clientId = await clientIdentity(headers.get('CF-Connecting-IP'), env.CLIENT_KEY); }
-    catch { return denied(); }
-    if (env.STAGE === 'TEST' && clientId !== env.TEST_CLIENT) return denied();
+    const address = headers.get('CF-Connecting-IP');
+    try {
+      clientId = await clientIdentity(address, env.CLIENT_KEY);
+      if (env.STAGE === 'TEST' && clientId !== env.TEST_CLIENT) {
+        // The optional IPv4 credential only gates TEST. Never substitute it for the writer identity.
+        const extra = typeof env.TEST_IPV4 === 'string' &&
+          /^([a-f0-9]{64}):([a-zA-Z0-9_-]{43})$/.exec(env.TEST_IPV4);
+        if (!extra || address.includes(':') || typeof env.TEST_CLIENT !== 'string' ||
+            !/^[a-zA-Z0-9_-]{43}$/.test(env.TEST_CLIENT) ||
+            await clientIdentity(address, extra[1]) !== extra[2]) return denied();
+      }
+    } catch { return denied(); }
   } else if (!env.TESTER_DIGEST || env.TESTER_DIGEST === env.OPERATOR_DIGEST) return denied();
   if (method === 'GET' && path === '/challenge') return frame(env);
   const expected = path === '/v1/capabilities' ? 'GET' :
