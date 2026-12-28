@@ -164,7 +164,7 @@ form.addEventListener('submit', event => {
   finishSubmission({ submittedAt, criteria, result, generationMs, state: 'planned' });
   verification = new AbortController();
   const gateway = browserGateway(result.requested, gatewayConfig);
-  renderResults(content, result, { gateway, signal: verification.signal, started: start });
+  renderResults(content, result, { gateway, disabled: gatewayConfig?.dataset.stage === 'OFF', signal: verification.signal, started: start });
   heading.textContent = describeCoverage(result);
   expand.hidden = !content.querySelector('details');
   syncExpansion();

@@ -127,7 +127,7 @@ export const compareDealerNames = new Intl.Collator('en', { sensitivity: 'base' 
 const statuses = {
   'exact-positive': 'Verified matches',
   'potential-positive': 'Potential matches',
-  'confirmed-zero': '0 matches in the verified search',
+  'confirmed-zero': '0 results',
   partial: 'Partial check · Inventory uncertain',
   unverified: 'Verification unavailable',
 };
@@ -143,7 +143,7 @@ function verificationLabel({ outcome, partial, matching, potential }) {
   return parts.join(' · ');
 }
 
-export function renderResults(container, result, { gateway, signal, started } = {}) {
+export function renderResults(container, result, { gateway, disabled, signal, started } = {}) {
   let check;
 
   const summary = element('p');
@@ -157,7 +157,7 @@ export function renderResults(container, result, { gateway, signal, started } = 
     const card = element('article');
     card.append(element('h3', dealer.dealerName));
     if (eligibleDealer(dealer)) {
-      const status = element('p', gateway ? 'Checking inventory…' : statuses.unverified);
+      const status = element('p', gateway ? 'Checking inventory…' : disabled ? 'Verification off' : statuses.unverified);
       status.setAttribute('role', 'status');
       status.className = 'verification';
       card.append(status);
