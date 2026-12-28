@@ -62,6 +62,7 @@ export function aggregate(expected, results) {
   const seen = new Set();
   const matches = [];
   const counts = {};
+  let completeZeros = 0;
   let partial = results.length !== expected.length;
   for (const result of results) {
     const slot = slots.get(result?.binding);
@@ -72,6 +73,7 @@ export function aggregate(expected, results) {
       continue;
     }
     matches.push(result.outcome);
+    if (result.count === 0 && result.countComplete) completeZeros++;
     if (result.count > 0) {
       const key = result.outcome === 'exact-positive' ? 'matching' : 'potential';
       counts[key] = (counts[key] ?? 0n) + BigInt(result.count);
@@ -85,6 +87,8 @@ export function aggregate(expected, results) {
     }
   }
   if (!partial) return { outcome: 'confirmed-zero', partial };
+  // Every planned slot supplied a distinct, validated empty total. Filter fidelity stays partial.
+  if (completeZeros === expected.length) return { outcome: 'partial', partial, dealerZero: true };
   return matches.some(value => ['confirmed-zero', 'partial'].includes(value))
     ? { outcome: 'partial', partial } : unresolved;
 }

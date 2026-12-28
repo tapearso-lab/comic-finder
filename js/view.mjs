@@ -132,8 +132,13 @@ const statuses = {
   unverified: 'Verification unavailable',
 };
 
-function verificationLabel({ outcome, partial, matching, potential }) {
+function verificationLabel({ outcome, partial, matching, potential }, raw) {
   if (!outcome.endsWith('-positive')) return statuses[outcome];
+  if (raw) {
+    const count = matching ?? potential;
+    const total = count ? count + (count === '1' ? ' result' : ' results') : 'results';
+    return 'Dealer reported ' + total + ' · Raw grade filtering not fully supported';
+  }
   const parts = [];
   if (matching) parts.push(matching + ' matching ' + (matching === '1' ? 'listing' : 'listings') + ' reported');
   else if (outcome === 'exact-positive') parts.push(statuses[outcome]);
@@ -163,7 +168,21 @@ export function renderResults(container, result, { gateway, disabled, signal, st
       card.append(status);
       if (gateway) check = async () => {
         const verification = await verifyDealer(dealer, result.requested, gateway, signal, started);
-        if (!signal.aborted) status.textContent = verificationLabel(verification);
+        if (signal.aborted) return;
+        const zero = verification.outcome === 'confirmed-zero' || verification.dealerZero;
+        const raw = result.requested.certification === 'raw';
+        status.textContent = zero ? statuses['confirmed-zero'] : verificationLabel(verification, raw);
+        if (zero || (raw && verification.outcome.endsWith('-positive'))) {
+          // Keep the original actions and copy fallback. Preserve assessments in the plan.
+          for (const line of card.querySelectorAll('.limitation, .cautions')) line.remove();
+          if (zero) {
+            for (const detail of card.querySelectorAll('details')) {
+              if (detail.contains(detail.ownerDocument.activeElement))
+                detail.closest('section').querySelector('a').focus({ preventScroll: true });
+              detail.remove();
+            }
+          }
+        }
       };
     }
     if (dealer.status === 'unavailable') {
