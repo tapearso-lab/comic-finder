@@ -20,22 +20,26 @@ Phase 1 launches searches and includes the approved [verification extension](#de
 
 The [incremental beta decision](DECISIONS.md#d43--http-first-beta-release) starts with Reece’s advanced searches only. Use the same [qualified shapes](../js/reeces-scope.mjs) in browser and gateway. Leave all other searches native-only. The [shared Beta frontend](DECISIONS.md#dom-3-public-beta-operation) requires no tester credential. Restrict qualification at the gateway. Normal Beta verification is anonymous. Show the automated search and abuse-control notice before submission when enabled.
 
-Approved behavior under [#086D](DECISIONS.md#086d-gateway-baseline). The deployed browser search remains independent. Render ordinary links immediately. Keep every selected card visible in alphabetical order, with Open and Copy available for every generated link through pending, empty, suspended and failed states. Preserve link bytes, existing criterion assessments and search-fidelity caveats.
+Approved behavior under [#086D](DECISIONS.md#086d-gateway-baseline). The deployed browser search remains independent. Render ordinary links immediately. Keep every selected card visible in alphabetical order, with Open and Copy available for every generated link through pending, empty, suspended and failed states. Preserve link bytes and criterion assessments internally. Apply the Reece’s display rules below to search-fidelity caveats.
 
 Automatically verify authorized, qualified dealers asynchronously. [Subset authorization](DECISIONS.md#087b-3a-authorization-and-quotas) must retain eligible links when others are excluded. Treat exclusions as unresolved coverage. Require search-specific superset evidence whenever fidelity varies. No opt-in, toggle, new settings menu or first-use dialog. Cancel queued and outstanding work on a new search and ignore stale responses. Stop sending verification requests during suspension, avoid repeated availability polling and skip third-party security scripts when verification is known to be disabled. A gateway outage, denial, timeout or version mismatch must leave search and encrypted local Activity fully usable, with existing retention and exports unchanged.
 
 V1 recognizes a valid dealer search response. V2 distinguishes positive results from an explicit zero tied to that search. Neither proves the dealer applied the requested filters correctly.
 
-| Evidence for the dealer | Display meaning |
+| Evidence for the dealer | Internal verification meaning |
 | --- | --- |
 | At least one positive | Exact match only for exact fidelity. Otherwise report a potential match. Retain incomplete coverage when other links remain unverified. |
 | At least one generated link and every link explicitly empty | Confirmed zero only for exact scope or a proven superset on every link |
 | Empty plus any unresolved link, or only some links checked | Partial or unverified, never confirmed zero |
 | No links, V1 alone, unsupported, expired or failed checks | Unverified inventory |
 
-Show “0 results” only for a confirmed zero. Distinguish an explicitly disabled shell (“Verification off”) from an unavailable check and uncertain partial coverage. Automatic security checks reserve no space. Show a usable keyboard-accessible challenge whenever interaction is required.
+**Reece’s result card.** Show only “0 results” as the inventory status for a confirmed zero or when every generated dealer link returns a validated, complete, explicit zero count. Apply this to raw, certified and unrestricted searches. Omit filter qualifications and details on that card while retaining native actions. Missing, excluded, failed, challenged, ambiguous and stale responses cannot supply a zero.
 
-Report verification method, search fidelity, omitted criteria, count completeness and reason separately. Show [reported listing counts](DECISIONS.md#inventory-count-presentation) when available, including incomplete counts. Combine available counts within matching and potential groups separately. Listings may overlap. Keep qualitative status without a count and display zero only for confirmed zero. Partial grade coverage and incomplete or ambiguous responses cannot prove absence. Preserve ordinary search through any [verification policy](DECISIONS.md#087b-2-verification-policy) failure.
+For positive raw-only requests, show “Dealer reported 1 result” or “Dealer reported N results” when counted, otherwise “Dealer reported results”. Append “Raw grade filtering not fully supported”. Keep detailed assessments available on demand. A certified listing cannot prove raw availability. Preserve existing matching and potential counts for certified and unrestricted searches.
+
+Distinguish an explicitly disabled shell (“Verification off”) from an unavailable check and uncertain partial coverage. Automatic security checks reserve no space. Show a usable keyboard-accessible challenge whenever interaction is required.
+
+Report verification method, search fidelity, omitted criteria, count completeness and reason separately. Show [reported listing counts](DECISIONS.md#inventory-count-presentation) when available, including incomplete counts. Combine available counts within matching and potential groups separately. Listings may overlap. Keep qualitative positive status without a count. The Reece’s display exception does not change coverage classification. Partial grade coverage and incomplete or ambiguous responses cannot prove absence. Preserve ordinary search through any [verification policy](DECISIONS.md#087b-2-verification-policy) failure.
 
 Future [trusted sessions](GATEWAY_COORDINATION.md#trusted-sessions-and-configuration) preserve admission limits, individual search authorization, dealer quotas and suspension. Rotation must preserve active trust and rate windows. BETA and PROD verification are anonymous, with no accounts, passwords or persistent user identities. This excludes the independent local Activity password. Confirm mandatory interim privacy disclosures before public verification. See [data handling and service limits](ARCHITECTURE.md#portable-verification-gateway).
 

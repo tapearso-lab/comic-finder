@@ -4,9 +4,9 @@
 
 ## Current engineering milestone
 
-**#088 local only.** [Verification maintenance](TESTING.md#088-verification-maintenance) including #088-A rollback visibility passed focused offline checks. Intermittent live failure unresolved. Hosted acceptance and both publications pending.
+**Local presentation update.** [Reece’s native total policy](TESTING.md#reeces-dealer-total-presentation) passed focused offline checks. Hosted Regression and frontend publication pending.
 
-**Reece’s continuous public BETA.** [Monitoring-only deployment](TESTING.md#continuous-beta-verification) on Worker 93ce36db with accepted pages-beta e6e4f74. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
+**Reece’s continuous public BETA.** [#088-B published](TESTING.md#088-b-publication) on Worker 1cfb47a1 and pages-beta 521ee45 after owner-confirmed hosted Regression. Firefox qualification incomplete. [#088-D](TESTING.md#088-d-retained-firefox-tab) reproduced the blank box with the retained client only. Current Firefox passed offline with simulated callbacks. Fresh-document live confirmation remains open. Two submissions straddled the accounting baseline. Issue 1 remains open. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 

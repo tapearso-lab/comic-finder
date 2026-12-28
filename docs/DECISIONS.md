@@ -264,10 +264,12 @@ Initial allowance per regression covers Reece’s alone, five searches and **100
 Owner revision #087C-FE-1-M1, December 22, 2026. See [verification requirements](REQUIREMENTS.md#dealer-result-verification).
 
 - **D72** Show readily available listing counts from existing verified responses. Keep qualitative status when counts are absent.
-- **D73** Distinguish matching from potential listings. Only confirmed zero may display zero. Preserve authorization and outcome rules.
+- **D73** Distinguish matching from potential listings. Originally only confirmed zero could display zero. See the Reece’s exception below. Preserve authorization and outcome rules.
 - **D74** Allow indicative totals across responses even when listings may overlap. No deduplication, overlap analysis or exhaustive enumeration is required.
 - **D75** Withdrawn.
 - **D76** Do not request more pages or dealer searches for counts. Defer accuracy refinements until operational evidence or user feedback warrants them.
+
+**Owner clarification after #088-B, December 27, 2026 Central.** For Reece’s, the displayed zero describes the complete native search. This supersedes D73’s display restriction only for an explicit [dealer zero](REQUIREMENTS.md#dealer-result-verification). The owner’s raw minimum-grade example showed how an accurate partial fidelity label obscured the native total. Keep exact and proven-superset classification unchanged. Never treat omitted certification or uncertain raw interval overlap as a superset proof. Attribute positive raw-request counts to the dealer and retain one concise warning.
 
 ## Project-wide engineering and regression policy
 

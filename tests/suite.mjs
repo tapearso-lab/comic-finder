@@ -633,6 +633,40 @@ for (const width of [1024, 390]) {
         assert(doc.activeElement === anchor);
         assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
       }
+      // #088 owner clarification. The native total and requested filter fidelity are independent.
+      const raw = { certification: 'raw', gradeMode: 'min', gradeMin: '2.0' };
+      const certified = { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.8' };
+      for (const [filters, outcome, count, label] of [
+        [raw, 'partial', 0, '0 results'],
+        [certified, 'partial', 0, '0 results'],
+        [{}, 'confirmed-zero', 0, '0 results'],
+        [raw, 'potential-positive', 1, 'Dealer reported 1 result · Raw grade filtering not fully supported'],
+        [raw, 'potential-positive', 6, 'Dealer reported 6 results · Raw grade filtering not fully supported'],
+        [raw, 'potential-positive', null, 'Dealer reported results · Raw grade filtering not fully supported'],
+        [certified, 'exact-positive', 2, '2 matching listings reported'],
+        [raw, 'unverified', null, 'Verification unavailable'],
+      ]) {
+        const search = result({ title: 'Action Comics', issue: '520', ...filters });
+        const target = search.dealers.find(d => d.dealerId === dealer.dealerId);
+        const pending = renderResults(container, search, { signal: new AbortController().signal,
+          gateway: fixtureGateway(target, outcome, count, count !== null) });
+        const card = cardFor(container, dealer.dealerId);
+        const open = card.querySelector('a');
+        const focus = count === 0 && filters === raw ? card.querySelector('summary') : open;
+        focus.focus();
+        assert(doc.activeElement === focus);
+        await pending;
+        equal(status(), label);
+        assert(doc.activeElement === open && open.href === target.links[0].url);
+        equal(card.querySelector('button').textContent, 'Copy URL');
+        if (count === 0) assert(!card.querySelector('.limitation, .cautions, details'));
+        if (outcome === 'potential-positive') {
+          assert(!card.querySelector('.limitation, .cautions'));
+          assert(card.querySelector('details').textContent.includes('raw-only'));
+        }
+        if (outcome === 'unverified') assert(card.querySelector('.limitation'));
+        assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+      }
       // FE-2. Exercise the actual browser port without loading any external frame or URL.
       const { testGateway } = await import('../js/test-gateway.mjs');
       const page = new URL('https://app.invalid');

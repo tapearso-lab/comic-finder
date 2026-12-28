@@ -4,14 +4,12 @@ December 27, 2026 (US Central)
 
 ## Most recent working session
 
-Main `5f91728c6cedf9088b956647ff9ac97924cd41ee`. [#088](TESTING.md#088-verification-maintenance) including #088-A rollback compatibility uncommitted. [Continuous BETA verified](TESTING.md#continuous-beta-verification) on Worker 93ce36db, pages-beta e6e4f74. No daily renewal.
+Main `31d1aa6f2025dcc54f8951a978a684cc9af18135`. [#088-B](TESTING.md#088-b-publication) published. Local [Reece’s count presentation](TESTING.md#reeces-dealer-total-presentation) and release records uncommitted. Await owner authorization for main and publication. Hosted Regression required on the new revision. No daily renewal.
 
 ## Next assignment
 
-Keep Issue 1 open pending an affected example. Await owner authorization for commit and push, hosted Regression, then separate release and live checks. No live work in #088.
-
-Owner manages emergency blocking and monitors provider aggregates. Preserve rolling state and existing holds. Do not replay qualification. For rollback isolate first. Prior Worker ee471a5f uses the same 500 policy but requires valid reconciled coverage before reopening. Its archived estimates exclude subsequent BETA traffic. To restore native-only Pages verify the current publication and use .tmp/dom4shell.py OFF with its full hash. Prior OFF c778909.
+Live work stopped after both submissions. Private caller disposed. [#088-D](TESTING.md#088-d-retained-firefox-tab) reproduced the retained-tab behavior offline. Use a newly loaded, version-checked document for any separately authorized qualification. Frontend publication only for #088-C. No Worker change. Do not repeat submissions without fresh approval. Keep Issue 1 open. Preserve monitoring, holds and rolling usage. Follow [current recovery guidance](PUBLIC_BETA.md#088-maintenance-publication).
 
 ## Continuity
 
-Reuse Regression #30 for unchanged scope. Preserve audit anchors. TESTING.md split deferred.
+Owner confirmed hosted Regression on the accepted main revision. Preserve audit anchors. TESTING.md split deferred.

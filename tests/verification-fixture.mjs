@@ -2,7 +2,7 @@
 import { identity } from '../js/verification-wire.mjs';
 import { normalizeResult } from '../js/verification-results.mjs';
 
-export function fixtureGateway(dealer, outcome, count = 87) {
+export function fixtureGateway(dealer, outcome, count = 87, countComplete = false) {
   const reply = value => ({ status: 200, body: JSON.stringify(value) });
   return {
     plannerRevision: 'fixture',
@@ -15,7 +15,7 @@ export function fixtureGateway(dealer, outcome, count = 87) {
       const { binding } = await identity(JSON.parse(body), dealer.dealerId, 0, dealer.links[0], 'html');
       const positive = outcome.endsWith('positive');
       const fidelity = outcome === 'potential-positive' ? 'broadened' : outcome === 'partial' ? 'partial' : 'exact';
-      return reply({ binding, ...normalizeResult('html', { fidelity, omitted: [],
+      return reply({ binding, ...normalizeResult('html', { fidelity, countComplete, omitted: [],
         evidence: positive ? 'positive' : 'empty', count: positive ? count : 0 }) });
     },
   };

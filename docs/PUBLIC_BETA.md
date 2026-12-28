@@ -1,5 +1,15 @@
 # Public beta publication and hosted checks
 
+## 088 maintenance publication
+
+December 27 Central (December 28 UTC). Owner confirmed hosted Regression on main `31d1aa6f2025dcc54f8951a978a684cc9af18135`. Worker first, then Pages deployment 9 (run 52205372985) on `521ee45165b0e7ae945c43f22cf92e817b6db47a`. See [qualification](TESTING.md#088-b-publication). Only index.html and the app, view and browser-gateway modules changed on Pages. The same BETA meta overlay, empty .nojekyll and 17-byte CNAME remain.
+
+Before attended qualification, wait for the canonical asset checks, then open a fresh document or reload the existing tab once before entering criteria. Verify the loaded browser-gateway asset version against the published import map and confirm the private usage baseline before submitting. A retained tab keeps its loaded JavaScript through publication. [#088-D](TESTING.md#088-d-retained-firefox-tab) reproduced the earlier client’s empty frame. Never clear Activity or site storage for an upgrade.
+
+The local build/088B archive holds the two Worker modules in bundle and 43-path Pages snapshots. BETA is 378152 bytes (manifest SHA-256 `0c4d106a74ea7d07eb16767690b61d1a68510ef89fc3def620a98068dea4073f`). OFF is 378093 bytes (`17e4b36cfb06c1c251311562fb688e26c45178a2216f7845e9894a61afd5528f`). Verify the remote tip and complete manifest before a forward recovery commit. Use the matching OFF shell for native-only recovery. The earlier DOM-4 shell script expects the old assets.
+
+Isolate first if rollback is required. Preserve the current writer and rolling state. Prior Pages `e6e4f746b7374e48ffefb2b8ad62f82b0aa3c420` matches the BETA manifest below. Restore that complete tree before reverting to Worker `93ce36db-27cf-48c5-a7d2-7ed401fd560d` (build/087C-DOM-4/continuous). Verify settings, hashes, holds and usage before reopening. Reuse [retained-tab compatibility](TESTING.md#088-verification-maintenance).
+
 ## Permanent Beta and FE-3 candidate
 
 [Open Beta](https://mycomicfinder.com/) · [DOM-2 evidence](TESTING.md#dom-2-publication). [OFF recovery](TESTING.md#dom-4-firefox-stop) published at `c778909637361a1e7977d20fc22639d1a6466f10` after the first Firefox attempt. Restricted TEST shell `1e562720d083ef9aa1ab0c34f183768ef1b3adf3` published December 27 UTC via [Pages run #6](TESTING.md#dom-4-ingress-and-test-publication). Keep gateway suspension independent of shell stage. Previous `pages-beta` root `d1f5701f58724440cdec72b272158480fad0487e` is the [36-file rollback checkpoint](DOM2_PUBLICATION.sha256). Preserve the empty .nojekyll and exact 17 ASCII bytes of CNAME (mycomicfinder.com without newline) in every content change. The DOM-1 staged newline is obsolete.

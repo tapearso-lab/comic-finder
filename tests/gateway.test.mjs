@@ -175,6 +175,21 @@ test('explicit evidence, independent count completeness and qualified supersets'
   assert.equal(result.raw, undefined);
 });
 
+test('088 owner policy separates complete dealer zeros from filter fidelity', () => {
+  const a = { binding: 'a'.repeat(64), method: 'html' };
+  const b = { ...a, binding: 'b'.repeat(64) };
+  const raw = { ...a, ...normalizeResult('html', { ...empty, fidelity: 'partial', omitted: ['certification'] }) };
+  const other = { ...b, ...normalizeResult('html', empty) };
+  assert.deepEqual(aggregate([a, b], [other, raw]), { outcome: 'partial', partial: true, dealerZero: true });
+  for (const results of [[raw], [raw, raw], [raw, { ...other, binding: 'c'.repeat(64) }],
+    [raw, { ...other, countComplete: false }], [raw, { ...other, count: null, countComplete: false }],
+    [raw, { ...other, reason: 'match' }], [raw, { ...b, ...normalizeResult('html', null) }],
+    [raw, { ...b, ...normalizeResult('html', exact) }]]) {
+    assert.notEqual(aggregate([a, b], results).dealerZero, true);
+  }
+  assert.notEqual(aggregate([a, null], [raw]).dealerZero, true);
+});
+
 test('no zero on missing, stale, duplicate or partial links and only validated listing counts', () => {
   const a = { binding: 'a'.repeat(64), ...normalizeResult('api', empty) };
   const b = { ...a, binding: 'b'.repeat(64) };
