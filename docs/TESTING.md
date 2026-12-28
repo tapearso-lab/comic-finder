@@ -1,5 +1,11 @@
 # Testing and release acceptance
 
+## 089 Firefox acceptance
+
+December 28, 2026. **Owner accepted and closed #089** after [Invisible activation](PUBLIC_BETA.md#089-b-publication-and-activation). Both authorized Firefox searches for Adventure #414, raw only, passed. A used minimum grade 2.0 and B used any grade. The owner confirmed correct inventory presentation and filter warnings for each.
+
+Both checks completed automatically without a checkbox, visible widget, blank space or layout displacement. Open and Copy were available immediately. Each search created one ordinary Activity entry. Both authorized submissions are complete.
+
 ## 088-E frontend acceptance
 
 December 28 UTC. [Frontend publication](PUBLIC_BETA.md#088-e-frontend-publication) verified against clean local and GitHub tips. Worker 1cfb47a1 still at 100% with both module hashes, namespace, migration and settings unchanged. Asset version check passed. GitHub Pages run 52207968794 (#10) passed. Canonical HTTPS root and all 40 runtime assets matched the staged hashes, including versioned browser-gateway.mjs (`e71c8f5b0099811d4439fe67`) and pinned metadata.

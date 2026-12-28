@@ -4,9 +4,9 @@
 
 ## Current engineering milestone
 
-**[#089-A](PUBLIC_BETA.md#089-a-invisible-turnstile)** prepared locally for owner review. Managed remains live. Invisible acceptance pending.
+**[#089 accepted and closed](TESTING.md#089-firefox-acceptance).** Invisible Turnstile is [live on pages-beta 4b6725a](PUBLIC_BETA.md#089-b-publication-and-activation). Both owner Firefox searches completed automatically. Per-search validation continues under the [D45 trusted-session deferral](DECISIONS.md#d45--trusted-session-deferral).
 
-**Reece’s continuous public BETA.** [#088-E](TESTING.md#088-e-frontend-acceptance) published on pages-beta 8396998 after owner-confirmed hosted Regression. Worker 1cfb47a1 unchanged. Fresh Firefox returned the expected empty and positive presentations. Both required interaction. Automatic presentation retains offline evidence only. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
+**Reece’s continuous public BETA.** Worker 1cfb47a1 unchanged. [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 

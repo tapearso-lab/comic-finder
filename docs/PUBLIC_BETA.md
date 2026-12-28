@@ -1,12 +1,20 @@
 # Public beta publication and hosted checks
 
+## 089-B publication and activation
+
+December 28, 2026. Automatic Regression 52338061286 passed on main e66309ba159c8d3fd42743bf406e3b298e44b80d. Pages 52338422924 passed on pages-beta 4b6725aa0ae82b1985a4caadaaea38aa8c474e8a. Only index.html changed. All 43 staged files matched the publication tree (build/089B/BETA.sha256 digest df2a72732285f7c4903486782d66245ee87fac8cb4ac51359c45c271cbe350a1). Canonical HTTPS root including the addendum and all 40 runtime assets matched before activation.
+
+Cloudflare confirmed the existing Comic Finder Gateway update. Reload and edit showed Invisible, gateway.mycomicfinder.com and pre-clearance off. Worker 1cfb47a1 unchanged. No dealer submissions by the agent. Both [owner Firefox searches passed](TESTING.md#089-firefox-acceptance). #089 is closed. Retain the [Managed rollback procedure](#089-a-invisible-turnstile).
+
+Cloudflare MCP connectivity and read access are verified per owner report. MCP write permissions remain unverified. The widget change used the Cloudflare dashboard.
+
 ## 089-A Invisible Turnstile
 
 Owner chose [Invisible](https://developers.cloudflare.com/turnstile/concepts/widget/) for each eligible search. The visible search privacy policy references the required addendum. Keep D45, Siteverify, limits and independent 15% reserves unchanged. The existing frame acknowledges hidden presentation before rendering and still supports Managed interaction.
 
 1. After approval and passing hosted Regression on the reviewed revision, publish the shell with the existing BETA overlay and both markers. Verify canonical content in a fresh tab, including keyboard access to the addendum before search. Keep Managed until verified.
 2. In [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/) select the existing widget matching the gateway hostname and deployed sitekey. Open Settings → Widget mode → Invisible. Save and reopen to verify. Leave hostnames, keys, pre-clearance and all other settings untouched. Stop if a replacement is requested.
-3. Only with separate live approval and available headroom, use fresh Firefox on the published page. For #089-B the owner submits Adventure #414 raw only twice, first with minimum grade 2.0, then any grade. Confirm immediate Open and Copy without opening dealer links, no checkbox, frame gap or movement during verification, and a completed dealer response (inventory may vary). Record UTC, revision, outcome, Activity count and available provider metrics. Unknown coverage, timeout or interaction fails acceptance. Stop without retry.
+3. The [#089 acceptance searches](TESTING.md#089-firefox-acceptance) are complete. Additional live checks require fresh owner authorization.
 4. To roll back, restore Managed in the same settings, save and verify in a fresh tab. Keep the disclosure. Restore Managed before any shell rollback to 8396998. No Worker change or key rotation.
 
 ## 088-E frontend publication

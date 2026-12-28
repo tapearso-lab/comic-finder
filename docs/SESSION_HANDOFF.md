@@ -4,16 +4,12 @@ December 28, 2026 (US Central)
 
 ## Most recent working session
 
-Main `5edd6a8919e16f69b3643a9ff95c70c801eb65c8`. [#088-E](TESTING.md#088-e-frontend-acceptance) published on pages-beta 8396998. Worker 1cfb47a1 unchanged. Operational documentation uncommitted. Continuous BETA remains enabled.
+Main e66309ba159c8d3fd42743bf406e3b298e44b80d. [#089-B](PUBLIC_BETA.md#089-b-publication-and-activation) published on pages-beta 4b6725a. Invisible confirmed. Worker 1cfb47a1 unchanged. [#089 accepted and closed](TESTING.md#089-firefox-acceptance). Publication and closeout records remain uncommitted.
 
 ## Next assignment
 
-[#089-A](PUBLIC_BETA.md#089-a-invisible-turnstile) privacy link and transition instructions ready for review alongside uncommitted #088-E updates. No publication or mode change. Hosted Regression and live confirmation pending.
-
-## Prior #088-E observations
-
-Both authorized submissions completed. No retries or additional submissions without fresh approval. Both prompted for interaction. Keep automatic presentation distinct from live evidence. Owner decides Issue 1 and #088 closure. Preserve monitoring, holds and rolling usage. Follow [frontend recovery guidance](PUBLIC_BETA.md#088-e-frontend-publication).
+Ready for owner scope for #090. The #089 override has expired. Resume normal [engineering policy](TESTING.md#engineering-policy), including T1–T33 and DOC1–DOC12. Use targeted local tests and hosted Regression as the acceptance gate. Run full local regression only when justified.
 
 ## Continuity
 
-Owner confirmed hosted Regression on the accepted main revision. Preserve audit anchors. TESTING.md split deferred.
+Both live submissions are complete. No further searches without fresh authorization. Preserve monitoring, holds, rolling usage, independent 15% reserves and [D45](DECISIONS.md#d45--trusted-session-deferral). See [Cloudflare MCP access and rollback](PUBLIC_BETA.md#089-b-publication-and-activation). Issue 1 and #088 disposition remain with the owner. TESTING.md split deferred.
