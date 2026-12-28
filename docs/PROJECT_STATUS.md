@@ -1,12 +1,12 @@
 # Project status
 
-**As of December 27, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 28, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**Local presentation update.** [Reece’s native total policy](TESTING.md#reeces-dealer-total-presentation) passed focused offline checks. Hosted Regression and frontend publication pending.
+**[#089-A](PUBLIC_BETA.md#089-a-invisible-turnstile)** prepared locally for owner review. Managed remains live. Invisible acceptance pending.
 
-**Reece’s continuous public BETA.** [#088-B published](TESTING.md#088-b-publication) on Worker 1cfb47a1 and pages-beta 521ee45 after owner-confirmed hosted Regression. Firefox qualification incomplete. [#088-D](TESTING.md#088-d-retained-firefox-tab) reproduced the blank box with the retained client only. Current Firefox passed offline with simulated callbacks. Fresh-document live confirmation remains open. Two submissions straddled the accounting baseline. Issue 1 remains open. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
+**Reece’s continuous public BETA.** [#088-E](TESTING.md#088-e-frontend-acceptance) published on pages-beta 8396998 after owner-confirmed hosted Regression. Worker 1cfb47a1 unchanged. Fresh Firefox returned the expected empty and positive presentations. Both required interaction. Automatic presentation retains offline evidence only. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 

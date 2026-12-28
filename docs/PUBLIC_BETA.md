@@ -1,5 +1,20 @@
 # Public beta publication and hosted checks
 
+## 089-A Invisible Turnstile
+
+Owner chose [Invisible](https://developers.cloudflare.com/turnstile/concepts/widget/) for each eligible search. The visible search privacy policy references the required addendum. Keep D45, Siteverify, limits and independent 15% reserves unchanged. The existing frame acknowledges hidden presentation before rendering and still supports Managed interaction.
+
+1. After approval and passing hosted Regression on the reviewed revision, publish the shell with the existing BETA overlay and both markers. Verify canonical content in a fresh tab, including keyboard access to the addendum before search. Keep Managed until verified.
+2. In [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/) select the existing widget matching the gateway hostname and deployed sitekey. Open Settings → Widget mode → Invisible. Save and reopen to verify. Leave hostnames, keys, pre-clearance and all other settings untouched. Stop if a replacement is requested.
+3. Only with separate live approval and available headroom, use fresh Firefox on the published page. For #089-B the owner submits Adventure #414 raw only twice, first with minimum grade 2.0, then any grade. Confirm immediate Open and Copy without opening dealer links, no checkbox, frame gap or movement during verification, and a completed dealer response (inventory may vary). Record UTC, revision, outcome, Activity count and available provider metrics. Unknown coverage, timeout or interaction fails acceptance. Stop without retry.
+4. To roll back, restore Managed in the same settings, save and verify in a fresh tab. Keep the disclosure. Restore Managed before any shell rollback to 8396998. No Worker change or key rotation.
+
+## 088-E frontend publication
+
+December 27 Central (December 28 UTC). Owner confirmed hosted Regression on main `5edd6a8919e16f69b3643a9ff95c70c801eb65c8`. Forward publication `83969982da9ee41e833f0d22c8c49c2dd08b729f` changes only index.html, js/verification-results.mjs and js/view.mjs. Preserve the BETA overlay and both markers. Worker and Cloudflare configuration unchanged.
+
+Local build/088E holds both 43-file snapshots. BETA is 379473 bytes (manifest SHA-256 `4821641df8079385a720687eb290c37baae38a986344780c4d46adb68ee77466`). OFF is 379414 bytes (`ca25639e651290f75f8d8d08c016f4812efea7ac19a83da01800ae6def969797`). For frontend rollback verify the current remote tip and full manifest, then restore the [previous 521ee45 tree](#088-maintenance-publication) in a forward pages-beta commit and verify canonical hashes. No Worker change required. A retained tab needs a freshly loaded document to pick up any revision.
+
 ## 088 maintenance publication
 
 December 27 Central (December 28 UTC). Owner confirmed hosted Regression on main `31d1aa6f2025dcc54f8951a978a684cc9af18135`. Worker first, then Pages deployment 9 (run 52205372985) on `521ee45165b0e7ae945c43f22cf92e817b6db47a`. See [qualification](TESTING.md#088-b-publication). Only index.html and the app, view and browser-gateway modules changed on Pages. The same BETA meta overlay, empty .nojekyll and 17-byte CNAME remain.

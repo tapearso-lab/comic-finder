@@ -1,5 +1,21 @@
 # Testing and release acceptance
 
+## 088-E frontend acceptance
+
+December 28 UTC. [Frontend publication](PUBLIC_BETA.md#088-e-frontend-publication) verified against clean local and GitHub tips. Worker 1cfb47a1 still at 100% with both module hashes, namespace, migration and settings unchanged. Asset version check passed. GitHub Pages run 52207968794 (#10) passed. Canonical HTTPS root and all 40 runtime assets matched the staged hashes, including versioned browser-gateway.mjs (`e71c8f5b0099811d4439fe67`) and pinned metadata.
+
+The private operator window had expired. No Worker or binding rotation. Read-only Cloudflare aggregates from 02:13 UTC showed no Worker or Durable Object rows at 02:15:02 before attended testing. Provider aggregates are subject to lag and concurrent public traffic. They cannot establish the current rolling SQLite count.
+
+The owner confirmed a fresh Firefox tab on macOS, the exact module version and notice before submitting. Two serial raw-only searches in the same session. A with minimum 2.0 displayed “0 results”. B with any grade reported two results and the raw support warning. The two are dealer listings, with raw status unproved. Both required a visible checkbox and completed. Owner confirmed no filter warnings on A, immediate Open and Copy actions on both, no extra blank box or displacement outside the required challenges and one ordinary Activity entry per search. Automatic presentation was not exercised live. No additional qualifying submissions requested.
+
+| UTC snapshot | Worker requests | Object invocations | Object outbound calls | Reported errors |
+| --- | ---: | ---: | ---: | ---: |
+| 02:15:02 before A | 0 | 0 | 0 | 0 |
+| 02:18:57 after A, before B | 8 | 5 | 2 | 0 |
+| 02:20:50 after B | 14 | 8 | 4 | 0 |
+
+Each increment of two outbound calls is consistent with one Siteverify and one Reece’s GET. Both results demonstrate gateway availability. No private commands, accounting changes or retries. Reuse [offline automatic evidence](#088-d-retained-firefox-tab) separately from attended interaction.
+
 ## 088-D retained Firefox tab
 
 The owner confirmed that the Firefox tab used for [#088-B](#088-b-publication) was already open before publication. The earlier Pages client e6e4f74 inserts a visible 100 px iframe immediately after the heading, without a fragment or fallback timer. Worker 1cfb47a1 leaves automatic widget content blank and sends only terminal messages to that client. Cross-origin isolation prevents the child from collapsing its parent’s frame. This combination explains the reported box without a delayed acknowledgement. The original session did not record module identity or event timings.
