@@ -1,4 +1,4 @@
-import { token } from './verification-wire.mjs';
+import { exact, token } from './verification-wire.mjs';
 import { reecesScope } from './reeces-scope.mjs';
 
 export function configuredGateway(config, page = location) {
@@ -46,10 +46,15 @@ export function transport(endpoint, field, tester) {
         const frame = document.createElement('iframe');
         frame.title = 'Inventory verification security check';
         frame.referrerPolicy = 'no-referrer';
-        frame.src = endpoint + '/challenge';
+        frame.src = endpoint + '/challenge#interaction-v1';
+        frame.hidden = true;
+        frame.style.border = '0';
         frame.width = '100%';
         frame.height = '100';
+        let fallback;
         function finish(value) {
+          clearTimeout(fallback);
+          frame.onload = null;
           window.removeEventListener('message', receive);
           signal.removeEventListener('abort', finish);
           frame.remove();
@@ -57,13 +62,25 @@ export function transport(endpoint, field, tester) {
           else reject(Error('challenge'));
         }
         function receive(event) {
-          if (event.origin === endpoint && event.source === frame.contentWindow) finish(event.data);
+          if (event.origin !== endpoint || event.source !== frame.contentWindow) return;
+          if (exact(event.data, ['interactive']) && typeof event.data.interactive === 'boolean') {
+            clearTimeout(fallback);
+            frame.hidden = !event.data.interactive;
+            return;
+          }
+          finish(event.data);
         }
-        frame.onload = () => frame.contentWindow?.postMessage(start, endpoint);
+        frame.onload = () => {
+          // A pre-#088 Worker sends only terminal messages. Restore its visible frame on rollback.
+          fallback = setTimeout(() => { frame.hidden = false; }, 250);
+          frame.contentWindow?.postMessage(start, endpoint);
+        };
         frame.onerror = finish;
         window.addEventListener('message', receive);
         signal.addEventListener('abort', finish, { once: true });
-        (field.ownerDocument.querySelector('#results-heading') ?? field).after(frame);
+        const content = field.ownerDocument.querySelector('#result-content');
+        if (content) content.before(frame);
+        else field.after(frame);
       });
     },
   };

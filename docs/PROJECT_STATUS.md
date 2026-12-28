@@ -4,6 +4,8 @@
 
 ## Current engineering milestone
 
+**#088 local only.** [Verification maintenance](TESTING.md#088-verification-maintenance) including #088-A rollback visibility passed focused offline checks. Intermittent live failure unresolved. Hosted acceptance and both publications pending.
+
 **Reece’s continuous public BETA.** [Monitoring-only deployment](TESTING.md#continuous-beta-verification) on Worker 93ce36db with accepted pages-beta e6e4f74. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.

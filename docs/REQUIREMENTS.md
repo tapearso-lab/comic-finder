@@ -33,6 +33,8 @@ V1 recognizes a valid dealer search response. V2 distinguishes positive results 
 | Empty plus any unresolved link, or only some links checked | Partial or unverified, never confirmed zero |
 | No links, V1 alone, unsupported, expired or failed checks | Unverified inventory |
 
+Show “0 results” only for a confirmed zero. Distinguish an explicitly disabled shell (“Verification off”) from an unavailable check and uncertain partial coverage. Automatic security checks reserve no space. Show a usable keyboard-accessible challenge whenever interaction is required.
+
 Report verification method, search fidelity, omitted criteria, count completeness and reason separately. Show [reported listing counts](DECISIONS.md#inventory-count-presentation) when available, including incomplete counts. Combine available counts within matching and potential groups separately. Listings may overlap. Keep qualitative status without a count and display zero only for confirmed zero. Partial grade coverage and incomplete or ambiguous responses cannot prove absence. Preserve ordinary search through any [verification policy](DECISIONS.md#087b-2-verification-policy) failure.
 
 Future [trusted sessions](GATEWAY_COORDINATION.md#trusted-sessions-and-configuration) preserve admission limits, individual search authorization, dealer quotas and suspension. Rotation must preserve active trust and rate windows. BETA and PROD verification are anonymous, with no accounts, passwords or persistent user identities. This excludes the independent local Activity password. Confirm mandatory interim privacy disclosures before public verification. See [data handling and service limits](ARCHITECTURE.md#portable-verification-gateway).

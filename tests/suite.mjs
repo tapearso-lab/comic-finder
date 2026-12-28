@@ -606,7 +606,7 @@ for (const width of [1024, 390]) {
       const built = result({ title: 'Action Comics', issue: '520' });
       const dealer = built.dealers.find(d => d.dealerId === 'reeces-rare-comics');
       const status = () => container.querySelector('.verification').textContent;
-      equal(status(), 'Verification unavailable');
+      equal(status(), 'Verification off');
       const links = () => [...container.querySelectorAll('a')].map(a => a.href);
       const original = links();
       for (const [outcome, label, count] of [
@@ -616,7 +616,7 @@ for (const width of [1024, 390]) {
         ['potential-positive', '87 potential matches reported · Partial coverage'],
         ['potential-positive', '1 potential match reported · Partial coverage', 1],
         ['potential-positive', 'Potential matches · Partial coverage', null],
-        ['confirmed-zero', '0 matches in the verified search'],
+        ['confirmed-zero', '0 results'],
         ['partial', 'Partial check · Inventory uncertain'],
         ['unverified', 'Verification unavailable'],
       ]) {
@@ -715,13 +715,49 @@ for (const width of [1024, 390]) {
           equal((await port.send({ path: '/v1/capabilities', method: 'GET' }, new AbortController().signal)).body.length, size);
         }
         const stop = new AbortController();
+        // #088. Keep the real frame in the app viewport without loading the provider.
+        const top = () => container.offsetTop;
+        const before = top();
         field.after = frame => {
+          assert(frame.src.endsWith('/challenge#interaction-v1'), 'interaction opt-in');
           frame.removeAttribute('src');
+          const load = frame.onload;
           frame.onload = null;
-          document.body.append(frame);
+          container.before(frame);
+          load();
           challengeFrame = frame;
         };
+        const message = (data, origin = field.dataset.gateway, source = challengeFrame.contentWindow) =>
+          window.dispatchEvent(new MessageEvent('message', { source, origin, data }));
+        // #088-A. A retained tab may load an older frame with only terminal messages.
+        const rollback = port.challenge('S'.repeat(43), stop.signal);
+        message({ interactive: false }, 'https://other.invalid');
+        message({ interactive: false }, field.dataset.gateway, window);
+        await new Promise(resolve => setTimeout(resolve, 300));
+        assert(challengeFrame.checkVisibility(), 'legacy challenge must be visible');
+        message('legacy-token');
+        equal(await rollback, 'legacy-token');
+        const automatic = port.challenge('S'.repeat(43), stop.signal);
+        message({ interactive: false });
+        await new Promise(resolve => setTimeout(resolve, 300));
+        equal(top(), before);
+        assert(!challengeFrame.checkVisibility({ visibilityProperty: true }));
+        message('fixture');
+        equal(await automatic, 'fixture');
+        assert(!challengeFrame.isConnected);
+        const invalid = port.challenge('S'.repeat(43), stop.signal);
+        message({ interactive: true, extra: true });
+        assert(await invalid.then(() => false, () => true));
+        assert(!challengeFrame.isConnected);
         const waiting = port.challenge('S'.repeat(43), stop.signal);
+        message({ interactive: true }, 'https://other.invalid');
+        message({ interactive: true }, field.dataset.gateway, window);
+        equal(top(), before);
+        message({ interactive: true });
+        assert(challengeFrame.checkVisibility({ visibilityProperty: true }));
+        assert(challengeFrame.title && challengeFrame.tabIndex >= 0 && challengeFrame.offsetWidth <= width);
+        message({ interactive: false });
+        equal(top(), before);
         stop.abort();
         assert(await waiting.then(() => false, () => true));
         assert(!challengeFrame.isConnected);
@@ -742,7 +778,7 @@ for (const width of [1024, 390]) {
       update('title', 'Batman');
       form.requestSubmit();
       await stale;
-      equal(status(), 'Verification unavailable');
+      equal(status(), 'Verification off');
       assert(cardFor(container, dealer.dealerId).querySelector('a').href.includes('Batman'));
     });
   }, true, 'verification');

@@ -3,15 +3,23 @@ import { readBody } from '../http.mjs';
 // The widget runs on an isolated origin. It receives only the opaque start.
 export function frame(env) {
   const origin = env.GATEWAY_ORIGIN === undefined ? env.TEST_ORIGIN : env.APP_ORIGIN;
-  return new Response(`<!doctype html><meta name="viewport" content="width=device-width"><div id="check"></div>
+  return new Response(`<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0"><div id="check"></div>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
 <script>
 const host = '${origin}';
 const send = value => parent.postMessage(value, host);
+// Older parents interpret every message as a final token or failure.
+const present = interactive => {
+  if (location.hash === '#interaction-v1') send({ interactive });
+};
 addEventListener('message', event => {
-  if (event.origin !== host || event.source !== parent || !/^[A-Za-z0-9_-]{43}$/.test(event.data)) return;
+  if (event.origin !== host || event.source !== parent || typeof event.data !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(event.data)) return;
   try {
+    present(false); // Acknowledge presentation support before rendering.
     turnstile.render('#check', { sitekey: '${env.SITE_KEY}', action: 'reeces', cData: event.data,
+      appearance: 'interaction-only',
+      'before-interactive-callback': () => present(true),
+      'after-interactive-callback': () => present(false),
       retry: 'never', 'refresh-expired': 'never', 'refresh-timeout': 'never', size: 'flexible',
       callback: send, 'error-callback': () => send(null), 'expired-callback': () => send(null),
       'timeout-callback': () => send(null) });

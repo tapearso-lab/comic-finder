@@ -1078,7 +1078,7 @@ test('087C-FE-1 suspended capabilities skip challenge and overall deadline stops
 });
 
 import { ingress, permitted, criteria as reviewed } from '../gateway/browser.mjs';
-import { siteverify } from '../gateway/cloudflare/browser.mjs';
+import { frame, siteverify } from '../gateway/cloudflare/browser.mjs';
 
 test('087C-FE-2 exact TEST ingress, no administration, sessions or scope expansion', async () => {
   const key = 'd'.repeat(64);
@@ -1205,4 +1205,31 @@ test('FE-3 continuous BETA retains private expiry and TEST stays within a UTC da
   for (const from of [-1, 1000, 1001, NaN])
     assert.deepEqual(windowFor(env, { from, until: 1000 }), {});
   assert.deepEqual(windowFor(env), {});
+});
+
+test('088 isolated widget only signals interactive presentation to opted-in parents', async () => {
+  const host = 'https://app.invalid';
+  const html = await frame({ TEST_ORIGIN: host, SITE_KEY: 'public' }).text();
+  for (const hash of ['', '#interaction-v1']) {
+    const messages = [];
+    const parent = { postMessage: (value, target) => {
+      assert.equal(target, host);
+      messages.push(value);
+    } };
+    let receive, options;
+    const script = html.split('<script>')[1].split('</script>')[0];
+    Function('parent', 'location', 'addEventListener', 'turnstile', script)(
+      parent, { hash }, (_, fn) => { receive = fn; }, { render: (_, config) => { options = config; } });
+    const event = { source: parent, origin: host, data: 'S'.repeat(43) };
+    for (const change of [{ source: {} }, { origin: 'https://other.invalid' }, { data: [event.data] }])
+      receive({ ...event, ...change });
+    assert.equal(options, undefined);
+    receive(event);
+    assert.equal(options.appearance, 'interaction-only');
+    assert.deepEqual(messages.splice(0), hash ? [{ interactive: false }] : []);
+    options['before-interactive-callback']();
+    options['after-interactive-callback']();
+    options.callback('fixture');
+    assert.deepEqual(messages, hash ? [{ interactive: true }, { interactive: false }, 'fixture'] : ['fixture']);
+  }
 });

@@ -2148,7 +2148,12 @@ test('087C five standard and four raw gateway searches use SQLite, bounded ident
 test('087C ambiguous responses never prove absence or exact grading', () => {
   const c = normalizeCriteria(searches[0]).criteria, zero = reecePage(c);
   const outcome = (page, scope = c) => normalizeReece('html', classifyReece(page, scope)).outcome;
-  for (const bad of [zero.slice(0,-1), zero.replace('520','521'), '<!--' + zero + '--></html>',
+  // #088. An explicit empty needs both markers. A slab alone cannot confirm raw stock.
+  assert.equal(outcome(zero), 'confirmed-zero');
+  assert.equal(outcome(reecePage(c, ['ACTION COMICS #520 CGC 9.8']),
+    { ...c, certification: 'raw' }), 'potential-positive');
+  for (const bad of [zero.replace('products-sort-results', 'unknown'), 'challenge-platform' + zero,
+    zero.slice(0,-1), zero.replace('520','521'), '<!--' + zero + '--></html>',
     zero.replace('Your search', '<script>Your search').replace('again.', 'again.</script>'), zero.replace('did not','did'),
     zero.replace('0</strong>', '1</strong>'), 'access denied' + zero, zero + zero,
     zero.replace('</html>', '<article></article></html>')]) assert.equal(outcome(bad), 'unverified');
