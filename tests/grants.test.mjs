@@ -2227,6 +2227,17 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
           return Response.json({ success: true, hostname: 'gateway.invalid', action: 'reeces', cdata: challengeStart });
         }
         sends++;
+        if (new URL(req.url).hostname === 'www.highgradecomics.com') {
+          assert.equal(bindings.HIGH_GRADE_HTTP, 'enabled');
+          assert.equal(req.method, 'GET');
+          if (widget === 'unique-high-grade-filtered') {
+            const { link, page } = filteredCase(4);
+            assert.equal(req.url, link.url);
+            return new Response(page, { headers: { 'Content-Type': 'text/html' } });
+          }
+          assert.equal(new URL(req.url).searchParams.get('issue_numbers'), '999999');
+          return new Response(read('tests/high-grade-999999.txt'), { headers: { 'Content-Type': 'text/html' } });
+        }
         assert.equal(new URL(req.url).hostname, 'reececomics.com');
         const c = normalizeCriteria(searches[0]).criteria;
         return new Response(reecePage(c, ['ACTION COMICS #520 CGC 9.8']), { headers: { 'Content-Type': 'text/html' } });
@@ -2381,11 +2392,17 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
         assert.equal(preflight.status, stage === 'BETA' || [primary, ip].includes(address) ? 204 : 403);
       }
       // DOM-3 private controls must never become public gateway routes.
-      for (const name of ['status', 'hold-reeces', 'resume-reeces', 'reconcile-reeces']) {
+      for (const name of ['status', 'hold-reeces', 'resume-reeces', 'reconcile-reeces',
+        'status-high-grade', 'hold-high-grade', 'resume-high-grade', 'reconcile-high-grade']) {
         assert.equal(await control.call(name, 'b'.repeat(64)), 403);
         assert.equal((await control.browser('/' + name, { method: 'POST', headers: regular })).status, 403);
       }
       assert.equal(await control.call('hold-other'), 403);
+      assert.deepEqual(await control.call('hold-high-grade'), { suspended: true });
+      assert.equal((await control.call('status-high-grade')).manual, true);
+      assert.equal((await control.call('status')).manual, false);
+      assert.deepEqual(await control.call('reconcile-high-grade'), { suspended: true });
+      assert.deepEqual(await control.call('resume-high-grade'), { suspended: false });
       assert.deepEqual(await control.call('hold-reeces'), { suspended: true });
       assert.deepEqual(await control.call('reconcile-reeces'), { suspended: true });
       const state = await control.call('status');
@@ -2431,6 +2448,41 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
   }
   assert.equal(validations, 4);
   assert.equal(sends, 5);
+
+  // 090-B. Offline Worker only. Reuse the same stopped writer, then return it to suspension.
+  bindings.HIGH_GRADE_HTTP = 'enabled';
+  const enabled = await launch();
+  try {
+    assert.deepEqual(await enabled.call('open'), { suspended: false });
+    widget = 'unique-high-grade';
+    const c = normalizeCriteria({ title: 'Batman', issue: '999999' }).criteria;
+    const target = planner.plan(c).dealers.find(d => d.dealerId === highGradeId);
+    const port = { plannerRevision: 'http-1b',
+      challenge(start) { challengeStart = start; return widget; },
+      async send({ method, path, body }) {
+        const response = await enabled.browser(path, { method, headers: { ...regular,
+          ...(body && { 'Content-Type': 'application/json' }) }, body: body || undefined });
+        return { status: response.status, body: await response.text() };
+      } };
+    const answer = await verifyDealer(target, c, port, new AbortController().signal);
+    assert.equal(answer.outcome, 'confirmed-zero');
+    assert.equal(validations, 5);
+    assert.equal(sends, 6);
+    assert.equal((await enabled.call('status-high-grade')).dealerUsed, 1);
+    // 090-C. A price-filtered submission cannot authorize Reece's.
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    widget = 'unique-high-grade-filtered';
+    const priced = filteredCase(4).c;
+    const outcomes = new Map();
+    await verifyDealers(planner.plan(priced).dealers, priced, port, new AbortController().signal,
+      (d, value) => outcomes.set(d.dealerId, value));
+    assert.equal(outcomes.get(highGradeId).matching, '1');
+    assert.equal(outcomes.get(dealerId).outcome, 'unverified');
+    assert.equal(validations, 6);
+    assert.equal(sends, 7);
+    assert.equal((await enabled.call('status-high-grade')).dealerUsed, 2);
+    assert.deepEqual(await enabled.call('stop'), { suspended: true });
+  } finally { await enabled.close(); }
 });
 
 import { advanceBrowser, round } from '../gateway/test-round.mjs';
@@ -2668,4 +2720,319 @@ test('BETA 499 additional Reece’s searches cross UTC midnight without budget g
   assert.equal((await command('open')).reason, 'unavailable');
   assert.equal((await search(501)).outcome, 'unverified');
   assert.equal(sends, 500);
+});
+
+import { highGradeId, highGradeParameters, classifyHighGrade, highGradePolicy } from '../gateway/high-grade.mjs';
+import { permitted } from '../gateway/browser.mjs';
+import { reecesGateway } from '../gateway/reeces.mjs';
+import { verifyDealers } from '../js/verification.mjs';
+
+test('090-A High Grade advanced route, closed ingress and evidence boundaries', () => {
+  for (const input of [searches[0], searches[2], searches[3], ...rawSearches]) {
+    const c = normalizeCriteria(input).criteria;
+    const [target] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+    assert.equal(highGradePolicy(target, c).qualified, false);
+    for (const url of [target.url + '#x', target.url + '&submit=Search', target.url + '&url=x',
+      target.url.replace('www.', 'other.'), target.url.replace('search-results/', 'search/'),
+      target.url.replace('publisher_id=0', 'publisher_id=1'), target.url.replace('issue_numbers=', 'issue_numbers=9')])
+      assert.throws(() => highGradeParameters({ ...target, url }, c));
+    const facts = { url: target.url, complete: true, empty: true, total: 0, rows: [] };
+    const classify = patch => classifyHighGrade({ ...facts, ...patch }, c, target);
+    assert.equal(classify({}).fidelity, c.certification === 'raw' && c.gradeMin ? 'partial' : 'exact');
+    const row = { id: 'a', title: c.title, issue: c.issue, variant: false };
+    const positive = { rows: [row], total: 1, empty: false };
+    assert.equal(classify(positive).evidence, 'positive');
+    for (const change of [{ variant: true }, { title: c.title + ' Annual' }])
+      assert.equal(classify({ ...positive, rows: [{ ...row, ...change }] }).fidelity, 'partial');
+    for (const patch of [{ complete: false }, { url: '' }, { total: -1 }, { empty: false },
+      { ...positive, rows: [{ ...row, issue: '1' }] }, { ...positive, rows: [{ ...row, title: 'Other' }] },
+      { rows: [row] }, { ...positive, rows: [row, row], total: 2 }, { ...positive, rows: [{}] }])
+      assert.equal(classify(patch), null);
+    const auth = ids => ({ method: 'POST', path: '/v1/authorize', body: JSON.stringify({
+      apiVersion: 1, plannerRevision: 'http-1b', start: 'S'.repeat(43), challenge: 'fixture',
+      criteria: c, dealerIds: ids }) });
+    const verifyHigh = linkIndex => ({ method: 'POST', path: '/v1/verify', body: JSON.stringify({
+      apiVersion: 1, plannerRevision: 'http-1b', grant: 'G'.repeat(43), dealerId: highGradeId,
+      criteria: c, linkIndex, linkDigest: 'a'.repeat(64) }) });
+    for (const index of [-1, 0, 1])
+      assert.equal(permitted(verifyHigh(index), true, true), index === 0);
+    const both = auth([dealerId, highGradeId]);
+    assert.equal(permitted(both, true), false);
+    assert.equal(permitted(both, true, true), true);
+    assert.equal(permitted(both, false, true), false);
+    assert.equal(permitted(auth([highGradeId, 'other']), true, true), false);
+  }
+});
+
+test('090-A shared challenge, independent SQLite reservations, failure and suspension', async t => {
+  const c = normalizeCriteria({ title: 'Batman', issue: '73' }).criteria;
+  const variant = read('tests/high-grade-73.txt').toString().replace('Description', 'Variant');
+  const dealers = planner.plan(c).dealers;
+  const [target] = dealers.find(d => d.dealerId === highGradeId).links;
+  for (const mode of ['both', 'held', 'restricted', 'reeces-down', 'ambiguous', 'bad-high', 'bad-reece']) {
+    const f = httpSetup({ search: 1 }, { store: sqliteStore(database(t), { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
+    await boot(f);
+    if (mode === 'held') await f.service.suspendDealer(highGradeId, true);
+    let challenges = 0;
+    const sent = [];
+    const invalid = mode === 'bad-high' ? highGradeId : mode === 'bad-reece' ? dealerId : null;
+    const local = { revision: planner.revision, plan() {
+      return { dealers: dealers.map(d => d.dealerId !== invalid ? d :
+        { ...d, links: d.links.map(link => ({ ...link, url: link.url + '&extra=1' })) }) };
+    } };
+    const send = reecesGateway({ planner: local, criteria: c, authority: f.port,
+      highGrade: true,
+      request(url, options) {
+        if (url === target.url) {
+          sent.push(url);
+          if (options.redirect !== 'manual' || options.credentials !== 'omit') throw Error('transport');
+          return new Response(mode === 'ambiguous' ? 'unknown' : variant, { status: mode === 'restricted' ? 429 : 200,
+            headers: { 'Content-Type': 'text/html' } });
+        }
+        sent.push(dealerId);
+        if (mode === 'reeces-down') throw Error('offline');
+        return new Response(reecePage(c), { headers: { 'Content-Type': 'text/html' } });
+      } });
+    const results = new Map();
+    await verifyDealers(dealers, c, { send, plannerRevision: 'p1',
+      challenge(start) { challenges++; return 'fixture-' + start; } }, new AbortController().signal,
+      (dealer, value) => results.set(dealer.dealerId, value.outcome));
+    assert.equal(challenges, 1);
+    assert.equal(f.calls.length, 1);
+    assert.equal(results.get(dealerId), mode === 'reeces-down' || invalid === dealerId ? 'unverified' : 'confirmed-zero', mode);
+    assert.equal(results.get(highGradeId), ['both', 'reeces-down', 'bad-reece'].includes(mode) ?
+      'potential-positive' : 'unverified', mode);
+    const skipHigh = mode === 'held' || invalid === highGradeId;
+    const expected = invalid === dealerId ? [] : [dealerId];
+    if (!skipHigh) expected.push(target.url);
+    assert.deepEqual(sent.sort(), expected.sort());
+    const reece = await f.service.status(dealerId);
+    const grade = await f.service.status(highGradeId);
+    assert.equal(reece.dealerUsed, invalid === dealerId ? 0 : 1);
+    assert.equal(reece.automatic, false);
+    assert.equal(grade.dealerUsed, skipHigh ? 0 : 1);
+    assert.equal(grade.automatic, mode === 'restricted');
+  }
+});
+
+test('090-A delayed High Grade cannot delay Reece or publish a stale result', async () => {
+  const c = normalizeCriteria(searches[0]).criteria;
+  const dealers = planner.plan(c).dealers;
+  const f = httpSetup({}, { now: Date.now });
+  await boot(f);
+  const blocked = Promise.withResolvers();
+  const ready = Promise.withResolvers();
+  const controller = new AbortController();
+  const send = reecesGateway({ planner, criteria: c, authority: f.port,
+    highGrade: true,
+    request: url => url.startsWith('https://www.highgradecomics.com/') ? blocked.promise :
+      new Response(reecePage(c), { headers: { 'Content-Type': 'text/html' } }) });
+  const seen = [];
+  const task = verifyDealers(dealers, c, { send, plannerRevision: 'p1', challenge: () => 'fixture' },
+    controller.signal, (dealer, value) => {
+      seen.push([dealer.dealerId, value.outcome]);
+      if (dealer.dealerId === dealerId) ready.resolve();
+    });
+  await ready.promise;
+  assert.deepEqual(seen, [[dealerId, 'confirmed-zero']]);
+  controller.abort();
+  await task;
+  blocked.resolve(new Response('late'));
+  assert.deepEqual(seen.at(-1), [highGradeId, 'unverified']);
+});
+
+test('090-A split High Grade links remain native under one-send limits', async () => {
+  const c = normalizeCriteria(searches[4]).criteria;
+  const dealers = planner.plan(c).dealers;
+  const high = dealers.find(d => d.dealerId === highGradeId);
+  assert.equal(high.links.length, 2);
+  const seen = [];
+  await verifyDealers(dealers, c, { plannerRevision: 'p1', challenge: () => 'fixture',
+    send({ path, body }) {
+      if (path === '/v1/capabilities') return { status: 200, body: JSON.stringify({
+        release: 'fixture', apiVersion: 1, plannerRevisions: ['p1'], suspended: false,
+        start: 'S'.repeat(43), dealers: [[dealerId, 1, 1], [highGradeId, 1, 1]] }) };
+      seen.push(JSON.parse(body).dealerIds);
+      return { status: 403 };
+    } }, new AbortController().signal, () => {});
+  assert.deepEqual(seen, [[dealerId]]);
+});
+
+import { htmlTransport } from '../gateway/html-transport.mjs';
+import { highGradeEndpoint } from '../gateway/high-grade.mjs';
+import { deployment as inventoryDeployment } from '../gateway/configuration.mjs';
+
+// #090-B. Reduced captures from the two authorized unrestricted GETs.
+// See docs/HTTP_BETA_READINESS.md#090-b-response-evidence.
+test('090-B authenticated query reflection and complete positive or explicit empty inventory', () => {
+  for (const issue of ['73', '999999']) {
+    const c = normalizeCriteria({ title: 'Batman', issue }).criteria;
+    const [link] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+    const page = read('tests/high-grade-' + issue + '.txt').toString();
+    const policy = highGradePolicy(link, c, true);
+    const classify = text => normalizeReece('html', policy.classify(text, c, link));
+    const result = classify(page);
+    const positive = issue === '73';
+    assert.equal(result.outcome, positive ? 'exact-positive' : 'confirmed-zero');
+    assert.equal(result.count, positive ? 3 : 0);
+    assert.equal(result.countComplete, true);
+    assert.equal(highGradePolicy(link, c).classify(page, c, link), null);
+    for (const [from, to] of [
+      ['</body>', ''], ['<!-- END ARTICLE -->', ''], ['<main', '<template><main'],
+      ['<main', '<!-- <main'], ['<main', '<div class="g-recaptcha"></div><main'],
+      ['<center>', '<center hidden>'], ['name="grader"', 'name="other"'],
+      ['value=0 selected', 'value=1 selected'], ['name="new_only"', 'name="new_only" checked'],
+      ['title_starts_with=Batman', 'title_starts_with=Other'], ['issue_numbers=' + issue, 'issue_numbers=9'],
+      ['min_price=&', 'min_price=50&'], ['tp_grader_id=0', 'tp_grader_id=2'],
+      ['i <= ', 'i <= 5'], ['</form>', '</form><a href="/book-details/1/">#1</a>'],
+      ...(positive ? [['3 matches', '2 matches'], ['3 matches', '4 matches'], ['158390', '158391'],
+        ['#73', '#74'], ['Batman</h2>', 'Other</h2>'], ['</table>', ''],
+        ['Description', 'Our inventory currently does not include any books']] :
+        [['does not include', 'may include'], ['</form>', '</form><template>'],
+          ['class="callout"></p>', 'class="callout">1 match</p>']]),
+    ]) {
+      const changed = page.replace(from, to);
+      assert.notEqual(changed, page, from);
+      assert.equal(classify(changed).outcome, 'unverified', from);
+    }
+    if (positive) {
+      for (const changed of [page.replace('Description', 'Variant cover'),
+        page.replace('Batman</h2>', 'Batman Annual</h2>').replaceAll('batman-73-', 'batman-annual-73-')])
+        assert.equal(classify(changed).outcome, 'potential-positive');
+    }
+  }
+});
+
+test('090-B deployment opt-in, restricted feedback and unsupported scope', async () => {
+  for (const value of [undefined, 'false', 'true', 'enabled']) {
+    const env = { GATEWAY_ORIGIN: 'https://gateway.invalid', HIGH_GRADE_HTTP: value };
+    assert.equal(inventoryDeployment(env).highGrade, value === 'enabled');
+  }
+  for (const input of [searches[2], searches[3], ...rawSearches]) {
+    const c = normalizeCriteria(input).criteria;
+    const [link] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+    assert.equal(highGradePolicy(link, c).qualified, false);
+    assert.equal(highGradePolicy(link, c, true).qualified, true);
+  }
+  const link = { url: highGradeEndpoint + '?fixture' };
+  for (const left of ['-1', '0', '1', '999', '1000', '1001', '', 'invalid', null]) {
+    const headers = { 'Content-Type': 'text/html; charset=UTF-8', 'X-WS-RateLimit-Limit': '1000' };
+    if (left !== null) headers['X-WS-RateLimit-Remaining'] = left;
+    const send = htmlTransport(link, highGradeEndpoint, undefined, () => new Response('text', { headers }));
+    const answer = await send({ url: link.url, deadline: Date.now() + 10000, maxBytes: 32 });
+    if (['1', '999', '1000'].includes(left)) assert.equal(answer.complete, true);
+    else assert.equal(answer.restricted, true);
+  }
+});
+
+// #090-C. Keep only the changing sections of the eight observed pages.
+// The common shell and four repeated filter URL pairs come from #090-B.
+const filteredPages = JSON.parse(read('tests/high-grade-filtered.json'));
+function filteredCase(index) {
+  const { input, query, count, content, options, summary } = filteredPages[index];
+  const c = normalizeCriteria(input).criteria;
+  const [link] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+  assert.equal(link.url, highGradeEndpoint + '?' + query);
+  const page = read('tests/high-grade-' + (count ? '73' : '999999') + '.txt').toString()
+    .replace(/dynamic=search_results&[^"]*?submit=Search/g, query)
+    .replace(/Our inventory currently contains 3 matches against your search criteria\./, summary)
+    .replace(/<option[\s\S]*?<\/select>/, options + '</select>')
+    .replace(/i <= \d+/g, 'i <= ' + count)
+    .replace(/<\/form>[\s\S]*?<script/, () => '</form>' + content + '<script');
+  return { c, page, link };
+}
+
+test('090-C eight filtered captures, one challenge, independent authority and matching evidence', async () => {
+  const releasePlanner = await loadPlanner('http-1b', read('data/dealers.runtime.json'), pin);
+  for (const [i, expected] of [1, 2, 1, 1, 1, 0, 1, 1].entries()) {
+    const { c, page, link } = filteredCase(i);
+    const f = httpSetup({}, { now: Date.now });
+    await boot(f);
+    const sent = [], ids = [], permissions = [];
+    const both = i === 0 || i === 5;
+    const send = reecesGateway({ planner: releasePlanner, criteria: c, authority: f.port, highGrade: true,
+      request(url) {
+        sent.push(url);
+        return new Response(url === link.url ? page : reecePage(c), { headers: { 'Content-Type': 'text/html' } });
+      } });
+    const results = new Map();
+    await verifyDealers(releasePlanner.plan(c).dealers, c, { plannerRevision: 'http-1b',
+      challenge: start => 'fixture-' + start, send(envelope) {
+        permissions.push(permitted(envelope, true, true));
+        if (envelope.path === '/v1/authorize') ids.push(...JSON.parse(envelope.body).dealerIds);
+        return send(envelope);
+      } }, new AbortController().signal, (d, value) => results.set(d.dealerId, value));
+    assert.equal(f.calls.length, 1);
+    assert.deepEqual(ids.sort(), both ? [highGradeId, dealerId] : [highGradeId]);
+    assert.deepEqual(permissions, Array(2 + ids.length).fill(true));
+    assert.equal(sent.length, ids.length);
+    assert.equal(sent.filter(url => url === link.url).length, 1);
+    const result = results.get(highGradeId);
+    assert.equal(result.outcome, !expected ? 'confirmed-zero' : i === 1 ? 'potential-positive' : 'exact-positive', String(i));
+    assert.equal(result.matching ?? result.potential, expected ? String(expected) : undefined);
+    if (!both) {
+      const forged = { method: 'POST', path: '/v1/authorize', body: JSON.stringify({ apiVersion: 1,
+        plannerRevision: 'http-1b', criteria: c, start: 'S'.repeat(43), challenge: 'fixture', dealerIds: [dealerId, highGradeId] }) };
+      assert.equal(permitted(forged, true, true), false);
+    }
+  }
+});
+
+test('090-C conflicting reflection, grade, holder or price cannot establish inventory', () => {
+  for (const [i, from, to] of [
+    [0, 'Pr</td>', 'CGC 4.5 VG+</td>'], [0, '1 match against', '1 matches against'],
+    [1, 'CGC 5.5 F-', 'Pr'], [2, 'CGC 5.5 F-', 'CGC 4.5 VG+'],
+    [3, 'CGC 4.5 VG+', 'CGC 5.5 F-'], [3, 'CGC 4.5 VG+', 'CGC 4.5 F-'],
+    [4, '$1,350', '$1' + ',000'.repeat(22)], [4, '$1,350', '$1,349'], [4, '$1,350', '$1,351'], [4, '$1,350', '$13,50'],
+    [4, 'min_price=1350', 'min_price=1'], [4, 'max_price=1350', 'max_price=2000'],
+    [5, 'tp_grader_id=2', 'tp_grader_id=-1'], [5, 'min_grade_index=5', 'min_grade_index=0'],
+    [5, 'max_grade_index=5', 'max_grade_index=0'], [5, 'value=-1 selected', 'value=1 selected'],
+    [6, 'cbcs-9-4-nm', 'cgc-9-4-nm'], [6, 'cbcs-9-4-nm', 'cbcs-9-8-nm'],
+    [6, 'CBCS 9.4 NM', 'CGC 9.4 NM'], [7, 'PGX 9.8 NM/M', 'PSA 9.8 NM/M'],
+  ]) {
+    const { c, page, link } = filteredCase(i);
+    const changed = page.replace(from, to);
+    assert.notEqual(changed, page, from);
+    assert.equal(highGradePolicy(link, c, true).classify(changed, c, link), null, from);
+  }
+});
+
+import { highGradeSearch } from '../js/reeces-scope.mjs';
+
+test('090-C supported boundaries, native-only cases and partial empty scope', () => {
+  const base = { title: 'Batman', issue: '73' };
+  for (const change of [{ title: '' }, { issue: '1A' }, { includeForeign: false }, { priceMin: '0' },
+    { priceMax: '0.50' }, ...[['PSA'], ['Other'], ['CGC', 'CBCS'], ['CGC', 'Other']].map(companies =>
+      ({ certification: 'certified', companies }))])
+    assert.equal(highGradeSearch(normalizeCriteria({ ...base, ...change }).criteria), false);
+  const [min, max] = JSON.parse(read('docs/research/dealers/high-grade-comics-options.json'));
+  const { page, link } = filteredCase(0);
+  for (const [key, value, valid] of [['priceMin', '250', true], ['priceMin', '251', false],
+    ['priceMax', '250', true], ['priceMax', '249', false], ['priceMin', '9007199254740993', false]]) {
+    const c = normalizeCriteria({ ...base, certification: 'raw', [key]: value }).criteria;
+    const [target] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+    const body = page.replaceAll(new URL(link.url).search, new URL(target.url).search);
+    assert.equal(Boolean(highGradePolicy(target, c, true).classify(body, c, target)), valid);
+  }
+  const zero = filteredCase(5);
+  for (const filter of [{ certification: 'raw', gradeMode: 'exact', gradeMin: '0.5' },
+    { certification: 'certified' }]) {
+    const c = normalizeCriteria({ ...base, ...filter }).criteria;
+    const [target] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+    let body = zero.page.replaceAll(new URL(zero.link.url).search, new URL(target.url).search);
+    if (filter.certification === 'raw') body = body.replace(filteredPages[5].options, filteredPages[0].options);
+    assert.equal(highGradePolicy(target, c, true).classify(body, c, target).fidelity, 'partial');
+  }
+  let covered = 0;
+  for (const { label, value } of min.options) {
+    if (!max.options.some(o => o.label === label && o.value === value)) continue;
+    const normalized = normalizeCriteria({ ...base, certification: 'raw', gradeMode: 'exact', gradeMin: value });
+    if (normalized.errors) continue;
+    const c = normalized.criteria;
+    const [target] = planner.plan(c).dealers.find(d => d.dealerId === highGradeId).links;
+    const body = page.replaceAll(new URL(link.url).search, new URL(target.url).search).replace('>Pr</td>', '>' + label + '</td>');
+    assert.equal(highGradePolicy(target, c, true).classify(body, c, target)?.fidelity, 'partial', label);
+    covered++;
+  }
+  assert.equal(covered, 25);
 });

@@ -1,0 +1,77 @@
+<title>Search Results – High Grade Comics</title>
+<main class="content">    <!-- BEGIN ARTICLE -->
+    <div class="article_clean_full_with_nav" style="min-height: 520px;">    <h1>Bob&#39;s Book Finder:&nbsp;&nbsp;Results</h1>
+    <center>
+
+    <p class="callout"></p>
+
+
+    <table width=100% class="book-finder-results">
+     <tr>
+      <td align="center" valign="top">       <form name="filter_form">
+        <p>
+         Grading:&nbsp;&nbsp;
+         <select name="grader" onChange="selectGrader(this.value, false)">
+          <option value=0 selected>No Grading Preference</option>
+<option value=1 >Unslabbed Books Only</option>
+<option value=-1 >CGC/PGX Graded Books Only</option>
+
+         </select>
+         &nbsp;&nbsp;
+         <input type="checkbox" name="new_only"  onClick="selectNewOnly()">New Only
+         &nbsp;&nbsp;
+         <input type="checkbox" name="pedigrees_only"  onClick="selectPedigreesOnly()">Pedigrees Only
+         <br>
+         <input type="checkbox" name="scans_only"  onClick="selectScansOnly()">Scans Only
+         &nbsp;&nbsp;
+         <input type="checkbox" name="bids_only"  onClick="selectBidsOnly()">Biddable Only
+         &nbsp;&nbsp;
+         <input class="button" style="font-size: 12px;" type="button" name="go_filters" value="Go" onClick="selectGrader(document.filter_form.grader.value, true)">
+        </p>
+       </form><p class='callout'>Our inventory currently does not include any books matching your search criteria.<br>Please change your criteria to continue.</p>    <script language="JavaScript">
+        function checkAll() {
+            all_checked = true;
+            for (i = 1; i <= 0; i++)
+                if (!(document.inputForm['check[' + i + ']'].checked)) {
+                    all_checked = false;
+                    break;
+                }
+
+            for (i = 1; i <= 0; i++)
+                document.inputForm['check[' + i + ']'].checked = !all_checked;
+        }
+    </script>      </td>
+     </tr>
+    </table>    </center>
+
+    <script language="JavaScript">
+        function selectNewOnly() {
+            if (document.filter_form.new_only.checked)
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search&new_only=1");
+            else
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search");
+        }
+
+        function selectPedigreesOnly() {
+            if (document.filter_form.pedigrees_only.checked)
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search&pedigrees_only=1");
+            else
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search");
+        }
+
+        function selectScansOnly() {
+            if (document.filter_form.scans_only.checked)
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search&scans_only=1");
+            else
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search");
+        }
+
+        function selectBidsOnly() {
+            if (document.filter_form.bids_only.checked)
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search&bids_only=1");
+            else
+                location.replace("/search-results/?dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=0&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search");
+        }
+    </script>    </div>
+    <!-- END ARTICLE -->
+</main></body></html>

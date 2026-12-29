@@ -1,4 +1,4 @@
-import { eligibleDealer, verifyDealer } from './verification.mjs';
+import { eligibleDealer, highGradeId, verifyDealers } from './verification.mjs';
 import { recordAction } from './logger.mjs';
 import { affiliateNotice, operationalNotes, operationalHighlights } from './disclosures.mjs';
 
@@ -149,7 +149,7 @@ function verificationLabel({ outcome, partial, matching, potential }, raw) {
 }
 
 export function renderResults(container, result, { gateway, disabled, signal, started } = {}) {
-  let check;
+  const checks = new Map();
 
   const summary = element('p');
   summary.append(element('strong', 'Requested '), document.createTextNode(describeRequest(result.requested)));
@@ -165,10 +165,17 @@ export function renderResults(container, result, { gateway, disabled, signal, st
       const status = element('p', gateway ? 'Checking inventory…' : disabled ? 'Verification off' : statuses.unverified);
       status.setAttribute('role', 'status');
       status.className = 'verification';
-      card.append(status);
-      if (gateway) check = async () => {
-        const verification = await verifyDealer(dealer, result.requested, gateway, signal, started);
+      const highGrade = dealer.dealerId === highGradeId;
+      if (!highGrade) card.append(status);
+      if (gateway) checks.set(dealer, (verification, advertised) => {
         if (signal.aborted) return;
+        if (highGrade) {
+          if (verification.outcome === 'unverified' && !advertised) return;
+          status.textContent = verification.dealerZero ? 'Dealer reported 0 results · Partial coverage' :
+            verificationLabel(verification, false);
+          card.firstChild.after(status);
+          return;
+        }
         const zero = verification.outcome === 'confirmed-zero' || verification.dealerZero;
         const raw = result.requested.certification === 'raw';
         status.textContent = zero ? statuses['confirmed-zero'] : verificationLabel(verification, raw);
@@ -183,7 +190,7 @@ export function renderResults(container, result, { gateway, disabled, signal, st
             }
           }
         }
-      };
+      });
     }
     if (dealer.status === 'unavailable') {
       card.append(element('p', dealer.reason));
@@ -192,5 +199,6 @@ export function renderResults(container, result, { gateway, disabled, signal, st
     for (const link of dealer.links) card.append(showLink(link));
     cards.append(card);
   }
-  if (check) return Promise.resolve().then(check);
+  if (checks.size) return Promise.resolve().then(() => verifyDealers([...checks.keys()],
+    result.requested, gateway, signal, (dealer, value, advertised) => checks.get(dealer)(value, advertised), started));
 }

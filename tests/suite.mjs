@@ -605,6 +605,9 @@ for (const width of [1024, 390]) {
       const container = doc.querySelector('#result-content');
       const built = result({ title: 'Action Comics', issue: '520' });
       const dealer = built.dealers.find(d => d.dealerId === 'reeces-rare-comics');
+      const notice = doc.querySelector('#verification-notice');
+      assert(notice.textContent.includes('Reece’s Rare Comics') && notice.textContent.includes('High Grade Comics'));
+      assert(notice.querySelector('a').href === 'https://www.cloudflare.com/turnstile-privacy-policy/');
       const status = () => container.querySelector('.verification').textContent;
       equal(status(), 'Verification off');
       const links = () => [...container.querySelectorAll('a')].map(a => a.href);
@@ -667,6 +670,35 @@ for (const width of [1024, 390]) {
         if (outcome === 'unverified') assert(card.querySelector('.limitation'));
         assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
       }
+      // 090-A. Both dealer cards share a challenge and keep native actions.
+      const high = built.dealers.find(d => d.dealerId === 'high-grade-comics');
+      for (const [outcome, expected] of [
+        ['potential-positive', '2 potential matches reported · Partial coverage'],
+        ['partial', 'Dealer reported 0 results · Partial coverage'],
+        ['confirmed-zero', '0 results'], ['unverified', 'Verification unavailable'],
+      ]) {
+        let challenges = 0;
+        const reece = fixtureGateway(dealer, 'exact-positive', 1);
+        const grade = fixtureGateway(high, outcome, 2, true);
+        const gateway = { ...reece, challenge() { challenges++; return 'fixture'; },
+          async send(envelope) {
+            const data = envelope.body && JSON.parse(envelope.body);
+            if (data.dealerId === high.dealerId) return grade.send(envelope);
+            const reply = await reece.send(envelope);
+            const body = JSON.parse(reply.body);
+            if (body.dealers) body.dealers.push([high.dealerId, 1, 1]);
+            if (body.scope) body.scope = ['h', 'h'];
+            return { ...reply, body: JSON.stringify(body) };
+          } };
+        await renderResults(container, built, { gateway, signal: new AbortController().signal });
+        equal(challenges, 1);
+        equal(cardFor(container, dealer.dealerId).querySelector('.verification').textContent,
+          '1 matching listing reported');
+        const card = cardFor(container, high.dealerId);
+        equal(card.querySelector('.verification').textContent, expected);
+        assert(card.querySelector('details') && card.querySelector('button'));
+        equal(links(), original);
+      }
       // FE-2. Exercise the actual browser port without loading any external frame or URL.
       const { testGateway } = await import('../js/test-gateway.mjs');
       const page = new URL('https://app.invalid');
@@ -688,6 +720,17 @@ for (const width of [1024, 390]) {
       meta.dataset.stage = 'BETA';
       assert(!browserGateway(criteria({ title: 'Batman' }), meta, page));
       assert(!browserGateway(built.requested, meta, new URL('https://other.invalid')));
+      const priced = result({ title: 'Batman', issue: '73', priceMax: '1350' });
+      assert(browserGateway(priced.requested, meta, page));
+      assert(!browserGateway({ ...priced.requested, priceMax: '1350.50' }, meta, page));
+      const pricedHigh = priced.dealers.find(d => d.dealerId === high.dealerId);
+      await renderResults(container, priced, { gateway: fixtureGateway(pricedHigh, 'exact-positive', 1),
+        signal: new AbortController().signal });
+      const pricedCard = cardFor(container, high.dealerId);
+      equal(pricedCard.querySelector('.verification').textContent, '1 matching listing reported');
+      equal(pricedCard.querySelector('a').href, pricedHigh.links[0].url);
+      assert(pricedCard.querySelector('details') && pricedCard.querySelector('button'));
+      await renderResults(container, built, { disabled: true });
       const saved = window.fetch;
       const fixture = fixtureGateway(dealer, 'exact-positive', 3);
       const paths = [];

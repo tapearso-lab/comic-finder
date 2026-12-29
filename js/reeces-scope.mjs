@@ -9,3 +9,12 @@ export function reecesScope(c) {
     c.companies.every(name => ['CGC', 'CBCS'].includes(name)) &&
     Boolean(c.gradeMin) && c.gradeMin === c.gradeMax;
 }
+
+// #090-C. One advanced GET, with positive whole-dollar displayed price bounds.
+export function highGradeSearch(c) {
+  if (!c || !/^[a-z0-9][a-z0-9 -]*$/i.test(c.title) || !/^[1-9]\d*$/.test(c.issue) ||
+      !c.includeForeign || ![c.priceMin, c.priceMax].every(v => v === null || /^[1-9]\d*$/.test(v))) return false;
+  if (c.certification === 'raw' || c.certification === 'any') return !c.companies.length;
+  return c.certification === 'certified' && c.companies.length <= 1 &&
+    c.companies.every(name => ['CGC', 'CBCS', 'PGX'].includes(name));
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "input": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "raw"
+    },
+    "query": "dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=1&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 1 match against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 selected>Unslabbed Books Only</option>\n<option value=-1 >CGC/PGX Graded Books Only</option>",
+    "count": 1,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Batman</h2> <a href='/catalog/?title_id=101&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/181978/batman-73-pr/\">#73</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">Pr</td> <td class=\"catalog\" style=\"text-align: right;\">$250</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  },
+  {
+    "input": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified"
+    },
+    "query": "dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=-1&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 2 matches against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 2,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Batman</h2> <a href='/catalog/?title_id=101&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/158391/batman-73-cgc-5-5-f/\">#73</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">CGC 5.5 F-</td> <td class=\"catalog\" style=\"text-align: right;\">$1,750</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> <tr > <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/158390/batman-73-cgc-4-5-vg/\">#73</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">CGC 4.5 VG+</td> <td class=\"catalog\" style=\"text-align: right;\">$1,350</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  },
+  {
+    "input": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "min",
+      "gradeMin": "5.5"
+    },
+    "query": "dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=2&min_grade_index=5.5&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 1 match against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 1,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Batman</h2> <a href='/catalog/?title_id=101&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/158391/batman-73-cgc-5-5-f/\">#73</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">CGC 5.5 F-</td> <td class=\"catalog\" style=\"text-align: right;\">$1,750</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  },
+  {
+    "input": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "max",
+      "gradeMax": "4.5"
+    },
+    "query": "dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=2&min_grade_index=0&max_grade_index=4.5&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 1 match against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 1,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Batman</h2> <a href='/catalog/?title_id=101&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/158390/batman-73-cgc-4-5-vg/\">#73</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">CGC 4.5 VG+</td> <td class=\"catalog\" style=\"text-align: right;\">$1,350</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  },
+  {
+    "input": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "range",
+      "gradeMin": "4.5",
+      "gradeMax": "5.5",
+      "priceMin": "1350",
+      "priceMax": "1350"
+    },
+    "query": "dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=2&min_grade_index=4.5&max_grade_index=5.5&min_price=1350&max_price=1350&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 1 match against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 1,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Batman</h2> <a href='/catalog/?title_id=101&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/158390/batman-73-cgc-4-5-vg/\">#73</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">CGC 4.5 VG+</td> <td class=\"catalog\" style=\"text-align: right;\">$1,350</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  },
+  {
+    "input": {
+      "title": "Batman",
+      "issue": "73",
+      "certification": "certified",
+      "companies": [
+        "CGC"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "5.0"
+    },
+    "query": "dynamic=search_results&title_starts_with=Batman&title_contains=&issue_numbers=73&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=2&min_grade_index=5&max_grade_index=5&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 0,
+    "content": "<p class='callout'>Our inventory currently does not include any books matching your search criteria.<br>Please change your criteria to continue.</p>"
+  },
+  {
+    "input": {
+      "title": "Amazing Spider-Man",
+      "issue": "9",
+      "certification": "certified",
+      "companies": [
+        "CBCS"
+      ],
+      "gradeMode": "exact",
+      "gradeMin": "9.4"
+    },
+    "query": "dynamic=search_results&title_starts_with=Amazing+Spider-Man&title_contains=&issue_numbers=9&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=4&min_grade_index=9.4&max_grade_index=9.4&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 1 match against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 1,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Amazing Spider-Man</h2> <a href='/catalog/?title_id=52&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/183024/amazing-spider-man-9-cbcs-9-4-nm/\">#9</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">CBCS 9.4 NM</td> <td class=\"catalog\" style=\"text-align: right;\">$18,000</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  },
+  {
+    "input": {
+      "title": "Amazing Spider-Man",
+      "issue": "200",
+      "certification": "certified",
+      "companies": [
+        "PGX"
+      ]
+    },
+    "query": "dynamic=search_results&title_starts_with=Amazing+Spider-Man&title_contains=&issue_numbers=200&publisher_id=0&genre_id=0&age_id=0&pedigree_id=0&tp_grader_id=3&min_grade_index=0&max_grade_index=0&min_price=&max_price=&location_id=0&submit=Search",
+    "summary": "Our inventory currently contains 1 match against your search criteria.",
+    "options": "<option value=0 >No Grading Preference</option>\n<option value=1 >Unslabbed Books Only</option>\n<option value=-1 selected>CGC/PGX Graded Books Only</option>",
+    "count": 1,
+    "content": "<h2 style='padding-top: 8px; text-align: center;'>Amazing Spider-Man</h2> <a href='/catalog/?title_id=52&all_for_title=1'>Click here to see all books for this title</a> <table class='article_table' width=700> <tr> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> <td class='catalog_header'></td> </tr> <tr class='article_table_alt'> <td class=\"catalog\" style=\"text-align: center;\"></td> <td class=\"catalog\"><a href=\"/book-details/139541/amazing-spider-man-200-pgx-9-8-nm-m/\">#200</a></td> <td class=\"catalog\">Description</td> <td class=\"catalog\">PGX 9.8 NM/M</td> <td class=\"catalog\" style=\"text-align: right;\">$225</td> <td class='catalog' style='text-align: center;'>&nbsp;</td> <td class=\"catalog\" style=\"text-align: center;\"></td> </tr> </table>"
+  }
+]

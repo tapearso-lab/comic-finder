@@ -17,6 +17,46 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 090-A High Grade evidence gate
+
+[Native observations](research/dealers/high-grade-comics.md#title-and-issue-observations) and selector captures establish request values. They lack the response structure needed to authenticate the search, visible rows, variants, pagination and an explicit empty state. [Offline tests](TESTING.md#090-a-offline-integration) use synthetic extracted facts only.
+
+The original #090-A proposal, completed under #090-B, was to capture two advanced GET responses from the existing adapter at `https://www.highgradecomics.com/search-results/`, with Title Starts With Batman, issue 73 and then 999999, otherwise unrestricted defaults. The first is a historical positive candidate and the second a proposed empty candidate. Neither outcome is assumed. No retries or redirects. Stop on restriction or challenge. Retain sanitized status, content headers, reflected controls, result and completion structures and compare with manual truth. Equivalent owner-supplied captures can replace these requests.
+
+## 090-B response evidence
+
+December 28, 2026. Exactly two owner-authorized advanced GETs from the accepted adapter. No retries, redirects or other dealer traffic. Both returned HTTP 200 UTF-8 HTML with identity payloads and X-WS rate limit 1000, remaining 999. No challenge, restriction or suspension observed. An external reCAPTCHA script reference was present on both normal pages. No scripts or linked resources were fetched.
+
+| Batman issue | Body bytes | Elapsed | Observation and sanitized fixture |
+| --- | ---: | ---: | --- |
+| 73 | 81,482 | 0.807 s | [Three listings](../tests/high-grade-73.txt) under Batman, two CGC and one raw, consistent with [earlier observations](research/dealers/high-grade-comics.md#title-and-issue-observations). |
+| 999999 | 73,752 | 0.812 s | [Explicit no matching books](../tests/high-grade-999999.txt) after the filter form. The initial summary is blank. |
+
+The [extractor](../gateway/high-grade.mjs) checks the Book Finder article, default grading and checkboxes, two consistent selection loop bounds and all four filter on/off URL pairs against the planned query. Scripts are read as text only. Positives require the reported plural count, one title group, distinct listing IDs, numeric issue links and complete rows. Related prefixes or variant indicators give potential matches. Empty requires the exact visible negative callout and corroborating zero bounds. Missing rows alone, conflicting data, unfamiliar layouts and incomplete pages give unknown coverage. The fixtures omit cookies, page chrome, unrelated scripts, offer actions, descriptions and images. Both original bodies and reduced captures produced the same outcomes.
+
+**#090-B scope, extended by [#090-C](#090-c-filtered-response-evidence).** Only unrestricted title-prefix and single positive numeric issue requests in the [shared scope](../js/reeces-scope.mjs) qualify locally. Single-result wording, multiple groups, pagination and filtered searches remain unqualified. No more direct captures needed for the observed shapes. Header values do not establish a reset interval or enlarge quotas. Malformed or exhausted rate pairs trigger a dealer hold. Before public activation pass hosted Regression, obtain separate restricted Cloudflare qualification authority, verify both outcomes and independent controls, confirm usage and feedback handling and obtain publication and activation approval. Publish the privacy notice before enabling High Grade. [Activation boundary](ARCHITECTURE.md#frontend-verification-checkpoint).
+
+## 090-C filtered response evidence
+
+December 28, 2026. Eight of eight additional authorized advanced GETs, in order. All returned 200 UTF-8 HTML with X-WS limit 1000 and remaining 999. No restriction, challenge, suspension, retry, redirect, linked resource or other dealer request. [Sanitized differences](../tests/high-grade-filtered.json) preserve inputs, reflected query, summary, selected grader, loop count and result markup against the #090-B fixtures. The [regression](TESTING.md#090-c-filtered-integration) reads them offline.
+
+| Case | Title and issue | Filters | Observed listings | Bytes |
+| --- | --- | --- | --- | ---: |
+| C1 | Batman 73 | Raw | Pr, $250 | 78,598 |
+| C2 | Batman 73 | Any certified | CGC 5.5 and 4.5, $1,750 and $1,350 | 80,150 |
+| C3 | Batman 73 | CGC minimum 5.5 | CGC 5.5, $1,750 | 78,766 |
+| C4 | Batman 73 | CGC maximum 4.5 | CGC 4.5, $1,350 | 78,713 |
+| C5 | Batman 73 | CGC 4.5–5.5, minimum and maximum $1,350 | CGC 4.5, $1,350 | 78,903 |
+| C6 | Batman 73 | CGC exact 5.0 | Explicit empty, both native bounds 5 | 73,712 |
+| C7 | Amazing Spider-Man 9 | CBCS exact 9.4 | CBCS 9.4, $18,000 | 78,967 |
+| C8 | Amazing Spider-Man 200 | PGX | PGX 9.8, $225 | 78,895 |
+
+C1 and C2 partition the [unrestricted control](#090-b-response-evidence). C3 and C4 isolate the endpoints. C5 exercises both price fields together. Independent price behavior comes from [HGC-15–19](research/dealers/high-grade-comics.md#advertised-price-observations). [HGC-09A–24](research/dealers/high-grade-comics.md#grader-and-grade-observations) support exact, range and company comparisons. Four reset URL pairs consistently reflect the actual grader ID even when all certified searches display the same legacy CGC/PGX selector. C7 confirms the label alone cannot identify the holder.
+
+**Qualified locally.** Advanced title prefix with ASCII letters, digits, spaces or hyphens, starting with a letter or digit, and one positive numeric issue without leading zeroes. Include foreign editions must stay selected. Accept raw, certified, CGC, CBCS or PGX individually, inclusive grade minimum, maximum, exact or range using the [25 documented points](research/dealers/high-grade-comics.md#058b-firefox-grade-selector-capture), and positive whole-dollar displayed USD minimum and maximum. Compatible combinations reuse the same form and result checks. Only the eight rows above were newly observed. Prices do not guarantee transaction amounts.
+
+**Coverage limits.** Any-certified coverage and grade bounds that can encounter raw intervals remain partial even for explicit dealer zeroes. Related prefixes and variant indicators remain potential. PSA, Other, split graders, decimal or zero price bounds and unsupported inputs stay native-only. Unrecognized grade labels or intervals, conflicting holder, issue, grade or price, incomplete rows, multiple title groups and pagination cannot establish inventory. No further direct requests needed for this increment. Follow the [activation boundary](ARCHITECTURE.md#frontend-verification-checkpoint) and #090-B operational gates before publication.
+
 ## Authorization decisions
 
 The table preserves the original risks and closure criteria. B2, B3 and S4 passed locally. S1, S3 and M1 remain verified within the reference contract. Provider guarantees remain open.

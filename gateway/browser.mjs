@@ -1,4 +1,6 @@
-import { reecesScope } from '../js/reeces-scope.mjs';
+import { highGradeId } from './high-grade.mjs';
+import { deployment } from './configuration.mjs';
+import { highGradeSearch, reecesScope } from '../js/reeces-scope.mjs';
 import { digest, parseRequest } from './contracts.mjs';
 import { readBody } from './http.mjs';
 import { normalizeCriteria } from '../js/criteria.mjs';
@@ -8,10 +10,15 @@ const denied = () => new Response(null, { status: 403 });
 const origin = value => /^https:\/\/[a-z0-9.-]+$/.test(value) && new URL(value).origin === value;
 export const criteria = normalizeCriteria(searches[0]).criteria;
 
-export function permitted(envelope, normal = false) {
+export function permitted(envelope, normal = false, highGrade = false) {
   const data = parseRequest(envelope);
   if (!data) return false;
   if (data.path === '/v1/capabilities') return true;
+  if (normal && highGrade === true && highGradeSearch(data.criteria)) {
+    const ids = data.dealerIds ?? [data.dealerId];
+    return data.plannerRevision === 'http-1b' && (data.dealerIds || data.linkIndex === 0) &&
+      ids.every(id => id === highGradeId || (id === 'reeces-rare-comics' && reecesScope(data.criteria)));
+  }
   return data.plannerRevision === 'http-1b' &&
     (normal ? reecesScope(data.criteria) : JSON.stringify(data.criteria) === JSON.stringify(criteria)) &&
     (data.dealerIds ? data.dealerIds.length === 1 && data.dealerIds[0] === 'reeces-rare-comics' :
@@ -80,7 +87,7 @@ export async function ingress(request, env, forward, frame) {
       (method === 'GET' ? request.body : headers.get('Content-Type') !== 'application/json')) return denied();
   const body = await readBody(request, path === '/v1/authorize' ? 8192 : 4096);
   const envelope = { method, path, body };
-  if (!permitted(envelope, normal)) return denied();
+  if (!permitted(envelope, normal, deployment(env)?.highGrade)) return denied();
   const result = await forward(envelope, clientId);
   return new Response(result.body, { status: result.status, headers: { ...cors, 'Content-Type': 'application/json' } });
 }

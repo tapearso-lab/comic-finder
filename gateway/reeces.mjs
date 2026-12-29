@@ -1,3 +1,6 @@
+import { highGradeSearch, reecesScope } from '../js/reeces-scope.mjs';
+import { htmlTransport } from './html-transport.mjs';
+import { highGradeId, highGradePolicy, highGradeEndpoint } from './high-grade.mjs';
 import { searches, rawSearches } from './reeces-cases.mjs';
 import { normalizeCriteria } from '../js/criteria.mjs';
 import { createGateway } from './core.mjs';
@@ -26,40 +29,7 @@ const route = { authorized: true, qualified: true, method: 'html', methodId: 'ad
     dealerId, generation: 1, endpoint, limits: htmlLimits, classify: classifyReece };
 
 export function reeceTransport(link, signal, request = fetch) {
-  return async ({ url, deadline, maxBytes }) => {
-    if (url !== link.url || !url.startsWith(endpoint + '?') || deadline <= Date.now())
-      throw Error('invalid-dispatch');
-    const timer = AbortSignal.timeout(Math.max(0, deadline - Date.now()));
-    const stop = signal ? AbortSignal.any([signal, timer]) : timer;
-    stop.throwIfAborted();
-    const response = await request(url, { method: 'GET', redirect: 'manual', credentials: 'omit',
-      headers: { 'Accept-Encoding': 'identity' }, signal: stop });
-    const { headers, status, body } = response;
-    const restricted = headers.has('retry-after') || headers.has('cf-mitigated') ||
-      headers.has('x-ratelimit-remaining') || headers.has('ratelimit-remaining');
-    if (restricted || status !== 200 || !body || headers.has('content-range') ||
-        !/^text\/html(?:;\s*charset=["']?utf-8["']?)?$/i.test(headers.get('content-type')) ||
-        !/^identity$/i.test(headers.get('content-encoding') ?? 'identity')) {
-      await body?.cancel().catch(() => {});
-      return { status, restricted };
-    }
-    // Identity encoding makes both payload limits observable with one byte counter.
-    const buffer = new Uint8Array(maxBytes);
-    let size = 0;
-    for await (const chunk of body) {
-      stop.throwIfAborted();
-      if (size + chunk.length > maxBytes) return { status, complete: false };
-      buffer.set(chunk, size);
-      size += chunk.length;
-    }
-    stop.throwIfAborted();
-    if (headers.has('content-length') && headers.get('content-length') !== String(size))
-      return { status, complete: false };
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, size));
-    if (/challenge-platform|access denied|too many requests|<title>[^<]*captcha/i.test(text))
-      return { status, restricted: true };
-    return { status, complete: true, body: text, transferred: size, decoded: size };
-  };
+  return htmlTransport(link, endpoint, signal, request);
 }
 
 const heading = '<h1 class="products-title text-uppercase">Search Results</h1>';
@@ -141,17 +111,40 @@ export function qualificationGateway({ stage, planner, criteria, authority, sign
 }
 
 // Capabilities needs only the route descriptor. Every POST binds a freshly planned link.
-export function reecesGateway({ planner, criteria, authority, signal, request, now }) {
+export function reecesGateway({ planner, criteria, authority, signal, request, now, highGrade = false }) {
+  const high = highGrade === true && (!criteria || highGradeSearch(criteria));
   if (!criteria) {
-    const caps = createGateway({ release: 'reeces-1a', planners: [planner], policies: [route], authority,
+    const caps = createGateway({ release: 'reeces-1a', planners: [planner], policies: high ? [route, highGradePolicy(null, null, true)] : [route], authority,
       now, sendOnce: () => { throw Error('capabilities-only'); } });
     return envelope => {
       if (envelope.path !== '/v1/capabilities') throw Error('missing-criteria');
       return caps(envelope);
     };
   }
-  const [link] = planner.plan(criteria).dealers.find(d => d.dealerId === dealerId).links;
-  const policy = reecePolicy(link);
-  return createGateway({ release: 'reeces-1a', planners: [planner], policies: [policy], authority,
-    now, sendOnce: reeceTransport(link, signal, request) });
+  const { dealers } = planner.plan(criteria);
+  const policies = [];
+  let reece, grade;
+  // Rejected routes never enter the grant. Keep the other dealer available.
+  if (!high || reecesScope(criteria)) {
+    try {
+      const [link] = dealers.find(d => d.dealerId === dealerId).links;
+      policies.push(reecePolicy(link));
+      reece = reeceTransport(link, signal, request);
+    } catch (error) {
+      if (!high) throw error;
+    }
+  }
+  if (high) {
+    const links = dealers.find(d => d.dealerId === highGradeId)?.links;
+    if (links?.length === 1) {
+      try {
+        policies.push(highGradePolicy(links[0], criteria, true));
+        grade = htmlTransport(links[0], highGradeEndpoint, signal, request);
+      } catch (error) {
+        if (error.message !== 'invalid-route') throw error;
+      }
+    }
+  }
+  return createGateway({ release: 'reeces-1a', planners: [planner], policies, authority,
+    now, sendOnce: input => input.dealerId === highGradeId ? grade(input) : reece(input) });
 }

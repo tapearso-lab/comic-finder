@@ -4,6 +4,8 @@
 
 ## Current engineering milestone
 
+**#090-C filtered implementation ready for owner review.** [Eight filtered captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) extend the two unrestricted cases. [Focused checks](TESTING.md#090-c-filtered-integration) passed. High Grade remains disabled pending hosted Regression, Cloudflare qualification and owner activation. No public change.
+
 **[#089 accepted and closed](TESTING.md#089-firefox-acceptance).** Invisible Turnstile is [live on pages-beta 4b6725a](PUBLIC_BETA.md#089-b-publication-and-activation). Both owner Firefox searches completed automatically. Per-search validation continues under the [D45 trusted-session deferral](DECISIONS.md#d45--trusted-session-deferral).
 
 **Reece’s continuous public BETA.** Worker 1cfb47a1 unchanged. [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.

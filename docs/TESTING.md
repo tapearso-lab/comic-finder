@@ -1,5 +1,25 @@
 # Testing and release acceptance
 
+## 090-C filtered integration
+
+December 28, 2026. Checked [all eight captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) directly against the extractor before discarding temporary bodies. [Grant tests](../tests/grants.test.mjs) replay the reduced responses through shared authorization, verify independent scope and reject altered grade, holder, issue, price and query evidence. Grade checks cover 25 shared points against both saved selectors. Updated #090-A/B expectations for newly enabled filters while retaining default-off and unsupported cases. A synthetic contradictory holder slug initially yielded a potential match. The retained test now requires unknown for holder or numeric grade conflicts. The offline Worker exercises a High Grade-only priced request and [browser coverage](../tests/suite.mjs) preserves native actions and details.
+
+18 focused gateway checks passed in 0.219 s. Offline OP11–17 passed in 6.38 s. Browser verification passed 17 per mount in 0.893 s and 0.849 s. Reused #090-A/B evidence for unchanged quota, recovery and challenge behavior. Automatic planning inferred full from cross-component edits. Owner scope limits local work to affected checks. Hosted Regression remains the acceptance gate.
+
+## 090-B extraction and integration
+
+December 28, 2026. [Two authorized captures](HTTP_BETA_READINESS.md#090-b-response-evidence) consumed the full live allowance for this assignment. Comparing the originals with the first reduced fixtures exposed an omitted script boundary. Restoring both script sections and checking their separate counts and query controls gave matching results on both originals and both retained fixtures.
+
+[Gateway fixtures](../tests/grants.test.mjs) exercise query and default mismatches, malformed HTML, template and challenge markers, altered counts, duplicate IDs, variants, related titles, restricted rate feedback and disabled or unsupported scopes. #090-A dual-dealer tests now use the captured layout. The existing offline OP11–17 Worker case adds an opt-in High Grade verification with mocked outbound HTML and an independent usage assertion. [Browser tests](../tests/suite.mjs) check both dealer names and the Turnstile privacy link.
+
+15 focused gateway cases passed (0.194 s), plus the offline Worker case (4.83 s). Verification passed 17 checks per mount (0.875 s root and 0.825 s nested). Reused unaffected #090-A checks. Automatic selection inferred full from cross-component changes. Owner scope limits local execution to affected checks. Hosted Regression and operational qualification remain pending.
+
+## 090-A offline integration
+
+December 28, 2026, local changes on b95cd26. [Grant tests](../tests/grants.test.mjs) cover advanced parameter restrictions, forged requests, malformed evidence, related titles, variants, shared challenge, SQLite usage, suspension, restricted responses, independent failures, delayed cancellation and split-link exclusion. The existing functional Worker fixture checks private High Grade controls and public denial. [Browser verification](../tests/suite.mjs) checks both cards, totals, retained details and native links. No dealer traffic. [Subsequent response evidence](HTTP_BETA_READINESS.md#090-b-response-evidence).
+
+Gateway integration passed 289 of 292 initially with three workerd loopback permission failures. Those three passed with loopback enabled. Initial new fixture failures identified mismatched SQLite test settings and a lazy ledger read. Matching the profile and reading dealer status resolved both. Final focused run passed nine tests including all four #090-A cases. Verification passed 17 checks at each mount (0.873 s and 0.832 s) after allowing loopback for the local server. Automatic selection widened to full for cross-component edits. Focused frontend, gateway and repository checks cover this offline increment. Hosted Regression and live acceptance remain open.
+
 ## 089 Firefox acceptance
 
 December 28, 2026. **Owner accepted and closed #089** after [Invisible activation](PUBLIC_BETA.md#089-b-publication-and-activation). Both authorized Firefox searches for Adventure #414, raw only, passed. A used minimum grade 2.0 and B used any grade. The owner confirmed correct inventory presentation and filter warnings for each.

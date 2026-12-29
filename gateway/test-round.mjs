@@ -79,7 +79,8 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
       return seed ? service.rollover(seed, true) : { reason: 'denied' };
     }
     if (command === 'stop') return service.suspend(true);
-    const dealer = 'reeces-rare-comics';
+    const highGrade = /^(status|hold|resume|reconcile)-high-grade$/.exec(command);
+    const dealer = highGrade ? 'high-grade-comics' : 'reeces-rare-comics';
     // A single operator window, shorter than the challenge replay horizon.
     const closes = Math.min(until, from + 240000);
     if (command === 'limit-500' || command === 'limit-20') {
@@ -88,13 +89,13 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
         return { reason: 'denied' };
       return service.replaceLimits(next.http);
     }
-    if (command === 'status') return service.status(dealer);
-    if (command === 'hold-reeces') return service.suspendDealer(dealer, true);
+    if (command === 'status' || highGrade?.[1] === 'status') return service.status(dealer);
+    if (command === 'hold-reeces' || highGrade?.[1] === 'hold') return service.suspendDealer(dealer, true);
     if (command === 'inspect') return service.inspect();
     if (command === 'cleanup') return service.cleanup();
-    if (command === 'resume-reeces' || command === 'reconcile-reeces') {
+    if (command === 'resume-reeces' || command === 'reconcile-reeces' || highGrade) {
       if (Date.now() >= closes) return { reason: 'expired' };
-      return command === 'resume-reeces' ? service.suspendDealer(dealer, false) : service.reconcileDealer(dealer);
+      return command === 'resume-reeces' || highGrade?.[1] === 'resume' ? service.suspendDealer(dealer, false) : service.reconcileDealer(dealer);
     }
     if (command === 'open') return Date.now() < closes ? service.suspend(false) : { reason: 'expired' };
     if (command === 'reject') {
@@ -132,7 +133,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
   // Both browser deployments share the writer, policy fingerprint, quotas and clock
   // domain. Only the earlier single-attempt qualification uses the extra SQLite gate.
   async function handle(envelope, clientId, cutoff, from) {
-    if (!validateBrowser || !permitted(envelope, Boolean(deployment)) ||
+    if (!validateBrowser || !permitted(envelope, Boolean(deployment), deployment?.highGrade) ||
         !Number.isSafeInteger(cutoff) || cutoff <= Date.now()) throw Error('restricted');
     const received = cutoff - verificationMs;
     if (!deployment) {
@@ -153,6 +154,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
     const scoped = admission.authorityFor({ environment: 'test', received, period: deployment?.from,
       clientId: deployment ? clientId : 'q'.repeat(43) });
     const handle = reecesGateway({ planner, criteria: parseRequest(envelope).criteria, authority: scoped, signal,
+      highGrade: deployment?.highGrade,
       request(url, init) {
         if (Date.now() >= cutoff) throw Error('expired');
         return request(url, init);
