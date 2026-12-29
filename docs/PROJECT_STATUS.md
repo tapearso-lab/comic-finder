@@ -1,14 +1,16 @@
 # Project status
 
-**As of December 28, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 29, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**#090-C filtered implementation ready for owner review.** [Eight filtered captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) extend the two unrestricted cases. [Focused checks](TESTING.md#090-c-filtered-integration) passed. High Grade remains disabled pending hosted Regression, Cloudflare qualification and owner activation. No public change.
+**[#090 accepted and closed](TESTING.md#090-owner-acceptance).** High Grade Comics and Reece’s Rare Comics are operational in continuous public Beta on [Worker acfcaae2 and pages-beta 9391ed5](PUBLIC_BETA.md#090-f-attended-public-activation). Superworld Comics is next.
 
-**[#089 accepted and closed](TESTING.md#089-firefox-acceptance).** Invisible Turnstile is [live on pages-beta 4b6725a](PUBLIC_BETA.md#089-b-publication-and-activation). Both owner Firefox searches completed automatically. Per-search validation continues under the [D45 trusted-session deferral](DECISIONS.md#d45--trusted-session-deferral).
+**#090-C accepted for qualification.** [Eight filtered captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) extend the two unrestricted cases. [Focused checks](TESTING.md#090-c-filtered-integration) passed.
 
-**Reece’s continuous public BETA.** Worker 1cfb47a1 unchanged. [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
+**[#089 accepted and closed](TESTING.md#089-firefox-acceptance).** Invisible Turnstile was [activated on pages-beta 4b6725a](PUBLIC_BETA.md#089-b-publication-and-activation). Both owner Firefox searches completed automatically. Per-search validation continues under the [D45 trusted-session deferral](DECISIONS.md#d45--trusted-session-deferral).
+
+**Continuous public Beta.** [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
 

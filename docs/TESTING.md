@@ -1,5 +1,19 @@
 # Testing and release acceptance
 
+## 090 owner acceptance
+
+December 29, 2026. **#090 accepted and closed.** After [public activation](PUBLIC_BETA.md#090-f-attended-public-activation), the owner ran multiple Firefox searches with varied results and confirmed the displayed inventory matched actual inventory at both High Grade Comics and Reece’s Rare Comics. Both continue in public Beta.
+
+Existing Cloudflare evidence from December 28 at 6:15 PM through December 29 at 9:34 AM Central showed three dealer charges each during acceptance (6:16–6:19 PM), no additional dealer quota consumption afterward, three successful Turnstile validations out of three and zero Worker execution errors.
+
+## 090-E Worker verification
+
+December 28 Central. Reused owner-confirmed hosted Regression #34 and [#090-C](#090-c-filtered-integration). Isolated Wrangler 4.176.0 builds from the accepted Git archive matched. The upload omitted the TEST variables and migration declaration, retained existing variables and secrets and bound the existing Coordinator. Automatic review rejected sending the bundle to MCP for a separate hash calculation. Hashed locally instead and used Wrangler versions upload. Compared both version descriptors before the [MCP traffic switch](PUBLIC_BETA.md#090-e-worker-deployment-and-recovery). Downloaded module SHA-256 matched both staged artifacts, functional.js `6ba162712378350d3690bac96e5d50ff873ee7c39b942ca8c39a6f66ffb12a32` and runtime Data `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`.
+
+Cloudflare reported the same 15 binding descriptors including four inherited secrets, BETA, no HIGH_GRADE_HTTP, same origins and SQLite namespace, migration v1, compatibility date 2026-01-01 and the existing gateway custom domain. workers.dev, preview URLs, logs and traces disabled. Matched the Invisible widget with pre-clearance off. A single bodyless OPTIONS preflight to /v1/authorize returned 204, exact apex origin, POST, content-type and no-store. No capabilities polling, widget execution or live search.
+
+Read-only Cloudflare SQLite projections before and after each reported zero rows written, schema 1, control generation 4, global suspension off, no manual or automatic holds, Reece’s epoch 1 with 5/500 and High Grade epoch 0 with 0/500 in the rolling day. Global usage 5/5000. Policy retained 10 per dealer minute, one per dealer per search, 1000 ms delay and client 20/minute and 120/hour. Resource stop false, five archived envelopes. These snapshots do not prove uninterrupted service or exercise private controls. The private window expired. No rotation, hold changes or inventory requests. Both frontend manifests passed 43/43 locally. Operational inventory qualification was still open at #090-E.
+
 ## 090-C filtered integration
 
 December 28, 2026. Checked [all eight captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) directly against the extractor before discarding temporary bodies. [Grant tests](../tests/grants.test.mjs) replay the reduced responses through shared authorization, verify independent scope and reject altered grade, holder, issue, price and query evidence. Grade checks cover 25 shared points against both saved selectors. Updated #090-A/B expectations for newly enabled filters while retaining default-off and unsupported cases. A synthetic contradictory holder slug initially yielded a potential match. The retained test now requires unknown for holder or numeric grade conflicts. The offline Worker exercises a High Grade-only priced request and [browser coverage](../tests/suite.mjs) preserves native actions and details.

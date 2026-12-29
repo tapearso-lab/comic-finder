@@ -1,15 +1,15 @@
 # Session handoff
 
-December 28, 2026 (US Central)
+December 29, 2026 (US Central)
 
 ## Most recent working session
 
-Main b95cd269836d2c4a4055e27a23fc1ba073891427 matched remote main at #090-A. Remote pages-beta 4b6725a. Worker 1cfb47a1 per [#089 closeout](PUBLIC_BETA.md#089-b-publication-and-activation). Reece’s continuous BETA and Invisible Turnstile unchanged. #090-A–C edits uncommitted. [Focused results](TESTING.md#090-c-filtered-integration) and [implementation boundary](ARCHITECTURE.md#frontend-verification-checkpoint).
+Main 7e8c8088e2d454917c7c4951e2d767079a19f471. [#090-F](PUBLIC_BETA.md#090-f-attended-public-activation) published pages-beta 9391ed5 and enabled both dealers on Worker acfcaae2. Disabled recovery version 9d190522 retained. [#090 accepted and closed](TESTING.md#090-owner-acceptance). Both dealers remain operational in continuous public Beta. #090-E/F and closeout records uncommitted.
 
 ## Next assignment
 
-Stop for owner review. Both #090-B GETs and all eight #090-C GETs are complete. No further dealer requests authorized. Review [qualified filters and limitations](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) before authorizing commit and push. Include new gateway modules and all three sanitized fixture files. High Grade is disabled by default. No commit, push, deployment, Cloudflare change or public activation authorized. Hosted Regression remains required for acceptance, followed by separately authorized operational qualification.
+Superworld Comics is next. Follow the [incremental activation preference](DECISIONS.md#d43--http-first-beta-release) with attended owner acceptance.
 
 ## Continuity
 
-Preserve native links, one challenge per search, independent holds, monitoring, rolling usage, independent 15% reserves and [D45](DECISIONS.md#d45--trusted-session-deferral). Issue 1 and #088 disposition remain with the owner. TESTING.md split deferred.
+Preserve the writer, rolling usage, independent holds, one challenge per search, native fallback, independent 15% reserves and [D45](DECISIONS.md#d45--trusted-session-deferral). Issue 1 and #088 disposition remain with the owner. TESTING.md split deferred.

@@ -1,5 +1,32 @@
 # Public beta publication and hosted checks
 
+## 090-F attended public activation
+
+December 28 Central. Owner approved direct public activation, superseding the isolation proposal below. Published pages-beta `9391ed5852940706e87be0ce8b2649a1aabf4d73` from the [#090-E BETA snapshot](#090-e-worker-deployment-and-recovery). [Pages run 52415007543](https://github.com/tapearso-lab/comic-finder/actions/runs/52415007543) succeeded. Verified all 43 publication files, canonical root, both dealer names, Turnstile disclosure, metadata pin and 40 served assets. Reused hosted Regression #34.
+
+At 00:14:52 UTC December 29 deployment `770bd98a-c7fd-4727-b6bc-b9961511f87f` sent 100% to `acfcaae2-239e-4cc7-8f87-24d79f7db30c`. Only HIGH_GRADE_HTTP=enabled added. Same two module hashes, 15 prior bindings, BETA, custom domain, Invisible widget, SQLite writer and [#090-E operating state](TESTING.md#090-e-worker-verification). Before and after, no suspension or holds, Reece’s 5/500 and High Grade 0/500. Private operator window remains expired. No agent searches. Both remain enabled for continuous public Beta after [owner Firefox acceptance](TESTING.md#090-owner-acceptance). For material activation failure only, restore disabled version 9d190522 at 100% preserving the writer and accounting.
+
+## 090-E Worker deployment and recovery
+
+December 28 Central (December 29 UTC). Hosted Regression #34 passed on main `7e8c8088e2d454917c7c4951e2d767079a19f471` per owner confirmation. Worker `comic-finder-d48-test` version `9d190522-3724-4c5e-8dd8-0e86ea6fcf7b` received 100% at 00:06:12 UTC in deployment `ca2a9335-8989-4649-ae04-35204dbec8ac`. High Grade remains disabled. [Operational evidence](TESTING.md#090-e-worker-verification). Pages remains [4b6725a](#089-b-publication-and-activation). No new frontend published.
+
+**Recovery.** Previous version `1cfb47a1-5eb3-4318-9d2e-103c0a91c509`, deployment `55eed443-5f6f-46b6-b7e9-b949187d7b88`, matches [#088-B archived hashes](TESTING.md#088-b-publication). Under rollback authority follow [emergency isolation](HTTP_BETA_READINESS.md#deployment-and-owner-controls), verify the active tip and bindings, then restore that version at 100% without force, migration, namespace replacement or ledger reset. Verify route, hashes, holds and usage before reopening. For a subsequent High Grade enablement, retain the disabled #090-E version as the immediate fallback. Reconcile any intervening management binding changes before rollback.
+
+**Pending separate publication authority.** Verify remote pages-beta still matches 4b6725a and the full [#089-B manifest](#089-b-publication-and-activation). Local ignored build/090E contains two 43-file snapshots from 7e8c808 with existing CNAME and .nojekyll. BETA keeps the exact published gateway meta element. OFF uses the accepted unconfigured shell. Verify both sorted SHA-256 manifests before use.
+
+| Stage | Bytes | Manifest SHA-256 |
+| --- | ---: | --- |
+| BETA | 382530 | `4d6837dbf4729fa60f447ac5e4c5aff36bc4b919a19fe9200513784b46dc3e09` |
+| OFF | 382471 | `22589e18c78cd02b4941372210a3980fda181e4af097055fb605711ce79a21c0` |
+
+Publish only the BETA payload through a forward pages-beta commit. Expect changes only to index.html and browser-gateway, reeces-scope, verification and view under js. Keep High Grade disabled. Verify Pages success, canonical HTML, all versioned assets, metadata pin, both dealer names and Turnstile disclosure in a fresh tab. Preserve Activity. Roll back Pages by restoring the complete previous tree in a forward commit under authorization.
+
+**Historical isolation proposal superseded by #090-F.** The private cases cover Reece’s only and are denied on browser deployments. The TEST profile changes shared ingress, accounting and policy. BETA has no tester-only High Grade switch. Do not enable it on open ingress for an isolated test. Minimum existing-control alternative using the normal form requires owner approval for a brief interruption of public verification, a fresh private operator window and temporary High Grade enablement.
+
+1. Have the owner restrict gateway ingress to the tester using the existing edge controls. Confirm denial for others, verify status for both dealers, record counters and holds, then hold Reece’s and verify that hold. Leave native links available.
+2. Only with isolation confirmed, enable `HIGH_GRADE_HTTP=enabled` on the same accepted code and writer, preserving all other bindings. Verify only High Grade can send. Use fresh authority for one unrestricted Batman #73 submission then one #999999, spaced beyond one second with counter reconciliation between. Stop on any anomaly, restriction, unexpected dealer traffic or uncertain accounting. No retries.
+3. Disable High Grade before removing isolation. Verify counters, holds, settings and the release. Restore only the temporary Reece’s hold under valid authority, then restore public Reece’s access. Preserve automatic holds. Require separate owner acceptance and approval for public High Grade activation. Monitor independent usage and keep the disabled recovery version available.
+
 ## 089-B publication and activation
 
 December 28, 2026. Automatic Regression 52338061286 passed on main e66309ba159c8d3fd42743bf406e3b298e44b80d. Pages 52338422924 passed on pages-beta 4b6725aa0ae82b1985a4caadaaea38aa8c474e8a. Only index.html changed. All 43 staged files matched the publication tree (build/089B/BETA.sha256 digest df2a72732285f7c4903486782d66245ee87fac8cb4ac51359c45c271cbe350a1). Canonical HTTPS root including the addendum and all 40 runtime assets matched before activation.
