@@ -1,10 +1,11 @@
 import { advertised, bytes, canonical, decodeScope, digest, exact, handleToken, identifier,
   searchMs, token, verificationMs } from './verification-wire.mjs';
+import { highGradeSearch, reecesScope } from './reeces-scope.mjs';
 import { aggregate } from './verification-results.mjs';
 
-const dealerId = 'reeces-rare-comics';
+export const highGradeId = 'high-grade-comics';
 export function eligibleDealer(dealer) {
-  return dealer.dealerId === dealerId && dealer.links.some(link =>
+  return ['reeces-rare-comics', highGradeId].includes(dealer.dealerId) && dealer.links.some(link =>
     link.kind === 'nativeGet' && link.methodId === 'advanced');
 }
 
@@ -32,50 +33,86 @@ async function bounded(parent, deadline, run) {
   }
 }
 
-// The host supplies the v1 envelope transport and challenge. No public ingress configured.
-export async function verifyDealer(dealer, criteria, gateway, parent, started = performance.now()) {
-  if (!gateway || !eligibleDealer(dealer) || !canonical(criteria)) return unavailable;
-  const deadline = started + searchMs;
-  const { plannerRevision } = gateway;
-  const base = { apiVersion: 1, plannerRevision, criteria };
-  async function request(signal, path, value) {
-    signal.throwIfAborted();
-    const envelope = { path, method: value ? 'POST' : 'GET', body: value ? JSON.stringify(value) : '' };
-    const { status, body } = await gateway.send(envelope, signal);
-    signal.throwIfAborted();
-    if (status !== 200 || typeof body !== 'string' || body.length > 2048 || bytes(body) > 2048)
-      throw Error('unavailable');
-    const parsed = JSON.parse(body);
-    // Successful v1 responses have one flat object and arrays of scalars or rows.
-    if (!parsed || (body.match(/"(?:[^"\\]|\\.)*"\s*:?/g)?.filter(s => s.endsWith(':')).length ?? 0)
-        !== Object.keys(parsed).length) throw Error('invalid-response');
-    return parsed;
+export async function verifyDealer(dealer, criteria, gateway, parent, started) {
+  let result = unavailable;
+  await verifyDealers([dealer], criteria, gateway, parent, (_, value) => { result = value; }, started);
+  return result;
+}
+
+// One challenge and one grant per submission. Publish each dealer as its own slots settle.
+export async function verifyDealers(dealers, criteria, gateway, parent, publish, started = performance.now()) {
+  const pending = new Set(dealers.filter(eligibleDealer));
+  let masks;
+  function finish(dealer, value) {
+    if (pending.delete(dealer)) publish(dealer, value, masks?.has(dealer.dealerId));
   }
   try {
+    if (!gateway || !pending.size || !canonical(criteria)) return;
+    await run();
+  } catch { /* Shared authorization failed or the search ended. */ }
+  finally { for (const dealer of pending) finish(dealer, unavailable); }
+
+  async function run() {
+    const deadline = started + searchMs;
+    const { plannerRevision } = gateway;
+    const base = { apiVersion: 1, plannerRevision, criteria };
+    async function request(signal, path, value) {
+      signal.throwIfAborted();
+      const envelope = { path, method: value ? 'POST' : 'GET', body: value ? JSON.stringify(value) : '' };
+      const { status, body } = await gateway.send(envelope, signal);
+      signal.throwIfAborted();
+      if (status !== 200 || typeof body !== 'string' || body.length > 2048 || bytes(body) > 2048)
+        throw Error('unavailable');
+      const parsed = JSON.parse(body);
+      // Successful v1 responses have one flat object and arrays of scalars or rows.
+      if (!parsed || (body.match(/"(?:[^"\\]|\\.)*"\s*:?/g)?.filter(s => s.endsWith(':')).length ?? 0)
+          !== Object.keys(parsed).length) throw Error('invalid-response');
+      return parsed;
+    }
     return await bounded(parent, deadline, async signal => {
       const caps = await request(signal, '/v1/capabilities');
       if (!exact(caps, ['release', 'apiVersion', 'plannerRevisions', 'suspended', 'dealers', 'start']) ||
           (gateway.release && caps.release !== gateway.release) || caps.suspended !== false || !handleToken(caps.start) || !identifier(caps.release) ||
           caps.apiVersion !== 1 || !Array.isArray(caps.plannerRevisions) ||
           caps.plannerRevisions.length > 2 || new Set(caps.plannerRevisions).size !== caps.plannerRevisions.length ||
-          !caps.plannerRevisions.every(identifier) || !caps.plannerRevisions.includes(plannerRevision) ||
-          !(advertised(caps.dealers)?.get(dealerId) & 1)) return unavailable;
+          !caps.plannerRevisions.every(identifier) || !caps.plannerRevisions.includes(plannerRevision)) return;
+      masks = advertised(caps.dealers);
+      if (!masks) return;
+      // High Grade accepts additional filters. Never expand Reece’s grant to include them.
+      const highOnly = highGradeSearch(criteria) && !reecesScope(criteria);
+      for (const dealer of pending) {
+        if ((highOnly && dealer.dealerId !== highGradeId) || !(masks.get(dealer.dealerId) & 1) ||
+            (dealer.dealerId === highGradeId && (!highGradeSearch(criteria) || dealer.links.length !== 1))) finish(dealer, unavailable);
+      }
+      const selected = [...pending];
+      if (!selected.length) return;
       if (performance.now() >= deadline) return unavailable;
       const challenge = await gateway.challenge(caps.start, signal);
       if (performance.now() >= deadline || !token(challenge, 2048)) return unavailable;
-      const issue = { ...base, start: caps.start, dealerIds: [dealerId], challenge };
+      const issue = { ...base, start: caps.start, dealerIds: selected.map(d => d.dealerId), challenge };
       const sent = performance.now();
       const authorization = await request(signal, '/v1/authorize', issue);
-      const [expected] = await decodeScope([dealer], issue, authorization, caps.dealers) ?? [];
-      if (!expected?.some(Boolean) || expected.some((slot, i) => slot &&
-          (slot.method !== 'html' || dealer.links[i].methodId !== 'advanced'))) return unavailable;
+      const rows = await decodeScope(selected, issue, authorization, caps.dealers);
+      if (!rows) return;
       const expiry = Math.min(deadline, sent + authorization.remainingMs);
-      const results = [];
-      let next = 0;
+      const queue = [];
+      rows.forEach((expected, index) => {
+        const dealer = selected[index];
+        if (!expected.some(Boolean) || expected.some((slot, i) => slot &&
+            (slot.method !== 'html' || dealer.links[i].methodId !== 'advanced')))
+          return finish(dealer, unavailable);
+        const group = { dealer, expected, results: [], remaining: expected.filter(Boolean).length };
+        expected.forEach((slot, linkIndex) => {
+          if (slot) queue.push({ group, linkIndex });
+        });
+      });
+      // Start the first link of each dealer before additional grader links.
+      queue.sort((a, b) => a.linkIndex - b.linkIndex);
       async function worker() {
-        while (!signal.aborted && next < expected.length && performance.now() < expiry) {
-          const linkIndex = next++;
-          if (!expected[linkIndex]) continue;
+        while (!signal.aborted && queue.length && performance.now() < expiry) {
+          const { group, linkIndex } = queue.shift();
+          const { dealer, results, expected } = group;
+          const { dealerId } = dealer;
           try {
             const limit = Math.min(expiry, performance.now() + verificationMs);
             const result = await bounded(signal, limit,
@@ -86,10 +123,10 @@ export async function verifyDealer(dealer, criteria, gateway, parent, started = 
               });
             results.push(result);
           } catch { /* Missing slots stay unresolved. Never retry. */ }
+          if (!--group.remaining) finish(dealer, aggregate(expected, results));
         }
       }
       await Promise.all([worker(), worker()]);
-      return aggregate(expected, results);
     });
-  } catch { return unavailable; }
+  }
 }
