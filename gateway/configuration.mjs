@@ -89,7 +89,7 @@ export function validBounds(bounds) {
 // Private commands always require a separate short-lived capability.
 export function deployment(env) {
   if (env.GATEWAY_ORIGIN === undefined) return;
-  return { stage: env.STAGE, highGrade: env.HIGH_GRADE_HTTP === 'enabled',
+  return { stage: env.STAGE, drc16Window: env.DRC16_WINDOW, highGrade: env.HIGH_GRADE_HTTP === 'enabled',
     superworld: env.SUPERWORLD_HTTP === 'enabled', from: Number(env.BUDGET_FROM_MS), until: Number(env.BUDGET_UNTIL_MS) };
 }
 export function windowFor(env, live) {

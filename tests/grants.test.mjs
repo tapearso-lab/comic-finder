@@ -2230,6 +2230,11 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
           return Response.json({ success: true, hostname: 'gateway.invalid', action: 'reeces', cdata: challengeStart });
         }
         sends++;
+        if (req.url === drcUrl) {
+          assert.equal(req.method, 'GET');
+          assert.equal(bindings.DRC16_WINDOW, bindings.START_MS);
+          return new Response(null, { status: 301, headers: { Location: drcUrl.replace('advanced-search?', 'advanced-search/?') } });
+        }
         if (req.url.startsWith(superworldEndpoint)) {
           assert.equal(bindings.SUPERWORLD_HTTP, 'enabled');
           assert.equal(req.method, 'GET');
@@ -2322,6 +2327,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.deepEqual(await d.call('install'), { suspended: true });
     assert.deepEqual(await d.call('open'), { suspended: false });
     assert.equal(await d.call('case0'), 403);
+    assert.equal(await d.call('case-drc16'), 403);
     for (const change of [{ Origin: 'https://other.invalid' }, { Authorization: 'Bearer ' + token },
       { 'X-Operator': token }, { Authorization: '' }])
       assert.equal((await d.browser(caps, { headers: { ...headers, ...change } })).status, 403);
@@ -2505,8 +2511,27 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal(validations, 7);
     assert.equal(sends, 8);
     assert.equal((await enabled.call('status-superworld')).dealerUsed, 1);
+    assert.equal(await enabled.call('case-drc16'), 403);
     assert.deepEqual(await enabled.call('stop'), { suspended: true });
   } finally { await enabled.close(); }
+
+  // #092-A. Private opt-in is scoped to this operator window only.
+  bindings.DRC16_WINDOW = bindings.START_MS;
+  const privateRound = await launch();
+  try {
+    assert.equal(await privateRound.call('case-drc16', 'b'.repeat(64)), 403);
+    assert.equal(await privateRound.call('case0'), 403);
+    assert.equal((await privateRound.browser('/case-drc16', { method: 'POST', headers: regular })).status, 403);
+    assert.deepEqual(await privateRound.call('open'), { suspended: false });
+    const advertised = await (await privateRound.browser(caps, { headers: regular })).json();
+    assert.ok(advertised.dealers.every(([id]) => id !== daleId));
+    assert.deepEqual(await privateRound.call('case-drc16'), { observation: 'redirect-slash', sends: 1, status: 301 });
+    assert.equal(await privateRound.call('case-drc16'), 503);
+    assert.equal((await privateRound.call('status-dale-roberts')).dealerUsed, 1);
+    assert.equal(sends, 9);
+    assert.equal(validations, 7);
+    assert.deepEqual(await privateRound.call('stop'), { suspended: true });
+  } finally { await privateRound.close(); }
 });
 
 import { advanceBrowser, round } from '../gateway/test-round.mjs';
@@ -3418,4 +3443,109 @@ test('091-D2 failed diagnostic storage cannot undo a hold or refund a charge', a
   assert.equal(status.automatic, true);
   assert.equal(status.dealerUsed, 1);
   assert.equal((await fresh.service.status(highGradeId)).automatic, false);
+});
+
+// #092-A. DRC-16 URL from the private replay. All HTML below is synthetic.
+const daleId = 'dale-roberts-comics';
+const drcUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
+const drcPage = text => '<html><body><h1>Search Results</h1>' + text + '</body></html>';
+const drcHeaders = { 'Content-Type': 'text/html; charset=UTF-8' };
+
+async function drcHost(t, reply) {
+  const db = database(t);
+  const from = Date.now() - 1000, until = from + 900000;
+  const deployment = { stage: 'BETA', from, until, drc16Window: String(from) };
+  await round(db, assert.fail, true, assert.fail)('install', from, until);
+  const sends = [];
+  const connect = (patch = {}, model = planner) => {
+    const host = compose(db, async () => model, false, async (url, options) => {
+      sends.push([url, options.method, options.redirect, options.credentials, options.headers]);
+      return reply();
+    }, undefined, assert.fail, { ...deployment, ...patch });
+    return (command = 'case-drc16', time = from, deadline = Date.now() + 10000) =>
+      host.operator(command, time, until, 'a'.repeat(64), deadline);
+  };
+  assert.deepEqual(await connect()('limit-500'), { generation: 1 });
+  const run = connect();
+  assert.deepEqual(await run('open'), { suspended: false });
+  return { connect, run, sends, db, from };
+}
+
+test('092-A one charged private DRC-16 observation, no follow, fixed outputs and independent holds', async t => {
+  const match = drcPage('Batman #114 VG $129.99');
+  const html = (body, headers = {}) => () => new Response(body, { headers: { ...drcHeaders, ...headers } });
+  const redirect = location => () => new Response(null, { status: 302, headers: { location } });
+  const slash = drcUrl.replace('advanced-search?', 'advanced-search/?');
+  for (const [response, observation, status = 200, signal] of [
+    [html(match), 'listing-marker'],
+    [html(drcPage('No books found')), 'empty-marker'],
+    [html(drcPage('No results found. Batman #114 $129.99')), 'unsupported'],
+    [html(drcPage('<script>Batman #114 $129.99</script>')), 'unsupported'],
+    [html(drcPage('4 books')), 'unsupported'],
+    [html(drcPage('<script>Batman #114 $129.99')), 'incomplete'],
+    [html('<html><title>Search Results</title><body>No books found</body></html>'), 'unsupported'],
+    [html('<html><body>Search Results Batman #114 $129.99'), 'incomplete'],
+    [html(match, { 'Content-Encoding': 'gzip' }), 'incomplete'],
+    [html(match, { 'Content-Length': '3' }), 'incomplete'],
+    [html('x'.repeat(1048577)), 'incomplete'],
+    [() => { throw Error('private'); }, 'transport-failure', 0],
+    [() => new Response(null, { status: 500 }), 'http-failure', 500],
+    [redirect(slash), 'redirect-slash', 302],
+    [redirect(drcUrl), 'redirect-loop', 302],
+    [redirect('/results?' + new URL(drcUrl).search.slice(1)), 'redirect-path', 302],
+    [redirect('/advanced-search?private=value'), 'redirect-query', 302],
+    [redirect('/results?private=value'), 'redirect-path-query', 302],
+    [redirect('https://unrelated.invalid/private'), 'redirect-origin', 302],
+    [redirect('https://['), 'redirect-unknown', 302],
+    [html(match, { 'Retry-After': '60' }), 'restricted', 200, 'retry-after'],
+    [html(drcPage('cf-turnstile')), 'restricted', 200, 'turnstile-marker'],
+    [() => new Response(null, { status: 403 }), 'restricted', 403, 'http-status'],
+    [() => new Response(null, { status: 302, headers: { location: slash, 'CF-Mitigated': 'challenge' } }),
+      'restricted', 302, 'cf-mitigated'],
+  ]) {
+    const { run, sends, db } = await drcHost(t, response);
+    await run('hold-superworld');
+    assert.deepEqual(await run(), { observation, status, sends: 1 });
+    assert.deepEqual(sends, [[drcUrl, 'GET', 'manual', 'omit', { 'Accept-Encoding': 'identity' }]]);
+    const state = await run('status-dale-roberts');
+    assert.equal(state.dealerUsed, 1);
+    assert.equal(state.automatic, Boolean(signal));
+    if (signal) assert.deepEqual({ ...db.exec('SELECT dealer,status,signal FROM last_restriction')[0] },
+      { dealer: daleId, status, signal });
+    assert.equal((await run('status-superworld')).manual, true);
+    for (const command of ['status', 'status-high-grade']) {
+      const other = await run(command);
+      assert.equal(other.automatic, false);
+      assert.equal(other.dealerUsed, 0);
+    }
+  }
+});
+
+test('092-A window opt-in, exact route, clock, suspension and replay survive writer restart', async t => {
+  const { run, connect, sends, from } = await drcHost(t, () => new Response(drcPage('No results found'), { headers: drcHeaders }));
+  for (const patch of [{ stage: 'TEST' }, { drc16Window: undefined }, { drc16Window: String(from - 1) }])
+    await assert.rejects(connect(patch)(), /restricted/);
+  await assert.rejects(run('case0'), /restricted/);
+  await assert.rejects(run('case-drc16', from, Date.now() - 1), /expired/);
+  const expired = Date.now() - 240000;
+  await assert.rejects(connect({ drc16Window: String(expired) })('case-drc16', expired), /expired/);
+  for (const url of [drcUrl + '&extra=1', drcUrl.replace('www.', 'other.'), drcUrl.replace('price=129', 'price=1')]) {
+    const invalid = { revision: planner.revision, plan(c) {
+      return { dealers: planner.plan(c).dealers.map(d => d.dealerId === daleId ?
+        { ...d, links: [{ ...d.links[0], url }] } : d) };
+    } };
+    await assert.rejects(connect({}, invalid)(), /invalid-route/);
+  }
+  await run('stop');
+  await assert.rejects(run(), /start/);
+  await run('open');
+  await run('hold-dale-roberts');
+  await assert.rejects(run(), /grant/);
+  await run('resume-dale-roberts');
+  assert.equal(sends.length, 0);
+  const attempts = await Promise.allSettled([run(), run()]);
+  assert.equal(attempts.filter(a => a.status === 'fulfilled').length, 1);
+  await assert.rejects(connect()(), /grant/);
+  assert.equal(sends.length, 1);
+  assert.equal((await connect()('status-dale-roberts')).dealerUsed, 1);
 });

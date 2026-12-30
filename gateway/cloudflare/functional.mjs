@@ -15,7 +15,7 @@ export default {
   async fetch(request, env) {
     const receipt = Date.now();
     const token = request.headers.get('X-Operator');
-    const command = /^https:\/\/test\.invalid\/(install|rollover|inspect|status|limit-500|limit-20|hold-reeces|resume-reeces|reconcile-reeces|(?:status|hold|resume|reconcile)-(?:high-grade|superworld)|open|stop|reject|cleanup|case[0-8])$/.exec(request.url)?.[1];
+    const command = /^https:\/\/test\.invalid\/(install|rollover|inspect|status|limit-500|limit-20|hold-reeces|resume-reeces|reconcile-reeces|(?:status|hold|resume|reconcile)-(?:high-grade|superworld|dale-roberts)|case-drc16|open|stop|reject|cleanup|case[0-8])$/.exec(request.url)?.[1];
     const live = command ? undefined : deployment(env);
     const { from, until, closes } = windowFor(env, live);
     if (!(from <= receipt && receipt < until)) return deny();
@@ -25,9 +25,12 @@ export default {
         if (receipt >= limit) return deny();
         return await ingress(request, env, (envelope, client) => forward(envelope.path.slice(1), envelope, client), frame);
       }
+      const drc16 = command === 'case-drc16' && env.STAGE === 'BETA' && env.GATEWAY_ORIGIN &&
+        env.DRC16_WINDOW === String(from) && receipt < closes;
       if (request.method !== 'POST' || request.headers.has('Transfer-Encoding') ||
           (request.headers.get('Content-Length') ?? '0') !== '0' || !/^[a-f0-9]{64}$/.test(token) ||
-          await digest(token) !== env.OPERATOR_DIGEST || ((env.TEST_GATEWAY || env.GATEWAY_ORIGIN) && command.startsWith('case'))) return deny();
+          await digest(token) !== env.OPERATOR_DIGEST || (command === 'case-drc16' ? !drc16 :
+            (env.TEST_GATEWAY || env.GATEWAY_ORIGIN) && command.startsWith('case'))) return deny();
       return await forward(command);
     } catch { return failed(); }
 

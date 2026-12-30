@@ -252,6 +252,10 @@ Propose exact rolling second, minute and hour windows using indexed expiry event
 
 Require a fresh reservation immediately before each send. Only the trusted single-send adapter can consume it. Duplicate operation IDs, stale grants, switch changes and expired dispatch contexts cannot produce additional sends. On an uncertain commit, lost reply or intervening timeout, abandon the send and keep any charge. No refunds. Reservations bound admissions. Delivery timing can bunch at a dealer, so qualify pacing with margin for scheduling and latency. Do not queue past the original deadline.
 
+### Private DRC-16 qualification
+
+[Fixed operator command](HTTP_BETA_READINESS.md#092-a-dale-roberts-gateway-qualification), local candidate only. The [Worker](../gateway/cloudflare/functional.mjs) and [writer](../gateway/test-round.mjs) require BETA, a matching window opt-in and the existing private operator checks. The legacy Reece’s cases stay closed on browser deployments. Reuse the [private challenge and grant flow](../gateway/qualification.mjs), including durable replay denial across restarts, the original clock cutoff, exact link digest, one charged send and restriction holds. Status, hold, resume and reconcile use the suffix `-dale-roberts`. No new storage or public capability. Browser Turnstile and the public allowlist are unchanged. Qualification always leaves the wire inventory verdict unverified.
+
 ### Private restriction evidence
 
 #091-D2 local candidate. [Transport](../gateway/html-transport.mjs) and [dispatch](../gateway/dispatch.mjs) use [fixed signals](../gateway/restrictions.mjs) for the existing restriction conditions. The first matching guarded header or content marker takes precedence over a status-only code. A numeric status remains available alongside the signal when valid. A marker alone cannot establish a genuine challenge.

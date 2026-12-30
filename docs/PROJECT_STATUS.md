@@ -4,6 +4,8 @@
 
 ## Current engineering milestone
 
+**#092-A local candidate.** [Private Dale Roberts qualification](HTTP_BETA_READINESS.md#092-a-dale-roberts-gateway-qualification) is [offline tested](TESTING.md#092-a-offline-qualification). Public verification disabled. Gateway compatibility and final destination remain unverified.
+
 **[#091 administratively closed](PUBLIC_BETA.md#091-d4-superworld-closeout).** Superworld verification remains automatically suspended after HTTP 403. Native search remains available. Reece’s and High Grade remain operational. Next is #092 Dale Roberts Comics.
 
 **[#090 accepted and closed](TESTING.md#090-owner-acceptance).** [Original two-dealer activation](PUBLIC_BETA.md#090-f-attended-public-activation).

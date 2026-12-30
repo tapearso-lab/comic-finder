@@ -10,11 +10,14 @@ export async function exercise(index, ports, challenge, race = false) {
   const input = [...searches, ...rawSearches][index];
   if (!Number.isInteger(index) || !input) throw Error('case');
   const criteria = normalizeCriteria(input).criteria;
-  const { planner } = ports;
-  const dealerId = 'reeces-rare-comics';
+  const handle = qualificationGateway({ ...ports, criteria });
+  return exerciseLink(ports.planner, criteria, 'reeces-rare-comics', handle, challenge, race);
+}
+
+// Reuse the same private grant, redemption and response checks for fixed cases.
+export async function exerciseLink(planner, criteria, dealerId, handle, challenge, race = false) {
   const { dealers } = planner.plan(criteria);
   const [link] = dealers.find(d => d.dealerId === dealerId).links;
-  const handle = qualificationGateway({ ...ports, criteria });
   const base = { apiVersion: 1, plannerRevision: planner.revision, criteria };
   const post = (path, fields) => handle({ method: 'POST', path, body: JSON.stringify(fields) });
   const caps = JSON.parse((await handle({ method: 'GET', path: '/v1/capabilities', body: '' })).body);

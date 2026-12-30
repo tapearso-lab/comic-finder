@@ -3,7 +3,7 @@ import { headerSignal, contentSignal } from './restrictions.mjs';
 import { superworldEndpoint } from './superworld.mjs';
 import { highGradeEndpoint } from './high-grade.mjs';
 
-export function htmlTransport(link, endpoint, signal, request) {
+export function htmlTransport(link, endpoint, signal, request, extendedGuards = false) {
   return async ({ url, deadline, maxBytes }) => {
     if (url !== link.url || !url.startsWith(endpoint + '?') || deadline <= Date.now())
       throw Error('invalid-dispatch');
@@ -13,7 +13,7 @@ export function htmlTransport(link, endpoint, signal, request) {
     const response = await request(url, { method: 'GET', redirect: 'manual', credentials: 'omit',
       headers: { 'Accept-Encoding': 'identity' }, signal: stop });
     const { headers, status, body } = response;
-    const ws = endpoint === highGradeEndpoint || endpoint === superworldEndpoint;
+    const ws = extendedGuards || endpoint === highGradeEndpoint || endpoint === superworldEndpoint;
     const header = headerSignal(headers, ws);
     const restricted = Boolean(header);
     if (restricted || status !== 200 || !body || headers.has('content-range') ||

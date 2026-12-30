@@ -1,3 +1,4 @@
+import { qualifyDale } from './dale-qualification.mjs';
 import { permitted } from './browser.mjs';
 import { configuration, dimensions, safeguards, validBounds, verificationMs } from './configuration.mjs';
 import { createAdmission } from './admission.mjs';
@@ -79,7 +80,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
       return seed ? service.rollover(seed, true) : { reason: 'denied' };
     }
     if (command === 'stop') return service.suspend(true);
-    const control = /^(status|hold|resume|reconcile)-(high-grade|superworld)$/.exec(command);
+    const control = /^(status|hold|resume|reconcile)-(high-grade|superworld|dale-roberts)$/.exec(command);
     const dealer = control ? control[2] + '-comics' : 'reeces-rare-comics';
     // A single operator window, shorter than the challenge replay horizon.
     const closes = Math.min(until, from + 240000);
@@ -105,8 +106,14 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
       return { rejected: rejected.status };
     }
     if (busy) throw Error('busy');
-    if (validateBrowser) throw Error('restricted');
-    if (!/^case[0-8]$/.test(command)) throw Error('command');
+    const drc16 = command === 'case-drc16';
+    if (drc16) {
+      if (!monitoringOnly || !validateBrowser || deployment.drc16Window !== String(from) ||
+          !Number.isSafeInteger(from) || Date.now() < from || !/^[a-f0-9]{64}$/.test(token)) throw Error('restricted');
+    } else {
+      if (validateBrowser) throw Error('restricted');
+      if (!/^case[0-8]$/.test(command)) throw Error('command');
+    }
     const index = Number(command.at(-1));
     const challenge = await digest(JSON.stringify([token, command, from]));
     if (busy) throw Error('busy');
@@ -117,7 +124,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
     busy = true;
     challenges.add(challenge);
     try {
-      const result = await exercise(index, { ...ports, planner: await getPlanner(), signal: AbortSignal.timeout(deadline - Date.now()),
+      const fixed = { ...ports, planner: await getPlanner(), signal: AbortSignal.timeout(deadline - Date.now()),
         request(url, init) {
           if (sends || Date.now() >= deadline) throw Error('closed');
           sends++;
@@ -125,7 +132,8 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
             status = response.status;
             return response;
           });
-        } }, challenge, index === 0);
+        } };
+      const result = drc16 ? await qualifyDale(fixed, challenge) : await exercise(index, fixed, challenge, index === 0);
       return { ...result, sends, status };
     } finally { busy = false; challenges.delete(challenge); }
   }
