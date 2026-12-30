@@ -212,6 +212,8 @@ Respect newly encountered access restrictions.
 
 Prioritize functional delivery, controlled operational qualification and measured performance.
 
+**Owner-approved sequencing, December 30, 2026.** Whenever practical, establish that the dealer accepts requests from the deployed gateway before extensive parser and filter implementation. Local responses alone cannot establish gateway compatibility. Follow D49 for access and live authorization. [Superworld evidence](TESTING.md#091-d4-firefox-qualification).
+
 Introduce additional testing infrastructure where justified by actual risks, recurring defects or demonstrated engineering efficiency.
 
 Do not make a comprehensive new testing framework, exhaustive offline testing initiative or unrelated historical retrospective a prerequisite for the HTTP beta.

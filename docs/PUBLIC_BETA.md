@@ -1,5 +1,15 @@
 # Public beta publication and hosted checks
 
+## 091-D4 Superworld closeout
+
+December 30, 2026. **#091 administratively closed.** The private operator window renewal used Worker version `db860db2-eb4b-4279-aaa0-74c01b092f18` with the same [#091-D3 diagnostic code](#091-d3-diagnostic-worker). Pages stayed at e17fd51. After one authorized reconciliation, [Firefox qualification](TESTING.md#091-d4-firefox-qualification) triggered a new automatic hold. Superworld public verification is deferred. Native search remains available. Retain the implementation, fixtures and shared restriction diagnostics for future dealers. No further Superworld qualification without separately approved permissible access. Reece’s and High Grade remain operational.
+
+## 091-D3 diagnostic Worker
+
+December 30, 2026 at 16:06:49 UTC. Owner confirmed hosted Regression #36 on cd0dcc804641591006c930696506168ff6829acb. Cloudflare MCP deployment `9180ea3a-d450-41a3-95e7-f320d0dcfe09` routed 100% to `95754fa1-eda5-489c-b464-289d7ef552e4`. Both downloaded modules matched the Wrangler build before and after activation. SHA-256 for functional.js was `125eca613a24e50e44d6351a1b0fe585efd47968d0c1d851d86a7468546a17f3`. Runtime data unchanged.
+
+All 17 bindings, domain, Invisible Turnstile, SQLite namespace, v1, generation 4 and quotas preserved. Read-only comparisons showed 5 global rolling charges, Reece’s 2 and High Grade 2 without holds, Superworld 1 with automatic hold at epoch 1. No global or resource stop. No [private event](GATEWAY_COORDINATION.md#private-restriction-evidence) retroactively recorded. No live searches. Recovery for material failure uses [#091-D](#091-d-superworld-activation) Worker 23a8372f at 100% with the same ledger and unchanged pages-beta e17fd51.
+
 ## 091-D Superworld activation
 
 December 29 Central. Owner confirmed hosted Regression #35 on main `aaedc890efb6741669a8060e56ae69ad22091b9d`. Pages run 52681519858 published `e17fd515d1d324685e951e5c40bd3e011a404fa2`. All 43 files matched the staged manifest and the canonical shell and 40 served assets matched byte for byte.

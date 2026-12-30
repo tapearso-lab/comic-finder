@@ -4,9 +4,9 @@
 
 ## Current engineering milestone
 
-**[#091-D1 acceptance paused](TESTING.md#091-d1-firefox-acceptance-paused).** Superworld automatically held after [activation](PUBLIC_BETA.md#091-d-superworld-activation). Reece’s and High Grade last verified independently. [#091-D2 diagnostics](TESTING.md#091-d2-offline-investigation) local only. Cause remains unknown. Keep the hold pending owner review.
+**[#091 administratively closed](PUBLIC_BETA.md#091-d4-superworld-closeout).** Superworld verification remains automatically suspended after HTTP 403. Native search remains available. Reece’s and High Grade remain operational. Next is #092 Dale Roberts Comics.
 
-**[#090 accepted and closed](TESTING.md#090-owner-acceptance).** High Grade Comics and Reece’s Rare Comics are operational in continuous public Beta on [Worker acfcaae2 and pages-beta 9391ed5](PUBLIC_BETA.md#090-f-attended-public-activation).
+**[#090 accepted and closed](TESTING.md#090-owner-acceptance).** [Original two-dealer activation](PUBLIC_BETA.md#090-f-attended-public-activation).
 
 **#090-C accepted for qualification.** [Eight filtered captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) extend the two unrestricted cases. [Focused checks](TESTING.md#090-c-filtered-integration) passed.
 
