@@ -1,3 +1,4 @@
+import { restriction } from './restrictions.mjs';
 import { htmlLimits } from './configuration.mjs';
 import { bytes, identifier } from './contracts.mjs';
 import { normalizeResult, unknown } from './results.mjs';
@@ -77,11 +78,9 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
       dealerId, url, method: 'GET', authentication: api ? 'header' : 'none',
       redirect: 'manual', credentials: 'omit', deadline, maxBytes,
     });
-    if (ports.budget.restrict && (!Number.isInteger(response?.status) || response.status < 100 ||
-        response.status > 599 || [401, 403, 407, 429, 503].includes(response.status) ||
-        response.restricted !== undefined && response.restricted !== false ||
-        response.remaining !== undefined || response.retryAfter !== undefined)) {
-      await ports.budget.restrict();
+    const cause = ports.budget.restrict && restriction(response);
+    if (cause) {
+      await ports.budget.restrict(cause);
       return fail('restricted-or-failed');
     }
     if (ports.now() >= deadline) return fail('timeout');

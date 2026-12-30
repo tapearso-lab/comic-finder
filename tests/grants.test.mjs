@@ -1661,8 +1661,11 @@ test('QP4 uncertain restriction acknowledgement holds until confirmed reconcilia
   await boot(f);
   const g = responder(f, () => ({ ...ok, status: 429 }));
   const { issued } = await g.begin();
+  let observations = 0;
+  f.options.store.recordRestriction = () => { observations++; };
   at(7, { mode: 'uncertain' });
   assert.equal((await verified(g, issued.grant)).outcome, 'unverified');
+  assert.equal(observations, 0);
   assert.equal((await g.begin()).issued.scope[0], 's');
   assert.deepEqual(await f.service.reconcileDealer(dealerId), { suspended: false });
   assert.equal((await g.begin()).issued.scope[0], 'h');
@@ -2791,7 +2794,8 @@ test('090-A shared challenge, independent SQLite reservations, failure and suspe
   const dealers = planner.plan(c).dealers;
   const [target] = dealers.find(d => d.dealerId === highGradeId).links;
   for (const mode of ['both', 'held', 'restricted', 'reeces-down', 'ambiguous', 'bad-high', 'bad-reece']) {
-    const f = httpSetup({ search: 1 }, { store: sqliteStore(database(t), { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
+    const db = database(t);
+    const f = httpSetup({ search: 1 }, { store: sqliteStore(db, { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
     await boot(f);
     if (mode === 'held') await f.service.suspendDealer(highGradeId, true);
     let challenges = 0;
@@ -2833,6 +2837,8 @@ test('090-A shared challenge, independent SQLite reservations, failure and suspe
     assert.equal(reece.automatic, false);
     assert.equal(grade.dealerUsed, skipHigh ? 0 : 1);
     assert.equal(grade.automatic, mode === 'restricted');
+    if (grade.automatic) assert.deepEqual({ ...db.exec('SELECT dealer,status,signal FROM last_restriction')[0] },
+      { dealer: highGradeId, status: 429, signal: 'http-status' });
   }
 });
 
@@ -3120,7 +3126,8 @@ test('091-A Superworld reflected controls, listing identity, related titles and 
 test('091-A three dealers share a grant with independent accounting and restriction handling', async t => {
   for (const mode of ['67', '999999', 'restricted', 'unknown', 'held']) {
     const { c, dealers, page, link } = worldCase(mode === '999999' ? mode : '67');
-    const f = httpSetup({ search: 1 }, { store: sqliteStore(database(t),
+    const db = database(t);
+    const f = httpSetup({ search: 1 }, { store: sqliteStore(db,
       { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
     await boot(f);
     if (mode === 'held') await f.service.suspendDealer(superworldId, true);
@@ -3147,6 +3154,8 @@ test('091-A three dealers share a grant with independent accounting and restrict
       const state = await f.service.status(id);
       assert.equal(state.dealerUsed, Number(id !== superworldId || mode !== 'held'));
       assert.equal(state.automatic, id === superworldId && mode === 'restricted');
+      if (state.automatic) assert.deepEqual({ ...db.exec('SELECT dealer,status,signal FROM last_restriction')[0] },
+        { dealer: superworldId, status: 200, signal: 'ws-exhausted' });
     }
   }
 });
@@ -3280,4 +3289,133 @@ test('091-B inclusive raw range with distinct copies and a single out-of-range r
     { evidence: 'positive', count: 17, countComplete: true, fidelity: 'exact', omitted: [] });
   for (const outside of ['VG-', 'F'])
     assert.equal(classifySuperworld(copies.replace('>VG/F<', '>' + outside + '<'), range), null);
+});
+
+// #091-D2. Reduced inventory regions plus the recorded WS pair. No network port.
+import { restriction } from '../gateway/restrictions.mjs';
+
+function transportFixture(endpoint, page, extra = {}, status = 200) {
+  const url = endpoint + '?fixture';
+  const headers = { 'Content-Type': 'text/html; charset=UTF-8', ...extra };
+  const send = htmlTransport({ url }, endpoint, undefined, () => new Response(page, { status, headers }));
+  return send({ url, deadline: Date.now() + 10000, maxBytes: 1048576 });
+}
+
+test('091-D2 retained WS inventory regions pass the complete transport before extraction', async () => {
+  const headers = { 'X-WS-RateLimit-Limit': '1000', 'X-WS-RateLimit-Remaining': '999' };
+  const wsPage = async (endpoint, page) => {
+    const response = await transportFixture(endpoint, page, headers);
+    assert.equal(restriction(response), undefined);
+    assert.equal(response.complete, true);
+    assert.equal(response.body, page);
+    return response.body;
+  };
+  for (const issue of ['67', '999999']) {
+    const { page, c } = worldCase(issue);
+    const facts = classifySuperworld(await wsPage(superworldEndpoint, page), c);
+    assert.equal(facts.count, issue === '67' ? 1 : 0);
+    assert.equal(facts.fidelity, 'exact');
+  }
+  for (let n = 1; n <= 9; n++) {
+    const { page, c } = worldFilter(n);
+    const facts = classifySuperworld(await wsPage(superworldEndpoint, page), c);
+    assert.equal(Boolean(facts), ![1, 4, 7].includes(n));
+  }
+  for (const issue of ['73', '999999'])
+    await wsPage(highGradeEndpoint, read('tests/high-grade-' + issue + '.txt').toString());
+  for (let i = 0; i < filteredPages.length; i++)
+    await wsPage(highGradeEndpoint, filteredCase(i).page);
+});
+
+test('091-D2 transport identifies headers, status and inert content without relaxing any guard', async () => {
+  const { page } = worldCase('67');
+  const reece = htmlRoute.endpoint;
+  for (const endpoint of [reece, highGradeEndpoint, superworldEndpoint]) {
+    const probe = async (headers, text = page, status) => restriction(await transportFixture(endpoint, text, headers, status));
+    for (const key of ['X-RateLimit-Remaining', 'RateLimit-Remaining', 'Retry-After', 'CF-Mitigated']) {
+      for (const value of ['', '999', 'private-value'])
+        assert.deepEqual(await probe({ [key]: value }), { status: 200, signal: key.toLowerCase() });
+    }
+    for (const status of [401, 403, 407, 429, 503])
+      assert.deepEqual(await probe({}, page, status), { status, signal: 'http-status' });
+    assert.deepEqual(await probe({ 'CF-Mitigated': 'challenge' }, page, 403),
+      { status: 403, signal: 'cf-mitigated' });
+    for (const status of [302, 404, 500]) assert.equal(await probe({}, page, status), undefined);
+    const ws = endpoint !== reece;
+    for (const [left, limit, signal] of [['0','1000','ws-exhausted'], ['7',null,'ws-invalid'],
+      [null,'1000','ws-invalid'], ['1','0','ws-invalid'], ['2','1','ws-invalid'],
+      ['1.0','10','ws-invalid'], ['1','9007199254740992','ws-invalid']]) {
+      const h = {};
+      if (left !== null) h['X-WS-RateLimit-Remaining'] = left;
+      if (limit !== null) h['X-WS-RateLimit-Limit'] = limit;
+      assert.deepEqual(await probe(h), ws ? { status: 200, signal } : undefined);
+    }
+    for (const [marker, signal, wsOnly] of [['challenge-platform','challenge-platform'],
+      ['Access Denied','access-denied'], ['Too many requests','too-many-requests'],
+      ['<title>Test CAPTCHA</title>','captcha-title'], ['g-recaptcha','recaptcha-marker',true],
+      ['cf-turnstile','turnstile-marker',true], ['Verify you are human','human-check',true]]) {
+      const inert = '<!-- ' + marker + ' -->' + page;
+      assert.deepEqual(await probe({}, inert), wsOnly && !ws ? undefined : { status: 200, signal });
+    }
+    assert.equal(await probe({}, '<p>captcha</p>'), undefined);
+  }
+  for (const status of [undefined, '403', NaN, 99, 600, 200.1])
+    assert.deepEqual(restriction({ status }), { signal: 'invalid-status', status: null });
+  assert.equal(restriction({ status: 200, remaining: 'private' }).signal, 'remaining-feedback');
+  assert.equal(restriction({ status: 200, retryAfter: 'private' }).signal, 'retry-feedback');
+  assert.equal(restriction({ status: 200, restricted: null }).signal, 'restricted');
+});
+
+test('091-D2 only confirmed automatic holds write private fixed fields, latest epoch wins across restart', async t => {
+  const db = database(t);
+  const store = sqliteStore(db, sqlProfile, true);
+  const f = httpSetup({}, { store });
+  await boot(f);
+  const absent = () => db.exec("SELECT name FROM sqlite_master WHERE name='last_restriction'").length === 0;
+  await f.service.suspendDealer(highGradeId, true);
+  assert.ok(absent());
+  const readCause = () => db.exec('SELECT * FROM last_restriction').map(row => ({ ...row }));
+  const g = responder(f, () => ({ status: 403, restricted: true, signal: 'untrusted-private',
+    body: 'untrusted-private', headers: 'untrusted-private' }));
+  const answer = await verified(g, (await g.begin()).issued.grant);
+  assert.equal(answer.outcome, 'unverified');
+  assert.doesNotMatch(JSON.stringify(answer), /untrusted|403|http-status|observed_ms/);
+  const first = { dealer: dealerId, epoch: 1, observed_ms: 1000, status: 403, signal: 'restricted' };
+  assert.deepEqual(readCause(), [first]);
+  assert.equal((await f.service.status(dealerId)).automatic, true);
+  assert.equal((await f.service.status(highGradeId)).automatic, false);
+  assert.equal((await f.service.status(superworldId)).automatic, false);
+  const restart = httpSetup({}, { store: sqliteStore(db, sqlProfile) });
+  assert.equal((await restart.service.status(dealerId)).automatic, true);
+  assert.equal((await restart.service.status(dealerId)).dealerUsed, 1);
+  assert.equal((await restart.service.status(highGradeId)).manual, true);
+  assert.deepEqual(await restart.service.reconcileDealer(dealerId), { suspended: false });
+  restart.clock(3000);
+  const next = responder(restart, () => ({ status: 429 }));
+  assert.equal((await verified(next, (await next.begin()).issued.grant)).outcome, 'unverified');
+  const event = { id: dealerId, time: 4000, epoch: 3 };
+  for (const cause of [{ status: 200, signal: 'untrusted' }, { status: 'private', signal: 'restricted' },
+    { status: 600, signal: 'restricted' }, { status: null, signal: 'http-status' }])
+    await store.recordRestriction(event, cause);
+  await store.recordRestriction({ ...event, id: 'private' }, { status: 403, signal: 'http-status' });
+  await store.recordRestriction({ ...event, epoch: 1 }, { status: 403, signal: 'http-status' });
+  assert.deepEqual(readCause(), [{ ...first, epoch: 2, observed_ms: 3000, status: 429, signal: 'http-status' }]);
+});
+
+test('091-D2 failed diagnostic storage cannot undo a hold or refund a charge', async t => {
+  const db = database(t);
+  const exec = db.exec;
+  db.exec = (sql, ...args) => {
+    if (sql.includes('last_restriction')) throw Error('diagnostic unavailable');
+    return exec(sql, ...args);
+  };
+  const f = httpSetup({}, { store: sqliteStore(db, sqlProfile, true) });
+  await boot(f);
+  const g = responder(f, () => ({ status: 503 }));
+  assert.equal((await verified(g, (await g.begin()).issued.grant)).outcome, 'unverified');
+  const fresh = httpSetup({}, { store: sqliteStore(db, sqlProfile) });
+  const status = await fresh.service.status(dealerId);
+  assert.equal(status.automatic, true);
+  assert.equal(status.dealerUsed, 1);
+  assert.equal((await fresh.service.status(highGradeId)).automatic, false);
 });

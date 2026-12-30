@@ -252,6 +252,14 @@ Propose exact rolling second, minute and hour windows using indexed expiry event
 
 Require a fresh reservation immediately before each send. Only the trusted single-send adapter can consume it. Duplicate operation IDs, stale grants, switch changes and expired dispatch contexts cannot produce additional sends. On an uncertain commit, lost reply or intervening timeout, abandon the send and keep any charge. No refunds. Reservations bound admissions. Delivery timing can bunch at a dealer, so qualify pacing with margin for scheduling and latency. Do not queue past the original deadline.
 
+### Private restriction evidence
+
+#091-D2 local candidate. [Transport](../gateway/html-transport.mjs) and [dispatch](../gateway/dispatch.mjs) use [fixed signals](../gateway/restrictions.mjs) for the existing restriction conditions. The first matching guarded header or content marker takes precedence over a status-only code. A numeric status remains available alongside the signal when valid. A marker alone cannot establish a genuine challenge.
+
+Only after confirmation of an automatic hold, [admission](../gateway/admission.mjs) asks the [SQLite store](../gateway/sqlite.mjs) to record one latest event per dealer. The first event creates the optional private `last_restriction` table in the existing writer. Separate best-effort transaction, no change to ledger schema v1, recovery bindings, public responses or operator endpoints. A failed write or interruption can leave missing or stale evidence. The hold remains authoritative.
+
+Read only `dealer, epoch, observed_ms, status, signal` through authorized private SQLite inspection. Compare the epoch with the current quota row and verify its automatic flag. Older observations survive reconciliation until replaced by a higher epoch. Never infer a current restriction from the diagnostic alone. No request identifiers, criteria, URLs, response bodies, header values or exceptions are stored.
+
 ### Dealer feedback
 
 Maintain a trusted profile per allowance owner, method and quota window. Qualify header source, units, whether the observed send is included, ordering, scope, missing-value policy and reset evidence. [HipCommerce](research/dealers/hipcomic.md#hipcommerce-access) has no qualified header semantics. Ignore unqualified data. Use local ceilings throughout.

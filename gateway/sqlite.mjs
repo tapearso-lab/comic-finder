@@ -1,7 +1,8 @@
 // SQLite dialect only. The host supplies synchronous statements and rollback,
 // followed by a separate durability barrier. One store per exclusive writer.
 import { validateAuthorization } from './admission.mjs';
-import { configuration } from './configuration.mjs';
+import { validRestriction } from './restrictions.mjs';
+import { configuration, dealers } from './configuration.mjs';
 import { validateQuotas } from './quotas.mjs';
 
 function requireState(condition) {
@@ -181,7 +182,23 @@ export function sqliteStore(db, profile, install = false) {
       return { status: prepared ? 'uncertain' : 'aborted' };
     }
   }
-  return { transact(change) {
+  // One private observation per dealer, readable via the existing SQLite console.
+  // Independent of the closed v1 ledger so earlier versions can still wake.
+  async function recordRestriction({ id, epoch, time }, { status, signal } = {}) {
+    if (!dealers.includes(id) || !Number.isSafeInteger(epoch) || epoch < 1 ||
+        !Number.isSafeInteger(time) || time < 0 || !validRestriction(status, signal)) return;
+    db.atomic(() => {
+      db.exec(`CREATE TABLE IF NOT EXISTS last_restriction (
+        dealer TEXT PRIMARY KEY, epoch INTEGER NOT NULL, observed_ms INTEGER NOT NULL,
+        status INTEGER, signal TEXT NOT NULL)`);
+      db.exec(`INSERT INTO last_restriction(dealer,epoch,observed_ms,status,signal) VALUES(?,?,?,?,?)
+        ON CONFLICT(dealer) DO UPDATE SET epoch=excluded.epoch, observed_ms=excluded.observed_ms,
+        status=excluded.status, signal=excluded.signal WHERE excluded.epoch > last_restriction.epoch`,
+        id, epoch, time, status, signal);
+    });
+    await db.sync();
+  }
+  return { recordRestriction, transact(change) {
     const pending = tail.then(() => execute(change));
     tail = pending.then(() => undefined);
     return pending;

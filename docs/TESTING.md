@@ -1,5 +1,15 @@
 # Testing and release acceptance
 
+## 091-D1 Firefox acceptance paused
+
+December 29 Central, after [#091-D](PUBLIC_BETA.md#091-d-superworld-activation). Owner Firefox Batman #67 unrestricted showed zero for Reece’s and High Grade and unavailable for Superworld, with no noticeable extra delay. Read-only evidence showed a charged Superworld dispatch in slot three, 710 ms after the first reservation with 9,916 ms of verification and 26,661 ms of grant time left. Only Superworld had an automatic hold. No global stop or Worker errors reported in the sampled interval. The restriction path precedes inventory classification. Status, headers, content and exact cause were unavailable. Acceptance paused.
+
+## 091-D2 offline investigation
+
+December 30 Central. The archived #091-D transport matched main aaedc89. All 11 reduced [Superworld fixtures](HTTP_BETA_READINESS.md#091-b-superworld-filtered-evidence) passed it with reconstructed UTF-8 HTML responses and the recorded X-WS limit 1000 and remaining 999. Batman #67 classified as one exact match. Original bodies and complete header sets were not retained. Synthetic generic remaining headers with 999 or a CAPTCHA marker in a comment triggered the deployed detector. Neither was confirmed on the failed request.
+
+[Focused offline tests](../tests/grants.test.mjs) passed 42/42, including 11 Superworld and ten High Grade fixture replays, synthetic Reece’s pages, signal and status boundaries, independent accounting, privacy, uncertain acknowledgement, write failure and restart. In-memory compatibility check opened v1 storage with the candidate and reopened it with the archived deployed reader after creating the [private diagnostic table](GATEWAY_COORDINATION.md#private-restriction-evidence). Status was unchanged. No live calls. Hosted Regression pending.
+
 ## 091-B Superworld filtered integration
 
 December 29, 2026. [Nine full responses and sanitized fixtures](HTTP_BETA_READINESS.md#091-b-superworld-filtered-evidence) agreed on six eligible outcomes and three exclusions. [Focused gateway selection](../tests/grants.test.mjs) passed 24/24 (#091, #090, 087C-FE-1 and FE-3). Includes conflicting controls, holder and grade checks, duplicate IDs, incomplete pages, a synthetic inclusive range, native fallback and one shared authorization across independently charged dealers. Offline Worker OP11–17 passed. [Browser verification](../tests/suite.mjs) passed 17/17 per mount including PSA-only eligibility and native actions.

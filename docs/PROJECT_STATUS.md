@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 29, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 30, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**#091-B local candidate.** [Superworld filtered verification and multiple listings](HTTP_BETA_READINESS.md#091-b-superworld-filtered-evidence) remain disabled publicly. [Focused checks and repository validation passed](TESTING.md#091-b-superworld-filtered-integration). Owner review and hosted acceptance pending.
+**[#091-D1 acceptance paused](TESTING.md#091-d1-firefox-acceptance-paused).** Superworld automatically held after [activation](PUBLIC_BETA.md#091-d-superworld-activation). Reece’s and High Grade last verified independently. [#091-D2 diagnostics](TESTING.md#091-d2-offline-investigation) local only. Cause remains unknown. Keep the hold pending owner review.
 
 **[#090 accepted and closed](TESTING.md#090-owner-acceptance).** High Grade Comics and Reece’s Rare Comics are operational in continuous public Beta on [Worker acfcaae2 and pages-beta 9391ed5](PUBLIC_BETA.md#090-f-attended-public-activation).
 

@@ -1,5 +1,13 @@
 # Public beta publication and hosted checks
 
+## 091-D Superworld activation
+
+December 29 Central. Owner confirmed hosted Regression #35 on main `aaedc890efb6741669a8060e56ae69ad22091b9d`. Pages run 52681519858 published `e17fd515d1d324685e951e5c40bd3e011a404fa2`. All 43 files matched the staged manifest and the canonical shell and 40 served assets matched byte for byte.
+
+Wrangler 4.176.0 built the bundle. Its login expired, so authenticated Cloudflare MCP uploaded the version and switched traffic after Pages verification. Deployment `8fd49382-867a-4bbd-b231-512e80c2d978` placed 100% on `23a8372f-3c44-430b-af7e-649a3e5b3ddb`. Both module hashes matched. Only SUPERWORLD_HTTP=enabled added. All 16 prior bindings, SQLite namespace, migration v1, BETA and Invisible Turnstile retained. No holds or suspension before or after. One capabilities GET advertised all three dealers. No agent searches. Owner Firefox acceptance pending.
+
+Material failure recovery uses [#090-F](#090-f-attended-public-activation) Worker acfcaae2 at 100% preserving accounting and storage. The new frontend supports that Worker. Prior pages-beta 9391ed5 is archived if needed.
+
 ## 090-F attended public activation
 
 December 28 Central. Owner approved direct public activation, superseding the isolation proposal below. Published pages-beta `9391ed5852940706e87be0ce8b2649a1aabf4d73` from the [#090-E BETA snapshot](#090-e-worker-deployment-and-recovery). [Pages run 52415007543](https://github.com/tapearso-lab/comic-finder/actions/runs/52415007543) succeeded. Verified all 43 publication files, canonical root, both dealer names, Turnstile disclosure, metadata pin and 40 served assets. Reused hosted Regression #34.

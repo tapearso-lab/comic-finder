@@ -475,7 +475,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
     });
   }
 
-  async function switchDealer(id, value, automatic) {
+  async function switchDealer(id, value, automatic, cause) {
     if (!dealers.includes(id) || typeof value !== 'boolean') return denied;
     const kind = automatic ? 'automatic' : 'manual';
     const marker = id + ':' + kind;
@@ -485,7 +485,8 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
       domain.blocked.set(marker, domain.routes.get(id));
     }
     const token = domain.blocked.get(marker);
-    const result = await timed((_tx, _time, _control, _, q) => {
+    let event;
+    const result = await timed((_tx, time, _control, _, q) => {
       const route = q.get(id);
       // Reconciliation must also revoke the old epoch if a required hold write aborted.
       if (!value && !automatic && domain.blocked.has(marker)) return unavailable;
@@ -494,9 +495,14 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         route.epoch++;
       }
       route[kind] = value;
+      if (automatic && value) event = { id, epoch: route.epoch, time };
       return { suspended: held(route) };
     });
     if (!result.reason && token === domain.blocked.get(marker)) domain.blocked.delete(marker);
+    // Never put optional evidence on the safety-critical commit path.
+    if (result.suspended === true && event) {
+      try { await store.recordRestriction?.(event, cause); } catch { /* The confirmed hold stands. */ }
+    }
     return result;
   }
 
@@ -554,7 +560,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         next = hop + 1;
         return true;
       },
-      restrict: () => switchDealer(dealerId, true, true),
+      restrict: cause => switchDealer(dealerId, true, true, cause),
     });
   }
 

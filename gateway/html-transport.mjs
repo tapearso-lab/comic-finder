@@ -1,3 +1,4 @@
+import { headerSignal, contentSignal } from './restrictions.mjs';
 // All inventory routes share bounded, credential-free transport.
 import { superworldEndpoint } from './superworld.mjs';
 import { highGradeEndpoint } from './high-grade.mjs';
@@ -13,18 +14,13 @@ export function htmlTransport(link, endpoint, signal, request) {
       headers: { 'Accept-Encoding': 'identity' }, signal: stop });
     const { headers, status, body } = response;
     const ws = endpoint === highGradeEndpoint || endpoint === superworldEndpoint;
-    const remaining = headers.get('x-ws-ratelimit-remaining');
-    const ceiling = headers.get('x-ws-ratelimit-limit');
-    const restricted = (ws && (remaining !== null || ceiling !== null) &&
-      (!/^[1-9]\d*$/.test(remaining) || !/^[1-9]\d*$/.test(ceiling) ||
-        !Number.isSafeInteger(Number(ceiling)) || Number(remaining) > Number(ceiling))) ||
-      headers.has('retry-after') || headers.has('cf-mitigated') ||
-      headers.has('x-ratelimit-remaining') || headers.has('ratelimit-remaining');
+    const header = headerSignal(headers, ws);
+    const restricted = Boolean(header);
     if (restricted || status !== 200 || !body || headers.has('content-range') ||
         !/^text\/html(?:;\s*charset=["']?utf-8["']?)?$/i.test(headers.get('content-type')) ||
         !/^identity$/i.test(headers.get('content-encoding') ?? 'identity')) {
       await body?.cancel().catch(() => {});
-      return { status, restricted };
+      return restricted ? { status, restricted, signal: header } : { status, restricted };
     }
     // Identity encoding makes both payload limits observable with one byte counter.
     const buffer = new Uint8Array(maxBytes);
@@ -39,9 +35,8 @@ export function htmlTransport(link, endpoint, signal, request) {
     if (headers.has('content-length') && headers.get('content-length') !== String(size))
       return { status, complete: false };
     const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, size));
-    if (/challenge-platform|access denied|too many requests|<title>[^<]*captcha/i.test(text) ||
-        (ws && /g-recaptcha|cf-turnstile|verify you are human/i.test(text)))
-      return { status, restricted: true };
+    const marker = contentSignal(text, ws);
+    if (marker) return { status, restricted: true, signal: marker };
     return { status, complete: true, body: text, transferred: size, decoded: size };
   };
 }
