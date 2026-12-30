@@ -17,6 +17,12 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 092-C3 private canonical candidate
+
+After [#092-C1](PUBLIC_BETA.md#092-c1-dale-roberts-redirect), one direct #092-C2 GET of the original DRC-16 URL returned HTTP 308. The unfollowed Location resolved to `https://www.dalerobertscomics.com/search?q=batman&label=raw&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99`. Same origin, title moved first as q, remaining values unchanged, no added defaults. The Worker recorded only a redirect category. Its exact Location remains unknown.
+
+Owner approved this exact mapping only for [private qualification](../gateway/dale-qualification.mjs). Preserve the native adapter. After hosted Regression and separate approval, follow the [window procedure](#092-a-dale-roberts-gateway-qualification) with a fresh caller established after deployment confirmation. Require authenticated status and account for the prior charge if still in the rolling window. Send directly to the candidate once. Stop on any redirect. A keyword heading alone can yield `keyword-marker`. No marker proves title equivalence, filter enforcement or inventory accuracy.
+
 ## 092-A Dale Roberts gateway qualification
 
 Apply [D49 and D50](DECISIONS.md#d49--reuse-existing-dealer-access-qualification). The [historical timing](ROADMAP.md#dealer-search-result-verification-feasibility) includes a redirect but records no status, Location or final query. The [DRC-16 replay](research/dealers/dale-roberts-comics.md#fresh-private-session-drc-16-replay) establishes the original advanced GET only. Use lowercase batman and the [adapter’s compact six fields](../js/dale-roberts.mjs). The historical four listings are not an expectation. The basic search and a trailing slash are not approved substitutes.

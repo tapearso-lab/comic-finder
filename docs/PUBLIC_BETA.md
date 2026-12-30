@@ -1,5 +1,17 @@
 # Public beta publication and hosted checks
 
+## 092-C1 Dale Roberts redirect
+
+December 30, 2026. Management renewal `4e97ad2a-c5b8-477e-a00c-587241144cc3` routed 100% to Worker `53a0366b-2301-4402-9f22-aef153c9755e`. Both module hashes, SQLite namespace, quotas and public configuration matched [#092-C](#092-c-dale-roberts-preflight), retained for recovery. The fresh binding opened after deployment confirmation. Unauthenticated status was denied and authenticated status confirmed eligibility. The prior denial remains unexplained.
+
+One private DRC-16 GET returned HTTP 308 `redirect-path-query` (same origin, different path and query). No follow or retry. No inventory or query equivalence established. Dale usage rose from zero to one, global from eight to nine. No Dale hold or restriction diagnostic. Caller disposed. Cloudflare confirmed expiry of the four-minute window ending at 19:37:18.577 UTC.
+
+## 092-C Dale Roberts preflight
+
+December 30, 2026. Owner confirmed hosted Regression #37 on aa835640873e75843ba67d2fa05240f7e35837b8. Deployment `4ddb893f-cbc6-40f0-a254-237868cf03b1` routed 100% to Worker `47970867-c233-480a-8d27-740ed9abe54e`. Both module hashes matched the committed-source build. Recovery remains [db860db2](#091-d4-superworld-closeout). Pages e17fd51, SQLite v1, quotas, public settings and Invisible Turnstile preserved.
+
+The disposable binding opened before deployment. Unauthenticated denial succeeded. After deployment the authenticated private `status-dale-roberts` returned HTTP 403. Cause unknown. Caller disposed without invoking `case-drc16`. No retry, dealer response or charge. Global usage stayed at eight, Dale at zero with no hold, Superworld automatically held at epoch 2, Reece’s and High Grade unheld. Cloudflare confirmed expiry of the 100-second management window ending at 19:30:53.919 UTC.
+
 ## 091-D4 Superworld closeout
 
 December 30, 2026. **#091 administratively closed.** The private operator window renewal used Worker version `db860db2-eb4b-4279-aaa0-74c01b092f18` with the same [#091-D3 diagnostic code](#091-d3-diagnostic-worker). Pages stayed at e17fd51. After one authorized reconciliation, [Firefox qualification](TESTING.md#091-d4-firefox-qualification) triggered a new automatic hold. Superworld public verification is deferred. Native search remains available. Retain the implementation, fixtures and shared restriction diagnostics for future dealers. No further Superworld qualification without separately approved permissible access. Reece’s and High Grade remain operational.

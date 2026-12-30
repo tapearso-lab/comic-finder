@@ -2233,7 +2233,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
         if (req.url === drcUrl) {
           assert.equal(req.method, 'GET');
           assert.equal(bindings.DRC16_WINDOW, bindings.START_MS);
-          return new Response(null, { status: 301, headers: { Location: drcUrl.replace('advanced-search?', 'advanced-search/?') } });
+          return new Response(null, { status: 301, headers: { Location: drcUrl.replace('/search?', '/search/?') } });
         }
         if (req.url.startsWith(superworldEndpoint)) {
           assert.equal(bindings.SUPERWORLD_HTTP, 'enabled');
@@ -3447,7 +3447,8 @@ test('091-D2 failed diagnostic storage cannot undo a hold or refund a charge', a
 
 // #092-A. DRC-16 URL from the private replay. All HTML below is synthetic.
 const daleId = 'dale-roberts-comics';
-const drcUrl = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
+const drcNative = 'https://www.dalerobertscomics.com/advanced-search?label=raw&title=batman&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
+const drcUrl = 'https://www.dalerobertscomics.com/search?q=batman&label=raw&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99';
 const drcPage = text => '<html><body><h1>Search Results</h1>' + text + '</body></html>';
 const drcHeaders = { 'Content-Type': 'text/html; charset=UTF-8' };
 
@@ -3471,13 +3472,26 @@ async function drcHost(t, reply) {
   return { connect, run, sends, db, from };
 }
 
+test('092-C3 only the observed DRC-16 path, order and title key change', () => {
+  const source = new URL(drcNative);
+  const target = new URL(drcUrl);
+  assert.equal(target.origin, source.origin);
+  assert.equal(target.pathname, '/search');
+  assert.deepEqual([...target.searchParams], ['title', 'label', 'condition', 'condition_max', 'price', 'price_max']
+    .map(key => [key === 'title' ? 'q' : key, source.searchParams.get(key)]));
+});
+
 test('092-A one charged private DRC-16 observation, no follow, fixed outputs and independent holds', async t => {
   const match = drcPage('Batman #114 VG $129.99');
   const html = (body, headers = {}) => () => new Response(body, { headers: { ...drcHeaders, ...headers } });
   const redirect = location => () => new Response(null, { status: 302, headers: { location } });
-  const slash = drcUrl.replace('advanced-search?', 'advanced-search/?');
+  const slash = drcUrl.replace('/search?', '/search/?');
   for (const [response, observation, status = 200, signal] of [
     [html(match), 'listing-marker'],
+    [html(drcPage('<h2>Search Results for "Batman"</h2>')), 'keyword-marker'],
+    [html(drcPage('<h2>Search Results for Batman Beyond</h2>')), 'unsupported'],
+    [html(drcPage('<script><h2>Search Results for Batman</h2></script>')), 'unsupported'],
+    [redirect(drcNative), 'redirect-path-query', 302],
     [html(drcPage('No books found')), 'empty-marker'],
     [html(drcPage('No results found. Batman #114 $129.99')), 'unsupported'],
     [html(drcPage('<script>Batman #114 $129.99</script>')), 'unsupported'],
@@ -3493,7 +3507,7 @@ test('092-A one charged private DRC-16 observation, no follow, fixed outputs and
     [redirect(slash), 'redirect-slash', 302],
     [redirect(drcUrl), 'redirect-loop', 302],
     [redirect('/results?' + new URL(drcUrl).search.slice(1)), 'redirect-path', 302],
-    [redirect('/advanced-search?private=value'), 'redirect-query', 302],
+    [redirect('/search?private=value'), 'redirect-query', 302],
     [redirect('/results?private=value'), 'redirect-path-query', 302],
     [redirect('https://unrelated.invalid/private'), 'redirect-origin', 302],
     [redirect('https://['), 'redirect-unknown', 302],
@@ -3529,7 +3543,14 @@ test('092-A window opt-in, exact route, clock, suspension and replay survive wri
   await assert.rejects(run('case-drc16', from, Date.now() - 1), /expired/);
   const expired = Date.now() - 240000;
   await assert.rejects(connect({ drc16Window: String(expired) })('case-drc16', expired), /expired/);
-  for (const url of [drcUrl + '&extra=1', drcUrl.replace('www.', 'other.'), drcUrl.replace('price=129', 'price=1')]) {
+  for (const url of [drcUrl, drcNative + '&extra=1', drcNative.replace('www.', 'other.'),
+    drcNative.replace('/advanced-search?', '/search?'), drcNative.replace('title=', 'q='),
+    drcNative.replace('batman', '%62atman'), drcNative + '&label=raw', drcNative + '#fragment',
+    ...[...new URL(drcNative).searchParams.keys()].map(key => {
+      const changed = new URL(drcNative);
+      changed.searchParams.set(key, 'other');
+      return changed.href;
+    })]) {
     const invalid = { revision: planner.revision, plan(c) {
       return { dealers: planner.plan(c).dealers.map(d => d.dealerId === daleId ?
         { ...d, links: [{ ...d.links[0], url }] } : d) };
