@@ -1,4 +1,5 @@
-// Both inventory routes use the same bounded, credential-free HTML transport.
+// All inventory routes share bounded, credential-free transport.
+import { superworldEndpoint } from './superworld.mjs';
 import { highGradeEndpoint } from './high-grade.mjs';
 
 export function htmlTransport(link, endpoint, signal, request) {
@@ -11,9 +12,10 @@ export function htmlTransport(link, endpoint, signal, request) {
     const response = await request(url, { method: 'GET', redirect: 'manual', credentials: 'omit',
       headers: { 'Accept-Encoding': 'identity' }, signal: stop });
     const { headers, status, body } = response;
+    const ws = endpoint === highGradeEndpoint || endpoint === superworldEndpoint;
     const remaining = headers.get('x-ws-ratelimit-remaining');
     const ceiling = headers.get('x-ws-ratelimit-limit');
-    const restricted = (endpoint === highGradeEndpoint && (remaining !== null || ceiling !== null) &&
+    const restricted = (ws && (remaining !== null || ceiling !== null) &&
       (!/^[1-9]\d*$/.test(remaining) || !/^[1-9]\d*$/.test(ceiling) ||
         !Number.isSafeInteger(Number(ceiling)) || Number(remaining) > Number(ceiling))) ||
       headers.has('retry-after') || headers.has('cf-mitigated') ||
@@ -38,7 +40,7 @@ export function htmlTransport(link, endpoint, signal, request) {
       return { status, complete: false };
     const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, size));
     if (/challenge-platform|access denied|too many requests|<title>[^<]*captcha/i.test(text) ||
-        (endpoint === highGradeEndpoint && /g-recaptcha|cf-turnstile|verify you are human/i.test(text)))
+        (ws && /g-recaptcha|cf-turnstile|verify you are human/i.test(text)))
       return { status, restricted: true };
     return { status, complete: true, body: text, transferred: size, decoded: size };
   };

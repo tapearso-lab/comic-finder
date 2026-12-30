@@ -1,4 +1,4 @@
-import { eligibleDealer, highGradeId, verifyDealers } from './verification.mjs';
+import { eligibleDealer, verifyDealers } from './verification.mjs';
 import { recordAction } from './logger.mjs';
 import { affiliateNotice, operationalNotes, operationalHighlights } from './disclosures.mjs';
 
@@ -165,11 +165,11 @@ export function renderResults(container, result, { gateway, disabled, signal, st
       const status = element('p', gateway ? 'Checking inventory…' : disabled ? 'Verification off' : statuses.unverified);
       status.setAttribute('role', 'status');
       status.className = 'verification';
-      const highGrade = dealer.dealerId === highGradeId;
-      if (!highGrade) card.append(status);
+      const reece = dealer.dealerId === 'reeces-rare-comics';
+      if (reece) card.append(status);
       if (gateway) checks.set(dealer, (verification, advertised) => {
         if (signal.aborted) return;
-        if (highGrade) {
+        if (!reece) {
           if (verification.outcome === 'unverified' && !advertised) return;
           status.textContent = verification.dealerZero ? 'Dealer reported 0 results · Partial coverage' :
             verificationLabel(verification, false);

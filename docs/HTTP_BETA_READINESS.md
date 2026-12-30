@@ -17,6 +17,37 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 091-B Superworld filtered evidence
+
+December 29, 2026. Nine of ten authorized direct custom GETs. The [native adapter](../js/superworld.mjs) used Title Contains with a blank prefix. Each returned HTTP 200 with 999 of 1000 X-WS requests remaining. No retries, redirects, challenges or secondary requests. The table links sanitized result regions in order. B1 and B4 informed layout and candidate selection only.
+
+| Capture | Criteria | Observed result |
+| --- | --- | --- |
+| [B1](../tests/superworld-b1.txt) | Batman, raw 4.0–5.0, no issue | 17 including Batman Annual, VG through VG/F with both endpoints |
+| [B2](../tests/superworld-b2.txt) | Batman #72, raw exact 4.5 | One VG+ |
+| [B3](../tests/superworld-b3.txt) | Wonder Woman #750, CGC minimum 9.9 | One (2016) Edition A, CGC 9.9 Mint, potential |
+| [B4](../tests/superworld-b4.txt) | CBCS without title or issue | Five CBCS, including Web of Mystery #2 |
+| [B5](../tests/superworld-b5.txt) | Web of Mystery #2, CBCS maximum 1.8 | One CBCS 1.8 G- with linked thumbnail |
+| [B6](../tests/superworld-b6.txt) | Spawn #1, PSA exact 9.6 | One logo error edition, PSA 9.6 NM+, potential |
+| [B7](../tests/superworld-b7.txt) | Batman #67, PGX | Explicit empty, no positive qualification |
+| [B8](../tests/superworld-b8.txt) | Batman #67, raw 4.5–5.0 | Explicit empty, consistent with [VG control](#091-a-superworld-unrestricted-evidence) |
+| [B9](../tests/superworld-b9.txt) | Marvel #1, raw | 17 related listings, distinct copies and alternating rows, potential |
+
+**Runtime scope.** Require a simple alphanumeric title with optional spaces and one positive integer issue. Support unrestricted searches or raw, CGC, CBCS or PSA individually with optional inclusive grade bounds. This combines [documented selector mappings](research/dealers/superworld-comics.md#grader-selections) with the observed common controls and grade display. Individual combinations were not all sampled. Grade-only filters without a grading selection, unspecified certified, split companies, PGX, prices and foreign-edition exclusion stay native-only.
+
+The [extractor](../gateway/superworld.mjs) requires both reflected control groups, a complete one-page count and distinct listing IDs consistent with detail, purchase and optional image markup. It checks every issue, title substring, observed grade label, holder and numeric bounds. A related title or recognized variant makes the group potential. Unfamiliar labels, contradictions and pagination remain unverified. Only the explicit notice with matching controls confirms zero.
+
+## 091-A Superworld unrestricted evidence
+
+December 29, 2026. Used two of three authorized direct GETs through the [native custom search](research/dealers/superworld-comics.md). Both returned HTTP 200 UTF-8 HTML with X-WS remaining 999 of 1000. No redirects, retries, linked requests, challenges or alternative candidate. Both sort groups reflected Title Contains Batman, blank prefix, the requested issue and unrestricted defaults.
+
+| Sanitized inventory region | Bytes received | Seconds | Observed evidence |
+| --- | ---: | ---: | --- |
+| [#67](../tests/superworld-67.txt) | 185778 | 2.777 | 1 of 1, Batman #67, VG, $355.00, matching detail, buy and offer IDs |
+| [#999999](../tests/superworld-999999.txt) | 184363 | 2.651 | Explicit no matching books notice between controls |
+
+At #091-A the [extractor](../gateway/superworld.mjs) accepted only the observed single-row and explicit-empty layouts. Related Contains titles or recognized variant comments yield potential matches. Different issues, multiple rows, image layouts, missing evidence or contradictory controls remain unknown. Fixtures omit site chrome and normalize listing commentary. [#091-B](#091-b-superworld-filtered-evidence) extends these layouts and filters. Split links exceed the one-send limit. Superworld has no price filter.
+
 ## 090-A High Grade evidence gate
 
 [Native observations](research/dealers/high-grade-comics.md#title-and-issue-observations) and selector captures establish request values. They lack the response structure needed to authenticate the search, visible rows, variants, pagination and an explicit empty state. [Offline tests](TESTING.md#090-a-offline-integration) use synthetic extracted facts only.

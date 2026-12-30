@@ -670,7 +670,7 @@ for (const width of [1024, 390]) {
         if (outcome === 'unverified') assert(card.querySelector('.limitation'));
         assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
       }
-      // 090-A. Both dealer cards share a challenge and keep native actions.
+      // 091-A. Three dealer cards share a challenge and keep native actions.
       const high = built.dealers.find(d => d.dealerId === 'high-grade-comics');
       for (const [outcome, expected] of [
         ['potential-positive', '2 potential matches reported · Partial coverage'],
@@ -680,20 +680,26 @@ for (const width of [1024, 390]) {
         let challenges = 0;
         const reece = fixtureGateway(dealer, 'exact-positive', 1);
         const grade = fixtureGateway(high, outcome, 2, true);
+        const world = built.dealers.find(d => d.dealerId === 'superworld-comics');
+        const third = fixtureGateway(world, 'confirmed-zero', 0, true);
         const gateway = { ...reece, challenge() { challenges++; return 'fixture'; },
           async send(envelope) {
             const data = envelope.body && JSON.parse(envelope.body);
+            if (data.dealerId === world.dealerId) return third.send(envelope);
             if (data.dealerId === high.dealerId) return grade.send(envelope);
             const reply = await reece.send(envelope);
             const body = JSON.parse(reply.body);
-            if (body.dealers) body.dealers.push([high.dealerId, 1, 1]);
-            if (body.scope) body.scope = ['h', 'h'];
+            if (body.dealers) body.dealers.push([high.dealerId, 1, 1], [world.dealerId, 1, 1]);
+            if (body.scope) body.scope = ['h', 'h', 'h'];
             return { ...reply, body: JSON.stringify(body) };
           } };
         await renderResults(container, built, { gateway, signal: new AbortController().signal });
         equal(challenges, 1);
         equal(cardFor(container, dealer.dealerId).querySelector('.verification').textContent,
           '1 matching listing reported');
+        const sw = cardFor(container, world.dealerId);
+        equal(sw.querySelector('.verification').textContent, '0 results');
+        assert(sw.querySelector('details') && sw.querySelector('button'));
         const card = cardFor(container, high.dealerId);
         equal(card.querySelector('.verification').textContent, expected);
         assert(card.querySelector('details') && card.querySelector('button'));
@@ -722,6 +728,15 @@ for (const width of [1024, 390]) {
       assert(!browserGateway(built.requested, meta, new URL('https://other.invalid')));
       const priced = result({ title: 'Batman', issue: '73', priceMax: '1350' });
       assert(browserGateway(priced.requested, meta, page));
+      const psa = result({ title: 'Spawn', issue: '1', certification: 'certified', companies: ['PSA'],
+        gradeMode: 'exact', gradeMin: '9.6' });
+      assert(browserGateway(psa.requested, meta, page));
+      const psaDealer = psa.dealers.find(d => d.dealerId === 'superworld-comics');
+      await renderResults(container, psa, { gateway: fixtureGateway(psaDealer, 'potential-positive', 1, true),
+        signal: new AbortController().signal });
+      const psaCard = cardFor(container, psaDealer.dealerId);
+      equal(psaCard.querySelector('.verification').textContent, '1 potential match reported · Partial coverage');
+      equal(psaCard.querySelector('a').href, psaDealer.links[0].url);
       assert(!browserGateway({ ...priced.requested, priceMax: '1350.50' }, meta, page));
       const pricedHigh = priced.dealers.find(d => d.dealerId === high.dealerId);
       await renderResults(container, priced, { gateway: fixtureGateway(pricedHigh, 'exact-positive', 1),

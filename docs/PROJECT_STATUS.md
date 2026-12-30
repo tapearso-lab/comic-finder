@@ -4,7 +4,9 @@
 
 ## Current engineering milestone
 
-**[#090 accepted and closed](TESTING.md#090-owner-acceptance).** High Grade Comics and Reece’s Rare Comics are operational in continuous public Beta on [Worker acfcaae2 and pages-beta 9391ed5](PUBLIC_BETA.md#090-f-attended-public-activation). Superworld Comics is next.
+**#091-B local candidate.** [Superworld filtered verification and multiple listings](HTTP_BETA_READINESS.md#091-b-superworld-filtered-evidence) remain disabled publicly. [Focused checks and repository validation passed](TESTING.md#091-b-superworld-filtered-integration). Owner review and hosted acceptance pending.
+
+**[#090 accepted and closed](TESTING.md#090-owner-acceptance).** High Grade Comics and Reece’s Rare Comics are operational in continuous public Beta on [Worker acfcaae2 and pages-beta 9391ed5](PUBLIC_BETA.md#090-f-attended-public-activation).
 
 **#090-C accepted for qualification.** [Eight filtered captures](HTTP_BETA_READINESS.md#090-c-filtered-response-evidence) extend the two unrestricted cases. [Focused checks](TESTING.md#090-c-filtered-integration) passed.
 

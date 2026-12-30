@@ -1,5 +1,17 @@
 # Testing and release acceptance
 
+## 091-B Superworld filtered integration
+
+December 29, 2026. [Nine full responses and sanitized fixtures](HTTP_BETA_READINESS.md#091-b-superworld-filtered-evidence) agreed on six eligible outcomes and three exclusions. [Focused gateway selection](../tests/grants.test.mjs) passed 24/24 (#091, #090, 087C-FE-1 and FE-3). Includes conflicting controls, holder and grade checks, duplicate IDs, incomplete pages, a synthetic inclusive range, native fallback and one shared authorization across independently charged dealers. Offline Worker OP11–17 passed. [Browser verification](../tests/suite.mjs) passed 17/17 per mount including PSA-only eligibility and native actions.
+
+[Repository validator](../tests/validate_repository.py) first failed the new Actions URL assertion. A Windows drive letter now requires a non-word boundary before it. Windows paths with either separator and Unix paths remain detected. The #090 deployment URL is unchanged. Removed trailing whitespace flagged in new fixtures. Repository validation, asset versions, selection and offline orchestration passed. The plan selected full regression, deferred to hosted acceptance.
+
+## 091-A Superworld local integration
+
+December 29, 2026. Replayed [both full captures and sanitized fixtures](HTTP_BETA_READINESS.md#091-a-superworld-unrestricted-evidence). Tightening the results boundary initially rejected both full pages due to trailing popup and newsletter markup. Retained the inventory divider and confirmed both outcomes again. The first focused run exposed a two-dealer callback expectation. Updated it to include disabled Superworld while preserving ordering and cancellation checks.
+
+[Gateway](../tests/grants.test.mjs) #091-A, #090, 087C-FE-1 and FE-3 selection passed 20/20 including destination and reflection rejection, shared authorization, independent SQLite charges, holds and restrictions. Offline OP11–17 passed with mocked outbound requests and private controls. [Browser verification](../tests/suite.mjs) passed 17/17 per mount including three cards and native actions. Repository validation stopped on the existing Pages run URL in PUBLIC_BETA.md line 5, flagged as an absolute checkout path. Hosted Regression and attended acceptance pending.
+
 ## 090 owner acceptance
 
 December 29, 2026. **#090 accepted and closed.** After [public activation](PUBLIC_BETA.md#090-f-attended-public-activation), the owner ran multiple Firefox searches with varied results and confirmed the displayed inventory matched actual inventory at both High Grade Comics and Reece’s Rare Comics. Both continue in public Beta.

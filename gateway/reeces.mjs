@@ -1,4 +1,5 @@
-import { highGradeSearch, reecesScope } from '../js/reeces-scope.mjs';
+import { highGradeSearch, reecesScope, superworldId, superworldSearch } from '../js/reeces-scope.mjs';
+import { superworldPolicy, superworldEndpoint } from './superworld.mjs';
 import { htmlTransport } from './html-transport.mjs';
 import { highGradeId, highGradePolicy, highGradeEndpoint } from './high-grade.mjs';
 import { searches, rawSearches } from './reeces-cases.mjs';
@@ -111,10 +112,14 @@ export function qualificationGateway({ stage, planner, criteria, authority, sign
 }
 
 // Capabilities needs only the route descriptor. Every POST binds a freshly planned link.
-export function reecesGateway({ planner, criteria, authority, signal, request, now, highGrade = false }) {
+export function reecesGateway({ planner, criteria, authority, signal, request, now, highGrade = false, superworld = false }) {
   const high = highGrade === true && (!criteria || highGradeSearch(criteria));
+  const sw = superworld === true && (!criteria || superworldSearch(criteria));
   if (!criteria) {
-    const caps = createGateway({ release: 'reeces-1a', planners: [planner], policies: high ? [route, highGradePolicy(null, null, true)] : [route], authority,
+    const policies = [route];
+    if (high) policies.push(highGradePolicy(null, null, true));
+    if (sw) policies.push(superworldPolicy(null, null, true));
+    const caps = createGateway({ release: 'reeces-1a', planners: [planner], policies, authority,
       now, sendOnce: () => { throw Error('capabilities-only'); } });
     return envelope => {
       if (envelope.path !== '/v1/capabilities') throw Error('missing-criteria');
@@ -123,28 +128,31 @@ export function reecesGateway({ planner, criteria, authority, signal, request, n
   }
   const { dealers } = planner.plan(criteria);
   const policies = [];
-  let reece, grade;
+  const transports = new Map();
   // Rejected routes never enter the grant. Keep the other dealer available.
-  if (!high || reecesScope(criteria)) {
+  if ((!high && !sw) || reecesScope(criteria)) {
     try {
       const [link] = dealers.find(d => d.dealerId === dealerId).links;
       policies.push(reecePolicy(link));
-      reece = reeceTransport(link, signal, request);
+      transports.set(dealerId, reeceTransport(link, signal, request));
     } catch (error) {
-      if (!high) throw error;
+      if (!high && !sw) throw error;
     }
   }
-  if (high) {
-    const links = dealers.find(d => d.dealerId === highGradeId)?.links;
-    if (links?.length === 1) {
-      try {
-        policies.push(highGradePolicy(links[0], criteria, true));
-        grade = htmlTransport(links[0], highGradeEndpoint, signal, request);
-      } catch (error) {
-        if (error.message !== 'invalid-route') throw error;
-      }
+  for (const [enabled, id, policy, destination] of [
+    [high, highGradeId, highGradePolicy, highGradeEndpoint],
+    [sw, superworldId, superworldPolicy, superworldEndpoint],
+  ]) {
+    if (!enabled) continue;
+    const links = dealers.find(d => d.dealerId === id)?.links;
+    if (links?.length !== 1) continue;
+    try {
+      policies.push(policy(links[0], criteria, true));
+      transports.set(id, htmlTransport(links[0], destination, signal, request));
+    } catch (error) {
+      if (error.message !== 'invalid-route') throw error;
     }
   }
   return createGateway({ release: 'reeces-1a', planners: [planner], policies, authority,
-    now, sendOnce: input => input.dealerId === highGradeId ? grade(input) : reece(input) });
+    now, sendOnce: input => transports.get(input.dealerId)(input) });
 }

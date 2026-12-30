@@ -2227,6 +2227,12 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
           return Response.json({ success: true, hostname: 'gateway.invalid', action: 'reeces', cdata: challengeStart });
         }
         sends++;
+        if (req.url.startsWith(superworldEndpoint)) {
+          assert.equal(bindings.SUPERWORLD_HTTP, 'enabled');
+          assert.equal(req.method, 'GET');
+          assert.equal(req.url, worldCase('67').link.url);
+          return new Response(read('tests/superworld-67.txt'), { headers: { 'Content-Type': 'text/html' } });
+        }
         if (new URL(req.url).hostname === 'www.highgradecomics.com') {
           assert.equal(bindings.HIGH_GRADE_HTTP, 'enabled');
           assert.equal(req.method, 'GET');
@@ -2393,11 +2399,17 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
       }
       // DOM-3 private controls must never become public gateway routes.
       for (const name of ['status', 'hold-reeces', 'resume-reeces', 'reconcile-reeces',
-        'status-high-grade', 'hold-high-grade', 'resume-high-grade', 'reconcile-high-grade']) {
+        'status-high-grade', 'hold-high-grade', 'resume-high-grade', 'reconcile-high-grade',
+        'status-superworld', 'hold-superworld', 'resume-superworld', 'reconcile-superworld']) {
         assert.equal(await control.call(name, 'b'.repeat(64)), 403);
         assert.equal((await control.browser('/' + name, { method: 'POST', headers: regular })).status, 403);
       }
       assert.equal(await control.call('hold-other'), 403);
+      assert.deepEqual(await control.call('hold-superworld'), { suspended: true });
+      assert.equal((await control.call('status-superworld')).manual, true);
+      assert.equal((await control.call('status-high-grade')).manual, false);
+      assert.deepEqual(await control.call('reconcile-superworld'), { suspended: true });
+      assert.deepEqual(await control.call('resume-superworld'), { suspended: false });
       assert.deepEqual(await control.call('hold-high-grade'), { suspended: true });
       assert.equal((await control.call('status-high-grade')).manual, true);
       assert.equal((await control.call('status')).manual, false);
@@ -2451,6 +2463,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
 
   // 090-B. Offline Worker only. Reuse the same stopped writer, then return it to suspension.
   bindings.HIGH_GRADE_HTTP = 'enabled';
+  bindings.SUPERWORLD_HTTP = 'enabled';
   const enabled = await launch();
   try {
     assert.deepEqual(await enabled.call('open'), { suspended: false });
@@ -2481,6 +2494,14 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal(validations, 6);
     assert.equal(sends, 7);
     assert.equal((await enabled.call('status-high-grade')).dealerUsed, 2);
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    widget = 'unique-superworld';
+    const world = worldCase('67');
+    const result = await verifyDealer(world.dealer, world.c, port, new AbortController().signal);
+    assert.equal(result.outcome, 'exact-positive');
+    assert.equal(validations, 7);
+    assert.equal(sends, 8);
+    assert.equal((await enabled.call('status-superworld')).dealerUsed, 1);
     assert.deepEqual(await enabled.call('stop'), { suspended: true });
   } finally { await enabled.close(); }
 });
@@ -2834,7 +2855,7 @@ test('090-A delayed High Grade cannot delay Reece or publish a stale result', as
       if (dealer.dealerId === dealerId) ready.resolve();
     });
   await ready.promise;
-  assert.deepEqual(seen, [[dealerId, 'confirmed-zero']]);
+  assert.deepEqual(seen, [[superworldId, 'unverified'], [dealerId, 'confirmed-zero']]);
   controller.abort();
   await task;
   blocked.resolve(new Response('late'));
@@ -3035,4 +3056,228 @@ test('090-C supported boundaries, native-only cases and partial empty scope', ()
     covered++;
   }
   assert.equal(covered, 25);
+});
+
+import { superworldId, superworldSearch } from '../js/reeces-scope.mjs';
+import { superworldPolicy, superworldEndpoint, classifySuperworld } from '../gateway/superworld.mjs';
+
+function worldCase(issue) {
+  const c = normalizeCriteria({ title: 'Batman', issue }).criteria;
+  const dealers = planner.plan(c).dealers;
+  const dealer = dealers.find(d => d.dealerId === superworldId);
+  return { c, dealers, dealer, link: dealer.links[0], page: read('tests/superworld-' + issue + '.txt').toString() };
+}
+
+test('091-A Superworld requires the custom Contains destination, unrestricted defaults and explicit enablement', () => {
+  const { c, link } = worldCase('67');
+  assert.equal(superworldPolicy(link, c).authorized, false);
+  assert.equal(superworldPolicy(link, c, true).limits.search, 1);
+  for (const key of new URL(link.url).searchParams.keys()) {
+    const url = new URL(link.url);
+    url.searchParams.set(key, 'other');
+    assert.throws(() => superworldPolicy({ ...link, url: url.href }, c, true));
+  }
+  for (const url of [link.url + '&title_contains=Batman', link.url + '&extra=1',
+    link.url.replace('www.', 'other.'), link.url.replace('book-results', 'custom-search')])
+    assert.throws(() => superworldPolicy({ ...link, url }, c, true));
+  const auth = criteria => ({ method: 'POST', path: '/v1/authorize', body: JSON.stringify({
+    apiVersion: 1, plannerRevision: 'http-1b', start: 'S'.repeat(43), challenge: 'fixture',
+    criteria, dealerIds: [dealerId, highGradeId, superworldId] }) });
+  assert.equal(permitted(auth(c), true, true), false);
+  assert.equal(permitted(auth(c), false, true, true), false);
+  assert.equal(permitted(auth(c), true, true, true), true);
+  for (const patch of [{ priceMin: '2' }, { priceMax: '20' }, { issue: '67A' }, { issue: '' },
+    { certification: 'certified', companies: ['PGX'] }, { certification: 'certified' }, { gradeMin: '4.0' }, { includeForeign: false }]) {
+    assert.equal(superworldSearch({ ...c, ...patch }), false);
+    assert.equal(permitted(auth({ ...c, ...patch }), true, true, true), false);
+  }
+});
+
+test('091-A Superworld reflected controls, listing identity, related titles and explicit notice', () => {
+  for (const issue of ['67', '999999']) {
+    const { page, c } = worldCase(issue);
+    const parse = html => classifySuperworld(html, c);
+    assert.deepEqual(parse(page), { evidence: issue === '67' ? 'positive' : 'empty',
+      count: Number(issue === '67'), countComplete: true, fidelity: 'exact', omitted: [] });
+    for (const broken of [page.slice(0, -9), '<template>' + page, 'cf-turnstile' + page,
+      page.replace('title_contains=Batman', 'title_contains=Other'), page.replace('sortSelect2', 'sortSelect1'),
+      page.replace('tp_grader_id=0', 'tp_grader_id=1'), page.replace('<div style="clear:both;"></div>', '<p>Error</p>'),
+      page.replace('</main>', "<div class='item-row'></div></main>")])
+      assert.equal(parse(broken), null);
+    if (issue === '999999') {
+      assert.equal(parse(page.replace('match your search criteria', 'unknown')), null);
+      continue;
+    }
+    for (const broken of ['Other #67', 'Batman #68', 'Batman #67A'])
+      assert.equal(parse(page.replace('Batman #67', broken)), null);
+    assert.equal(parse(page.replace('180304', '123')), null);
+    assert.equal(parse(page.replace('1 item', '2 items')), null);
+    assert.equal(parse(page.replace('Batman #67', 'Batman Annual #67')).fidelity, 'partial');
+    assert.equal(parse(page.replace('description', 'Variant')).fidelity, 'partial');
+  }
+});
+
+test('091-A three dealers share a grant with independent accounting and restriction handling', async t => {
+  for (const mode of ['67', '999999', 'restricted', 'unknown', 'held']) {
+    const { c, dealers, page, link } = worldCase(mode === '999999' ? mode : '67');
+    const f = httpSetup({ search: 1 }, { store: sqliteStore(database(t),
+      { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
+    await boot(f);
+    if (mode === 'held') await f.service.suspendDealer(superworldId, true);
+    const sent = [];
+    const send = reecesGateway({ planner, criteria: c, authority: f.port, highGrade: true, superworld: true,
+      request(url) {
+        sent.push(url);
+        const headers = { 'Content-Type': 'text/html' };
+        if (url === link.url) return new Response(mode === 'unknown' ? '?' : page, { headers: { ...headers,
+          'X-WS-RateLimit-Limit': '1000', 'X-WS-RateLimit-Remaining': mode === 'restricted' ? '0' : '999' } });
+        return new Response(url.includes('highgradecomics.com') ?
+          read('tests/high-grade-999999.txt').toString().replaceAll('999999', c.issue) : reecePage(c), { headers });
+      } });
+    const results = new Map();
+    await verifyDealers(dealers, c, { send, plannerRevision: 'p1', challenge: start => 'fixture-' + start },
+      new AbortController().signal, (d, value) => results.set(d.dealerId, value.outcome));
+    assert.equal(f.calls.length, 1);
+    assert.equal(results.get(dealerId), 'confirmed-zero', mode);
+    assert.equal(results.get(highGradeId), 'confirmed-zero', mode);
+    assert.equal(results.get(superworldId), mode === '67' ? 'exact-positive' :
+      mode === '999999' ? 'confirmed-zero' : 'unverified', mode);
+    assert.equal(sent.filter(url => url === link.url).length, Number(mode !== 'held'));
+    for (const id of [dealerId, highGradeId, superworldId]) {
+      const state = await f.service.status(id);
+      assert.equal(state.dealerUsed, Number(id !== superworldId || mode !== 'held'));
+      assert.equal(state.automatic, id === superworldId && mode === 'restricted');
+    }
+  }
+});
+
+const worldFilters = [
+  ['Batman', '', 'raw', 'range', '4.0', '5.0'],
+  ['Batman', '72', 'raw', 'exact', '4.5'],
+  ['Wonder Woman', '750', 'CGC', 'min', '9.9'],
+  ['', '', 'CBCS'],
+  ['Web of Mystery', '2', 'CBCS', 'max', '', '1.8'],
+  ['Spawn', '1', 'PSA', 'exact', '9.6'],
+  ['Batman', '67', 'PGX'],
+  ['Batman', '67', 'raw', 'range', '4.5', '5.0'],
+  ['Marvel', '1', 'raw'],
+];
+
+function worldFilter(n) {
+  const [title, issue, grader, gradeMode = 'any', gradeMin, gradeMax] = worldFilters[n - 1];
+  const raw = grader === 'raw';
+  const c = normalizeCriteria({ title, issue, gradeMode, gradeMin, gradeMax,
+    certification: raw ? 'raw' : 'certified', companies: raw ? [] : [grader] }).criteria;
+  const page = read('tests/superworld-b' + n + '.txt').toString();
+  return { c, page };
+}
+
+test('091-B authentic filtered pages require matching request defaults, both echoes and listing evidence', () => {
+  for (const [n, count, fidelity] of [[2, 1, 'exact'], [3, 1, 'partial'], [5, 1, 'exact'],
+    [6, 1, 'partial'], [8, 0, 'exact'], [9, 17, 'partial']]) {
+    const { c, page } = worldFilter(n);
+    const [link] = planner.plan(c).dealers.find(d => d.dealerId === superworldId).links;
+    assert.equal(superworldPolicy(link, c, true).authorized, true);
+    assert.deepEqual(classifySuperworld(page, c), { evidence: count ? 'positive' : 'empty',
+      count, countComplete: true, fidelity, omitted: [] });
+    for (const field of ['tp_grader_id', 'min_grade_index', 'max_grade_index', 'issue_numbers']) {
+      const url = new URL(link.url);
+      url.searchParams.set(field, '99');
+      assert.throws(() => superworldPolicy({ ...link, url: url.href }, c, true));
+      const halves = page.split('id="sortSelect2"');
+      for (let i = 0; i < 2; i++) {
+        const broken = halves.map((s, j) => i === j ? s.replace(field + '=', field + '=99') : s);
+        assert.equal(classifySuperworld(broken.join('id="sortSelect2"'), c), null);
+      }
+    }
+  }
+  for (const [n, source, changes] of [
+    [2, '>VG+<', ['>VG<', '>CGC 4.5 VG+<', '>???<']],
+    [3, 'CGC 9.9 Mint', ['CBCS 9.9 Mint', 'CGC 9.6 NM+', 'CGC 9.9 NM+', 'Mint']],
+    [5, 'CBCS 1.8 G-', ['CBCS 3.5 VG-', 'PSA 1.8 G-', 'G-']],
+    [5, '171988.jpg', ['171989.jpg']],
+    [6, 'PSA 9.6 NM+', ['PSA 9.4 NM', 'CGC 9.6 NM+']],
+    [9, '17 items', ['16 items', '18 items']],
+    [9, '1 - 17', ['1 - 10', '2 - 17']],
+    [9, 'item-row-alt', ['item-row', 'unknown']],
+    [9, 'Captain Marvel #1', ['Captain Marvel #2', 'Other #1']],
+  ]) {
+    const { c, page } = worldFilter(n);
+    for (const change of changes) assert.equal(classifySuperworld(page.replace(source, change), c), null, change);
+  }
+  const { page, c } = worldFilter(9);
+  const [first, second] = [...page.matchAll(/item-title'><a href='\/detail-page\/\?id=(\d+)/g)].map(m => m[1]);
+  assert.equal(classifySuperworld(page.replaceAll(second, first), c), null);
+  assert.equal(classifySuperworld(page.replace(/<div class='item-row-alt'>.*?<div class='item-row'>/, "<div class='item-row'>"), c), null);
+});
+
+test('091-B unsupported and split searches retain native links without a Superworld challenge', async () => {
+  const cases = [1, 4, 7].map(n => worldFilter(n));
+  for (const filter of [{ priceMax: '500' }, { certification: 'certified' },
+    { certification: 'certified', companies: ['CGC', 'CBCS'] }, { gradeMode: 'min', gradeMin: '4.0' }])
+    cases.push({ c: normalizeCriteria({ title: 'Batman', issue: '67', ...filter }).criteria });
+  for (const { c, page } of cases) {
+    const d = planner.plan(c).dealers.find(d => d.dealerId === superworldId);
+    const links = structuredClone(d.links);
+    assert.equal(links.length, c.companies.length === 2 ? 2 : 1);
+    assert.equal(superworldSearch(c), false);
+    assert.throws(() => superworldPolicy(d.links[0], c, true));
+    if (page) assert.equal(classifySuperworld(page, c), null);
+    let challenged = false;
+    const result = await verifyDealer(d, c, { plannerRevision: 'p1',
+      challenge() { challenged = true; },
+      send: () => ({ status: 200, body: JSON.stringify({ release: 'fixture', apiVersion: 1,
+        plannerRevisions: ['p1'], suspended: false, start: 'S'.repeat(43), dealers: [[superworldId, 1, 1]] }) }),
+    }, new AbortController().signal);
+    assert.equal(result.outcome, 'unverified');
+    assert.equal(challenged, false);
+    assert.deepEqual(d.links, links);
+  }
+});
+
+test('091-B filtered grants isolate Superworld, including PSA alone and shared raw verification', async t => {
+  const release = await loadPlanner('http-1b', read('data/dealers.runtime.json'), pin);
+  for (const [n, outcome, expected] of [[2, 'exact-positive', 3], [3, 'potential-positive', 2],
+    [5, 'exact-positive', 2], [6, 'potential-positive', 1], [8, 'confirmed-zero', 3], [9, 'potential-positive', 3]]) {
+    const { c, page } = worldFilter(n);
+    const dealers = release.plan(c).dealers;
+    const [target] = dealers.find(d => d.dealerId === superworldId).links;
+    const f = httpSetup({ search: 1 }, { store: sqliteStore(database(t),
+      { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
+    await boot(f);
+    const sent = [];
+    const gateway = reecesGateway({ planner: release, criteria: c, authority: f.port, highGrade: true, superworld: true,
+      request(url) {
+        sent.push(url);
+        return new Response(url === target.url ? page : 'unknown', { headers: { 'Content-Type': 'text/html' } });
+      } });
+    const results = new Map();
+    const denied = [];
+    await verifyDealers(dealers, c, { plannerRevision: 'http-1b', challenge: start => 'fixture-' + start,
+      send(envelope) {
+        if (!permitted(envelope, true, true, true)) denied.push(envelope.path);
+        return gateway(envelope);
+      } }, new AbortController().signal, (d, value) => results.set(d.dealerId, value));
+    assert.deepEqual(denied, []);
+    assert.equal(f.calls.length, 1);
+    assert.equal(sent.length, expected, n);
+    assert.equal(sent.filter(url => url === target.url).length, 1);
+    assert.equal(results.get(superworldId).outcome, outcome, n);
+    if (n === 9) assert.equal(results.get(superworldId).potential, '17');
+    for (const id of [dealerId, highGradeId]) assert.equal(results.get(id).outcome, 'unverified');
+  }
+});
+
+test('091-B inclusive raw range with distinct copies and a single out-of-range row', () => {
+  // Synthetic combination of the observed B1 endpoint labels and B9 alternating rows.
+  const { page, c } = worldFilter(9);
+  const range = { ...c, gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0' };
+  const copies = page.replaceAll('min_grade_index=0&max_grade_index=0', 'min_grade_index=4&max_grade_index=5')
+    .replace(/item-grade-content'>[^<]+/g, "item-grade-content'>VG")
+    .replace("item-grade-content'>VG", "item-grade-content'>VG/F")
+    .replace(/item-title'><a href='([^']+)'>[^<]+/g, "item-title'><a href='$1'>Marvel #1");
+  assert.deepEqual(classifySuperworld(copies, range),
+    { evidence: 'positive', count: 17, countComplete: true, fidelity: 'exact', omitted: [] });
+  for (const outside of ['VG-', 'F'])
+    assert.equal(classifySuperworld(copies.replace('>VG/F<', '>' + outside + '<'), range), null);
 });

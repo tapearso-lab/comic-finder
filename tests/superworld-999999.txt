@@ -1,0 +1,48 @@
+<title>Book Results</title>
+<main class="content">        <center>
+        <h1><div id='loading' style='position:relative; visibility:visible'>Book Search Results</div></h1>
+
+        </center>
+
+        <script language='JavaScript'>
+        document.all.loading.innerHTML = 'Loading...';
+        </script>        <!-- sorting and paging tools -->
+        <div class="sort-group">
+          <div class="sortby-dropdown">
+            <label for="sel1">Sort by:</label>
+            <select class="form-control" id="sortSelect1" onchange="sortChange(1)">
+              <option selected value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=NUM&sort_order=DESC">Title & Issue</option>
+              <option  value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=GRADE_ID&sort_order=ASC">Grade</option>
+              <option  value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=COMMENTS&sort_order=ASC">Comments</option>
+              <option  value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=PROMO_PRICE&sort_order=DESC">Price</option>
+            </select>
+          </div>
+          <div class="sort-order-selection">
+            <label class="radio-inline">              <input type='radio' checked name='sortradio1' onchange='sortChange(1)'>Ascending            </label>
+            <label class="radio-inline">              <input type='radio'  name='sortradio1' onchange='sortChange(1)'>Descending            </label>
+          </div>        </div><div class='notice-text'><p>We don't currently have any books that match your search criteria.<br>Please check back soon as we update our inventory daily!</p>
+               <p><a href='/custom-search/'>Search for something else...</a></p></div>        <!-- sorting and paging tools -->
+        <div class="sort-group">
+          <div class="sortby-dropdown">
+            <label for="sel1">Sort by:</label>
+            <select class="form-control" id="sortSelect2" onchange="sortChange(2)">
+              <option selected value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=NUM&sort_order=DESC">Title & Issue</option>
+              <option  value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=GRADE_ID&sort_order=ASC">Grade</option>
+              <option  value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=COMMENTS&sort_order=ASC">Comments</option>
+              <option  value="/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=PROMO_PRICE&sort_order=DESC">Price</option>
+            </select>
+          </div>
+          <div class="sort-order-selection">
+            <label class="radio-inline">              <input type='radio' checked name='sortradio2' onchange='sortChange(2)'>Ascending            </label>
+            <label class="radio-inline">              <input type='radio'  name='sortradio2' onchange='sortChange(2)'>Descending            </label>
+          </div>        </div>        <script language='JavaScript'>
+            document.all.loading.innerHTML = 'Book Search Results';
+
+            function pageChange(control_group) {
+                location.replace("/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=NUM&sort_order=ASC&pg=" + document.getElementById("pageSelect" + control_group).value);
+            }
+            function pageChangeAllPages(control_group) {
+                location.replace("/book-results/?category=Book Search Results&search=&want_list=&title_starts_with=&title_contains=Batman&issue_numbers=999999&publisher_id=0&genre_id=0&age_id=0&min_grade_index=0&max_grade_index=0&tp_grader_id=0&sort_by=NUM&sort_order=ASC&pg=-1");
+            }
+        </script>    <div style="clear:both;"></div></main>
+</body></html>

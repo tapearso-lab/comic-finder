@@ -23,12 +23,17 @@ files=subprocess.check_output(
 ).rstrip('\0').split('\0')
 privacy_patterns = {
  'personal home path': r'(?<![\w])/(?:users|home)/[\w.~-]+|/(?:private/)?var/root(?:/|\b)|[a-z]:[\\/]+(?:users|documents and settings)[\\/]+[\w.~-]+',
- 'absolute checkout path': r'(?<![\w:/])/(?:[\w.-]+/)+comic-finder(?:/|\b)|[a-z]:[\\/]+(?:[\w.-]+[\\/]+)+comic-finder(?:[\\/]|\b)',
+ 'absolute checkout path': r'(?<![\w:/])/(?:[\w.-]+/)+comic-finder(?:/|\b)|(?<!\w)[a-z]:[\\/]+(?:[\w.-]+[\\/]+)+comic-finder(?:[\\/]|\b)',
  'fixed temporary path': r'/(?:private/)?var/folders/[\w.-]+|/(?:private/)?tmp/[\w.-]+|[a-z]:[\\/]+(?:[\w.-]+[\\/]+)*temp[\\/]+[\w.-]+',
  'local hostname URL': r'\b(?:https?|ssh)://[\w.-]+\.(?:local|lan|home\.arpa)(?![\w.-])',
  'private key marker': r'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----',
 }
 privacy_checks = [(category, re.compile(pattern, re.I)) for category, pattern in privacy_patterns.items()]
+# Regression for URL schemes ending in a letter followed by ://.
+checkout = re.compile(privacy_patterns['absolute checkout path'], re.I)
+assert not checkout.search('https://github.com/example/comic-finder/actions/runs/123')
+for sample in (r'C:\Work\PROJECT\src', 'D:/projects/PROJECT/', '/work/projects/PROJECT/src'):
+ assert checkout.search(sample.replace("PROJECT", "Comic-Finder"))
 privacy_violations = []
 for file in files:
  path = Path(file)
