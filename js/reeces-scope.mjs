@@ -18,3 +18,14 @@ export function highGradeSearch(c) {
   return c.certification === 'certified' && c.companies.length <= 1 &&
     c.companies.every(name => ['CGC', 'CBCS', 'PGX'].includes(name));
 }
+
+// One Title Contains link with a positive integer issue. No split or unspecified slabs.
+export const superworldId = 'superworld-comics';
+export function superworldSearch(c) {
+  if (!c || !/^[a-z0-9]+(?: [a-z0-9]+)*$/i.test(c.title) || !/^[1-9]\d*$/.test(c.issue) ||
+      c.priceMin !== null || c.priceMax !== null || !c.includeForeign) return false;
+  if (c.certification === 'any') return !c.companies.length && c.gradeMode === 'any' && !c.gradeMin && !c.gradeMax;
+  if (c.certification === 'raw') return !c.companies.length;
+  return c.certification === 'certified' && c.companies.length === 1 &&
+    ['CGC', 'CBCS', 'PSA'].includes(c.companies[0]);
+}

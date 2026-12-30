@@ -1,12 +1,13 @@
 import { advertised, bytes, canonical, decodeScope, digest, exact, handleToken, identifier,
   searchMs, token, verificationMs } from './verification-wire.mjs';
-import { highGradeSearch, reecesScope } from './reeces-scope.mjs';
+import { highGradeSearch, reecesScope, superworldId, superworldSearch } from './reeces-scope.mjs';
 import { aggregate } from './verification-results.mjs';
 
 export const highGradeId = 'high-grade-comics';
+const methodFor = dealer => dealer.dealerId === superworldId ? 'custom' : 'advanced';
 export function eligibleDealer(dealer) {
-  return ['reeces-rare-comics', highGradeId].includes(dealer.dealerId) && dealer.links.some(link =>
-    link.kind === 'nativeGet' && link.methodId === 'advanced');
+  return ['reeces-rare-comics', highGradeId, superworldId].includes(dealer.dealerId) && dealer.links.some(link =>
+    link.kind === 'nativeGet' && link.methodId === methodFor(dealer));
 }
 
 const unavailable = { outcome: 'unverified', partial: true };
@@ -78,10 +79,11 @@ export async function verifyDealers(dealers, criteria, gateway, parent, publish,
           !caps.plannerRevisions.every(identifier) || !caps.plannerRevisions.includes(plannerRevision)) return;
       masks = advertised(caps.dealers);
       if (!masks) return;
-      // High Grade accepts additional filters. Never expand Reece’s grant to include them.
-      const highOnly = highGradeSearch(criteria) && !reecesScope(criteria);
+      // A filter supported elsewhere must not expand Reece’s grant.
+      const excludeReece = (highGradeSearch(criteria) || superworldSearch(criteria)) && !reecesScope(criteria);
       for (const dealer of pending) {
-        if ((highOnly && dealer.dealerId !== highGradeId) || !(masks.get(dealer.dealerId) & 1) ||
+        if ((excludeReece && dealer.dealerId === 'reeces-rare-comics') || !(masks.get(dealer.dealerId) & 1) ||
+            (dealer.dealerId === superworldId && (!superworldSearch(criteria) || dealer.links.length !== 1)) ||
             (dealer.dealerId === highGradeId && (!highGradeSearch(criteria) || dealer.links.length !== 1))) finish(dealer, unavailable);
       }
       const selected = [...pending];
@@ -99,7 +101,7 @@ export async function verifyDealers(dealers, criteria, gateway, parent, publish,
       rows.forEach((expected, index) => {
         const dealer = selected[index];
         if (!expected.some(Boolean) || expected.some((slot, i) => slot &&
-            (slot.method !== 'html' || dealer.links[i].methodId !== 'advanced')))
+            (slot.method !== 'html' || dealer.links[i].methodId !== methodFor(dealer))))
           return finish(dealer, unavailable);
         const group = { dealer, expected, results: [], remaining: expected.filter(Boolean).length };
         expected.forEach((slot, linkIndex) => {
