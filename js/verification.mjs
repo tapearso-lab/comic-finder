@@ -1,12 +1,12 @@
 import { advertised, bytes, canonical, decodeScope, digest, exact, handleToken, identifier,
   searchMs, token, verificationMs } from './verification-wire.mjs';
-import { highGradeSearch, reecesScope, superworldId, superworldSearch } from './reeces-scope.mjs';
+import { daleId, daleSearch, highGradeSearch, reecesScope, superworldId, superworldSearch } from './reeces-scope.mjs';
 import { aggregate } from './verification-results.mjs';
 
 export const highGradeId = 'high-grade-comics';
 const methodFor = dealer => dealer.dealerId === superworldId ? 'custom' : 'advanced';
 export function eligibleDealer(dealer) {
-  return ['reeces-rare-comics', highGradeId, superworldId].includes(dealer.dealerId) && dealer.links.some(link =>
+  return ['reeces-rare-comics', highGradeId, superworldId, daleId].includes(dealer.dealerId) && dealer.links.some(link =>
     link.kind === 'nativeGet' && link.methodId === methodFor(dealer));
 }
 
@@ -80,9 +80,10 @@ export async function verifyDealers(dealers, criteria, gateway, parent, publish,
       masks = advertised(caps.dealers);
       if (!masks) return;
       // A filter supported elsewhere must not expand Reece’s grant.
-      const excludeReece = (highGradeSearch(criteria) || superworldSearch(criteria)) && !reecesScope(criteria);
+      const excludeReece = (highGradeSearch(criteria) || superworldSearch(criteria) || daleSearch(criteria)) && !reecesScope(criteria);
       for (const dealer of pending) {
         if ((excludeReece && dealer.dealerId === 'reeces-rare-comics') || !(masks.get(dealer.dealerId) & 1) ||
+            (dealer.dealerId === daleId && (!daleSearch(criteria) || dealer.links.length !== 1)) ||
             (dealer.dealerId === superworldId && (!superworldSearch(criteria) || dealer.links.length !== 1)) ||
             (dealer.dealerId === highGradeId && (!highGradeSearch(criteria) || dealer.links.length !== 1))) finish(dealer, unavailable);
       }
