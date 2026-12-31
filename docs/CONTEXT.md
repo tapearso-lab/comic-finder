@@ -4,11 +4,11 @@ Start with [agent instructions](../AGENTS.md), the [current milestone](PROJECT_S
 
 ## Responsibilities and authority
 
-Project governance covers scope, engineering policy and release decisions. [Requirements](REQUIREMENTS.md) owns approved behavior, [architecture](ARCHITECTURE.md) owns technical boundaries and dependency rules, [decisions](DECISIONS.md) records owner choices and [testing](TESTING.md#engineering-policy) owns validation procedures and acceptance evidence. Check the relevant sections of these sources for each assignment. Only the [current milestone](PROJECT_STATUS.md#current-engineering-milestone) tracks active progress and blockers. Routine work does not need [Project status history](PROJECT_STATUS_HISTORY.md#checkpoints) or [Performance history](PERFORMANCE_HISTORY.md). Open them only to investigate a named past checkpoint, measurement or incident, and read just the matching section. Replace the handoff each session with checkout, stopping point and next action. Preserve unique evidence in its authority first.
+Check applicable [requirements](REQUIREMENTS.md), [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md) and [testing procedures](TESTING.md#engineering-policy) under the [ownership table](../AGENTS.md#documentation-ownership). Keep progress and blockers in the current milestone. Replace the handoff each session after preserving unique evidence. Read only relevant checkpoints in [status history](PROJECT_STATUS_HISTORY.md#checkpoints) or [performance history](PERFORMANCE_HISTORY.md).
 
 [Roadmap](ROADMAP.md) owns phase order and scope. [Implementation plan](IMPLEMENTATION_PLAN.md) owns delivery and recovery procedures. [Readiness](IMPLEMENTATION_READINESS.md) owns prerequisites and qualification gaps. Update these only when their subject changes. Link to progress and evidence instead of refreshing milestone histories or acceptance summaries.
 
-Read scoped instructions along each affected path, including both JavaScript levels for Activity. Follow contract links for affected dependencies across directories. The [ownership table](../AGENTS.md#documentation-ownership) separates configuration, evidence and implementation.
+Read scoped instructions along each affected path, including both JavaScript levels for Activity. Follow contract links for affected dependencies across directories.
 
 ## Reading and updating matrix
 
@@ -26,6 +26,12 @@ Combine applicable rows and name [testing targets](TESTING.md#execution-matrix).
 | Regression and integrity | [Tests](../tests/AGENTS.md), [orchestration](TESTING.md#084e-local-and-ci-orchestration) | Selection, fixture coverage, privacy and preservation checks |
 | Cross-component | Each affected row plus producer and consumer contracts | Canonical interface, affected callers’ guidance and integration evidence |
 | Release | [Acceptance register](ACCEPTANCE_REGISTER.md), [performance](PERFORMANCE.md), [publication procedure](PUBLIC_BETA.md) and applicable platform gates | Acceptance results, exceptions, release records and [changelog](../CHANGELOG.md) |
+
+## Testing routes
+
+Start with [engineering policy and levels](TESTING.md#engineering-policy). Select [commands](TESTING.md#084e-local-and-ci-orchestration) by [component](TESTING.md#087b-3t-component-targets). For specific work follow [repository checks](TESTING.md#browser-and-repository-checks), [dealer validation](TESTING.md#manual-dealer-validation), [hosted startup](TESTING.md#087c-test-1-hosted-browser-startup), [push verification](TESTING.md#084f-github-desktop-verification) or [release gates](PERFORMANCE.md#disposition-and-bounded-release-gate).
+
+Record new [test and operational outcomes](TEST_EVIDENCE.md) separately. Look up earlier cases by assignment or dealer heading in [Testing](TESTING.md) or via [traceability](REGRESSION_TRACEABILITY.md). Expand for relevant failures and exceptions.
 
 ## When to expand
 

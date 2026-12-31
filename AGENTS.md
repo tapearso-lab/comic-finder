@@ -16,17 +16,9 @@
 
 ## Regression workflow
 
-Apply the [risk-based policy](docs/DECISIONS.md#project-wide-engineering-and-regression-policy). Favor incremental delivery and observation using existing controls. Minimize tokens and purchased credits. Reuse valid evidence, avoid duplicate regression and independent audits, and defer nonblocking improvements and edge cases. After two unsuccessful corrective attempts, reassess the cause and approach before proceeding. Honor earlier stop conditions and retry limits.
+Apply the permanent [risk policy and T1–T33](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [engineering procedure including target selection](docs/TESTING.md#engineering-policy) project-wide. Reassess after two unsuccessful corrective attempts, respecting earlier stops and retry limits. Reproduce defects with failing tests first and retain them. Obtain explicit owner approval for any automation exception.
 
-Follow the permanent [owner-approved T1–T33 policies](docs/DECISIONS.md#project-wide-engineering-and-regression-policy) and [testing procedure](docs/TESTING.md#engineering-policy) across the entire project.
-
-- Identify affected [targets and levels](docs/TESTING.md#execution-matrix) per assignment. Apply T12–T33, including evidence reuse limits, local full-run justification, hosted acceptance and separate live authorization.
-- T24–T27. Require [hosted startup readiness](docs/TESTING.md#087c-test-1-hosted-browser-startup), retain each attempt and report recovery. Retry only one recognized pre-execution startup failure per mount. Fail on exhaustion and never replay failed application tests.
-- T1–T11. Apply the [engineering policy](docs/TESTING.md#engineering-policy). Test every new behavior alongside implementation, reproduce defects with failing tests first and retain them. Cover rejection, malformed input, invalid state, numerical limits and races. Never weaken, bypass or silently skip assertions to pass. Obtain explicit owner approval for any automation exception. Report new and modified tests, defect coverage, results, regression integration and remaining gaps.
-
-Use [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). Choose focused tests during implementation and remediation. Inspect `python3 tests/run_regression.py --plan` for inferred scope, with `--base` for branch work. Empty or unknown changes widen to full. Preserve comprehensive hosted regression at acceptance milestones. Avoid repeating unaffected comprehensive suites unless governance or a specific documented risk requires it. Never push to obtain CI without authorization.
-
-The owner permanently reactivated [hosted Regression](docs/TESTING.md#084i-hosted-regression-closeout). Use focused local checks during development and [verify hosted results](docs/TESTING.md#084f-github-desktop-verification) for authorized changes. Reuse passing evidence for the same revision and scope. Preserve the first failure before investigation.
+Follow [local and CI orchestration](docs/TESTING.md#084e-local-and-ci-orchestration). Inspect `python3 tests/run_regression.py --plan` with `--base` for branch work. Preserve first failures, [per-mount startup limits and diagnostics](docs/TESTING.md#087c-test-1-hosted-browser-startup) and comprehensive hosted acceptance. Never replay failed application tests. [Hosted Regression remains active](docs/TESTING.md#084i-hosted-regression-closeout). [Verify authorized pushes](docs/TESTING.md#084f-github-desktop-verification) and reuse applicable passing evidence for the same revision and scope.
 
 Use `python3 tests/run_regression.py full --verbose` for full local integration and acceptance. For an authorized release round on comparable local hardware add `--reliability` to include the standard pair once and all eight unchanged CDP cells. Never schedule pressure testing in CI. Preserve raw logs, exit codes and the [bounded protocol](docs/PERFORMANCE.md#disposition-and-bounded-release-gate). Keep all applicable privacy, security, performance, platform and owner checks. Verify changes to test tooling with [selection](tests/test_selection.py) and [offline orchestration](tests/test_automation.py) checks.
 
@@ -41,7 +33,7 @@ Use `python3 tests/run_regression.py full --verbose` for full local integration 
 | [Requirements](docs/REQUIREMENTS.md) | Approved functional requirements. |
 | [Architecture](docs/ARCHITECTURE.md) | Technical architecture. |
 | [Decisions](docs/DECISIONS.md) | Decision history. |
-| [Testing](docs/TESTING.md) | Testing and acceptance criteria. |
+| [Testing](docs/TESTING.md) | Procedures, criteria and existing evidence. New [acceptance and operational records](docs/TEST_EVIDENCE.md). |
 | [Performance](docs/PERFORMANCE.md) | Performance baseline, workload and checkpoint methodology. |
 | [Project status](docs/PROJECT_STATUS.md) | Current progress and blockers in the current milestone. |
 | [Session handoff](docs/SESSION_HANDOFF.md) | Checkout, stopping point and next action. |

@@ -4,7 +4,17 @@
 
 ## Current engineering milestone
 
+**#093-B pending owner review.** [Testing routes](CONTEXT.md#testing-routes) separate procedure lookup from [new evidence](TEST_EVIDENCE.md). Existing cases stay in place. HipComic deferred until the next weekly reset.
+
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
+
+**Continuous public Beta.** [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
+
+**Open production qualification.** Production readiness is unchanged and no dealer is production-ready. The [beta-only exceptions](PROJECT_STATUS_HISTORY.md#checkpoints) leave the failed virtual-clock cell, four deferred pressure cells and the 10 ms cold-startup overhead limit unresolved. The 2 ms submit target is judged by the median-of-five gate and passes on local desktop evidence, with physical iPhone measurement open. Affiliate commission attribution remains unverified. Reece’s restricted qualification is accepted for a bounded workload only. Hosted prerequisites and broader release acceptance remain open.
+
+[Earlier checkpoints](PROJECT_STATUS_HISTORY.md#checkpoints) and the background below are historical.
+
+## Desktop Beta and HTTP gateway checkpoints
 
 **[#092-C4 private qualification](PUBLIC_BETA.md#092-c4-canonical-dale-roberts-qualification).** Canonical GET reached listing text. The private check established reachability only.
 
@@ -18,13 +28,7 @@
 
 **[#089 accepted and closed](TESTING.md#089-firefox-acceptance).** Invisible Turnstile was [activated on pages-beta 4b6725a](PUBLIC_BETA.md#089-b-publication-and-activation). Both owner Firefox searches completed automatically. Per-search validation continues under the [D45 trusted-session deferral](DECISIONS.md#d45--trusted-session-deferral).
 
-**Continuous public Beta.** [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
-
 **Desktop public beta accepted December 13, 2026.** The owner confirmed [15 of 15 hosted checks](TESTING.md#083f-hosted-desktop-acceptance) in Chrome and Firefox, closing #083A–#083F. The [release record](PUBLIC_BETA.md#desktop-beta-publication-083e) links accepted main `d64ce86` to published `a625aca` and rollback checkpoint `3e595b9`. All 12 active dealers remain accepted in scope and five remain archived or deferred. Production readiness is unchanged.
-
-**Open production qualification.** Production readiness is unchanged and no dealer is production-ready. The [beta-only exceptions](PROJECT_STATUS_HISTORY.md#checkpoints) leave the failed virtual-clock cell, four deferred pressure cells and the 10 ms cold-startup overhead limit unresolved. The 2 ms submit target is judged by the median-of-five gate and passes on local desktop evidence, with physical iPhone measurement open. Affiliate commission attribution remains unverified. Reece’s restricted qualification is accepted for a bounded workload only. Hosted prerequisites and broader release acceptance remain open. Earlier checkpoints, #087C-TEST-1 through #081B, are in [Project status history](PROJECT_STATUS_HISTORY.md#checkpoints). Open it only to investigate a named past checkpoint.
-
-The sections below preserve background, dated checkpoints and prior planning questions. Maintain current progress only in the milestone above. Consult the [authorities](CONTEXT.md#responsibilities-and-authority) for current scope and decisions.
 
 ## Project objective and current development phase
 
