@@ -705,6 +705,20 @@ for (const width of [1024, 390]) {
         assert(card.querySelector('details') && card.querySelector('button'));
         equal(links(), original);
       }
+      const dale = built.dealers.find(d => d.dealerId === 'dale-roberts-comics');
+      assert(notice.textContent.includes('Dale Roberts Comics'));
+      for (const [outcome, count, label] of [
+        ['potential-positive', null, 'Potential inventory available'],
+        ['partial', 0, '0 results for this keyword search · Inventory uncertain'],
+        ['potential-positive', 2, '2 potential matches reported · Partial coverage'],
+        ['exact-positive', 2, '2 matching listings reported'],
+        ['unverified', null, 'Verification unavailable'],
+      ]) {
+        await renderResults(container, built, { gateway: fixtureGateway(dale, outcome, count, count !== null),
+          signal: new AbortController().signal });
+        equal(cardFor(container, dale.dealerId).querySelector('.verification').textContent, label);
+        equal(links(), original);
+      }
       // FE-2. Exercise the actual browser port without loading any external frame or URL.
       const { testGateway } = await import('../js/test-gateway.mjs');
       const page = new URL('https://app.invalid');
@@ -737,7 +751,8 @@ for (const width of [1024, 390]) {
       const psaCard = cardFor(container, psaDealer.dealerId);
       equal(psaCard.querySelector('.verification').textContent, '1 potential match reported · Partial coverage');
       equal(psaCard.querySelector('a').href, psaDealer.links[0].url);
-      assert(!browserGateway({ ...priced.requested, priceMax: '1350.50' }, meta, page));
+      assert(browserGateway({ ...priced.requested, priceMax: '1350.50' }, meta, page));
+      assert(!browserGateway({ ...priced.requested, priceMax: '1350.50', includeForeign: false }, meta, page));
       const pricedHigh = priced.dealers.find(d => d.dealerId === high.dealerId);
       await renderResults(container, priced, { gateway: fixtureGateway(pricedHigh, 'exact-positive', 1),
         signal: new AbortController().signal });

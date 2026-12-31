@@ -17,6 +17,26 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 092-D Dale Roberts inventory evidence
+
+December 30, 2026 Central. Twelve direct GETs under D49. Three manual 308 observations and nine independently constructed canonical 200s. No challenges, retries, follows or linked requests. Numbers match the reduced tests/dale-N.txt fixtures for 200s. [#092-C4](PUBLIC_BETA.md#092-c4-canonical-dale-roberts-qualification) established Worker access for DRC-16 only.
+
+| GET | Input and observation |
+| --- | --- |
+| 1 | [Canonical DRC-16](#092-c3-private-canonical-candidate), four raw Batman books including both grade and decimal price boundaries. |
+| 2–3 | Advanced Batman #130 keywords redirected to q alone. Two distinct raw 4.5 item IDs at $99.99 each. |
+| 4 | Batman #999999, explicit search-wide no-products message. |
+| 5–6 | Advanced #130 raw exact 4.5 with $99.99 cap retained q, label, both grades and price_max. Both copies returned. |
+| 7–8 | Advanced Batman title with CGC/CBCS, minimum 9.6 and $49.99 floor became q with label, condition and price. 31 CGC cards, six Batman including Newsstand variants. Other titles excluded from count. |
+| 9 | Batman keyword, CGC through 4.0. Only Detective Comics #69 CGC 3.0, possible inventory without a matching count. |
+| 10 | CBCS alone, 12 cards. Title-free control outside runtime scope. |
+| 11 | Batman alone, 565 displayed, 559 in metadata, 60 cards with pagination. Native only. |
+| 12 | #130 CBCS with DRC-16 bounds reflected. Issue-specific stock notice plus six unfiltered suggestions including two raw #130s. Potential inventory only. |
+
+The [native adapter](../js/dale-roberts.mjs) remains authoritative. Preserve keyword spelling and literal #issue, map title to q, omit blank defaults and keep nonempty holder, grade and price fields in observed order. Keyword matches can come from descriptions. Require simple alphanumeric words, foreign included, positive numeric issue or grade/price bound. Accept unrestricted holder without grades, raw, CGC, CBCS or their exact certified pair. Price scope is positive whole dollars or two decimals with a nonzero whole part up to seven digits. No unsupported companies, unspecified certified, split requests or title-free searches. CBCS title-specific positives and raw interval overlap remain unproven.
+
+Count only distinct complete cards with matching title and requested issue after checking reflected controls, price, grade and holder. Require agreement with page and metadata totals. Variants, mixed and title-only pages remain partial. No complete expandable inventory established. Never expand groups or count recommendations as qualifying copies. Preserve native actions on unfamiliar, conflicting, paginated or incomplete pages.
+
 ## 092-C3 private canonical candidate
 
 After [#092-C1](PUBLIC_BETA.md#092-c1-dale-roberts-redirect), one direct #092-C2 GET of the original DRC-16 URL returned HTTP 308. The unfollowed Location resolved to `https://www.dalerobertscomics.com/search?q=batman&label=raw&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99`. Same origin, title moved first as q, remaining values unchanged, no added defaults. The Worker recorded only a redirect category. Its exact Location remains unknown.

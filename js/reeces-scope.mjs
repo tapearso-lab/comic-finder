@@ -29,3 +29,16 @@ export function superworldSearch(c) {
   return c.certification === 'certified' && c.companies.length === 1 &&
     ['CGC', 'CBCS', 'PSA'].includes(c.companies[0]);
 }
+
+// Dale searches keywords. Require a title and either an issue or a bounded filter.
+export const daleId = 'dale-roberts-comics';
+export function daleSearch(c) {
+  if (!c || !c.includeForeign || !/^[a-z0-9]+(?: [a-z0-9]+)*$/i.test(c.title) ||
+      (c.issue && !/^[1-9]\d*$/.test(c.issue)) ||
+      !(c.issue || c.gradeMin || c.gradeMax || c.priceMin || c.priceMax) ||
+      ![c.priceMin, c.priceMax].every(v => v === null || /^[1-9]\d{0,6}(?:\.\d{2})?$/.test(v))) return false;
+  if (c.certification === 'any') return !c.companies.length && !c.gradeMin && !c.gradeMax;
+  if (c.certification === 'raw') return !c.companies.length;
+  return c.certification === 'certified' && c.companies.length > 0 && c.companies.length <= 2 &&
+    c.companies.every(name => ['CGC', 'CBCS'].includes(name));
+}

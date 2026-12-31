@@ -1,4 +1,5 @@
-import { highGradeSearch, reecesScope, superworldId, superworldSearch } from '../js/reeces-scope.mjs';
+import { daleId, daleSearch, highGradeSearch, reecesScope, superworldId, superworldSearch } from '../js/reeces-scope.mjs';
+import { daleRoute } from './dale.mjs';
 import { superworldPolicy, superworldEndpoint } from './superworld.mjs';
 import { htmlTransport } from './html-transport.mjs';
 import { highGradeId, highGradePolicy, highGradeEndpoint } from './high-grade.mjs';
@@ -112,12 +113,14 @@ export function qualificationGateway({ stage, planner, criteria, authority, sign
 }
 
 // Capabilities needs only the route descriptor. Every POST binds a freshly planned link.
-export function reecesGateway({ planner, criteria, authority, signal, request, now, highGrade = false, superworld = false }) {
+export function reecesGateway({ planner, criteria, authority, signal, request, now, highGrade = false, superworld = false, dale = false }) {
   const high = highGrade === true && (!criteria || highGradeSearch(criteria));
+  const dr = dale === true && (!criteria || daleSearch(criteria));
   const sw = superworld === true && (!criteria || superworldSearch(criteria));
   if (!criteria) {
     const policies = [route];
     if (high) policies.push(highGradePolicy(null, null, true));
+    if (dr) policies.push(daleRoute().policy);
     if (sw) policies.push(superworldPolicy(null, null, true));
     const caps = createGateway({ release: 'reeces-1a', planners: [planner], policies, authority,
       now, sendOnce: () => { throw Error('capabilities-only'); } });
@@ -130,13 +133,23 @@ export function reecesGateway({ planner, criteria, authority, signal, request, n
   const policies = [];
   const transports = new Map();
   // Rejected routes never enter the grant. Keep the other dealer available.
-  if ((!high && !sw) || reecesScope(criteria)) {
+  if ((!high && !sw && !dr) || reecesScope(criteria)) {
     try {
       const [link] = dealers.find(d => d.dealerId === dealerId).links;
       policies.push(reecePolicy(link));
       transports.set(dealerId, reeceTransport(link, signal, request));
     } catch (error) {
-      if (!high && !sw) throw error;
+      if (!high && !sw && !dr) throw error;
+    }
+  }
+  if (dr) {
+    const links = dealers.find(d => d.dealerId === daleId)?.links;
+    if (links?.length === 1) {
+      const route = daleRoute(links[0], criteria, signal, request);
+      if (route) {
+        policies.push(route.policy);
+        transports.set(daleId, route.send);
+      }
     }
   }
   for (const [enabled, id, policy, destination] of [

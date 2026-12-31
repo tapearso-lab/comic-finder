@@ -4,6 +4,10 @@
 
 December 30, 2026. The owner submitted one unrestricted Batman #67 search after both Superworld holds were confirmed clear. At 16:14:48.329 UTC the [private diagnostic](GATEWAY_COORDINATION.md#private-restriction-evidence) recorded HTTP 403, signal `http-status`, for `superworld-comics`. Epoch 2 matched the active automatic hold. Each dealer incurred one charge. Neither other dealer was held. No retry. The reason for the upstream refusal remains unresolved. [Administrative closeout](PUBLIC_BETA.md#091-d4-superworld-closeout).
 
+## 092-D Dale Roberts integration
+
+December 30, 2026. All nine original HTML responses agreed with [reduced fixtures](HTTP_BETA_READINESS.md#092-d-dale-roberts-inventory-evidence) including scope exclusions. The combined page required the observed Single Highest Certified badge. The delayed-dealer expectation now includes Dale’s unadvertised outcome. [Focused gateway checks](../tests/grants.test.mjs) passed 24/24 plus offline OP11–17 with intercepted dispatch, independent opt-in and persisted accounting. An initial browser fixture incorrectly marked a missing count complete. Corrected the fixture and [verification checks](../tests/suite.mjs) passed 17/17 per mount including both widths, potential inventory, empty wording and native actions. Full plan deferred to hosted Regression.
+
 ## 092-C3 canonical mapping
 
 December 30, 2026. Three [focused tests](../tests/grants.test.mjs) passed for the [private candidate](HTTP_BETA_READINESS.md#092-c3-private-canonical-candidate), including exact dispatch, source mutations, keyword echo, redirects, holds, accounting and replay. Offline OP11–17 hit sandbox EPERM at loopback startup and passed with local binding permitted and outbound requests intercepted. Hosted Regression pending.

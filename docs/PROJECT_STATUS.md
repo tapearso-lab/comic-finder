@@ -4,9 +4,11 @@
 
 ## Current engineering milestone
 
-**[#092-C3 private candidate](HTTP_BETA_READINESS.md#092-c3-private-canonical-candidate).** [Focused tests](TESTING.md#092-c3-canonical-mapping) passed locally. Hosted Regression and live compatibility pending.
+**[#092-D local candidate](HTTP_BETA_READINESS.md#092-d-dale-roberts-inventory-evidence).** [Focused validation](TESTING.md#092-d-dale-roberts-integration) passed. Public Dale verification disabled pending hosted Regression, publication and separate activation approval.
 
-**[#092-C1 redirect](PUBLIC_BETA.md#092-c1-dale-roberts-redirect).** Dale Roberts remains publicly disabled pending review of the changed path and query. Inventory compatibility remains unverified.
+**[#092-C4 private qualification](PUBLIC_BETA.md#092-c4-canonical-dale-roberts-qualification).** Canonical GET reached listing text. The private check established reachability only.
+
+**[#092-C1 redirect](PUBLIC_BETA.md#092-c1-dale-roberts-redirect).** Stopped at the original 308 before canonical qualification.
 
 **[#091 administratively closed](PUBLIC_BETA.md#091-d4-superworld-closeout).** Superworld verification remains automatically suspended after HTTP 403. Native search remains available. Reece’s and High Grade remain operational. Next is #092 Dale Roberts Comics.
 

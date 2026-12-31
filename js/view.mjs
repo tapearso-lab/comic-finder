@@ -1,3 +1,4 @@
+import { daleId } from './reeces-scope.mjs';
 import { eligibleDealer, verifyDealers } from './verification.mjs';
 import { recordAction } from './logger.mjs';
 import { affiliateNotice, operationalNotes, operationalHighlights } from './disclosures.mjs';
@@ -171,7 +172,12 @@ export function renderResults(container, result, { gateway, disabled, signal, st
         if (signal.aborted) return;
         if (!reece) {
           if (verification.outcome === 'unverified' && !advertised) return;
-          status.textContent = verification.dealerZero ? 'Dealer reported 0 results · Partial coverage' :
+          const dale = dealer.dealerId === daleId;
+          if (dale && (verification.dealerZero || verification.outcome === 'confirmed-zero'))
+            status.textContent = '0 results for this keyword search · Inventory uncertain';
+          else if (dale && verification.outcome === 'potential-positive' && !verification.potential)
+            status.textContent = 'Potential inventory available';
+          else status.textContent = verification.dealerZero ? 'Dealer reported 0 results · Partial coverage' :
             verificationLabel(verification, false);
           card.firstChild.after(status);
           return;

@@ -1,5 +1,5 @@
 import { exact, token } from './verification-wire.mjs';
-import { highGradeSearch, reecesScope, superworldSearch } from './reeces-scope.mjs';
+import { daleSearch, highGradeSearch, reecesScope, superworldSearch } from './reeces-scope.mjs';
 
 export function configuredGateway(config, page = location) {
   if (!config || !['TEST', 'BETA'].includes(config.dataset.stage) || config.dataset.origin !== page.origin ||
@@ -11,7 +11,7 @@ export function configuredGateway(config, page = location) {
 
 export function browserGateway(criteria, config, page = location) {
   const endpoint = configuredGateway(config, page);
-  if (endpoint && (reecesScope(criteria) || highGradeSearch(criteria) || superworldSearch(criteria))) return transport(endpoint, config);
+  if (endpoint && (reecesScope(criteria) || highGradeSearch(criteria) || superworldSearch(criteria) || daleSearch(criteria))) return transport(endpoint, config);
 }
 
 export function transport(endpoint, field, tester) {

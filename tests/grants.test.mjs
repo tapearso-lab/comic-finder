@@ -2230,6 +2230,11 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
           return Response.json({ success: true, hostname: 'gateway.invalid', action: 'reeces', cdata: challengeStart });
         }
         sends++;
+        if (req.url === 'https://www.dalerobertscomics.com/search?q=batman+%23130') {
+          assert.equal(bindings.DALE_ROBERTS_HTTP, 'enabled');
+          assert.equal(req.method, 'GET');
+          return new Response(read('tests/dale-3.txt'), { headers: drcHeaders });
+        }
         if (req.url === drcUrl) {
           assert.equal(req.method, 'GET');
           assert.equal(bindings.DRC16_WINDOW, bindings.START_MS);
@@ -2376,9 +2381,9 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
   const regular = { Origin: headers.Origin, 'CF-Connecting-IP': ip };
   const liveCriteria = normalizeCriteria(searches[0]).criteria;
   const liveDealer = planner.plan(liveCriteria).dealers.find(d => d.dealerId === dealerId);
-  async function search(worker) {
+  async function search(worker, target = liveDealer, input = liveCriteria) {
     const seen = [];
-    const answer = await verifyDealer(liveDealer, liveCriteria, { plannerRevision: 'http-1b',
+    const answer = await verifyDealer(target, input, { plannerRevision: 'http-1b',
       challenge(start) { challengeStart = start; return widget; },
       async send({ method, path, body }) {
         const response = await worker.browser(path, { method, headers: { ...regular,
@@ -2532,6 +2537,25 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal(validations, 7);
     assert.deepEqual(await privateRound.call('stop'), { suspended: true });
   } finally { await privateRound.close(); }
+
+  // #092-D. The public route needs its own explicit binding, independent of private opt-in.
+  await new Promise(resolve => setTimeout(resolve, 1050));
+  delete bindings.DRC16_WINDOW;
+  bindings.DALE_ROBERTS_HTTP = 'enabled';
+  const canonicalRound = await launch();
+  try {
+    assert.deepEqual(await canonicalRound.call('open'), { suspended: false });
+    assert.equal(await canonicalRound.call('case-drc16'), 403);
+    widget = 'unique-dale';
+    const { c } = daleCase(3);
+    const target = planner.plan(c).dealers.find(d => d.dealerId === daleId);
+    const { answer } = await search(canonicalRound, target, c);
+    assert.equal(answer.matching, '2');
+    assert.equal(validations, 8);
+    assert.equal(sends, 10);
+    assert.equal((await canonicalRound.call('status-dale-roberts')).dealerUsed, 2);
+    assert.deepEqual(await canonicalRound.call('stop'), { suspended: true });
+  } finally { await canonicalRound.close(); }
 });
 
 import { advanceBrowser, round } from '../gateway/test-round.mjs';
@@ -2886,7 +2910,7 @@ test('090-A delayed High Grade cannot delay Reece or publish a stale result', as
       if (dealer.dealerId === dealerId) ready.resolve();
     });
   await ready.promise;
-  assert.deepEqual(seen, [[superworldId, 'unverified'], [dealerId, 'confirmed-zero']]);
+  assert.deepEqual(seen, [[daleId, 'unverified'], [superworldId, 'unverified'], [dealerId, 'confirmed-zero']]);
   controller.abort();
   await task;
   blocked.resolve(new Response('late'));
@@ -3569,4 +3593,135 @@ test('092-A window opt-in, exact route, clock, suspension and replay survive wri
   await assert.rejects(connect()(), /grant/);
   assert.equal(sends.length, 1);
   assert.equal((await connect()('status-dale-roberts')).dealerUsed, 1);
+});
+
+import { daleSearch } from '../js/reeces-scope.mjs';
+import { daleRoute, classifyDale } from '../gateway/dale.mjs';
+
+const daleCases = {
+  1: { certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '5.0', priceMin: '129.99', priceMax: '149.99' },
+  3: { issue: '130' },
+  4: { issue: '999999' },
+  6: { issue: '130', certification: 'raw', gradeMode: 'exact', gradeMin: '4.5', priceMax: '99.99' },
+  8: { certification: 'certified', companies: ['CGC', 'CBCS'], gradeMode: 'min', gradeMin: '9.6', priceMin: '49.99' },
+  9: { certification: 'certified', companies: ['CGC'], gradeMode: 'max', gradeMax: '4.0' },
+  10: { title: '', certification: 'certified', companies: ['CBCS'] },
+  11: {},
+  12: { issue: '130', certification: 'certified', companies: ['CBCS'], gradeMode: 'range',
+    gradeMin: '4.0', gradeMax: '5.0', priceMin: '129.99', priceMax: '149.99' },
+};
+function daleCase(n) {
+  const c = normalizeCriteria({ title: 'batman', ...daleCases[n] }).criteria;
+  const [link] = planner.plan(c).dealers.find(d => d.dealerId === daleId).links;
+  return { c, link, page: read('tests/dale-' + n + '.txt').toString() };
+}
+
+test('092-D bounded native grant and canonical GET preserve all mapped criteria', async () => {
+  for (const [n, query] of [[1, drcUrl.split('?')[1]], [3, 'q=batman+%23130'], [4, 'q=batman+%23999999'],
+    [6, 'q=batman+%23130&label=raw&condition=4.5&condition_max=4.5&price_max=99.99'],
+    [8, 'q=batman&label=cgc_cbcs&condition=9.6&price=49.99'], [9, 'q=batman&label=cgc&condition_max=4.0'],
+    [12, 'q=batman+%23130&label=cbcs&condition=4.0&condition_max=5.0&price=129.99&price_max=149.99']]) {
+    const { c, link, page } = daleCase(n);
+    const sent = [];
+    const route = daleRoute(link, c, undefined, (url, init) => {
+      sent.push([url, init.method, init.redirect, init.credentials]);
+      return new Response(page, { headers: drcHeaders });
+    });
+    assert.equal(route.policy.limits.search, 1);
+    assert.throws(() => route.send({ url: link.url + '&extra=1' }), /invalid-dispatch/);
+    const reply = await route.send({ url: link.url, deadline: Date.now() + 5000, maxBytes: 1048576 });
+    assert.equal(reply.complete, true);
+    assert.deepEqual(sent, [['https://www.dalerobertscomics.com/search?' + query, 'GET', 'manual', 'omit']]);
+    for (const key of new URL(link.url).searchParams.keys()) {
+      const url = new URL(link.url);
+      url.searchParams.set(key, 'other');
+      assert.equal(daleRoute({ ...link, url: url.href }, c), undefined);
+    }
+    for (const url of [link.url + '&q=batman', link.url + '#test', link.url.replace('www.', 'other.'), sent[0][0]])
+      assert.equal(daleRoute({ ...link, url }, c), undefined);
+  }
+});
+
+test('092-D distinct copies, partial keyword counts, uncounted inventory and explicit empty', () => {
+  for (const [n, count, fidelity] of [[1, 4, 'partial'], [3, 2, 'exact'], [4, 0, 'partial'],
+    [6, 2, 'exact'], [8, 6, 'partial'], [9, undefined, 'partial'], [12, undefined, 'partial']]) {
+    const { page, c } = daleCase(n);
+    const facts = classifyDale(page, c);
+    assert.equal(facts.evidence, count === 0 ? 'empty' : 'positive', n);
+    assert.equal(facts.count, count, n);
+    assert.equal(facts.fidelity, fidelity, n);
+    assert.equal(classifyDale(page.slice(0, -15), c), null);
+    assert.equal(classifyDale(page.replace('name="q"', 'name="other"'), c), null);
+  }
+  for (const n of [10, 11]) {
+    const { c, page } = daleCase(n);
+    assert.equal(daleSearch(c), false);
+    assert.equal(classifyDale(page, c), null);
+  }
+  const { c, page } = daleCase(6);
+  for (const [before, after] of [['value="raw"', 'value="cgc"'], ['value="4.5"', 'value="5.0"'],
+    ['Unslabbed Only', 'CGC Only'], ['value="99.99"', 'value="99.98"'], ['2<!-- -->', '3<!-- -->'], ['2 books', '1 book'],
+    ['Add to Cart', 'Sold'], ['</body>', '<a href="?page=2">next</a></body>'],
+    ['VG+ (4.5)', 'VG (4.0)'], ['26685', '15770'], ['>$99.99', '>$100.00']]) {
+    const broken = page.replaceAll(before, after);
+    assert.notEqual(broken, page, before);
+    assert.equal(classifyDale(broken, c), null, before);
+  }
+  assert.equal(classifyDale(page.replaceAll('Batman #130', 'Batman #130 (Newsstand)'), c).fidelity, 'partial');
+  const mixed = daleCase(8);
+  assert.equal(classifyDale(mixed.page.replaceAll('CGC 9.6', 'CBCS 9.6'), mixed.c).count, 6);
+  assert.equal(classifyDale(mixed.page.replaceAll('CGC 9.6', 'CGC 9.4'), mixed.c), null);
+  assert.equal(classifyDale(mixed.page.replaceAll('CGC 9.6', 'PGX 9.6'), mixed.c), null);
+  const rec = daleCase(12);
+  assert.equal(classifyDale(rec.page.replace('Add to Cart', 'Sold'), rec.c), null);
+  const empty = daleCase(4);
+  for (const altered of [empty.page.replace('no products', 'some products'),
+    empty.page.replace('</article>', 'Add to Cart</article>'), empty.page.replace('999999', '130')])
+    assert.equal(classifyDale(altered, empty.c), null);
+  for (const patch of [{ issue: '130A' }, { includeForeign: false }, { certification: 'certified', companies: [] },
+    { certification: 'certified', companies: ['CGC', 'PSA'] }]) assert.equal(daleSearch({ ...c, ...patch }), false);
+});
+
+test('092-D one challenge, opt-in ingress, independent holds and charged canonical dispatch', async t => {
+  const release = await loadPlanner('http-1b', read('data/dealers.runtime.json'), pin);
+  const { c, page, link } = daleCase(3);
+  for (const mode of ['disabled', 'enabled', 'restricted', 'redirect', 'held']) {
+    const db = database(t);
+    const f = httpSetup({ search: 1 }, { store: sqliteStore(db,
+      { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
+    await boot(f);
+    await f.service.suspendDealer(superworldId, true);
+    if (mode === 'held') await f.service.suspendDealer(daleId, true);
+    const sent = [], results = new Map(), envelopes = [];
+    const gateway = reecesGateway({ planner: release, criteria: c, authority: f.port, highGrade: true,
+      superworld: true, dale: mode !== 'disabled', request(url) {
+        sent.push(url);
+        const headers = drcHeaders;
+        if (url.includes('dalerobertscomics.com')) return new Response(page, { headers,
+          status: mode === 'restricted' ? 403 : mode === 'redirect' ? 308 : 200 });
+        return new Response(url.includes('highgradecomics.com') ?
+          read('tests/high-grade-999999.txt').toString().replaceAll('999999', c.issue).replaceAll('Batman', 'batman') :
+          reecePage(c), { headers });
+      } });
+    await verifyDealers(release.plan(c).dealers, c, { plannerRevision: release.revision,
+      challenge: start => 'fixture-' + start, send(envelope) {
+        envelopes.push(envelope);
+        return gateway(envelope);
+      } }, new AbortController().signal, (d, value) => results.set(d.dealerId, value));
+    assert.equal(f.calls.length, 1);
+    assert.ok(envelopes.every(e => permitted(e, true, true, true, mode !== 'disabled')));
+    const charged = !['disabled', 'held'].includes(mode);
+    if (charged) assert.ok(envelopes.some(e => !permitted(e, true, true, true)));
+    assert.equal(sent.includes(link.url), false);
+    assert.equal(sent.filter(url => url.endsWith('/search?q=batman+%23130')).length, Number(charged));
+    assert.equal(results.get(daleId).outcome, mode === 'enabled' ? 'exact-positive' : 'unverified');
+    assert.equal(results.get(dealerId).outcome, 'confirmed-zero');
+    assert.equal(results.get(highGradeId).outcome, 'confirmed-zero');
+    assert.equal((await f.service.status(superworldId)).dealerUsed, 0);
+    const state = await f.service.status(daleId);
+    assert.equal(state.dealerUsed, Number(charged));
+    assert.equal(state.automatic, mode === 'restricted');
+    if (state.automatic) assert.deepEqual({ ...db.exec('SELECT dealer,status,signal FROM last_restriction')[0] },
+      { dealer: daleId, status: 403, signal: 'http-status' });
+  }
 });

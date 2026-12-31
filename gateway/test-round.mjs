@@ -141,7 +141,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
   // Both browser deployments share the writer, policy fingerprint, quotas and clock
   // domain. Only the earlier single-attempt qualification uses the extra SQLite gate.
   async function handle(envelope, clientId, cutoff, from) {
-    if (!validateBrowser || !permitted(envelope, Boolean(deployment), deployment?.highGrade, deployment?.superworld) ||
+    if (!validateBrowser || !permitted(envelope, Boolean(deployment), deployment?.highGrade, deployment?.superworld, deployment?.dale) ||
         !Number.isSafeInteger(cutoff) || cutoff <= Date.now()) throw Error('restricted');
     const received = cutoff - verificationMs;
     if (!deployment) {
@@ -162,7 +162,7 @@ export function compose(db, getPlanner, install, request, reconciledUsage, valid
     const scoped = admission.authorityFor({ environment: 'test', received, period: deployment?.from,
       clientId: deployment ? clientId : 'q'.repeat(43) });
     const handle = reecesGateway({ planner, criteria: parseRequest(envelope).criteria, authority: scoped, signal,
-      highGrade: deployment?.highGrade, superworld: deployment?.superworld,
+      highGrade: deployment?.highGrade, superworld: deployment?.superworld, dale: deployment?.dale,
       request(url, init) {
         if (Date.now() >= cutoff) throw Error('expired');
         return request(url, init);

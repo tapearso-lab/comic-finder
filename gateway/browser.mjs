@@ -1,6 +1,6 @@
 import { highGradeId } from './high-grade.mjs';
 import { deployment } from './configuration.mjs';
-import { highGradeSearch, reecesScope, superworldId, superworldSearch } from '../js/reeces-scope.mjs';
+import { daleId, daleSearch, highGradeSearch, reecesScope, superworldId, superworldSearch } from '../js/reeces-scope.mjs';
 import { digest, parseRequest } from './contracts.mjs';
 import { readBody } from './http.mjs';
 import { normalizeCriteria } from '../js/criteria.mjs';
@@ -10,7 +10,7 @@ const denied = () => new Response(null, { status: 403 });
 const origin = value => /^https:\/\/[a-z0-9.-]+$/.test(value) && new URL(value).origin === value;
 export const criteria = normalizeCriteria(searches[0]).criteria;
 
-export function permitted(envelope, normal = false, highGrade = false, superworld = false) {
+export function permitted(envelope, normal = false, highGrade = false, superworld = false, dale = false) {
   const data = parseRequest(envelope);
   if (!data) return false;
   if (data.path === '/v1/capabilities') return true;
@@ -20,6 +20,7 @@ export function permitted(envelope, normal = false, highGrade = false, superworl
     JSON.stringify(data.criteria) === JSON.stringify(criteria);
   return ids.every(id => (id === 'reeces-rare-comics' && reecesScope(data.criteria)) ||
     (id === highGradeId && highGrade === true && highGradeSearch(data.criteria)) ||
+    (id === daleId && dale === true && daleSearch(data.criteria)) ||
     (id === superworldId && superworld === true && superworldSearch(data.criteria)));
 }
 
@@ -86,7 +87,7 @@ export async function ingress(request, env, forward, frame) {
   const body = await readBody(request, path === '/v1/authorize' ? 8192 : 4096);
   const envelope = { method, path, body };
   const live = deployment(env);
-  if (!permitted(envelope, normal, live?.highGrade, live?.superworld)) return denied();
+  if (!permitted(envelope, normal, live?.highGrade, live?.superworld, live?.dale)) return denied();
   const result = await forward(envelope, clientId);
   return new Response(result.body, { status: result.status, headers: { ...cors, 'Content-Type': 'application/json' } });
 }

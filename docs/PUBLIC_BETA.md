@@ -1,5 +1,11 @@
 # Public beta publication and hosted checks
 
+## 092-C4 canonical Dale Roberts qualification
+
+December 30, 2026 (Central). Owner confirmed hosted Regression #38 on 28e289343278804f7bab5652cd0251bc63caa605. Deployment `efedcd90-ca00-4033-8377-f036e9c17e9b` routed 100% to Worker `d52e6161-efc9-4bb1-ba12-1acd905268b8`. Both module hashes matched the committed-source build. SQLite namespace, quotas, public settings and Pages e17fd51 unchanged. Recovery remains [53a0366b](#092-c1-dale-roberts-redirect).
+
+After propagation and authenticated preflight, one private [canonical DRC-16](HTTP_BETA_READINESS.md#092-c3-private-canonical-candidate) GET returned HTTP 200 `listing-marker`. Dale usage rose from one to two, global from nine to ten. No restriction diagnostic or Dale hold. Superworld remained automatically held at epoch 2, Reece’s and High Grade unheld. Caller disposed. Cloudflare confirmed expiry of the 240-second window ending December 31 at 01:25:52.297 UTC. Dale remains publicly disabled. Inventory accuracy, title semantics and filter enforcement remain unverified.
+
 ## 092-C1 Dale Roberts redirect
 
 December 30, 2026. Management renewal `4e97ad2a-c5b8-477e-a00c-587241144cc3` routed 100% to Worker `53a0366b-2301-4402-9f22-aef153c9755e`. Both module hashes, SQLite namespace, quotas and public configuration matched [#092-C](#092-c-dale-roberts-preflight), retained for recovery. The fresh binding opened after deployment confirmation. Unauthenticated status was denied and authenticated status confirmed eligibility. The prior denial remains unexplained.
