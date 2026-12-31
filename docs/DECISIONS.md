@@ -79,6 +79,8 @@ Owner approved D43–D50 on December 20, 2026. These decisions supersede conflic
 
 ### D43 — HTTP-first beta release
 
+**#092-G, December 31, 2026.** The owner accepted gateway-first qualification and retained the [consolidated deployment procedure](PUBLIC_BETA.md#092-f-dale-roberts-activation). Verify a backward-compatible frontend publication before enabling the new dealer in one Worker deployment, then obtain attended owner acceptance.
+
 **Owner preference, December 29, 2026.** Following [#090 acceptance](TESTING.md#090-owner-acceptance), prefer incremental public activation of each subsequent dealer alongside operating dealers, with attended owner acceptance. Retain release gates and separate activation approval.
 
 **FE-3 owner revision, December 23, 2026.** Permit incremental public beta delivery starting with Reece’s alone once its release gates pass. The other three dealers no longer block this increment. Keep D44–D50 safeguards, HipComic deferral and separate owner approval for public activation. [Release procedure](HTTP_BETA_READINESS.md#reeces-release-composition).

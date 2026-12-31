@@ -1,5 +1,9 @@
 # Testing and release acceptance
 
+## 092-G Firefox acceptance
+
+December 31, 2026. The owner confirmed Firefox acceptance of Dale Roberts after [#092-F](PUBLIC_BETA.md#092-f-dale-roberts-activation) and approved continuous public Beta operation. The acceptance cases were Batman #130 and #999999 unrestricted, then #130 raw only, exact 4.5, maximum $99.99.
+
 ## 091-D4 Firefox qualification
 
 December 30, 2026. The owner submitted one unrestricted Batman #67 search after both Superworld holds were confirmed clear. At 16:14:48.329 UTC the [private diagnostic](GATEWAY_COORDINATION.md#private-restriction-evidence) recorded HTTP 403, signal `http-status`, for `superworld-comics`. Epoch 2 matched the active automatic hold. Each dealer incurred one charge. Neither other dealer was held. No retry. The reason for the upstream refusal remains unresolved. [Administrative closeout](PUBLIC_BETA.md#091-d4-superworld-closeout).

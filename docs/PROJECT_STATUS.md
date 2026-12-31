@@ -1,10 +1,10 @@
 # Project status
 
-**As of December 30, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of December 31, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**[#092-D local candidate](HTTP_BETA_READINESS.md#092-d-dale-roberts-inventory-evidence).** [Focused validation](TESTING.md#092-d-dale-roberts-integration) passed. Public Dale verification disabled pending hosted Regression, publication and separate activation approval.
+**[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 
 **[#092-C4 private qualification](PUBLIC_BETA.md#092-c4-canonical-dale-roberts-qualification).** Canonical GET reached listing text. The private check established reachability only.
 

@@ -1,5 +1,11 @@
 # Public beta publication and hosted checks
 
+## 092-F Dale Roberts activation
+
+December 31, 2026 Central. Owner confirmed hosted Regression #39 on main `7b5655069461b22d26c7a9e5bed919241d0fbcbc`. [Pages run 52995748667](https://github.com/tapearso-lab/comic-finder/actions/runs/52995748667) published `b621dacf8645b5b00e0e6fa32bc7ff8bf17df12a`. Verified all 43 files, canonical HTML including disclosure and 40 served assets.
+
+Deployment `bb9afeeb-13bc-4718-9496-f081500e0f9b` routed 100% to `c3feaae0-7d37-4a7b-be31-f0e9b103f5f4`. Both module hashes matched the committed-source build. Only DALE_ROBERTS_HTTP=enabled added. All 18 prior bindings, SQLite v1, quotas and Invisible Turnstile preserved. Private window expired. One capabilities GET advertised Reece’s, High Grade and Dale Roberts available, Superworld unavailable with automatic hold epoch 2. Five rolling global charges before and after. No agent searches. Recovery references are [Worker d52e6161](#092-c4-canonical-dale-roberts-qualification) and [Pages e17fd51](#091-d-superworld-activation). [Owner Firefox acceptance](TESTING.md#092-g-firefox-acceptance) completed under #092-G. Dale Roberts remains operational alongside Reece’s and High Grade. Superworld verification remains automatically suspended at epoch 2 with native links available.
+
 ## 092-C4 canonical Dale Roberts qualification
 
 December 30, 2026 (Central). Owner confirmed hosted Regression #38 on 28e289343278804f7bab5652cd0251bc63caa605. Deployment `efedcd90-ca00-4033-8377-f036e9c17e9b` routed 100% to Worker `d52e6161-efc9-4bb1-ba12-1acd905268b8`. Both module hashes matched the committed-source build. SQLite namespace, quotas, public settings and Pages e17fd51 unchanged. Recovery remains [53a0366b](#092-c1-dale-roberts-redirect).

@@ -1,14 +1,14 @@
 # Session handoff
 
-December 30, 2026 (US Central)
+December 31, 2026 (US Central)
 
 ## Most recent working session
 
-Main 28e289343278804f7bab5652cd0251bc63caa605 synchronized with origin/main. [#092-C4](PUBLIC_BETA.md#092-c4-canonical-dale-roberts-qualification) Worker d52e6161 active, Pages e17fd51 unchanged. One canonical GET charged, HTTP 200 listing-marker. [#092-D](TESTING.md#092-d-dale-roberts-integration) local and uncommitted. All twelve direct GETs consumed.
+Main 7b5655069461b22d26c7a9e5bed919241d0fbcbc synchronized with origin/main. [#092-F](PUBLIC_BETA.md#092-f-dale-roberts-activation) Pages b621dac and Worker c3feaae0 live. [#092 accepted and closed](TESTING.md#092-g-firefox-acceptance). Superworld remains automatically held at epoch 2.
 
 ## Next assignment
 
-Owner review, authorized commit and push, then hosted Regression. Require separate authorization for publication, activation and attended acceptance. Preserve Superworld automatic hold epoch 2. No Superworld qualification without separately approved permissible access.
+Development tooling and efficiency first. See the [priority order and deferred improvements](ROADMAP.md#086b-3-portable-gateway-architecture). No Superworld qualification without separately approved permissible access.
 
 ## Continuity
 
