@@ -165,7 +165,7 @@ await test('Required or reversed grade bounds fail validation', () => {
 });
 
 for (const [min, max, expected] of [
-  ['', '', ['', '']], ['0', '', ['0', '']], ['', '100', ['', '100']],
+  ['', '', ['', '']], ['1', '', ['1', '']], ['', '100', ['', '100']],
   ['75', '100', ['75', '100']], ['100.00', '100', ['100.00', '100']],
 ]) {
   await test(`Price bounds ${min}/${max}`, () => {
@@ -174,6 +174,14 @@ for (const [min, max, expected] of [
   });
 }
 await test('Invalid, negative, nonfinite and reversed prices', () => {
+  for (const field of ['priceMin', 'priceMax']) {
+    for (const value of ['0', '0.01', '0.99', '.99', '-1', '0.999999999999999999']) {
+      equal(normalizeCriteria({ [field]: value }).errors?.[field],
+        'Enter a price of at least $1.00 or leave this field blank.');
+    }
+    for (const value of ['', '1.00', '1.01', '99.99'])
+      equal(normalizeCriteria({ [field]: value }).criteria[field], value || null);
+  }
   for (const value of ['-1', 'Infinity', '5,000', 'NaN', '1e2', 'x', '9'.repeat(400)]) {
     assert(normalizeCriteria({ priceMin: value }).errors.priceMin);
     assert(normalizeCriteria({ priceMax: value }).errors.priceMax);
@@ -901,6 +909,29 @@ for (const width of [1024, 390]) {
       update('issue', '520');
       form.requestSubmit();
       equal(cardFor(doc, 'reeces-rare-comics').querySelector('a').href, link({ title: 'Action Comics', issue: '520' }).url);
+      const savedFetch = window.fetch;
+      let requests = 0;
+      window.fetch = async () => { requests++; throw Error('Unexpected request'); };
+      try {
+        for (const field of [form.elements.priceMin, form.elements.priceMax]) {
+          for (const value of ['', '0', '0.01', '0.99', '1.00', '1.01', '99.99']) {
+            field.value = value;
+            const invalid = value.startsWith('0');
+            equal(field.validity.patternMismatch, invalid);
+            if (invalid) {
+              form.requestSubmit();
+              equal(doc.getElementById('error-' + field.name).textContent,
+                'Enter a price of at least $1.00 or leave this field blank.');
+              assert(results.hidden && !results.querySelector('article'));
+            }
+          }
+          field.value = '';
+        }
+        await Promise.resolve();
+        equal(requests, 0);
+      } finally { window.fetch = savedFetch; }
+      form.requestSubmit();
+      assert(results.querySelector('a'));
       // Change values without input events to exercise stale-link clearance on submit itself.
       form.elements.priceMin.value = '-1';
       form.elements.priceMax.value = '-2';
@@ -916,7 +947,7 @@ for (const width of [1024, 390]) {
       for (const field of [form.elements.priceMin, form.elements.priceMax]) {
         equal(field.getAttribute('aria-invalid'), 'true');
         const feedback = doc.getElementById(field.getAttribute('aria-describedby'));
-        assert(feedback?.textContent.includes('nonnegative'));
+        equal(feedback?.textContent, 'Enter a price of at least $1.00 or leave this field blank.');
         equal(field.closest('label').nextElementSibling, feedback);
         assert(window.getComputedStyle(field).borderTopWidth === '2px');
       }
@@ -1444,6 +1475,26 @@ await test('CF-006 app and suite favicons resolve and decode at the mounted path
   });
 }, true, 'startup');
 
+await test('High Grade outward prices preserve requested decimals and exact native bounds', () => {
+  const large = '9'.repeat(61);
+  for (const [priceMin, priceMax, lower, upper, widened] of [
+    ['', '', '', '', false], ['1.00', '1.00', '1', '1', false], ['1.01', '1.99', '1', '2', true],
+    ['49.99', '', '49', '', true], ['', '99.99', '', '100', true],
+    ['49.99', '99.99', '49', '100', true], ['99.99', '99.99', '99', '100', true],
+    ['100.00', '100', '100', '100', false], ['1350.01', '1749.99', '1350', '1750', true],
+    [large + '.01', large + '.01', large, '1' + '0'.repeat(61), true],
+  ]) {
+    const input = criteria({ title: 'Batman', issue: '73', priceMin, priceMax });
+    const model = generateSearch(Object.freeze(input), directory);
+    const [link] = model.dealers.find(d => d.dealerId === order[2]).links;
+    const query = new URL(link.url).searchParams;
+    equal([query.getAll('min_price'), query.getAll('max_price')], [[lower], [upper]]);
+    equal([model.requested.priceMin, model.requested.priceMax], [priceMin || null, priceMax || null]);
+    equal(link.disclosureCodes.includes('high-grade-outward-price'), widened);
+    if (widened) equal(link.evidenceIds, []);
+  }
+});
+
 await test('High Grade preserves company OR as labeled single-grader links with disclosed omissions', () => {
   const input = { title: 'Batman', issue: '73', certification: 'certified',
     companies: ['CGC', 'CBCS', 'Other'], gradeMode: 'exact', gradeMin: 'VF-', priceMax: '149.99',
@@ -1455,7 +1506,8 @@ await test('High Grade preserves company OR as labeled single-grader links with 
   for (const [index, item] of card.links.entries()) {
     const url = new URL(item.url);
     equal(url.searchParams.getAll('tp_grader_id'), [index === 0 ? '2' : '4']);
-    equal(url.searchParams.get('max_price'), '149.99');
+    equal(url.searchParams.get('max_price'), '150');
+    assert(item.incomplete.includes('Maximum displayed price: $149.99'));
     equal(url.searchParams.get('issue_numbers'), '73');
     equal([url.searchParams.get('min_grade_index'), url.searchParams.get('max_grade_index')], ['7.5', '7.5']);
     assert(item.incomplete.includes('Grade: 7.5'));
@@ -1482,7 +1534,7 @@ await test('High Grade preserves eligible criteria and declines unsupported-only
   const [item] = highGrade(input).links;
   const params = new URL(item.url).searchParams;
   equal([...['title_starts_with', 'issue_numbers', 'tp_grader_id', 'min_grade_index', 'max_grade_index',
-    'min_price', 'max_price'].map(name => params.get(name))], ["A & B's +", '007', '0', '9.9', '10', '99.99', '99.99']);
+    'min_price', 'max_price'].map(name => params.get(name))], ["A & B's +", '007', '0', '9.9', '10', '99', '100']);
   assert(item.unenforced.some(note => note.includes('Raw comics may appear')));
   assert(item.unenforced.some(note => note.includes('Other')));
   const [issueOnly] = highGrade({ issue: '73' }).links;
@@ -1660,10 +1712,16 @@ await test('High Grade config and unsafe result failures are private and isolate
 await test('High Grade grouped card copies both independent destinations without internal evidence', async () => {
   await withLocalApp(390, async ({ doc, form, update, window }) => {
     update('certification', 'certified');
+    form.elements.priceMin.value = '49.99';
+    form.elements.priceMax.value = '99.99';
     for (const name of ['CGC', 'CBCS', 'Other']) doc.querySelector(`[name="company"][value="${name}"]`).click();
     form.requestSubmit();
     const card = cardFor(doc, 'high-grade-comics');
     equal(card.querySelector('h3').textContent, 'High Grade Comics');
+    assert(card.querySelector('details').textContent.includes('rounds prices outward'));
+    assert(!card.querySelector('.cautions').textContent.includes('rounds prices outward'));
+    assert(doc.body.textContent.includes('Price ≥ $49.99 USD') && doc.body.textContent.includes('Price ≤ $99.99 USD'));
+    assert(card.querySelector('a').href.includes('min_price=49&max_price=100'));
     assert(card.textContent.includes('Unsupported grading companies on this method: Other.'));
     const links = [...card.querySelectorAll('a')];
     equal(links.map(a => new URL(a.href).searchParams.get('tp_grader_id')), ['2', '4']);
@@ -1696,13 +1754,13 @@ await test('QualityComix planned URLs preserve fields while leaving pending unse
   }
 });
 
-await test('QualityComix full spectrum, price zero, paired issue fields and percent encoding', () => {
+await test('QualityComix full spectrum, minimum price, paired issue fields and percent encoding', () => {
   const [item] = qualityComixCard({ title: "A + B's ⚡ & issue=2", issue: '#007',
-    gradeMode: 'range', gradeMin: ' PR ', gradeMax: '010.00', priceMin: '0', priceMax: '45.25',
+    gradeMode: 'range', gradeMin: ' PR ', gradeMax: '010.00', priceMin: '1', priceMax: '45.25',
     includeForeign: false }).links;
-  equal(item.url, 'https://www.qualitycomix.com/comics/search?title=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2&min_issue=007&max_issue=007&grading_company=&min_comic_grade_id=26&max_comic_grade_id=2&comic_pedigree_id=0&comic_title_publisher_id=&min_price=0&max_price=45.25&restored=1');
+  equal(item.url, 'https://www.qualitycomix.com/comics/search?title=A+%2B+B%27s+%E2%9A%A1+%26+issue%3D2&min_issue=007&max_issue=007&grading_company=&min_comic_grade_id=26&max_comic_grade_id=2&comic_pedigree_id=0&comic_title_publisher_id=&min_price=1&max_price=45.25&restored=1');
   equal(item.incomplete, ["Title: A + B's ⚡ & issue=2", 'Issue: 007', 'Grade: 0.5–10.0',
-    'Minimum asking price: $0', 'Maximum asking price: $45.25']);
+    'Minimum asking price: $1', 'Maximum asking price: $45.25']);
   assert(item.unenforced.some(note => note.includes('Raw grade intervals')));
   assert(item.unenforced.some(note => note.includes('Foreign editions may still appear')));
   assert(!item.disclosureCodes.includes('qualitycomix-equal-grade-heading'));
@@ -1892,7 +1950,7 @@ await test('Superworld plans separate native grader links without mapping Other 
 });
 
 await test('Superworld discloses unsupported price bounds and declines unsupported-only searches', () => {
-  for (const prices of [{ priceMin: '0' }, { priceMax: '200' }, { priceMin: '40', priceMax: '200' }]) {
+  for (const prices of [{ priceMin: '1' }, { priceMax: '200' }, { priceMin: '40', priceMax: '200' }]) {
     const card = superworldCard(prices);
     equal([card.status, card.links.length], ['unavailable', 0]);
     const [link] = superworldCard({ title: 'Batman', includeForeign: false, ...prices }).links;
@@ -2087,7 +2145,7 @@ await test('MyComicShop uses the native pair and preserves individual and omitte
 });
 
 await test('MyComicShop preserves exact decimal minimum and discloses unenforced upper prices', () => {
-  for (const [min, max] of [['0', null], ['41.275', null], ['45.25', '50'], ['45.25', '45.25']]) {
+  for (const [min, max] of [['1', null], ['41.275', null], ['45.25', '50'], ['45.25', '45.25']]) {
     const [link] = myComicShopCard({ priceMin: min, priceMax: max }).links;
     const params = new URL(link.url).searchParams;
     equal(params.get('minprc'), min);
@@ -2349,7 +2407,7 @@ await test('ComicConnect plans captured individual holders and rejects unsupport
 });
 
 await test('ComicConnect unsupported price and edition criteria preserve meaningful bounds', () => {
-  for (const price of [{ priceMin: '0' }, { priceMax: '220' }, { priceMin: '0', priceMax: '220' }]) {
+  for (const price of [{ priceMin: '1' }, { priceMax: '220' }, { priceMin: '1', priceMax: '220' }]) {
     const unavailable = comicConnectCard(price);
     equal([unavailable.status, unavailable.links], ['unavailable', []]);
     const [link] = comicConnectCard({ ...price, title: 'Batman', includeForeign: false }).links;
@@ -2486,7 +2544,7 @@ await test('ComicLink preserves historical replays and keeps price evidence and 
       assert(generated.incomplete.some(note => note.includes('price')));
     }
   }
-  for (const prices of [{ priceMin: '0' }, { priceMax: '1.75' }, { priceMin: '0.01', priceMax: '3.50' },
+  for (const prices of [{ priceMin: '1' }, { priceMax: '1.75' }, { priceMin: '1.01', priceMax: '3.50' },
     { priceMin: '10', priceMax: '10' }]) {
     const [exchange, auction] = comicLinkCard(prices).links;
     for (const link of [exchange, auction]) {
@@ -2942,7 +3000,7 @@ await test('WWC price profiles retain decimals and incomplete verification', () 
   for (const input of [{ priceMin: 'bad' }, { priceMax: '-1' }, { priceMin: '2', priceMax: '1' }]) {
     assert(normalizeCriteria({ title: 'Batman', ...input }).errors);
   }
-  equal(worldwideParams({ priceMax: '0' }).get('txtPriceEnd'), '0');
+  equal(worldwideParams({ priceMax: '1' }).get('txtPriceEnd'), '1');
 });
 
 await test('WWC app Open and Copy agree and keep synthetic research private', async () => {
@@ -3056,9 +3114,9 @@ await test('HA documented grade tokens across all modes', () => {
 await test('HA current bid bounds and precision', () => {
   for (const [priceMin, priceMax, expected] of [
     ['', '1000', '~~t1000'], ['1000', '', '~~1000t'], ['1650', '1850', '~~1650t1850'],
-    ['1850', '1850', '~~1850t1850'], ['', '0', null], ['0', '', null], ['0', '100', '~~t100'],
-    ['0', '0', null], ['', '', null], ['100.50', '', null], ['', '100.50', null], ['100.25', '200.75', null],
-    ['100.50', '100.50', null], ['', '0.50', null], ['100.000000000000000001', '200', null],
+    ['1850', '1850', '~~1850t1850'], ['', '1', '~~t1'], ['1', '', '~~1t'], ['1', '100', '~~1t100'],
+    ['1', '1', '~~1t1'], ['', '', null], ['100.50', '', null], ['', '100.50', null], ['100.25', '200.75', null],
+    ['100.50', '100.50', null], ['', '1.50', null], ['100.000000000000000001', '200', null],
   ]) {
     const input = { title: 'batman', priceMin, priceMax };
     equal(heritageParams(input).get('curr_bid'), expected);
@@ -3066,7 +3124,7 @@ await test('HA current bid bounds and precision', () => {
   }
   assert(heritageLink({ title: 'batman', priceMax: '129.99' }).unenforced.some(message => message.includes('positive whole-dollar')));
   equal(heritageCard({ priceMin: '129.99' }).status, 'unavailable');
-  for (const input of [{ priceMax: '0' }, { priceMin: '0' }, { priceMin: '100.50', priceMax: '100.50' }, { priceMax: '0.50' }]) {
+  for (const input of [{ priceMax: '1.01' }, { priceMin: '1.01' }, { priceMin: '100.50', priceMax: '100.50' }, { priceMax: '1.50' }]) {
     equal(heritageCard(input).status, 'unavailable');
   }
   equal(heritageParams({ priceMin: '1' }).get('curr_bid'), '~~1t');
@@ -3320,7 +3378,7 @@ await test('HC captured grades in exact minimum and maximum modes', async () => 
 await test('HC requested USD asking-price bounds use the fixed format only', () => {
   for (const [priceMin, priceMax, minimum, maximum] of [
     ['100', '', '100', null], ['', '100', '0', '100'], ['100', '100', '100', '100'],
-    ['75', '100', '75', '100'], ['75.01', '100.25', '75.01', '100.25'], ['', '0', '0', '0'],
+    ['75', '100', '75', '100'], ['75.01', '100.25', '75.01', '100.25'], ['', '1', '0', '1'],
   ]) {
     const input = { priceMin, priceMax };
     const link = hipLink(input);

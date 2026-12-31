@@ -1679,7 +1679,7 @@
         "QualityComix documented min URLs for all shared grades",
         "QualityComix documented max URLs for all shared grades",
         "QualityComix documented exact URLs for all shared grades",
-        "QualityComix full spectrum, price zero, paired issue fields and percent encoding"
+        "QualityComix full spectrum, minimum price, paired issue fields and percent encoding"
       ],
       "component": "qualitycomix",
       "before": "planned",
@@ -1750,6 +1750,18 @@
         "Dale Roberts documented min URLs for all shared grades",
         "Dale Roberts documented max URLs for all shared grades",
         "Dale Roberts documented exact URLs for all shared grades"
+      ],
+      "before": "planned",
+      "coverage": "full"
+    },
+    {
+      "id": "HGC-outward-prices",
+      "component": "high-grade-comics",
+      "source": "docs/HTTP_BETA_READINESS.md#094-b1-high-grade-price-bounds",
+      "category": "price",
+      "tests": [
+        "High Grade outward prices preserve requested decimals and exact native bounds",
+        "High Grade grouped card copies both independent destinations without internal evidence"
       ],
       "before": "planned",
       "coverage": "full"

@@ -29,7 +29,8 @@ def main():
     assert verification == {f'087C-FE-1 immediate native links and verification at {width}px'
                             for width in (390, 1024)}
     assert verification <= browser
-    assert len(cases) == 370 and len(browser) == 26 and len(sentinels) == 4
+    assert 'High Grade outward prices preserve requested decimals and exact native bounds' in cases
+    assert len(cases) == 371 and len(browser) == 26 and len(sentinels) == 4
     assert set(selections['ui']) == browser | sentinels
     assert len(selections['smoke']) == 1 and selections['smoke'][0].startswith('Desktop search controls')
     assert {name.split()[0] for name in selections['startup']} == {'CF-006', 'Runtime'}

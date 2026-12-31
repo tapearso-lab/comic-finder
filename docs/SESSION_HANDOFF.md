@@ -4,11 +4,11 @@ December 31, 2026 (US Central)
 
 ## Most recent working session
 
-Main 549feb888ca8bac74b7f0cf097dc05234212384e. #093-A accepted. #093-B documentation changes uncommitted. Public Beta unchanged at [#092-F](PUBLIC_BETA.md#092-f-dale-roberts-activation), Pages b621dac and Worker c3feaae0.
+Main cd588c6ad685617d63962a46417a73b8842bf3a5 includes #093-B. #094-B1 including the [minimum price amendment](TEST_EVIDENCE.md#minimum-entered-price-amendment) remains uncommitted. Public Beta unchanged at [#092-F](PUBLIC_BETA.md#092-f-dale-roberts-activation), Pages b621dac and Worker c3feaae0.
 
 ## Next assignment
 
-Stop for owner review of [#093-B](TEST_EVIDENCE.md#093-b-documentation-routing). Historical migration deferred. See [current scope and deferrals](PROJECT_STATUS.md#current-engineering-milestone) and [priority order](ROADMAP.md#086b-3-portable-gateway-architecture).
+Stop for owner review of [#094-B1](TEST_EVIDENCE.md#094-b1-high-grade-prices). Hosted Regression after authorized push. Browser and Worker must agree on planner revision before activation. No publication authorized. See [current scope and deferrals](PROJECT_STATUS.md#current-engineering-milestone) and [priority order](ROADMAP.md#086b-3-portable-gateway-architecture).
 
 ## Continuity
 

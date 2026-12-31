@@ -58,7 +58,18 @@ export function overlapsGrade(listing, min, max) {
     (min == null || Number(upper) >= Number(min));
 }
 
-function compareDecimals(left, right) {
+// Normalized, nonnegative decimal strings. Keep arbitrary fractional precision.
+export function wholeDollarBounds({ priceMin, priceMax }) {
+  const [minimum = null, lower = ''] = priceMin?.split('.') ?? [];
+  const [maximum = null, upper = ''] = priceMax?.split('.') ?? [];
+  return {
+    priceMin: minimum,
+    priceMax: /[1-9]/.test(upper) ? String(BigInt(maximum) + 1n) : maximum,
+    widened: /[1-9]/.test(lower + upper),
+  };
+}
+
+export function compareDecimals(left, right) {
   const [li, lf = ''] = left.split('.');
   const [ri, rf = ''] = right.split('.');
   const width = Math.max(lf.length, rf.length);
@@ -92,12 +103,16 @@ export function normalizeCriteria(input) {
   const price = (field, label) => {
     const text = String(input[field] ?? '').trim();
     if (!text) return null;
-    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(text) || !Number.isFinite(Number(text))) {
-      errors[field] = `Enter a valid nonnegative ${label} price in USD.`;
+    if (!/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text) || !Number.isFinite(Number(text))) {
+      errors[field] = `Enter a valid ${label} price in USD.`;
       return null;
     }
     const [integer, fraction] = text.split('.');
     const whole = integer.replace(/^0+(?=\d)/, '') || '0';
+    if (text.startsWith('-') || whole === '0') {
+      errors[field] = 'Enter a price of at least $1.00 or leave this field blank.';
+      return null;
+    }
     return fraction ? whole + '.' + fraction : whole;
   };
   const priceMin = price('priceMin', 'minimum');

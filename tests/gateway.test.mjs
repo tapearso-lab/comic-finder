@@ -1101,11 +1101,11 @@ test('087C-FE-2 exact TEST ingress, no administration, sessions or scope expansi
     SITE_KEY: 'public', TURNSTILE_SECRET: 'private', TESTER_DIGEST: await digest(key) };
   const headers = { Origin: env.TEST_ORIGIN, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
   const path = '/v1/authorize';
-  const valid = { ...issue, criteria: reviewed, plannerRevision: 'http-1b' };
+  const valid = { ...issue, criteria: reviewed, plannerRevision: 'http-1c' };
   const envelope = changes => ({ method: 'POST', path, body: JSON.stringify({ ...valid, ...changes }) });
   assert(permitted(envelope({})));
   for (const change of [{ criteria }, { dealerIds: ['hipcomic'] }, { dealerIds: [dealerId, 'hipcomic'] },
-    { plannerRevision: 'old' }, { session: 'fake' }]) assert(!permitted(envelope(change)));
+    { plannerRevision: 'old' }, { plannerRevision: 'http-1b' }, { session: 'fake' }]) assert(!permitted(envelope(change)));
   for (const suffix of ['/open', '/v1/session', path + '?query', '/case0', '/inspect', '/health']) {
     assert.equal((await ingress(new Request(env.TEST_GATEWAY + suffix,
       { method: 'POST', body: envelope({}).body, headers }), env, assert.fail)).status, 403);
@@ -1197,7 +1197,7 @@ test('FE-3 anonymous edge identity, TEST restriction and exact JSON preflight', 
 
 test('FE-3 reviewed shapes, independent titles and issues, no price or grade-only expansion', () => {
   const permit = input => permitted({ method: 'POST', path: '/v1/authorize',
-    body: JSON.stringify({ ...issue, plannerRevision: 'http-1b', criteria: normalizeCriteria(input).criteria }) }, true);
+    body: JSON.stringify({ ...issue, plannerRevision: 'http-1c', criteria: normalizeCriteria(input).criteria }) }, true);
   for (const input of [...qualified, ...rawQualified, { title: 'Batman', issue: '412' }]) assert(permit(input));
   for (const change of [{ issue: '' }, { issue: '1A' }, { title: '' }, { includeForeign: false },
     { priceMin: '10' }, { certification: 'certified' }, { gradeMode: 'exact', gradeMin: '9.8' }])

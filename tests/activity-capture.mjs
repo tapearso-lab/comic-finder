@@ -54,7 +54,7 @@ export async function testCapture() {
   for (const title of ['Batman', '']) {
     for (const companies of [['CGC'], ['CGC', 'CBCS'], ['PSA', 'PGX']]) {
       const { criteria } = normalizeCriteria({ title, issue: title ? '2' : '', certification: 'certified',
-        companies, gradeMode: 'range', gradeMin: '9.6', gradeMax: '9.8', priceMin: '0', priceMax: '100' });
+        companies, gradeMode: 'range', gradeMin: '9.6', gradeMax: '9.8', priceMin: '1', priceMax: '100' });
       const model = generateSearch(criteria, directory, { diagnostics: silent });
       for (const dealer of model.dealers) {
         for (const link of dealer.links) {
@@ -160,7 +160,8 @@ export async function testCapture() {
   form.elements.title.value = 'Batman';
   form.elements.priceMin.value = marker;
   form.requestSubmit();
-  form.elements.priceMin.value = '';
+  form.elements.priceMin.value = '49.99';
+  form.elements.priceMax.value = '99.99';
   form.requestSubmit();
   const link = doc.querySelector('article a[href^="https://www.mycomicshop.com/search?"]');
   link.addEventListener('click', event => event.preventDefault());
@@ -184,6 +185,10 @@ export async function testCapture() {
     } catch { /* Wait for the writer to finish before inspecting its snapshot. */ }
   }
   const planned = records.find(row => row.state === 'planned');
+  const high = planned.results.find(item => item.dealerId === 'high-grade-comics');
+  check(planned.criteria.priceMin === '49.99' && planned.criteria.priceMax === '99.99' &&
+    high.url.includes('min_price=49&max_price=100') && high.disclosures.includes('high-grade-outward-price'),
+    '094-B1 original Activity criteria and widened native destination');
   const saved = planned.results.find(item => item.dealerId === 'mycomicshop');
   check(saved.url === link.href && saved.url.endsWith('&AffID=85464P01'), 'attributed history');
   const legacy = structuredClone(planned);

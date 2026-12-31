@@ -1,3 +1,4 @@
+import { compareDecimals, wholeDollarBounds } from '../js/criteria.mjs';
 import { htmlLimits } from './configuration.mjs';
 import { allowed } from './dispatch.mjs';
 import { highGradeSearch } from '../js/reeces-scope.mjs';
@@ -11,13 +12,14 @@ export function highGradeParameters(link, c) {
   if (!highGradeSearch(c) || link.kind !== 'nativeGet' || link.methodId !== 'advanced')
     throw Error('invalid-route');
   const grade = value => value ? value.replace(/\.0$/, '') : '0';
+  const bounds = wholeDollarBounds(c);
   const values = {
     dynamic: 'search_results', title_starts_with: c.title, title_contains: '', issue_numbers: c.issue,
     publisher_id: '0', genre_id: '0', age_id: '0', pedigree_id: '0',
     tp_grader_id: c.certification === 'raw' ? '1' : c.certification === 'any' ? '0' :
       c.companies.length ? companies[c.companies[0]] : '-1',
     min_grade_index: grade(c.gradeMin), max_grade_index: grade(c.gradeMax),
-    min_price: c.priceMin ?? '', max_price: c.priceMax ?? '', location_id: '0', submit: 'Search',
+    min_price: bounds.priceMin ?? '', max_price: bounds.priceMax ?? '', location_id: '0', submit: 'Search',
   };
   const parameters = Object.fromEntries(Object.entries(values).map(([key, expected]) =>
     [key, { accept: value => value === expected }]));
@@ -36,6 +38,8 @@ export function classifyHighGrade(facts, c, link) {
   // selector does not establish complete coverage across grading companies.
   const rawBounds = c.certification !== 'certified' && (c.gradeMin || c.gradeMax);
   const allCertified = c.certification === 'certified' && !c.companies.length;
+  const bounds = wholeDollarBounds(c);
+  let count = 0;
   const seen = new Set();
   let exact = !rawBounds && !allCertified;
   for (const row of rows) {
@@ -44,11 +48,21 @@ export function classifyHighGrade(facts, c, link) {
         row.issue !== c.issue ||
         typeof row.variant !== 'boolean') return null;
     seen.add(row.id);
+    // Validate the entire dealer result before trusting even an empty local subset.
+    const price = row.dollars;
+    if (typeof price !== 'string' || !/^[1-9]\d{0,63}$/.test(price) ||
+        (bounds.priceMin && compareDecimals(price, bounds.priceMin) < 0) ||
+        (bounds.priceMax && compareDecimals(price, bounds.priceMax) > 0)) return null;
+    if ((!c.priceMin || compareDecimals(price, c.priceMin) >= 0) &&
+        (!c.priceMax || compareDecimals(price, c.priceMax) <= 0)) count++;
     if (row.variant || row.title.toLowerCase() !== c.title.toLowerCase())
       exact = false;
   }
-  return { evidence: empty ? 'empty' : 'positive', fidelity: exact ? 'exact' : 'partial',
-    omitted: [], count: total, countComplete: true };
+  // A locally empty partial subset is not a dealer-reported zero.
+  if (!exact && total && !count)
+    return { evidence: 'empty', fidelity: 'partial', omitted: [], count: null, countComplete: false };
+  return { evidence: count ? 'positive' : 'empty', fidelity: exact ? 'exact' : 'partial',
+    omitted: [], count, countComplete: true };
 }
 
 // A trusted deployment must opt in. Capabilities have no search criteria yet.
@@ -78,13 +92,11 @@ function readListing(gradeCell, priceCell, c) {
   const point = points.get(label);
   const digits = price[1].replaceAll(',', '');
   if (digits.length > 64) return;
-  const dollars = BigInt(digits);
   if (!point || (company && numeric !== point.toFixed(1)) ||
       (c.certification === 'raw' && company) || (c.certification === 'certified' && !company) ||
       (c.companies.length && company !== c.companies[0]) ||
-      (c.gradeMin && point < Number(c.gradeMin)) || (c.gradeMax && point > Number(c.gradeMax)) ||
-      (c.priceMin && dollars < BigInt(c.priceMin)) || (c.priceMax && dollars > BigInt(c.priceMax))) return;
-  return { company, numeric, label };
+      (c.gradeMin && point < Number(c.gradeMin)) || (c.gradeMax && point > Number(c.gradeMax))) return;
+  return { company, numeric, label, dollars: digits };
 }
 
 function plainSlug(suffix, { company, numeric, label }) {
@@ -125,7 +137,9 @@ export function extractHighGrade(page, c, link) {
 
   const visible = scripts[0].trim().replace(/\s+/g, ' ');
   const prefix = '<div class="article_clean_full_with_nav" style="min-height: 520px;"> ' + heading + ' <center> ';
-  if (!visible.startsWith(prefix) || /<!--|<(?:script|style|template|noscript|iframe)\b|\bhidden\b|display:\s*none/i
+  if (!visible.startsWith(prefix) ||
+      /\bpagination\b|\bpage\s+\d+\s+of\b|[?&]page=|rel=["']next["']/i.test(visible) ||
+      /<!--|<(?:script|style|template|noscript|iframe)\b|\bhidden\b|display:\s*none/i
       .test(visible.replace(/<div id="stackActions\[\d+\]" style="display: none">/g, ''))) return null;
   const sections = visible.slice(prefix.length).split(table);
   if (sections.length !== 2) return null;
@@ -173,7 +187,7 @@ export function extractHighGrade(page, c, link) {
         holder[2] + '.' + holder[3] !== listing.numeric)) return null;
     const variant = /variant|edition|printing|cover [a-z]\b/i.test(row) ||
       !plainSlug(suffix, listing);
-    facts.rows.push({ id, title, issue, variant });
+    facts.rows.push({ id, title, issue, variant, dollars: listing.dollars });
   }
   return { ...facts, total: Number(count[1]), empty: false };
 }

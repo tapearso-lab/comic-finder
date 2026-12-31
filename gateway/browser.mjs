@@ -14,7 +14,7 @@ export function permitted(envelope, normal = false, highGrade = false, superworl
   const data = parseRequest(envelope);
   if (!data) return false;
   if (data.path === '/v1/capabilities') return true;
-  if (data.plannerRevision !== 'http-1b' || (!data.dealerIds && data.linkIndex !== 0)) return false;
+  if (data.plannerRevision !== 'http-1c' || (!data.dealerIds && data.linkIndex !== 0)) return false;
   const ids = data.dealerIds ?? [data.dealerId];
   if (!normal) return ids.length === 1 && ids[0] === 'reeces-rare-comics' &&
     JSON.stringify(data.criteria) === JSON.stringify(criteria);

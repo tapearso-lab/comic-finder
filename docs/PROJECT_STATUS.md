@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-**#093-B pending owner review.** [Testing routes](CONTEXT.md#testing-routes) separate procedure lookup from [new evidence](TEST_EVIDENCE.md). Existing cases stay in place. HipComic deferred until the next weekly reset.
+**[#094-B1 pending owner review](TEST_EVIDENCE.md#094-b1-high-grade-prices).** Shared $1.00 price minimum, High Grade outward bounds and exact local filtering implemented offline. Hosted acceptance and coordinated release remain open. HipComic deferred until the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 

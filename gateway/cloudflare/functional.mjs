@@ -103,7 +103,7 @@ export class Coordinator extends DurableObject {
         };
         this.reads = this.writes = 0;
         const planner = async () => {
-          if (!this.planner) this.planner = await loadPlanner('http-1b', directory, pin);
+          if (!this.planner) this.planner = await loadPlanner('http-1c', directory, pin);
           return this.planner;
         };
         this.run = compose(db, planner, command === 'install', fetch, env.RECONCILED_USAGE,

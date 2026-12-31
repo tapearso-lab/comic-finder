@@ -82,6 +82,12 @@ December 29, 2026. Used two of three authorized direct GETs through the [native 
 
 At #091-A the [extractor](../gateway/superworld.mjs) accepted only the observed single-row and explicit-empty layouts. Related Contains titles or recognized variant comments yield potential matches. Different issues, multiple rows, image layouts, missing evidence or contradictory controls remain unknown. Fixtures omit site chrome and normalize listing commentary. [#091-B](#091-b-superworld-filtered-evidence) extends these layouts and filters. Split links exceed the one-send limit. Superworld has no price filter.
 
+## 094-B1 High Grade price bounds
+
+**HGC-outward-prices** extends [#090-C](#090-c-filtered-response-evidence) locally. Its decimal and zero exclusions describe the prior release. Reuse the [inclusive USD observations](research/dealers/high-grade-comics.md#advertised-price-observations) and captured positive whole-dollar rows. The [shared $1.00 floor](REQUIREMENTS.md#price-criteria) excludes zero and sub-dollar inputs before planning. Fractional bounds widen only in the advanced request. [Offline cases](TEST_EVIDENCE.md#094-b1-high-grade-prices) use modified reflections, not new dealer observations. Widened combinations have no new live confirmation.
+
+Require all existing response checks and a single recognizable displayed price per row within the sent bounds. Compare every row with the original inclusive range. Preserve partial coverage even when the only variant or related title falls outside that range. A partial result filtered to none cannot claim a dealer zero. Unrecognized price formats, pagination and inconsistent totals leave inventory unknown.
+
 ## 090-A High Grade evidence gate
 
 [Native observations](research/dealers/high-grade-comics.md#title-and-issue-observations) and selector captures establish request values. They lack the response structure needed to authenticate the search, visible rows, variants, pagination and an explicit empty state. [Offline tests](TESTING.md#090-a-offline-integration) use synthetic extracted facts only.

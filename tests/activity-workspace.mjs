@@ -112,7 +112,7 @@ export async function testWorkspace() {
   check(!$('workspace'), 'closed');
   const search = $('search');
   search.elements.title.value = marker;
-  search.elements.priceMin.value = '0';
+  search.elements.priceMin.value = '1.00';
   search.requestSubmit();
   await pause(300);
   check(doc.querySelectorAll('#results article').length === 12, 'locked search');
@@ -159,7 +159,7 @@ export async function testWorkspace() {
   search.reset();
   $('rows').querySelector('button').click();
   await until(() => !$('workspace'), 'restore');
-  check(search.elements.title.value === marker && search.elements.priceMin.value === '0' &&
+  check(search.elements.title.value === marker && search.elements.priceMin.value === '1.00' &&
     $('results').hidden, 'editable restore without submission');
   await open();
   await login();

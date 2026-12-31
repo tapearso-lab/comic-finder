@@ -1,3 +1,5 @@
+import { wholeDollarBounds } from './criteria.mjs';
+
 const endpoint = 'https://www.highgradecomics.com/search-results/';
 const fields = [
   ['dynamic', 'search_results'],
@@ -75,7 +77,7 @@ function makeLink(method, dealer, coverage, selection, values, base, options) {
   const disclosureCodes = [];
   const { title, issue, gradingSelection, gradeMin, gradeMax, priceMin, priceMax } = values;
   const { gradeMin: requestedMin, gradeMax: requestedMax } = options;
-  const scope = scopes.find(([, expected]) =>
+  const scope = !values.widened && scopes.find(([, expected]) =>
     variableKeys.every((input, index) => values[input] === expected[index]));
   const evidence = scope && dealer.evidence[scope[0]];
   const applicable = evidence?.kind === 'browser' && evidence.state !== 'superseded' &&
@@ -118,8 +120,9 @@ function makeLink(method, dealer, coverage, selection, values, base, options) {
     }
   }
   if (priceMin || priceMax) disclosureCodes.push('high-grade-displayed-price');
-  if (priceMin) note('min', `Minimum displayed price: $${priceMin}`);
-  if (priceMax) note('max', `Maximum displayed price: $${priceMax}`);
+  if (values.widened) disclosureCodes.push('high-grade-outward-price');
+  if (priceMin) note('min', `Minimum displayed price: $${options.priceMin}`);
+  if (priceMax) note('max', `Maximum displayed price: $${options.priceMax}`);
 
   const url = new URL(method.endpoint);
   for (const [parameter, fallback, input] of fields) {
@@ -168,9 +171,11 @@ export function highGradeComics(criteria, dealer, planCompanyLinks, onInvalidCon
     unenforced.push('Price: compatible USD filtering is unavailable.');
   }
 
+  const bounds = wholeDollarBounds(criteria);
   const values = {
     title, issue, gradeMin: gradeMin ?? '0', gradeMax: gradeMax ?? '0',
-    priceMin: usd ? criteria.priceMin ?? '' : '', priceMax: usd ? criteria.priceMax ?? '' : '',
+    priceMin: usd ? bounds.priceMin ?? '' : '', priceMax: usd ? bounds.priceMax ?? '' : '',
+    widened: usd && bounds.widened,
   };
   if (!title && !issue && values.gradeMin === '0' && values.gradeMax === '0' &&
       !values.priceMin && !values.priceMax && generalGrader === '0' && !coverage.supportedCompanies.length) {
