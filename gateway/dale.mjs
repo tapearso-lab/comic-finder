@@ -98,12 +98,23 @@ function readCard(card, f, reject, suggestion = false) {
   if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)\.\d\d$/.test(price) || !Number.isFinite(amount) ||
       (f.price && amount < +f.price) || (f.price_max && amount > +f.price_max)) return invalid('price');
   return { id: links[0][2], amount, title: identity[1], issue: identity[2],
+    ambiguous: suggestion && Boolean(identity[3]) && !shelfLabel(identity[3]),
     variant: Boolean(identity[3]) || /variant|edition|printing|newsstand|cover [a-z]\b/i.test(note) };
 }
 
 const potential = () => ({ evidence: 'positive', fidelity: 'partial', omitted: [] });
 
 const keywordEmpty = () => ({ evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] });
+
+// Only complete, standalone shelf labels establish a single issue. Never
+// infer a different issue from a numeric prefix followed by arbitrary text.
+function shelfLabel(suffix) {
+  if (!suffix.startsWith(' ')) return false;
+  const label = suffix.startsWith(' (') && suffix.endsWith(')') ? suffix.slice(2, -1) : suffix.slice(1);
+  return /^(?:newsstand|variant(?: cover(?: [a-z])?)?|cover [a-z])$/i.test(label) ||
+    /^(?:(?:direct|limited|newsstand|special) )?edition$/i.test(label) ||
+    /^(?:(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th) )?printing$/i.test(label);
+}
 
 // The stock notice describes the filtered search. The separate shelf is unfiltered.
 // A matching recommendation can contradict the notice but cannot prove a listing.
@@ -131,12 +142,13 @@ function suggestions(results, c, html, reject) {
   for (const card of cards) {
     const row = readCard('<a href="/itm/' + card, {}, reject, true);
     if (!row) return null;
-    if (row.variant) return reject('variant');
     if (!once(card, '$')) return reject('recommendation-price');
     if (ids.has(row.id)) return reject('duplicate-id');
     if (row.title.toLowerCase() !== c.title.toLowerCase()) return reject('recommendation-identity');
     ids.add(row.id);
+    if (row.ambiguous) return reject('variant-ambiguous');
     if (row.issue !== c.issue) continue;
+    if (row.variant) return reject('variant');
     related = true;
     if (c.certification === 'any' && (!c.priceMin || row.amount >= +c.priceMin) &&
         (!c.priceMax || row.amount <= +c.priceMax)) return reject('matching-stock');

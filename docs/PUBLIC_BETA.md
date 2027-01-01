@@ -1,8 +1,14 @@
 # Public beta publication and hosted checks
 
+## 094-B6f diagnostic activation
+
+January 1, 2027 at 21:31:01 UTC. Owner-authorized deployment `da07934f-fbe6-4551-8713-bc4772dd830f` routed 100% of comic-finder-d48-test to `08c98336-a212-404f-a0d1-dd91c1908cb8`. [Verification and pre-search snapshot](TEST_EVIDENCE.md#094-b6f-worker-checks). Pages unchanged.
+
+For material regression verify current routing, settings, namespace and both retained B6b modules against [B6b hashes](TEST_EVIDENCE.md#094-b6b-worker-checks) and build/094B6f/rollback. Follow the rollback below and recheck public capabilities. Preserve all private evidence.
+
 ## 094-B6e private inspection
 
-Local candidate only. For separately authorized Worker activation, verify B6b hashes, settings, bindings, WRITER identity, ledger and holds first. Keep Pages, SQLite v1 and the namespace unchanged. For authorized rollback route 100% back to verified B6b `53eb7f1e-cd59-4ca7-984f-8b14278ac410` on the same script, check modules, settings, usage, holds and errors. Old wake reads only its ledger tables. Leave the optional table intact. No install, reset or migration.
+[Activated in B6f](#094-b6f-diagnostic-activation). For separately authorized Worker activation, verify B6b hashes, settings, bindings, WRITER identity, ledger and holds first. Keep Pages, SQLite v1 and the namespace unchanged. For authorized rollback route 100% back to verified B6b `53eb7f1e-cd59-4ca7-984f-8b14278ac410` on the same script, check modules, settings, usage, holds and errors. Old wake reads only its ledger tables. Leave the optional table intact. No install, reset or migration.
 
 Under private read authorization use Cloudflare MCP search and execute. Confirm active deployment of comic-finder-d48-test and resolve WRITER Coordinator from settings and GET /accounts/{account_id}/workers/durable_objects/namespaces. Stop on drift. Use POST /accounts/{account_id}/workers/durable_objects/namespaces/{id}/query/v2 with durable_object_name shared-http-v1, jurisdiction none and queries containing only read-only SQL. Check sqlite_master for the exact table name first. Absence before first recorded failure is normal. Bind UTC epoch milliseconds for the later of inspection time minus 24 hours and the start of the authorized observation window, then inspection time. Use the first parameter as an exclusive lower bound.
 
@@ -13,9 +19,9 @@ WHERE dealer='dale-roberts-comics' AND observed_ms > ? AND observed_ms <= ?
 LIMIT 1
 ```
 
-Check implementation dale-b6e-1 and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
+Check implementation against the active version (B6f dale-b6e-1, local B6g candidate dale-b6g-1) and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
 
-After separate approval and deployment checks, allow one owner Firefox C only after quota spacing and a clear diagnostic window (one hour since prior row if identical suppression is possible). Use [B6b criteria](#094-b6b-dale-worker-activation), record UTC and public outcome, inspect privately, then stop. No A or Batman repeat or dealer navigation. Success or missing evidence cannot explain the earlier failure.
+The [B6f owner C was consumed](TEST_EVIDENCE.md#094-b6g-dale-shelf-qualification). For any later qualification, after separate approval and deployment checks, allow one owner Firefox C only after quota spacing and a clear diagnostic window (one hour since prior row if identical suppression is possible). Use [B6b criteria](#094-b6b-dale-worker-activation), record UTC and public outcome, inspect privately, then stop. No A or Batman repeat or dealer navigation. Success or missing evidence cannot explain the earlier failure.
 
 ## 094-B6b Dale Worker activation
 

@@ -1,7 +1,7 @@
 import { daleId } from '../js/reeces-scope.mjs';
 
 // Only reviewed implementations may persist observations. Never persist caller objects.
-const implementations = new Map([[daleId, 'dale-b6e-1']]);
+const implementations = new Map([[daleId, 'dale-b6g-1']]);
 const vocabulary = new Map();
 function register(stage, category, reasons) {
   for (const reason of reasons.split(/\s+/)) vocabulary.set(reason, [stage, category]);
@@ -17,7 +17,7 @@ for (const group of ['recommendation', 'listing']) {
     register('extraction', group, group + '-' + part);
 }
 register('classification', 'inventory', 'pagination inventory-count inventory-limit inventory-structure inventory-description inventory-incomplete');
-register('classification', 'conflict', 'duplicate-id variant matching-stock stock-conflict empty-conflict');
+register('classification', 'conflict', 'duplicate-id variant variant-ambiguous matching-stock stock-conflict empty-conflict');
 register('classification', 'unsupported', 'scope rejected');
 register('normalization', 'invalid', 'result');
 register('internal', 'unexpected', 'internal recheck');

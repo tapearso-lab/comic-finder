@@ -1,5 +1,9 @@
 # Testing and release acceptance
 
+## 094-B6g recommendation checks
+
+Run the [B6e targets](#094-b6e-private-verification-checks) including 094-B6g in grants. Combine the C form with the A shelf only as a synthetic control. Check unrelated recognized labels against both zero and uncounted potential outcomes. Reject ambiguous suffixes, same-issue variants, invalid cards and contradictory prices. Verify fixed private reasons, unchanged authentic fixtures and offline Worker integration. [Results](TEST_EVIDENCE.md#094-b6g-dale-shelf-qualification).
+
 ## 094-B6e private verification checks
 
 Use the grants target including 094-B6e, 092-D, 094-B6a and OP11–17 plus gateway-core and authorization for changed shared dispatch. Require unchanged authentic results, isolated fixed codes on offline variations, identical fallback and charges under SQL faults, hold preservation, bounded replacement and v1 wake. Run repository, metadata and docs checks. [Evidence](TEST_EVIDENCE.md#094-b6e-offline-evidence).

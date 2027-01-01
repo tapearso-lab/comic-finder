@@ -1,5 +1,38 @@
 # Acceptance and operational evidence
 
+## 094-B6g Dale shelf qualification
+
+**Live B6f observation, January 1, 2027 UTC.** After the [clear snapshot](#094-b6f-worker-checks) the owner ran exactly one Firefox C with [the specified filters](PUBLIC_BETA.md#094-b6b-dale-worker-activation). Dale displayed Verification unavailable. At 21:34:20.283 (15:34:20.283 CST) the newly created private table recorded Dale HTTP 200, 177869 identity body bytes, classification / conflict / variant, dale-b6e-1. The charge at 21:34:19.818 preceded it by 465 ms. Cloudflare recorded one completed Dale 200 at 21:34:19 on the active B6f version. Analytics responseBodySize also read 177869, a separate measurement. Ten successful invocations, zero errors. By 21:35:10 global entries rose from 15 to 18 and each available dealer from 5 to 6. Superworld stayed at 2 with its epoch 2 automatic 403 hold. No other holds, resource stop or evidence of competing searches. Attribution is strong. The failing card, issue and suffix are unknown. The row cannot establish that it was unrelated or explain earlier responses conclusively.
+
+**Offline B6g candidate.** The B6f guard rejected a variant before comparing series or issue. On 7a6eed7 with the new tests alone both failed (exit 1). Synthetic #147 (Newsstand) blocked Thor A and ambiguous numbering returned generic variant. Retained logs and exits in ignored build/094B6g. After correction all 329 gateway, authorization and grants tests passed in 15.59 s including D48, B2 and OP11–17 offline workerd fixtures. No live request during correction.
+
+| Evidence | B6f | B6g |
+| --- | --- | --- |
+| Synthetic unrelated recognized label on Thor A or C form with A shelf and adjusted notice | Unavailable | Keyword zero, partial coverage |
+| Synthetic unrelated recognized label on Batman filtered shelf | Unavailable | Potential, no count |
+| Same-issue recognized variant | Unavailable | Unavailable, variant |
+| Ambiguous suffix or multiple issues | Unavailable | Unavailable, variant-ambiguous |
+| Wrong series, duplicate, malformed card or contradictory stock | Unavailable | Unavailable |
+| Authentic Thor A and C, Batman explicit empty | Keyword zero | Unchanged |
+| Authentic Thor A0 and filtered Batman #130 listing grid | Exact 3 and 2 respectively | Unchanged |
+| Authentic Batman filtered shelf and ordinary variant grid | Potential without count and partial 6 respectively | Unchanged |
+
+Synthetic results do not reconstruct the live shelf. [Qualification boundary](HTTP_BETA_READINESS.md#094-b6g-shelf-identity). Compared with 7a6eed7 only Dale and the private failure catalog changed at runtime. No Activity, Submit, planner, browser, asset, benchmark or storage dependency changed. #095-A exemption applies. T21 retains unaffected [#44 evidence](#094-b6f-worker-checks) only. Full auto plan inspected, no comprehensive local run or Activity measurement. New revision still needs hosted Regression before separately authorized activation and owner acceptance.
+
+## 094-B6f Worker checks
+
+January 1, 2027 UTC. Clean main and origin/main matched GitHub `7a6eed7f619eff6762152083e853f7ecc47efd42`, including the previously pending B6e work. [Regression #44](https://github.com/tapearso-lab/comic-finder/actions/runs/53202233737) succeeded on that push. T21 reused it and [B6e offline checks](#094-b6e-offline-evidence). Full plan inspected only. #095-A exemption against e4c1bff applies with unchanged frontend, planning and Activity inputs. Only gateway runtime changed since 458be7b. GitHub pages-beta remained `0e10ea1a08eb71280f0e58b798c254062c60586b` before and after.
+
+Two isolated Wrangler 4.176.0 dry runs from the Git archive with B4’s 092F.json overlay agreed. Packaging warned about Coordinator exports. Only the two modules were uploaded with inherited bindings. Verified B6b download against recovery before upload and candidate downloads byte for byte before and after [routing](PUBLIC_BETA.md#094-b6f-diagnostic-activation). Retained builds and recovery in ignored build/094B6f. SHA-256 functional.js (297434 bytes) `bb6b009453cf0a401090c6d4d182c6e4d70352cb90a0c7ac175be480939831d2`, Data (101031 bytes) `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`.
+
+All 19 bindings including secret references and WRITER namespace matched, as did runtime settings including migration v1. Invisible widget, expired management window, BETA origins, independent controls, limits and D45 retained. Logpush false, no observability configured. One capabilities GET returned unsuspended API v1, http-1c, reeces-1a with Reece’s, High Grade and Dale available. No dealer calls.
+
+Read-only MCP shared-http-v1 at 21:30:17 and 21:31:14.518 showed SQLite v1, zero writes and unchanged stored counts and last timestamps. Global 15, Reece’s 5, High Grade 5, Dale 5, Superworld 2. Dealer epochs respectively 1/0/0/2, no manual holds, only Superworld automatically held with HTTP 403 restriction. Resource envelopes 5, stopped false. Last Dale charge 21:14:16. No last_verification_failure table either time, hence no Dale row or suppression delay. Bundle contains dale-b6e-1. Live failure writing untested.
+
+At 21:32:03.758 UTC the pre-search snapshot remained unchanged. Aggregate invocation analytics returned no rows through inspection, so error counts remain unconfirmed. All five targeted docs, metadata and repository jobs passed including privacy and asset checks.
+
+One owner C eligible after this final snapshot. Record UTC start, finish and public result. Use [private inspection](PUBLIC_BETA.md#094-b6e-private-inspection) promptly with the window starting just before submission, bounded by the snapshot and 24-hour cutoff. Check for intervening traffic and compare observed_ms and implementation. A missing or ambiguous row proves nothing. Worker identity body bytes exclude headers and framing and cannot be equated with earlier analytics sizes.
+
 ## 094-B6e offline evidence
 
 Owner reports A and B accepted. C remains unresolved. Two deployed HTTP 200 responses measured 177,869 bytes each versus the offline-classifiable direct 130,836-byte capture. Earlier observations did not indicate suspension, quota exhaustion, dispatch failure or Worker errors. No evidence identifies the rejected guard. Preserve [B6b checks](#094-b6b-worker-checks) and [B6a evidence](#094-b6a-dale-investigation).

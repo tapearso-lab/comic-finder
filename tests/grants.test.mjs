@@ -3779,7 +3779,7 @@ test('092-D one challenge, opt-in ingress, independent holds and charged canonic
       const [row] = db.exec('SELECT * FROM last_verification_failure');
       assert.deepEqual({ ...row }, { dealer: daleId, observed_ms: row.observed_ms, status: 200,
         body_bytes: Buffer.byteLength(page.replace('Best match', 'PRIVATE-MARKER')),
-        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6e-1' });
+        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6g-1' });
       assert.doesNotMatch(JSON.stringify(results.get(daleId)), /PRIVATE-MARKER|sort|extraction|dale-b6e/);
     }
     if (!charged || mode === 'enabled')
@@ -4119,4 +4119,51 @@ test('094-B6e transport, normalization and thrown errors stay private', async ()
     assert.equal(ports.observation.reason, reason);
     assert.doesNotMatch(JSON.stringify(ports.observation), /PRIVATE/);
   }
+});
+
+test('094-B6g unrelated shelf variants never count or change filtered evidence', () => {
+  // Synthetic title and matching image changes on real shelves. No live C shelf was captured.
+  const thor = read('tests/dale-a.txt').toString();
+  const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases.a }).criteria;
+  const batman = daleCase(12);
+  const marker = '<div data-intro="default">';
+  const filtered = read('tests/dale-c.txt').toString().split(marker)[0] + marker +
+    thor.split(marker)[1].replace('#148</b>', '#999999</b>');
+  const raw = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases.c }).criteria;
+  const newsstand = daleCase(8).page.match(/Batman #323 (\(Newsstand\))/)[1];
+  for (const suffix of [newsstand, 'Variant', 'Variant Cover A', '(Cover B)', 'Direct Edition',
+    '(Second Printing)', 'Limited Edition', '2nd Printing']) {
+    const page = thor.replaceAll('Thor #147', 'Thor #147 ' + suffix);
+    assert.deepEqual(classifyDale(page, c), { evidence: 'empty', count: 0, countComplete: true,
+      fidelity: 'partial', omitted: [] }, suffix);
+    assert.deepEqual(classifyDale(filtered.replaceAll('Thor #147', 'Thor #147 ' + suffix), raw),
+      { evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] });
+    assert.deepEqual(classifyDale(batman.page.replaceAll('Batman #131', 'Batman #131 ' + suffix), batman.c),
+      { evidence: 'positive', fidelity: 'partial', omitted: [] });
+  }
+});
+
+test('094-B6g shelf variants retain ambiguity, stock and integrity guards with private codes', () => {
+  const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases.a }).criteria;
+  const thor = read('tests/dale-a.txt').toString();
+  const page = thor.replaceAll('Thor #147', 'Thor #147 (Newsstand)');
+  function reject(body, reason) {
+    assert.notEqual(body, thor);
+    const observation = {};
+    assert.equal(classifyDale(body, c, null, observation), null);
+    assert.deepEqual(observation, { reason });
+    const record = failureRecord(daleId, 1, observation);
+    assert.deepEqual(record.slice(6), [reason, 'dale-b6g-1']);
+    assert.doesNotMatch(JSON.stringify(record), /Thor|147|148|PRIVATE|Newsstand|22702|https|149\.99/);
+  }
+  for (const suffix of ['A', '.5', '/148', '-148', ' 1/2', ' &amp; #148', ' (Variant #148)',
+    ' (Newsstand) #148', ' (Cover A', ' PRIVATE', ' Variant Cover A and B', ' Edition 148'])
+    reject(thor.replaceAll('Thor #147', 'Thor #147' + suffix), 'variant-ambiguous');
+  reject(page.replaceAll('Thor #148', 'Thor #148 (Newsstand)'), 'variant');
+  reject(page.replaceAll('Thor #147', 'Other #147'), 'recommendation-identity');
+  reject(page.replaceAll('22702', '18915'), 'duplicate-id');
+  reject(page.replace('<img alt="Thor #147', '<img alt="PRIVATE'), 'recommendation-image');
+  reject(page.replace('thor-147-vf-plus-8-5', 'bad'), 'recommendation-links');
+  reject(page.replaceAll('VF+ (8.5)', 'PRIVATE'), 'recommendation-grade');
+  reject(page.replace('$149.99', '$49.99'), 'matching-stock');
 });
