@@ -1,5 +1,15 @@
 # Acceptance and operational evidence
 
+## 095-A release review
+
+January 1, 2027 Central. GitHub main, origin/main and clean local main matched `5fa96c2d14d19d98bc78b3aa06306000497766e4`. [Hosted Regression #43](https://github.com/tapearso-lab/comic-finder/actions/runs/53170174404) succeeded for #095.
+
+**#095 closed under [revised policy](DECISIONS.md#095-a-frontend-performance-policy).** Reviewed the [original five runs](#095-activity-qualification) without replacement. Submit originally failed the individual ceiling. Open and Copy passed. Median/maximum paired p95 in ms were Submit 1.5/3.4, Open 0.1/0.2 and Copy 0.2/0.2. All meet the current target without an investigation trigger. No confirmed Activity long task in this evidence. Retain the unexplained order association for monitoring. This closes the B5 prerequisite without changing its exception or the historical failures.
+
+**Dale Worker eligible for separate release review.** From [published B5](#094-b5-publication-checks) source e4c1bff through [B6a](#094-b6a-dale-investigation) b27f593 and #095, only gateway/dale.mjs changed at runtime. Pages 0e10ea1 matches the current modules, directory, styles and icon. The shell differs only by the established OFF to BETA gateway overlay. Dale response classification changes remotely. No change to frontend planning, rendering, actions, capture, encryption or storage. #095 changed test instrumentation only outside documentation. T21 carries the corrected series forward. No Activity blocker or new qualification for B6a.
+
+B5 remains live. Before any separate Worker publication obtain owner authorization, verify candidate packaging, bindings, compatibility, rollback and applicable release checks. Verify routing and operational state after any authorized rollout. Resume [Firefox acceptance](PUBLIC_BETA.md#proposed-firefox-owner-checks) only with fresh authorization for live checks. No production clearance.
+
 ## 095 Activity qualification
 
 January 1, 2027 Central. GitHub main, origin/main and initially clean local main matched `b27f59322409c8ea7a396a23ce9e395c5285f5cf`. [Regression #42](https://github.com/tapearso-lab/comic-finder/actions/runs/53168891277) passed all 16 full CI jobs in 79.64 s against e4c1bff, including browser mounts, security and the earlier Activity fixture. Live and acceptance jobs skipped. Billing unverified. This covers committed B6a only. Hosted verification of #095 awaits authorized push.

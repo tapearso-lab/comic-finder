@@ -4,11 +4,11 @@ January 1, 2027 (US Central)
 
 ## Most recent working session
 
-Main b27f59322409c8ea7a396a23ce9e395c5285f5cf includes [B6a](TEST_EVIDENCE.md#094-b6a-dale-investigation), unpublished. Regression #42 passed. [B5 remains live](PUBLIC_BETA.md#094-b5-coordinated-pricing). Uncommitted [#095 fixture and evidence](TEST_EVIDENCE.md#095-activity-qualification) await review. One qualification completed. Submit exceeded the run ceiling. Preserve ignored build/095, build/094B4 and build/094B6a including recovery artifacts and both failures.
+Main 5fa96c2d14d19d98bc78b3aa06306000497766e4 passed Regression #43. [#095-A documentation](TEST_EVIDENCE.md#095-a-release-review) uncommitted. #095 closed using retained evidence. B5 live, B6a unpublished. Preserve ignored build/095, build/094B4 and build/094B6a including recovery artifacts and both failures.
 
 ## Next assignment
 
-Stop for owner review of Submit order effects and Dale release disposition. No repeat, commit, push, deployment or live requests authorized. Hosted #095 acceptance pending. Keep B5/B6 open and Firefox checks paused. All three Dale requests and both [B2 diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) requests consumed. Original B2 failure unresolved. See [current scope](PROJECT_STATUS.md#current-engineering-milestone).
+Stop for owner review of documentation and separate Worker release authorization. No Activity blocker. No repeat, commit, push, deployment or live requests authorized. Verify hosted Regression after any authorized push. [#096 deferred](ROADMAP.md#086b-3-portable-gateway-architecture). Keep B5/B6 open and Firefox checks paused. All three Dale requests and both [B2 diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) requests consumed. Original B2 failure unresolved. See [current scope](PROJECT_STATUS.md#current-engineering-milestone).
 
 ## Continuity
 

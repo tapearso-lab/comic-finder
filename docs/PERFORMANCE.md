@@ -116,9 +116,7 @@ The [targeted capture fixture](../tests/activity-capture.mjs) saved 35 submissio
 
 ## Activity submit overhead gate
 
-[One-time B5 exception and #095 prerequisite](DECISIONS.md#094-b5-pricing-release-decision). The original failed disposition and thresholds remain in force.
-
-December 24, 2026. The owner-approved [gate](DECISIONS.md#activity-submit-overhead-gate) judges the 2 ms handler overhead as the median of five consecutive paired p95 runs, with no single run above 3 ms. It applies to submit, Open and Copy on unthrottled desktop Chrome. Keep it a release-checkpoint procedure, outside ordinary functional tests.
+Use [#095-A applicability and disposition](DECISIONS.md#095-a-frontend-performance-policy) and the [original qualification and review](TEST_EVIDENCE.md#095-a-release-review). Keep qualification separate from functional checks. On unchanged inputs and the same idle host, take the median of five consecutive paired p95s per action and inspect every run. Use unthrottled desktop Chrome only. Physical iPhone and Safari measurements remain required before production. No phone or throttled threshold is set pending measurement.
 
 ### 095 incremental recording procedure
 

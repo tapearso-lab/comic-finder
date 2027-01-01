@@ -1,5 +1,21 @@
 # Decisions
 
+## 095-A frontend performance policy
+
+January 1, 2027. Owner approved permanent revision. The primary frontend gate remains submission and rendering **under 100 ms** under [established workload and measurement conditions](PERFORMANCE.md#scope-and-reproduction). At 75 ms or more, review current performance, scalability as dealers increase and remaining headroom. Review alone neither mandates redesign nor blocks release below 100 ms. Preserve independent startup, accessibility, reliability, planning and other application requirements.
+
+Require [Activity qualification](PERFORMANCE.md#095-incremental-recording-procedure) when actual dependencies materially affect capture, persistence, relevant encryption or storage, Submit, Open or Copy execution, or benchmark rendering or planning. Apply [T21](#project-wide-engineering-and-regression-policy). Document the comparison revision and affected dependencies. Exempt Worker-only changes with demonstrably unchanged relevant frontend assets, behavior and paths. Documentation alone is exempt unless it changes executable benchmark inputs or methodology. Hosted Regression remains required.
+
+Apply the [five-run statistic](PERFORMANCE.md#activity-submit-overhead-gate) independently to Submit, Open and Copy.
+
+| Paired p95 result | Required disposition |
+| --- | --- |
+| Median ≤ 2.0 ms | Engineering target met |
+| Median > 2.0 through 4.0 ms | Record and monitor without automatic release hold |
+| Median > 4.0 ms or any individual run > 5.0 ms regardless of median | Investigate and record findings. No automatic release hold. Obtain owner disposition for unresolved material concerns. |
+
+A confirmed Activity-attributable long task of 50 ms or more blocks release regardless of these statistics. See [#095-A evidence review](TEST_EVIDENCE.md#095-a-release-review).
+
 ## 095 Activity comparison
 
 January 1, 2027. Owner approved measuring incremental recording with both persistent categories off versus on in identical configured copies of the candidate. Keep common logger, planning, verification presentation, rendering and interaction work in both arms. Use [isolated test mounts](PERFORMANCE.md#activity-submit-overhead-gate) and retain the [five-run rule](#activity-submit-overhead-gate) independently for all three handlers. Overall responsiveness and startup objectives remain independent. The [B4 failure and B5 exception](#094-b5-pricing-release-decision) retain their original scope.
@@ -407,12 +423,9 @@ December 17, 2026. Following [owner acceptance](TESTING.md#087a-affiliate-accept
 
 December 24, 2026. The owner approved a change in how the 2 ms Activity handler overhead is judged. The 2 ms target does not change. A single paired p95 over 30 samples is the second-largest sample and moves with system noise. Thirteen consecutive local runs of unchanged code ranged from 1.5 to 2.7 ms with a 1.8 ms median, and the fixture's 0.1 ms timer can report a 2.0 ms result as 2.0000000298.
 
-- **Statistic.** Run the capture fixture five consecutive times on the same idle host and unchanged revision. Each run keeps its 30 paired samples after five warmups. The median of the five paired p95 values must be at most 2.0 ms, rounded to the 0.1 ms timer resolution.
-- **Ceiling.** No single run may exceed 3.0 ms.
-- **Scope.** Submit, Open and Copy use the same statistic. The gate covers unthrottled desktop Chrome only. No phone or throttled threshold is set. Physical iPhone and Safari measurement remain required before production, and any device threshold follows that measurement.
-- **Evidence.** Preserve all five values and every failed run. Never discard an outlier or replace a run to obtain a pass. A failing median or ceiling needs investigation before approval.
+**Historical rule superseded by [#095-A](#095-a-frontend-performance-policy).** The median of five consecutive paired p95s had to be at most 2.0 ms with no run above 3.0 ms. Either miss required investigation before approval.
 
-Earlier single-run misses stay recorded. The [#085C](#085c-desktop-beta-authorization) and [#087A-P](#087a-p-beta-exception) exceptions keep their original scope. They are not needed once this gate passes. The gate applies from the next checkpoint. [Procedure and December 24 evidence](PERFORMANCE.md#activity-submit-overhead-gate)
+Earlier single-run misses stay recorded. The [#085C](#085c-desktop-beta-authorization) and [#087A-P](#087a-p-beta-exception) exceptions keep their original scope. [Procedure and December 24 evidence](PERFORMANCE.md#activity-submit-overhead-gate)
 
 ## #086B gateway direction
 

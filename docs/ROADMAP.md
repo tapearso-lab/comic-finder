@@ -25,6 +25,8 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 **After [#092-G](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Prioritize development tooling and efficiency, then UI and usability, then usage analytics and monitoring. Defer HipComic until the next weekly reset.
 
+**#096 deferred by owner.** Retain the existing architecture until measurements, operational evidence or a concrete integration requirement warrants change. Future review may cover parallel dealer verification, API request orchestration, SQLite writer contention and accounting or scalability improvements. HipComic integration can proceed independently of #096. Preserve [operating limits and provisional HipComic budgets](ARCHITECTURE.md#initial-operating-budgets). No new capacity tests, thresholds or infrastructure requirements.
+
 Deferred improvements include verification eligibility for Reece’s price filters and High Grade decimal prices, and separate UI messages for unsupported criteria and operational failures. [D43–D50](DECISIONS.md#http-beta-decisions) govern the [readiness gates](HTTP_BETA_READINESS.md).
 
 The [#086D baseline](DECISIONS.md#086d-gateway-baseline) follows the portability assessment. The [delivery plan](IMPLEMENTATION_PLAN.md#gateway-implementation-and-recovery) separates [gateway development from live dealer permission](IMPLEMENTATION_READINESS.md#gateway-readiness).

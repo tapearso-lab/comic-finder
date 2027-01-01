@@ -4,13 +4,13 @@
 
 ## Current engineering milestone
 
-**[#094-B5 pricing live](PUBLIC_BETA.md#094-b5-coordinated-pricing).** B5/B6 remain open. Firefox acceptance paused for [#094-B6a Worker review](TEST_EVIDENCE.md#094-b6a-dale-investigation). B6a committed and unpublished, Regression #42 passed. [#095 corrected measurement](TEST_EVIDENCE.md#095-activity-qualification) failed the Submit ceiling. Hold release for owner review. The [B5 exception](DECISIONS.md#094-b5-pricing-release-decision) remains candidate-specific. HipComic deferred until the next weekly reset.
+**[#094-B5 pricing live](PUBLIC_BETA.md#094-b5-coordinated-pricing).** B5/B6 remain open. Firefox acceptance paused pending separate [Dale Worker release review](TEST_EVIDENCE.md#095-a-release-review). B6a remains unpublished. #095 and its prerequisite closed under [#095-A](DECISIONS.md#095-a-frontend-performance-policy). No Activity blocker. HipComic deferred until the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 
 **Continuous public Beta.** [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
-**Open production qualification.** Production readiness is unchanged and no dealer is production-ready. The [beta-only exceptions](PROJECT_STATUS_HISTORY.md#checkpoints) leave the failed virtual-clock cell, four deferred pressure cells and the 10 ms cold-startup overhead limit unresolved. The 2 ms submit target is judged by the median-of-five gate and failed on the pricing candidate, with physical iPhone measurement open. Affiliate commission attribution remains unverified. Reece’s restricted qualification is accepted for a bounded workload only. Hosted prerequisites and broader release acceptance remain open.
+**Open production qualification.** Production readiness is unchanged and no dealer is production-ready. The [beta-only exceptions](PROJECT_STATUS_HISTORY.md#checkpoints) leave the failed virtual-clock cell, four deferred pressure cells and the 10 ms cold-startup overhead limit unresolved. The original pricing failure remains historical. Physical iPhone measurement remains open. Affiliate commission attribution remains unverified. Reece’s restricted qualification is accepted for a bounded workload only. Hosted prerequisites and broader release acceptance remain open.
 
 [Earlier checkpoints](PROJECT_STATUS_HISTORY.md#checkpoints) and the background below are historical.
 
