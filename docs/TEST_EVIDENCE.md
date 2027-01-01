@@ -1,5 +1,21 @@
 # Acceptance and operational evidence
 
+## 094-B6a Dale investigation
+
+January 1, 2027. Owner Firefox A and C showed unavailable, intervening B reported two Batman #130 raw 4.5 copies at the $99.99 cap. During 16:32–16:37 UTC read-only Cloudflare analytics showed three completed Dale HTTP 200 subrequests in order (179026, 147536, 177869 bytes), three corresponding ledger charges, zero Worker errors in 29 invocations. Dale enabled, epoch 0, neither hold, no restriction diagnostic. Superworld automatic epoch 2 matched its prior 403. Resource stop false. No gateway probe. B5 did not change Dale routing or extraction.
+
+[Direct captures](HTTP_BETA_READINESS.md#094-b6a-dale-filtered-inventory) with title Thor reproduced title and form case mismatches on A, C and A0, plus listing metadata case on A0. With lowercase criteria A still failed the single-year notice expression. Replacing only the range with a single year then yielded potential inventory. A included the requested issue, so the old same-issue requirement was not its cause. C with lowercase criteria already classified as a partial zero. The original owner HTML was not retained. A matched byte length only and C differed substantially. Neither exact original body nor the owner's input capitalization is established. The earlier recommendation hypothesis for C remains unproven.
+
+Four new [regressions](../tests/grants.test.mjs) initially failed. Corrected a negative test targeting generic description text instead of the selected raw value. An additional variant ambiguity test failed before tightening the guard. Logs retained in build/094B6a. Sanitized fixtures omit scripts, tracking, login and unrelated markup. Full captures and reductions now agree on partial zero for A and C and three exact listings for A0. Unrelated-only recommendations tested synthetically. Same-issue in-range price, malformed or conflicting data remain unavailable. Existing filtered Batman recommendations remain potential only.
+
+Focused Node selection `092-|094-B6a|OP11–17` passed 11/11 in 12.17 s including offline Worker packaging, grant, request and restriction controls. Browser original and verification groups passed 18/18 at each mount with 78 model comparisons each, including unchanged native actions and partial-zero label. No browser or planner change. Automatic plan selected full, explicitly excluded by owner. Reused unaffected #41 and B4 evidence under T21 only for unchanged scope. No new release qualification, exception or publication. [#095 prerequisite](DECISIONS.md#094-b5-pricing-release-decision) remains.
+
+## 094-B5 publication checks
+
+January 1, 2027. [Publication](PUBLIC_BETA.md#094-b5-coordinated-pricing). Reused #41 and [B4](#094-b4-release-qualification) under T21. Verified all three [manifest hashes and contents](PUBLIC_BETA.md#local-snapshots), committed sources except documented packaging overlay, recovery tree and downloaded old modules. Reused Wrangler 4.176.0 output. Both candidate downloads matched functional.js SHA-256 `ff8c1d3805ae8d4dd50f0ca09dcd63ae5c0514966ffa36afb6972be5beb036a1` and Data `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`. Generated directory and asset checks passed. All 43 remote blobs matched, including CNAME and .nojekyll. Canonical HTML including privacy notice and 40 runtime files matched byte for byte. HTTP max-age 600, 37 modules plus CSS and icon versioned `7f6e99a94be53f9f85ad789e`, directory fetched separately with unchanged integrity and client no-store. No fresh or warm interactive profile acceptance claimed.
+
+Inherited all 19 bindings including secret references. Runtime settings and WRITER Coordinator namespace matched, SQLite v1, expired private window, BETA origins, gateway domain and Invisible widget retained. No migrations, quota edits, management renewal or dealer requests. One capabilities GET each side showed API v1 reeces-1a moving from http-1b to the published browser’s http-1c. Read-only writer comparison unchanged. Global 9 entries, Reece’s 2 (epoch 1), High Grade 2 and Dale Roberts 4 (epoch 0) available, Superworld 2 automatically held at epoch 2. No manual holds. Resource envelopes 5, stop false. Retained dealer daily ceiling 500, independent restriction handling and native fallback. Live behavior awaits owner acceptance.
+
 For new test, owner acceptance and operational results, add a dated assignment heading here. Identify scope, revision, checks, outcomes, limitations and open gates. Link first failures, recovery and supporting records. Distinguish local, hosted and live evidence. Link the specific heading from affected records.
 
 Keep procedures in [Testing](TESTING.md#engineering-policy). Leave existing evidence and [executable cases](AGENTS.md) at their original anchors. Link specialist records for [dealer observations](research/README.md), [publication and rollback](PUBLIC_BETA.md), [performance](PERFORMANCE.md) and [defects](ACCEPTANCE_REGISTER.md) without copying their narratives.
@@ -47,3 +63,20 @@ December 31, 2026 Central. The owner authorized a focused diagnostic under T2, T
 Two isolated loopback controls used the unchanged test shell, helper, original summary text and Chrome dump flags with a deliberately disabled dummy fieldset and loading status. No application or dealer was run. Both Chrome processes exited 0 and emitted the intended failed DOM. The 1024 px test produced 751 bytes, the 390 px test 749. Both showed a loaded, complete document, 160 polls, controls still disabled and “Loading dealer configuration…” at 4,005 and 4,006 virtual ms respectively. These are synthetic snapshots. The size match supports a 1024 px initialization timeout before inventory assertions. It cannot recover the original message, prove the width or establish why startup had not finished. See the [earlier cancellation investigation](TESTING.md#nested-cancellation-investigation) for a possible mechanism only.
 
 Disposition pending owner review. No confirmed defect to correct. No changed assertions, delays or retries. Keep the original failure and the independent diagnostic result. Capture the complete failed DOM and stderr if this recurs at the next authorized gate. Other #094-B2 evidence remains applicable.
+
+## 094-B4 release qualification
+
+December 31, 2026 Central. GitHub main and initially clean local main matched `e4c1bff2d3b0b13c76f9dbbb7373de05712ae441` including B1 and B2. GitHub Actions [Regression #41](https://github.com/tapearso-lab/comic-finder/actions/runs/53071066006) succeeded on that exact SHA. Reuse under T21. No functional replay. Preserve the [16/17 root failure and separate 17/17 diagnostic](#094-b2-root-verification-diagnostic), cause unresolved. Capture full DOM and stderr on recurrence.
+
+**Hold release.** [Activity gate](PERFORMANCE.md#activity-submit-overhead-gate), unchanged checkout, Apple desktop Chrome 159.0.8154.113 headless, unthrottled. No concurrent qualification tasks. Preflight CPU idle 72.48%, 78.10%, 79.55% with background load unattributed, so complete host quiescence cannot be certified. Five consecutive capture exits 0, each 936 checks and 35 saves, five warmups then 30 alternating pairs. All paired p95 values in ms rounded at 0.1 ms. Final columns give separate Submit arm p95s, largest pair and fixture count over 2 ms.
+
+| Run | Submit | Open | Copy | Baseline | Capture | Max pair | Over |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.6 | 0.1 | 0.2 | 2.6 | 4.0 | 1.7 | 0 |
+| 2 | 2.4 | 0.1 | 0.2 | 2.8 | 4.7 | 2.5 | 3 |
+| 3 | 4.1 | 0.1 | 0.2 | 3.2 | 6.1 | 4.4 | 5 |
+| 4 | 2.1 | 0.1 | 0.2 | 2.9 | 4.7 | 3.2 | 3 |
+| 5 | 2.5 | 0.1 | 0.2 | 2.9 | 6.3 | 4.2 | 3 |
+| Median | 2.4 | 0.1 | 0.2 | | | | |
+
+Submit fails both 2.0 median and 3.0 run ceiling. Open and Copy pass both. Four Submit runs missed 2.0, so run 3 alone cannot explain the miss. Both arms slowed in run 3 and capture stayed variable through run 5. No Activity module changed since #092-F. Neither noise nor pricing causality established. Retain all logs, CPU sample and exits under ignored build/094B4. No replacement runs. Recommend separately scoped Submit profiling with host contention measured before considering changes. No inherited exception. [Artifacts, transition and owner checks](PUBLIC_BETA.md#094-b4-pricing-release-hold).

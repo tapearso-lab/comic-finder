@@ -6,6 +6,10 @@
 - Initial direct homepage response: HTTP 200.
 - External fallback candidate: `site:www.dalerobertscomics.com` with title, issue and supported keyword approximations. Index coverage and search behavior were untested.
 
+## Filtered inventory follow-up
+
+[January 1 Thor captures](../../HTTP_BETA_READINESS.md#094-b6a-dale-filtered-inventory) distinguish an explicitly empty keyword search, a filtered issue stock notice with unfiltered recommendations and an ordinary three-copy listing grid. No change to native search mappings or foreign-edition coverage.
+
 ## Capabilities and limitations
 
 The [advanced search](https://www.dalerobertscomics.com/advanced-search) exposes keyword and title, publisher, age, label, grade and price bounds, pedigree and genre. Label here groups holders: Unslabbed Only → `raw`, CGC Only → `cgc`, CBCS Only → `cbcs`, and CGC & CBCS Only → `cgc_cbcs`. It exposes no separate certification label category. Both grade lists contain No Grade with submitted value `0.1`. Preserve that value as a dealer sentinel. No standalone grading-company, issue, listing-type, availability, preorder or pending control appeared. GET is declared. Search scripts, authenticated features, public inventory API and automation permissions remain unestablished.

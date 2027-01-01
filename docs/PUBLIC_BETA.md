@@ -1,5 +1,11 @@
 # Public beta publication and hosted checks
 
+## 094-B5 coordinated pricing
+
+January 1, 2027 UTC. [Owner decision and #095](DECISIONS.md#094-b5-pricing-release-decision) supersede the [B4 hold](#094-b4-pricing-release-hold). [Regression #41](https://github.com/tapearso-lab/comic-finder/actions/runs/53071066006) succeeded on main `e4c1bff2d3b0b13c76f9dbbb7373de05712ae441`. Both packages prepared before routing. Deployment `b93e035f-d75c-474a-bc00-b4efdb62f44c` routed 100% to `c40723f8-d098-41ff-95ea-f0b8671cf5de`. Verified modules and bindings before and after routing, then pushed [pages-beta 0e10ea1a08eb71280f0e58b798c254062c60586b](https://github.com/tapearso-lab/comic-finder/commit/0e10ea1a08eb71280f0e58b798c254062c60586b). [Pages deployment](https://github.com/tapearso-lab/comic-finder/actions/runs/53166018751) succeeded at 16:28:55 UTC.
+
+[Integrity and operational comparison](TEST_EVIDENCE.md#094-b5-publication-checks). Recovery remains [#092-F](#092-f-dale-roberts-activation). Check tip, forward-publish the full b621dac snapshot then promptly restore c3feaae0 at 100% per [B4 sequence](#compatibility-and-sequence). Reload stale tabs normally. Owner [Firefox checks](#proposed-firefox-owner-checks) pending under B5/B6. For validation pair 0.99 with 1.00 then swap fields so each submission remains invalid. Do not submit valid boundary values separately.
+
 ## 092-F Dale Roberts activation
 
 December 31, 2026 Central. Owner confirmed hosted Regression #39 on main `7b5655069461b22d26c7a9e5bed919241d0fbcbc`. [Pages run 52995748667](https://github.com/tapearso-lab/comic-finder/actions/runs/52995748667) published `b621dacf8645b5b00e0e6fa32bc7ff8bf17df12a`. Verified all 43 files, canonical HTML including disclosure and 40 served assets.
@@ -415,3 +421,48 @@ Use fresh signed-out desktop Chrome and Firefox profiles, synthetic inputs and a
 - [ ] Clear both categories, remove test exports and clipboard data, then discard the profiles. Record the public beta decision. Do not imply Safari, physical mobile, offline or production acceptance.
 
 If any essential check fails, withhold sign-off and preserve the first sanitized evidence. Seek authorization to unpublish the first release or restore the previous known-good source. Do not patch the hosted directory or integrity pin independently.
+
+## 094-B4 pricing release hold
+
+December 31, 2026 Central. [Qualification and failed Submit gate](TEST_EVIDENCE.md#094-b4-release-qualification). No publication, gateway calls or dealer access. GitHub pages-beta matches [#092-F](#092-f-dale-roberts-activation). Cloudflare management GETs confirmed that deployment, 100% version c3feaae0 and 19 bindings. Reece’s, High Grade and Dale operational and Superworld automatically held at epoch 2 are the last accepted state. Enabled route flags do not establish writer state. No live recheck.
+
+### Local snapshots
+
+Ignored build/094B4, source from e4c1bff. SHA-256 inventory below. Manifests use sorted relative paths within each tree. Source includes the retained #092-F packaging overlay. BETA uses the same gateway meta replacement, CNAME and empty .nojekyll as recovery. Only the shell and five modules differ from recovery. Both 43-file manifests checked. Fresh directory and asset checks passed, 37 modules, version `7f6e99a94be53f9f85ad789e`. Shell and Worker pins matched the exact binary directory.
+
+| File | SHA-256 |
+| --- | --- |
+| source.sha256 | 875cb33dc84bae2a7baa394aa5692043c650769e0c3746fd51c0ade539b97b5d |
+| BETA.sha256 | 7c129efb25d0fc4fa637974a3d58affe9fe810738ca3d5d5f838ce66c76a779f |
+| recovery.sha256 | fc72fbd9e0022f83a2414b66714390bd52b3ab551e74eacac15e5a1dc6e17b97 |
+| bundle/functional.js | ff8c1d3805ae8d4dd50f0ca09dcd63ae5c0514966ffa36afb6972be5beb036a1 |
+| Both Data modules | 13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245 |
+| rollback/functional.js | 7c1c2680956f4013713a3fb2d843a9d7f6f98119241b92362280ca239d3ed45c |
+
+Two clean-environment Wrangler 4.176.0 dry runs using source/gateway/cloudflare/092F.json produced identical JS and Data in bundle and repeat (380.86 KiB, gzip 78.49 KiB). Omit maps and README. Recovery matches the GitHub tip tree and retained #092-F BETA. Rebuilding 7b56550 with that overlay matched both retained Worker modules. The dry-run overlay lacks live bindings and must never be deployed directly.
+
+### Compatibility and sequence
+
+[Immutable manifest rule](GATEWAY_COORDINATION.md#scope-and-wire-format). API v1 and gateway tag reeces-1a match. Browser, Worker loader and request guard agree on http-1c. B1 already used that label at 292a80b. B2 changed eligibility and verification without changing normalized native plans. Thus 1c is fresh against public 1b and can identify the unchanged B1 planner, but alone cannot uniquely identify combined pricing. For the requested unique combined identifier, recommend a fresh matching revision before publication and pin its complete manifest. Never ship the B1-only package. Review the independent gateway release tag with the owner. Any identifier edit requires coordinated callers, guards, fixtures, refreshed assets and manifests, focused parity, mismatch and both-mount checks, hosted acceptance on the new SHA and a new release gate. No code change here.
+
+| Browser | Worker | Expected verification |
+| --- | --- | --- |
+| Public 1b | Public 1b | Existing scope and filters |
+| Public 1b | Candidate 1c | Unsupported revision, native only |
+| Candidate 1c | Public 1b | Unsupported revision, native only |
+| Candidate 1c | Candidate 1c | Combined pricing within eligible scope |
+
+Capabilities mismatch stops before challenge. A switch mid-search can reject an old request. Keep coverage unknown, no automatic retries or reinterpretation of grants. Loaded tabs retain their code. Cached old HTML may still select old assets. Version queries improve freshness without guaranteeing historical bytes on cache miss. Reload normally after propagation and verify shell, imports, pin and prior synthetic Activity with cache enabled per [warm-profile procedure](#warm-profile-procedure-085a). Never clear storage.
+
+After owner disposition, fresh preflight and separate authorization, stage both packages first. Switch Worker first and confirm version, module hashes and binding parity, then immediately publish the complete Pages tree. This puts the faster switch ahead of new clients and avoids serving new forms against a known old backend. Expect a verification gap until Pages propagates and tabs reload. No dual loading. Check canonical bytes and fresh and warm profiles.
+
+Preserve all 19 bindings including secrets by reference, routes, origins, expired private window, WRITER Coordinator and same SQLite v1 namespace, epochs, independent holds, rolling usage, 500 dealer ceiling, budgets, quotas, Invisible Turnstile and D45. No install, migration, reseed or hold reset. Stop on drift. For authorized recovery before Pages changes restore c3feaae0 alone. After both change, restore the complete b621dac tree by forward commit after tip check, then promptly route 100% to retained c3feaae0 with unchanged state. Verify both hashes, bindings and canonical frontend, then reload. If old version unavailable require reviewed exact two-module recovery with preserved bindings. Never force push.
+
+### Proposed Firefox owner checks
+
+Only after separate authorization. Include foreign editions. Check immediate keyboard-accessible Open and Copy without following links, one automatic Invisible validation per eligible search, independent results and Superworld native only. Wait for completion and quota spacing. Stop on restriction, unexpected uncertainty or suspected false zero. Record observations before continuing. No retries.
+
+1. Before valid searches try $0.99 in each bound separately. Expect inline $1 minimum, no links or verification. Check that $1.00 clears the minimum error before setting the next bounds.
+2. [Thor #148](research/dealers/reeces-rare-comics.md#094-b2-direct-asking-prices), Any, no grades, $49.99–$84.99. High Grade requests $49–$85 with exact local bounds. Reece’s verification retrieves blank price bounds and compares locally. Prior prices would retain $50 and $75 and exclude $40, $85 and higher.
+3. [Batman #130](TESTING.md#092-g-firefox-acceptance), raw only, exact 4.5, maximum $99.99, blank minimum. High Grade ceiling $100. Check Dale’s approximate keyword and inclusive cap. Historically two $99.99 copies.
+4. [Thor #999999](research/dealers/reeces-rare-comics.md#raw-intent-follow-up), raw only, 4.0–6.5, prices blank. Prior explicit empty. For Reece’s require “Dealer reported 0 results · Partial coverage” only on a complete explicit empty. If no empty occurs record that check as unobserved. Never infer stock from these examples.

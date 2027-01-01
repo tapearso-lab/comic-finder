@@ -17,6 +17,20 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 094-B6a Dale filtered inventory
+
+January 1, 2027 UTC. Three owner-authorized direct GETs to the canonical Dale `/search`, foreign included, no retries, follows, linked requests, challenges or public gateway calls. HTTP 200 HTML throughout. Original bodies and request records remain private in ignored build/094B6a. SHA-256 below. [Reduced fixtures and offline results](TEST_EVIDENCE.md#094-b6a-dale-investigation).
+
+| ID and UTC | Query | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| DRC-A 16:47:46 | `q=Thor+%23148&price=49.99&price_max=84.99` | 179026 | `80194a7801e86f805acc096ed888152a9cecca628a730628e1f6c7f221ed44c2` |
+| DRC-C 16:47:54 | `q=Thor+%23999999&label=raw&condition=4.0&condition_max=6.5` | 130836 | `76122fd3847eef83114832b0b167e748b50f9170921dcab96ad4f077a85cabe9` |
+| DRC-A0 16:48:02 | `q=Thor+%23148` | 146465 | `2a264193c4a65b35dad5b1b87b4b3434e103030811503afad4920e5493d17fa7` |
+
+All three reflected lowercase keywords in title and form. A reflected both prices and showed a Thor (1962-1996) #148 stock notice, followed by a separate in-stock section. Six recommendations included #148 IDs 18915 ($149.99), 18940 ($119.99), 28481 ($899.99) and three #147s including a $74.99 copy. A0 was needed to distinguish filtered absence from missing inventory. Its ordinary grid, page count and description agreed on three listings with precisely those #148 IDs and prices. No broader runtime retrieval is needed. C reflected raw and both grades, with the explicit no-products paragraph and no inventory or recommendations.
+
+The notice alone cannot distinguish absolute issue absence from filter exclusion. Require matching series, issue, reflected controls and a separate consistent recommendation grid. A single year or ordered year range must agree with the related heading. Other issues do not contradict an empty search. For unrestricted certification, a same-issue recommendation inside the inclusive requested bounds contradicts absence. Preserve [#092-D](#092-d-dale-roberts-inventory-evidence) potential inventory for same-issue holder or grade ambiguity. Do not count recommendations. A zero remains keyword-scoped. Unrecognized, contradictory or incomplete evidence remains unknown.
+
 ## 092-D Dale Roberts inventory evidence
 
 December 30, 2026 Central. Twelve direct GETs under D49. Three manual 308 observations and nine independently constructed canonical 200s. No challenges, retries, follows or linked requests. Numbers match the reduced tests/dale-N.txt fixtures for 200s. [#092-C4](PUBLIC_BETA.md#092-c4-canonical-dale-roberts-qualification) established Worker access for DRC-16 only.

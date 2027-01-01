@@ -1,14 +1,14 @@
 # Session handoff
 
-December 31, 2026 (US Central)
+January 1, 2027 (US Central)
 
 ## Most recent working session
 
-Main 292a80be9bf31324325239cf9736d21253a00a33 includes #094-B1 and its $1 amendment. Hosted Regression #40 passed. [#094-B2](TEST_EVIDENCE.md#094-b2-reeces-price-checks) remains uncommitted. Public Beta unchanged at [#092-F](PUBLIC_BETA.md#092-f-dale-roberts-activation), Pages b621dac and Worker c3feaae0.
+Main e4c1bff2d3b0b13c76f9dbbb7373de05712ae441 is the base for uncommitted B5 documentation and the local [B6a Worker correction](TEST_EVIDENCE.md#094-b6a-dale-investigation). [B5 published](PUBLIC_BETA.md#094-b5-coordinated-pricing) after #41 and [owner exception](DECISIONS.md#094-b5-pricing-release-decision). Preserve ignored build/094B4 snapshots, logs and failed Submit evidence.
 
 ## Next assignment
 
-Stop for owner review of [price filtering and root diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic). Root diagnostic passed without changes. Original 16/17 failure preserved, likely startup timeout unconfirmed. Both direct requests consumed. No further live qualification or publication authorized. Hosted Regression after authorized push. Before combined release coordinate a new immutable revision, browser and Worker compatibility, rollback and the [Activity median-of-five gate](PERFORMANCE.md#activity-submit-overhead-gate). See [current scope and deferrals](PROJECT_STATUS.md#current-engineering-milestone) and [priority order](ROADMAP.md#086b-3-portable-gateway-architecture).
+Pause [owner Firefox checks](PUBLIC_BETA.md#proposed-firefox-owner-checks) for review of B6a. All three Dale requests consumed. Preserve ignored build/094B6a. No deployment or further live requests authorized. Keep B5/B6 open. No agent searches. Complete separately approved #095 before the next application release. Preserve [B2 diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) including unresolved original failure. Both direct requests consumed. No further publication authorized. See [current scope](PROJECT_STATUS.md#current-engineering-milestone).
 
 ## Continuity
 

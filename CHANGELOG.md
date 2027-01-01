@@ -1,5 +1,9 @@
 # Changelog
 
+## January 1, 2027 · Beta pricing
+
+- Search prices start at $1.00. High Grade rounds native bounds outward to whole dollars. Verification checks exact price limits for High Grade and Reece’s. [Publication](docs/PUBLIC_BETA.md#094-b5-coordinated-pricing).
+
 ## December 26, 2026 · Permanent Beta domain
 
 - [Comic Finder](https://mycomicfinder.com/) now serves the existing affiliate release at the new address. Activity starts fresh there. [Cutover evidence](docs/TESTING.md#dom-2-publication). Verification remains off.

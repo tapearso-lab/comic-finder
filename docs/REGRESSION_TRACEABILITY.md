@@ -19,6 +19,10 @@ The #057 inventory covers all 13 active dealers, captured discovery, and separat
 
 The local denominator is full plus partial plus uncovered for implemented/shared scenarios. The comparison is against the committed #056 suite. The 26 new Dale query fixtures add complete outgoing parameter comparisons for cases that previously used individual criterion, equivalent-input or different-scope assertions. The shared additions cover exact combined Open/Copy, bounded CGC/PSA and CGC/CBCS, and visible Clipboard fallback. Percentages refer to the inventoried application contract.
 
+## Dale verification evidence
+
+[DRC-A, DRC-C and DRC-A0](HTTP_BETA_READINESS.md#094-b6a-dale-filtered-inventory) map to [A](../tests/dale-a.txt), [C](../tests/dale-c.txt) and [A0](../tests/dale-a0.txt) in the standalone [094-B6a Dale tests](../tests/grants.test.mjs). These check Worker response handling, separate from the unchanged native planner catalog. Retain [092-D controls](HTTP_BETA_READINESS.md#092-d-dale-roberts-inventory-evidence) and the [shared verification presentation](../tests/suite.mjs).
+
 ## Adding a trace
 
 Assign a stable fixture ID. Include normalized criteria or lossless test inputs, dealer, expected method, exact URL or parameter lists, link availability, relevant dispositions, codes and omissions. Preserve scope in the cited evidence. Keep scores, stock counts and expected dealer-state changes out of deterministic output. Use standalone tests for behavior that does not fit the shared fixture. Link evidence to tests in the index and run the report to verify both directions, stable IDs and local sources.

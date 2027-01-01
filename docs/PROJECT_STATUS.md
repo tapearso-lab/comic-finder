@@ -1,16 +1,16 @@
 # Project status
 
-**As of December 31, 2026 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of January 1, 2027 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**[#094-B2 pending owner review](TEST_EVIDENCE.md#094-b2-reeces-price-checks).** Reece’s local filtering implemented against two direct captures. [Root diagnostic passed 17/17](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic). Original failure did not reproduce and its cause remains unconfirmed. [#094-B1](TEST_EVIDENCE.md#094-b1-high-grade-prices) committed with Hosted Regression #40 passing. Combined release, revision coordination and Activity median-of-five remain open. HipComic deferred until the next weekly reset.
+**[#094-B5 pricing live](PUBLIC_BETA.md#094-b5-coordinated-pricing).** B5/B6 remain open. Firefox acceptance paused for [#094-B6a Worker review](TEST_EVIDENCE.md#094-b6a-dale-investigation). The local correction is unpublished. [Submit exception and mandatory #095](DECISIONS.md#094-b5-pricing-release-decision) before the next application release. HipComic deferred until the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 
 **Continuous public Beta.** [#088-E](TESTING.md#088-e-frontend-acceptance) records the earlier Managed prompts. Issue 1 remains open for owner disposition. [Monitoring-only operation](TESTING.md#continuous-beta-verification) continues. No daily infrastructure expiration. [Rolling dealer ceiling](TESTING.md#reeces-beta-limit-migration) remains 500. Owner manages edge rules. Provider exhaustion can interrupt verification while native links remain available.
 
-**Open production qualification.** Production readiness is unchanged and no dealer is production-ready. The [beta-only exceptions](PROJECT_STATUS_HISTORY.md#checkpoints) leave the failed virtual-clock cell, four deferred pressure cells and the 10 ms cold-startup overhead limit unresolved. The 2 ms submit target is judged by the median-of-five gate and passes on local desktop evidence, with physical iPhone measurement open. Affiliate commission attribution remains unverified. Reece’s restricted qualification is accepted for a bounded workload only. Hosted prerequisites and broader release acceptance remain open.
+**Open production qualification.** Production readiness is unchanged and no dealer is production-ready. The [beta-only exceptions](PROJECT_STATUS_HISTORY.md#checkpoints) leave the failed virtual-clock cell, four deferred pressure cells and the 10 ms cold-startup overhead limit unresolved. The 2 ms submit target is judged by the median-of-five gate and failed on the pricing candidate, with physical iPhone measurement open. Affiliate commission attribution remains unverified. Reece’s restricted qualification is accepted for a bounded workload only. Hosted prerequisites and broader release acceptance remain open.
 
 [Earlier checkpoints](PROJECT_STATUS_HISTORY.md#checkpoints) and the background below are historical.
 

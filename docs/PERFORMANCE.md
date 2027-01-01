@@ -116,6 +116,8 @@ The [targeted capture fixture](../tests/activity-capture.mjs) saved 35 submissio
 
 ## Activity submit overhead gate
 
+[One-time B5 exception and #095 prerequisite](DECISIONS.md#094-b5-pricing-release-decision). The original failed disposition and thresholds remain in force.
+
 December 24, 2026. The owner-approved [gate](DECISIONS.md#activity-submit-overhead-gate) judges the 2 ms handler overhead as the median of five consecutive paired p95 runs, with no single run above 3 ms. It applies to submit, Open and Copy on unthrottled desktop Chrome. Keep it a release-checkpoint procedure, outside ordinary functional tests.
 
 Run from the repository root on an otherwise idle host and an unchanged revision, with `CHROME_BINARY` set:

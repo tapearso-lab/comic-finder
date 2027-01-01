@@ -1,5 +1,11 @@
 # Decisions
 
+## 094-B5 pricing release decision
+
+January 1, 2027. Owner approved coordinated publication of combined B1/B2 at main `e4c1bff2d3b0b13c76f9dbbb7373de05712ae441`. Retain API v1, immutable `http-1c`, `reeces-1a` and the existing directory pin. The planner revision distinguishes public 1b and retains B1 planning semantics. It cannot identify the combined build alone. Use [publication identities and module hashes](PUBLIC_BETA.md#094-b5-coordinated-pricing) for that purpose. Never publish B1 alone. This supersedes the B4 recommendation to mint another revision.
+
+Owner granted a one-time exception only for this SHA and combined release. [All five original measurements](TEST_EVIDENCE.md#094-b4-release-qualification) stand as failed for Submit (2.4 ms median, 4.1 ms maximum against 2.0 and 3.0). Historical comparison spans unrelated application evolution and cannot isolate Activity overhead. No threshold changes or replacement runs. Owner approved separate #095 to compare equivalent application revisions with Activity recording enabled and disabled. Complete it before the next application release.
+
 ## Documentation governance
 
 Owner accepted and closed #087B-3DOC-A on the five-domain model and phased migration. #087B-3DOC-B1 introduces [routing](CONTEXT.md) at existing paths.

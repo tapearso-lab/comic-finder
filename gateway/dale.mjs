@@ -86,32 +86,47 @@ function readCard(card, f, suggestion = false) {
       (f.condition && +n < +f.condition) || (f.condition_max && +n > +f.condition_max) ||
       !/^(?:\d+|\d{1,3}(?:,\d{3})+)\.\d\d$/.test(price) || !Number.isFinite(amount) ||
       (f.price && amount < +f.price) || (f.price_max && amount > +f.price_max)) return;
-  return { id: links[0][2], title: identity[1], issue: identity[2],
+  return { id: links[0][2], amount, title: identity[1], issue: identity[2],
     variant: Boolean(identity[3]) || /variant|edition|printing|newsstand|cover [a-z]\b/i.test(note) };
 }
 
 const potential = () => ({ evidence: 'positive', fidelity: 'partial', omitted: [] });
 
-// A wantlist notice can sit beside unfiltered in-stock recommendations.
-// Only signal possible inventory, never attribute these prices or grades to the search.
-function suggestions(results, c) {
-  const notice = /<b>([^<>]+) \((\d{4})\) #(\d+)<\/b> isn&#x27;t in stock right now\./.exec(results);
-  if (!notice || notice[1].toLowerCase() !== c.title.toLowerCase() || notice[3] !== c.issue ||
-      !results.includes(notice[1] + ' (' + notice[2] + ')' + ' in stock</a></h4>') ||
-      !once(results, '<div data-height="sml">') || /\d+ books?\b/.test(results)) return null;
+const keywordEmpty = () => ({ evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] });
+
+// The stock notice describes the filtered search. The separate shelf is unfiltered.
+// A matching recommendation can contradict the notice but cannot prove a listing.
+function suggestions(results, c, html) {
+  const notice = /<p><b>([^<>]+) \((\d{4})(?:-(\d{4}))?\) #(\d+)<\/b> isn&#x27;t in stock right now\.<\/p>/.exec(results);
+  if (!notice || notice[1].toLowerCase() !== c.title.toLowerCase() || notice[4] !== c.issue ||
+      (notice[3] && notice[3] < notice[2]) || !once(html, 'in stock right now') ||
+      !once(results, '<article data-box="default"><header><h4>') ||
+      !once(results, '<div data-height="sml">') || !once(html, 'data-height=') ||
+      !results.endsWith('</button>' + '</div>'.repeat(5) + '</article>') ||
+      /\d+ books?\b|Comics matching &quot;/.test(html)) return null;
+  const series = notice[1] + ' (' + notice[2] + (notice[3] ? '-' + notice[3] : '') + ')';
+  const heading = '>' + series + ' in stock</a></h4></header><div data-height="sml">';
+  if (!once(results, heading) || results.indexOf('<article') < notice.index ||
+      results.indexOf(heading) < results.indexOf('<article')) return null;
   const cards = results.split('<div data-height="sml">')[1].split('<div><div><div><div><a href="/itm/');
   if (cards.shift() !== '<div>' || !cards.length || cards.length > 6 ||
-      results.split('Add to Cart').length !== cards.length + 1 || results.split('/itm/').length !== 2 * cards.length + 1)
+      html.split('Add to Cart').length !== cards.length + 1 || html.split('/itm/').length !== 2 * cards.length + 1)
     return null;
   const ids = new Set();
   let related = false;
   for (const card of cards) {
     const row = readCard('<a href="/itm/' + card, {}, true);
-    if (!row || ids.has(row.id) || row.title.toLowerCase() !== c.title.toLowerCase()) return null;
+    if (!row || row.variant || !once(card, '$') || ids.has(row.id) ||
+        row.title.toLowerCase() !== c.title.toLowerCase()) return null;
     ids.add(row.id);
-    related ||= row.issue === c.issue;
+    if (row.issue !== c.issue) continue;
+    related = true;
+    if (c.certification === 'any' && (!c.priceMin || row.amount >= +c.priceMin) &&
+        (!c.priceMax || row.amount <= +c.priceMax)) return null;
   }
-  return related ? potential() : null;
+  // Only the price-only exclusion has an unfiltered control. Keep the prior
+  // uncertainty for same-issue recommendations with holder or grade filters.
+  return related && c.certification !== 'any' ? potential() : keywordEmpty();
 }
 
 export function classifyDale(page, c) {
@@ -119,7 +134,12 @@ export function classifyDale(page, c) {
   const f = filters(c);
   const html = page.replace(/<script\b[^>]*>[^]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '')
     .replace(/ (?:class|style|id|srcSet|src|sizes|loading|width|height|decoding|data-nimg)="[^"]*"/g, '');
-  if (!once(html, '<title>') || !html.includes('<title>Search Results for ' + f.q + ' | DaleRobertsComics.com</title>') ||
+  // Dale also echoes the entire ASCII query in lowercase. Require the form
+  // and listing metadata to use the same spelling as the page title.
+  const query = /<title>Search Results for ([^<>]+) \| DaleRobertsComics\.com<\/title>/.exec(html)?.[1];
+  if (query !== f.q && query !== f.q.toLowerCase()) return null;
+  f.q = query;
+  if (!once(html, '<title>') ||
       !once(html, 'Filter Results') ||
       /page=\d|<script\b|<template\b|<noscript\b/i.test(html)) return null;
   const start = html.indexOf('<article data-box="default">');
@@ -130,13 +150,13 @@ export function classifyDale(page, c) {
   if (!once(results, '>Best match</option>') || !once(html, '<meta name="description"') ||
       !once(html, '</html>') || !once(html, '</body>')) return null;
   if (html.split('<article').length === 3 && html.split('</article>').length === 3 &&
-      results.endsWith('</article>') && !results.includes(empty)) return suggestions(results, c);
+      results.endsWith('</article>') && !results.includes(empty)) return suggestions(results, c, html);
   if (!once(html, '<article') || !once(html, '</article>') || results.includes('in stock right now')) return null;
   const count = /<\/button><div><p>([1-9]\d*) (books?)<\/p>/.exec(results);
   if (results.includes(empty)) {
     return !count && once(results, empty) && results.endsWith(empty + '</div>') &&
       !/\/itm\/|Add to Cart|data-height=|\d+ books?\b|Comics matching &quot;/.test(html) ?
-      { evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] } : null;
+      keywordEmpty() : null;
   }
   const total = Number(count?.[1]);
   const grid = '<div data-height="default">';

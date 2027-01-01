@@ -3975,3 +3975,58 @@ test('094-B2 complete direct Reece captures, price boundaries and partial fideli
   for (const title of ['ACTION COMICS ANNUAL', 'ACTION COMICS VARIANT'])
     assert.notEqual(classifyReece(page.replaceAll('ACTION COMICS', title), c)?.count, 0);
 });
+
+const thorCases = {
+  a: { issue: '148', priceMin: '49.99', priceMax: '84.99' },
+  c: { issue: '999999', certification: 'raw', gradeMode: 'range', gradeMin: '4.0', gradeMax: '6.5' },
+  a0: { issue: '148' },
+};
+for (const [id, input] of Object.entries(thorCases)) {
+  test('094-B6a Dale Thor ' + id + ' preserves keywords, native link and coverage', async () => {
+    const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...input }).criteria;
+    const page = read('tests/dale-' + id + '.txt').toString();
+    const [link] = planner.plan(c).dealers.find(d => d.dealerId === daleId).links;
+    const original = link.url;
+    const sent = [];
+    const route = daleRoute(link, c, undefined, url => {
+      sent.push(new URL(url).search);
+      return new Response(page, { headers: drcHeaders });
+    });
+    const reply = await route.send({ url: original, deadline: Date.now() + 5000, maxBytes: 1048576 });
+    assert.deepEqual(sent, [{ a: '?q=Thor+%23148&price=49.99&price_max=84.99',
+      c: '?q=Thor+%23999999&label=raw&condition=4.0&condition_max=6.5', a0: '?q=Thor+%23148' }[id]]);
+    assert.equal(link.url, original);
+    assert.equal(route.policy.limits.search, 1);
+    const facts = route.policy.classify(reply.body, c);
+    const result = normalizeReece('html', facts);
+    assert.equal(result.outcome, id === 'a0' ? 'exact-positive' : 'partial');
+    assert.equal(result.count, id === 'a0' ? 3 : 0);
+    assert.equal(result.coverageComplete, id === 'a0');
+    assert.deepEqual(classifyDale(page, { ...c, title: 'thor' }), facts);
+    for (const bad of [null, '', page.slice(0, -20), page.replace('value="thor #', 'value="other #'),
+      page.replace('for thor #', 'for other #'), page.replace('Best match', 'Other')])
+      assert.equal(classifyDale(bad, c), null);
+    if (id === 'c') {
+      for (const bad of [page.replace('6.5', '6.0'), page.replace('value="raw"', 'value="cgc"'),
+        page.replace('no products', 'some products'), page.replace('</body>', 'Add to Cart</body>')])
+        assert.equal(classifyDale(bad, c), null);
+    }
+  });
+}
+
+test('094-B6a Dale distinguishes recommendations from qualifying and contradictory stock', () => {
+  const c = normalizeCriteria({ title: 'thor', ...thorCases.a }).criteria;
+  const page = read('tests/dale-a.txt').toString();
+  const unrelated = page.replaceAll('Thor #148', 'Thor #146').replaceAll('thor-148-', 'thor-146-');
+  assert.equal(classifyDale(unrelated, c)?.count, 0);
+  for (const [from, to] of [['$149.99', '$49.99'], ['$119.99', '$84.99'], ['149.99', 'invalid'],
+    ['$149.99', '$74.99</div><div>$149.99'], ['Thor #148', 'Thor #148 Variant'],
+    ['49.99"', '50.00"'], ['#148</b>', '#147</b>'], ['1962-1996) in stock', '1962) in stock'],
+    ['Add to Cart', 'Sold'], ['18940', '18915'], ['data-height="sml"', 'data-height="default"'],
+    ['</body>', '1 book</body>'], ['Vintage comic', 'Comics matching &quot;thor #148&quot;: 2 books'],
+    ['</article></article>', '<div>more</div></article></article>'],
+    ['right now.', 'right now. in stock right now.']]) {
+    assert.ok(page.includes(from), from);
+    assert.equal(classifyDale(page.replaceAll(from, to), c), null, from);
+  }
+});
