@@ -17,7 +17,7 @@ export function browserGateway(criteria, config, page = location) {
 export function transport(endpoint, field, tester) {
   return {
     release: 'reeces-1a',
-    plannerRevision: 'http-1b',
+    plannerRevision: 'http-1c',
     async send({ method, path, body }, signal) {
       const headers = tester ? { Authorization: 'Bearer ' + tester } : {};
       if (body) headers['Content-Type'] = 'application/json';
