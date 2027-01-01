@@ -1,5 +1,9 @@
 # Decisions
 
+## 095 Activity comparison
+
+January 1, 2027. Owner approved measuring incremental recording with both persistent categories off versus on in identical configured copies of the candidate. Keep common logger, planning, verification presentation, rendering and interaction work in both arms. Use [isolated test mounts](PERFORMANCE.md#activity-submit-overhead-gate) and retain the [five-run rule](#activity-submit-overhead-gate) independently for all three handlers. Overall responsiveness and startup objectives remain independent. The [B4 failure and B5 exception](#094-b5-pricing-release-decision) retain their original scope.
+
 ## 094-B5 pricing release decision
 
 January 1, 2027. Owner approved coordinated publication of combined B1/B2 at main `e4c1bff2d3b0b13c76f9dbbb7373de05712ae441`. Retain API v1, immutable `http-1c`, `reeces-1a` and the existing directory pin. The planner revision distinguishes public 1b and retains B1 planning semantics. It cannot identify the combined build alone. Use [publication identities and module hashes](PUBLIC_BETA.md#094-b5-coordinated-pricing) for that purpose. Never publish B1 alone. This supersedes the B4 recommendation to mint another revision.

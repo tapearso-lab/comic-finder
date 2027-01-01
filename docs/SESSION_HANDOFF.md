@@ -4,11 +4,11 @@ January 1, 2027 (US Central)
 
 ## Most recent working session
 
-Main e4c1bff2d3b0b13c76f9dbbb7373de05712ae441 is the base for uncommitted B5 documentation and the local [B6a Worker correction](TEST_EVIDENCE.md#094-b6a-dale-investigation). [B5 published](PUBLIC_BETA.md#094-b5-coordinated-pricing) after #41 and [owner exception](DECISIONS.md#094-b5-pricing-release-decision). Preserve ignored build/094B4 snapshots, logs and failed Submit evidence.
+Main b27f59322409c8ea7a396a23ce9e395c5285f5cf includes [B6a](TEST_EVIDENCE.md#094-b6a-dale-investigation), unpublished. Regression #42 passed. [B5 remains live](PUBLIC_BETA.md#094-b5-coordinated-pricing). Uncommitted [#095 fixture and evidence](TEST_EVIDENCE.md#095-activity-qualification) await review. One qualification completed. Submit exceeded the run ceiling. Preserve ignored build/095, build/094B4 and build/094B6a including recovery artifacts and both failures.
 
 ## Next assignment
 
-Pause [owner Firefox checks](PUBLIC_BETA.md#proposed-firefox-owner-checks) for review of B6a. All three Dale requests consumed. Preserve ignored build/094B6a. No deployment or further live requests authorized. Keep B5/B6 open. No agent searches. Complete separately approved #095 before the next application release. Preserve [B2 diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) including unresolved original failure. Both direct requests consumed. No further publication authorized. See [current scope](PROJECT_STATUS.md#current-engineering-milestone).
+Stop for owner review of Submit order effects and Dale release disposition. No repeat, commit, push, deployment or live requests authorized. Hosted #095 acceptance pending. Keep B5/B6 open and Firefox checks paused. All three Dale requests and both [B2 diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) requests consumed. Original B2 failure unresolved. See [current scope](PROJECT_STATUS.md#current-engineering-milestone).
 
 ## Continuity
 

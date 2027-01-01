@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 
 const profile = await mkdtemp(join(tmpdir(), 'activity-test-'));
@@ -13,6 +13,10 @@ const server = createServer(async (req, res) => {
   req.url = req.url.split('?')[0];
   res.setHeader('Cache-Control', 'no-store');
   if (stage === 'workspace' && req.url.startsWith('/comic-finder/')) req.url = req.url.slice('/comic-finder'.length);
+  if (stage === 'capture') {
+    req.url = req.url.replace(/^\/(comic-finder|recording)\//, '/');
+    res.setHeader('Content-Security-Policy', "connect-src 'self'; frame-src 'self'; img-src 'self' data:");
+  }
   if (stage === 'capture' && req.url === '/profile') {
     profiling = true;
     res.end();
@@ -21,10 +25,6 @@ const server = createServer(async (req, res) => {
     for await (const part of req) body += part;
     res.end();
     result.resolve(JSON.parse(body));
-  } else if (/^\/baseline\/(index.html|styles.css|favicon.svg|data\/dealers.runtime.json|js\/[a-z-]+\.mjs)$/.test(req.url)) {
-    const types = { html: 'text/html', css: 'text/css', svg: 'image/svg+xml', json: 'application/json', mjs: 'text/javascript' };
-    res.setHeader('Content-Type', types[req.url.split('.').at(-1)]);
-    res.end(execFileSync('git', ['show', 'cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907:' + req.url.slice(10)]));
   } else if (req.url === '/') {
     res.setHeader('Content-Type', 'text/html');
     const invocation = stage === 'workspace' ? "await (await import('/tests/activity-workspace.mjs')).testWorkspace()"

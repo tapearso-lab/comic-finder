@@ -1,5 +1,27 @@
 # Acceptance and operational evidence
 
+## 095 Activity qualification
+
+January 1, 2027 Central. GitHub main, origin/main and initially clean local main matched `b27f59322409c8ea7a396a23ce9e395c5285f5cf`. [Regression #42](https://github.com/tapearso-lab/comic-finder/actions/runs/53168891277) passed all 16 full CI jobs in 79.64 s against e4c1bff, including browser mounts, security and the earlier Activity fixture. Live and acceptance jobs skipped. Billing unverified. This covers committed B6a only. Hosted verification of #095 awaits authorized push.
+
+The handler runner mixed historical and current work. The new mount check first failed on the old runner after loopback EPERM was resolved. A development queue check required an unlocked reader. Corrected by unlocking outside measurement and dismissing before the locked series. Stable focused capture passed 1,229 checks across 14 methods. Selection and offline automation passed. CLI passed 345 with 26 browser skips, 1,843 exact comparisons over 823 inputs and 289/289 local traces. The plan inferred full for shared tests and TESTING.md. Owner excluded comprehensive local execution. No unrelated suites or live checks.
+
+**Submit failed the [incremental gate](PERFORMANCE.md#095-incremental-recording-procedure).** One authorized series on Apple M5 Pro, headless unthrottled Chrome 159.0.8154.113. Waited for owner-confirmed idle host (94.85% idle preflight), no concurrent test work. All 43 manifest entries unchanged through qualification including the uncommitted capture fixture (SHA-256 prefix 0c47df2aaf78) and runner (e760b19bbfa1). Raw reports, exit codes and hashes retained under ignored build/095. All five exited 0 for functional integrity. Each passed 1,229 checks with 30 complete retained pairs, 30 separate profiles, 35 enabled parents, 70 verified actions and 74 diagnostics versus zero in all three disabled stores. Recomputed all 15 signed paired p95s from raw samples. Times in ms.
+
+| Run | Submit | Open | Copy | Submit disabled p95 | Submit enabled p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.3 | 0.1 | 0.2 | 3.6 | 4.7 |
+| 2 | 1.6 | 0.1 | 0.2 | 3.4 | 4.3 |
+| 3 | 1.5 | 0.1 | 0.2 | 3.5 | 4.6 |
+| 4 | 1.3 | 0.1 | 0.2 | 3.5 | 4.2 |
+| 5 | 3.4 | 0.2 | 0.2 | 4.7 | 6.1 |
+| Median | 1.5 | 0.1 | 0.2 | | |
+| Maximum | 3.4 | 0.2 | 0.2 | | |
+
+All medians passed 2.0. Only Submit exceeded 3.0. Run 5 retained pairs 12, 14, 20, 22, 24 and 30 exceeded 2.0, all disabled first. Pair 22 added 3.8 (2.3 to 6.1), pair 24 added 3.4 (3.8 to 7.2), determining rank 29. All five runs had higher median deltas with disabled first (0.8, 0.6, 1.1, 0.9, 1.3) than enabled first (0.2, 0.4, 0.4, 0.3, 0.4). Alternation also varies time since the same frame last ran. Both arms slowed at p95 in run 5. Separate pre-render outside-planning p95 stayed 0.6 throughout. That probe cannot attribute individual timed spikes. Order association warrants investigation of scheduling, rendering and background writer work. No cause established. No runs replaced or repeated.
+
+Under T21 the frontend matches B5 and these results carry forward for a Worker-only Dale change while measured inputs, fixture and dependencies match. Carry the failed Submit disposition too. No passing release clearance or extension of the [B5 exception](DECISIONS.md#094-b5-pricing-release-decision). Owner review required before further qualification or release.
+
 ## 094-B6a Dale investigation
 
 January 1, 2027. Owner Firefox A and C showed unavailable, intervening B reported two Batman #130 raw 4.5 copies at the $99.99 cap. During 16:32–16:37 UTC read-only Cloudflare analytics showed three completed Dale HTTP 200 subrequests in order (179026, 147536, 177869 bytes), three corresponding ledger charges, zero Worker errors in 29 invocations. Dale enabled, epoch 0, neither hold, no restriction diagnostic. Superworld automatic epoch 2 matched its prior 403. Resource stop false. No gateway probe. B5 did not change Dale routing or extraction.

@@ -5,7 +5,7 @@ import { connect } from '../js/activity/capture.mjs';
 import { serializer } from '../js/activity/export.mjs';
 import { destination } from '../js/activity/destinations.mjs';
 import { openActivity } from '../js/activity/storage.mjs';
-import { openDatabase, transaction, request, history, diagnostics } from '../js/activity/database.mjs';
+import { openDatabase, transaction, request, history, actions, diagnostics } from '../js/activity/database.mjs';
 
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const levels = ['DEBUG', 'INFO', 'WARN', 'ERROR', 'OFF'];
@@ -225,20 +225,26 @@ export async function testCapture() {
   check(events.filter(event => event.code === 'metadata.stage').length === 8, 'metadata milestones');
   frame.remove();
   await vault.configure(diagnostics, { threshold: 'INFO' });
-  const handlers = await handlerChecks(check, keys);
+  const handlers = await handlerChecks(check);
   db.close();
   vault.close();
   return { passed, methods: methods.size, handlers };
 }
 
-async function handlerChecks(check, keys) {
+async function handlerChecks(check) {
   const shell = await (await fetch('/index.html')).text();
+  // #095. Both mounts must serve the current shell and versioned import map.
+  const mounts = { baseline: '/comic-finder/', capture: '/recording/' };
+  for (const mount of Object.values(mounts)) {
+    const response = await fetch(mount + 'index.html');
+    check(response.ok && await response.text() === shell, 'current shell at ' + mount);
+  }
   async function load(fault) {
     const frame = document.createElement('iframe');
     frame.style.cssText = 'position:fixed;left:0;top:0';
     frame.width = 1024;
     frame.height = 768;
-    if (fault === 'baseline' || fault === 'enabled') frame.src = fault === 'baseline' ? '/baseline/index.html' : '/index.html';
+    if (fault in mounts || fault === 'enabled') frame.src = (mounts[fault] ?? '/') + 'index.html';
     else {
       const inject = {
         denied: "IDBFactory.prototype.open = () => { throw Error('denied'); };",
@@ -256,16 +262,37 @@ async function handlerChecks(check, keys) {
     form.elements.title.value = 'Batman';
     const writes = [];
     Object.defineProperty(win.navigator, 'clipboard', { value: { writeText(url) { writes.push(url); } } });
-    await pause(100);
+    let writer;
+    if (fault in mounts) {
+      check(doc.querySelector('[name="verification-gateway"]').dataset.stage === 'OFF', 'offline gateway');
+      const probe = doc.createElement('script');
+      probe.type = 'module';
+      probe.textContent = "import { activityVault } from './js/logger.mjs'; window.writer = activityVault;";
+      doc.head.append(probe);
+      for (let i = 0; i < 300; i++) {
+        writer = win.writer?.();
+        if (writer && !doc.querySelector('#controls').disabled) break;
+        await pause(10);
+      }
+      check(writer, 'writer initialization ' + fault);
+    } else await pause(100);
     check(!doc.querySelector('#controls').disabled, 'ready ' + fault);
-    return { frame, doc, form, writes };
+    return { frame, doc, form, writes, writer };
   }
-  async function exercise({ doc, form, writes }) {
+  async function exercise(target) {
+    const { doc, form, writes, writer } = target;
+    if (writer) {
+      const status = writer.status();
+      check(status.setup && status.locked && status.urls && !status.suspended.length &&
+        status.history === target.enabled && status.preferences[diagnostics] === target.enabled &&
+        status.preferences.threshold === 'INFO' && writer.accepts('INFO') === target.enabled, 'recording policy');
+    }
     doc.defaultView.frameElement.style.zIndex = '1';
     doc.defaultView.focus();
     form.elements.title.focus();
     // Flush the preceding frame change before timing the user action.
     form.getBoundingClientRect();
+    if (writer) check(doc.hasFocus() && doc.activeElement === form.elements.title, 'title focus');
     const start = performance.now();
     form.requestSubmit();
     const submit = performance.now() - start;
@@ -284,6 +311,14 @@ async function handlerChecks(check, keys) {
     await Promise.resolve();
     const copy = performance.now() - beginCopy;
     check(writes.pop() === link.href && link.href.startsWith('https://reececomics.com/'), 'isolated actions');
+    if (writer) {
+      check(doc.activeElement === doc.querySelector('#results-heading') &&
+        doc.defaultView.innerWidth === 1024 && doc.defaultView.innerHeight === 768, 'result focus and viewport');
+      target.url = link.href;
+      target.rendered = JSON.stringify([[...new FormData(form)], doc.activeElement.textContent,
+        [...doc.querySelectorAll('article')].map(article => [article.textContent,
+          [...article.querySelectorAll('a')].map(a => a.href)])]);
+    }
     doc.defaultView.frameElement.style.zIndex = '0';
     return { submit, open, copy };
   }
@@ -294,9 +329,28 @@ async function handlerChecks(check, keys) {
     await exercise(target);
     target.frame.remove();
   }
-  const baseline = await load('baseline');
-  const capture = await load('enabled');
-  const before = (await keys(history)).length;
+  async function settle(writer) {
+    // Queue accounting requires an unlocked reader outside the timed series.
+    await writer.unlock('fixture');
+    for (let i = 0; i < 300; i++) {
+      const usage = await writer.usage();
+      check(!usage.drops && !writer.status().suspended.length, 'healthy writer');
+      if (!usage.pending) return;
+      await pause(10);
+    }
+    throw Error('handler queue timeout');
+  }
+  async function prepare(name, enabled) {
+    const vault = await openActivity(mounts[name]);
+    await vault.setup('fixture', { [history]: enabled, [diagnostics]: enabled, urls: true });
+    vault.close();
+    const target = await load(name);
+    await settle(target.writer);
+    target.writer.dismiss();
+    return { ...target, enabled, name };
+  }
+  const baseline = await prepare('baseline', false);
+  const capture = await prepare('capture', true);
   const samples = [];
   for (let i = 0; i < 35; i++) {
     const pair = {};
@@ -304,13 +358,34 @@ async function handlerChecks(check, keys) {
       pair[target === capture ? 'capture' : 'baseline'] = await exercise(target);
       await pause(40);
     }
+    check(baseline.rendered === capture.rendered, 'equivalent criteria, viewport, focus and results ' + i);
     if (i >= 5) samples.push(pair);
   }
-  // Let the final asynchronous commit settle outside all timed intervals.
-  await pause(250);
-  const saved = (await keys(history)).length - before;
-  baseline.frame.remove();
-  capture.frame.remove();
+  check(samples.length === 30 && samples.every(pair => ['baseline', 'capture'].every(arm =>
+    ['submit', 'open', 'copy'].every(key => Number.isFinite(pair[arm]?.[key])))), 'complete pairs');
+  async function verify({ writer, name, frame, url }, expected) {
+    await settle(writer);
+    const db = await openDatabase('comic-finder-activity:' + mounts[name]);
+    const keys = storeName => transaction(db, false, (_, store) => request(store(storeName).getAllKeys()));
+    const ids = await keys(history);
+    const actionCount = (await keys(actions)).length;
+    const diagnosticCount = (await keys(diagnostics)).length;
+    check(ids.length === expected && actionCount === expected * 2 &&
+      (expected ? diagnosticCount > 0 : diagnosticCount === 0), 'isolated counts ' + name);
+    for (const id of ids) {
+      const row = await writer.get(history, id);
+      const result = row.results.find(item => item.url === url);
+      check(row.state === 'planned' && row.criteria.title === 'Batman' && result &&
+        row.actions.map(action => action.type).sort().join() === 'copySucceeded,openInvoked' &&
+        row.actions.every(action => action.linkKey === result.linkKey), 'paired actions ' + id);
+    }
+    db.close();
+    frame.remove();
+    return { saved: ids.length, actionCount, diagnosticCount };
+  }
+  const disabled = await verify(baseline, 0);
+  const enabled = await verify(capture, 35);
+  const saved = enabled.saved;
   const p95 = values => values.sort((a, b) => a - b)[Math.ceil(values.length * 0.95) - 1];
   const timings = Object.fromEntries(['submit', 'open', 'copy'].map(key => {
     const added = samples.map(pair => pair.capture[key] - pair.baseline[key]);
@@ -340,5 +415,5 @@ async function handlerChecks(check, keys) {
   const evidence = JSON.stringify({ timings, saved, costs });
   check(saved === 35, 'timed submission count ' + evidence);
   check(Object.values(costs).every(Number.isFinite) && costs.connectMs >= 0, 'profile hooks ' + evidence);
-  return { timings, saved, costs };
+  return { timings, saved, costs, disabled, enabled, samples };
 }

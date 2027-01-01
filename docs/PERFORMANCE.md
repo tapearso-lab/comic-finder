@@ -120,14 +120,25 @@ The [targeted capture fixture](../tests/activity-capture.mjs) saved 35 submissio
 
 December 24, 2026. The owner-approved [gate](DECISIONS.md#activity-submit-overhead-gate) judges the 2 ms handler overhead as the median of five consecutive paired p95 runs, with no single run above 3 ms. It applies to submit, Open and Copy on unthrottled desktop Chrome. Keep it a release-checkpoint procedure, outside ordinary functional tests.
 
-Run from the repository root on an otherwise idle host and an unchanged revision, with `CHROME_BINARY` set:
+### 095 incremental recording procedure
+
+The [handler fixture](../tests/activity-capture.mjs) uses two 1024 × 768 frames in one disposable Chrome profile. The runner strips both mount prefixes before reading the same shell, versioned modules, styles and runtime directory. Each mount has its own Activity database and notification channel. Setup finishes before navigation. Both vaults have URL retention on and INFO configured. History and persistent diagnostics are both off at `/comic-finder/` and both on at `/recording/`. Check the app's own writer, drain startup work and dismiss the reader before timing locked writes. Common correlation and disabled-policy handling remain in the control.
+
+Alternate order across five warmup pairs and 30 retained pairs, with 40 ms after each arm. Focus the title and flush layout before Submit. Time `requestSubmit()` through synchronous validation, planning, logging, projection where enabled, queue admission, result rendering, heading focus and scroll request. Time Open through the Reece’s link click including its recording listener and navigation cancellation. Time Copy through the button click and two microtask checkpoints including mocked clipboard success, action recording and status update. Other queued microtasks can run during Copy. Synchronous cloning, serialization and scheduling count where incurred. No wait for encryption, database commits, paint, actual clipboard or dealer navigation. Background work can still affect scheduling. Initialization, equivalence and durable record checks and the separate instrumented profile are outside the intervals.
+
+For each action sort the 30 signed enabled-minus-disabled differences and use rank 29. Keep absolute arm p95s separately. Preserve all samples, raw reports and exit codes. Run once per authorized qualification on an otherwise idle host with unchanged inputs, an empty output directory and `CHROME_BINARY` set:
 
 ```sh
+mkdir -p build
+mkdir build/activity-gate || exit 1
 for run in 1 2 3 4 5; do
-  node tests/run-activity-storage.mjs "$CHROME_BINARY" --capture | grep -o '"submit":{[^}]*}'
+  node tests/run-activity-storage.mjs "$CHROME_BINARY" --capture >"build/activity-gate/$run.log" 2>&1
+  code=$?
+  echo "$code" >"build/activity-gate/$run.exit"
+  [ "$code" = 0 ] || exit "$code"
 done
 ```
 
-Read `pairedDelta` from each line, round to 0.1 ms and take the median. Record all five values and the revision. Do not drop or replace a run.
+For each action read `handlers.timings` → `pairedDelta` from all five reports, round to 0.1 ms and check both median and maximum. Incomplete evidence cannot qualify. Record all five values and the revision. Do not drop or replace a run.
 
-**December 24 evidence.** Revision `e5d0cec`, whose runtime code matches FE-3 at `2891c7c`. Apple M3, headless Chrome, 13 consecutive runs. Paired submit p95 in order: 2.0, 2.0, 1.8, 2.0, 1.8, 2.0, 2.7, 1.7, 1.7, 1.6, 1.6, 1.5, 1.6 ms. The median was 1.8 ms and the maximum 2.7 ms. Every window of five consecutive runs had a median of at most 2.0 ms, and the first four windows sat at exactly 2.0. Open and Copy stayed at 0.1 to 0.2 ms. Baseline submit p95 was 2.6 to 2.9 ms. Four runs reported 2.0 ms, one of them as 2.0000000298 from timer quantization. The gate passes on this evidence with little margin early in the sequence. Later runs were lower on the same code, so system noise exceeds the margin to the budget. One host, one revision, no throttling or physical device.
+**Historical December 24 evidence using the earlier comparison.** Revision `e5d0cec`, whose runtime code matches FE-3 at `2891c7c`. Apple M3, headless Chrome, 13 consecutive runs. Paired submit p95 in order: 2.0, 2.0, 1.8, 2.0, 1.8, 2.0, 2.7, 1.7, 1.7, 1.6, 1.6, 1.5, 1.6 ms. The median was 1.8 ms and the maximum 2.7 ms. Every window of five consecutive runs had a median of at most 2.0 ms, and the first four windows sat at exactly 2.0. Open and Copy stayed at 0.1 to 0.2 ms. Baseline submit p95 was 2.6 to 2.9 ms. Four runs reported 2.0 ms, one of them as 2.0000000298 from timer quantization. The gate passes on this evidence with little margin early in the sequence. Later runs were lower on the same code, so system noise exceeds the margin to the budget. One host, one revision, no throttling or physical device.
