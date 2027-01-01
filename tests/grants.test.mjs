@@ -2264,6 +2264,20 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
           return new Response(read('tests/high-grade-999999.txt'), { headers: { 'Content-Type': 'text/html' } });
         }
         assert.equal(new URL(req.url).hostname, 'reececomics.com');
+        if (widget === 'unique-reece-filter') {
+          const c = normalizeCriteria(rawSearches[0]).criteria;
+          assert.equal(req.url, planner.plan(c).dealers.find(d => d.dealerId === dealerId).links[0].url);
+          return new Response(reeceCapture(c), { headers: { 'Content-Type': 'text/html' } });
+        }
+        if (widget === 'unique-reece-price') {
+          const params = new URL(req.url).searchParams;
+          assert.equal(params.get('price_max'), '');
+          assert.equal(params.get('price_min'), '');
+          assert.equal(params.get('condition_min'), '4.5');
+          assert.equal(params.get('condition_max'), '4.5');
+          assert.equal(params.has('grading_company[]'), false);
+          return new Response(reecePage(batmanRaw), { headers: { 'Content-Type': 'text/html' } });
+        }
         const c = normalizeCriteria(searches[0]).criteria;
         return new Response(reecePage(c, ['ACTION COMICS #520 CGC 9.8']), { headers: { 'Content-Type': 'text/html' } });
       },
@@ -2502,7 +2516,7 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal(validations, 5);
     assert.equal(sends, 6);
     assert.equal((await enabled.call('status-high-grade')).dealerUsed, 1);
-    // 090-C. A price-filtered submission cannot authorize Reece's.
+    // Unequal certified grade bounds remain outside Reece’s scope.
     await new Promise(resolve => setTimeout(resolve, 1050));
     widget = 'unique-high-grade-filtered';
     const priced = filteredCase(4).c;
@@ -2571,6 +2585,27 @@ test('OP11–17 functional TEST package, private gate, SQLite, replay and suspen
     assert.equal(validations, 9);
     assert.equal(sends, 11);
     assert.equal((await canonicalRound.call('status-high-grade')).dealerUsed, 3);
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    widget = 'unique-reece-price';
+    const reece = planner.plan(batmanRaw).dealers.find(d => d.dealerId === dealerId);
+    assert.equal(new URL(reece.links[0].url).searchParams.get('price_max'), '99.99');
+    const before = (await canonicalRound.call('status')).dealerUsed;
+    const raw = await search(canonicalRound, reece, batmanRaw);
+    assert.equal(raw.answer.dealerZero, true);
+    assert.equal(raw.answer.outcome, 'partial');
+    assert.equal(validations, 10);
+    assert.equal(sends, 12);
+    assert.equal((await canonicalRound.call('status')).dealerUsed, before + 1);
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    widget = 'unique-reece-filter';
+    const thor = normalizeCriteria({ ...rawSearches[0], priceMin: '50.00', priceMax: '84.99' }).criteria;
+    const pricedThor = planner.plan(thor).dealers.find(d => d.dealerId === dealerId);
+    const { answer: matches } = await search(canonicalRound, pricedThor, thor);
+    assert.equal(matches.outcome, 'potential-positive');
+    assert.equal(matches.potential, '2');
+    assert.equal(validations, 11);
+    assert.equal(sends, 13);
+    assert.equal((await canonicalRound.call('status')).dealerUsed, before + 2);
     assert.deepEqual(await canonicalRound.call('stop'), { suspended: true });
   } finally { await canonicalRound.close(); }
 });
@@ -3090,7 +3125,7 @@ test('090-C conflicting reflection, grade, holder or price cannot establish inve
   }
 });
 
-import { highGradeSearch } from '../js/reeces-scope.mjs';
+import { reecesScope, highGradeSearch } from '../js/reeces-scope.mjs';
 
 test('090-C supported boundaries, native-only cases and partial empty scope', () => {
   const base = { title: 'Batman', issue: '73' };
@@ -3786,6 +3821,7 @@ test('094-B1 verify original prices against complete outward High Grade results'
       const criteria = { ...source.c, [field]: value };
       const valid = value === null || !value.startsWith('0');
       assert.equal(highGradeSearch(criteria), valid);
+      assert.equal(reecesScope(criteria), valid);
       assert.equal(permitted({ method: 'POST', path: '/v1/authorize', body: JSON.stringify({
         apiVersion: 1, plannerRevision: 'http-1c', start: 'S'.repeat(43), challenge: 'fixture',
         criteria, dealerIds: [highGradeId] }) }, true, true), valid);
@@ -3816,8 +3852,126 @@ test('094-B1 verify original prices against complete outward High Grade results'
       return gateway(envelope);
     } }, new AbortController().signal, (d, value) => results.set(d.dealerId, value));
   assert.equal(results.get(highGradeId).outcome, 'confirmed-zero');
-  assert.deepEqual(sent, [link.url]);
+  assert.equal(results.get(dealerId).outcome, 'unverified');
+  const broad = planner.plan(source.c).dealers.find(d => d.dealerId === dealerId).links[0];
+  assert.deepEqual(sent.sort(), [link.url, broad.url].sort());
   assert.equal(f.calls.length, 1);
   assert.ok(envelopes.every(e => permitted(e, true, true)));
-  assert.deepEqual(envelopes.filter(e => e.body).map(e => JSON.parse(e.body).criteria.priceMax), ['99.99', '99.99']);
+  assert.deepEqual(envelopes.filter(e => e.body).map(e => JSON.parse(e.body).criteria.priceMax), ['99.99', '99.99', '99.99']);
+});
+
+const batmanRaw = normalizeCriteria({ title: 'Batman', issue: '130', certification: 'raw',
+  gradeMode: 'exact', gradeMin: '4.5', priceMax: '99.99', includeForeign: true }).criteria;
+
+test('094-B2 only a complete explicit Reece empty survives missing asking-price evidence', async () => {
+  for (const input of [...searches, ...rawSearches, batmanRaw]) {
+    for (const bounds of [{ priceMin: '75' }, { priceMax: '99.99' },
+      { priceMin: '74.99', priceMax: '75.01' }, { priceMin: '75', priceMax: '75' }]) {
+      const c = normalizeCriteria({ ...input, priceMax: null, ...bounds }).criteria;
+      const target = criteria => planner.plan(criteria).dealers.find(d => d.dealerId === dealerId).links[0];
+      const native = target(c), broad = target({ ...c, priceMin: null, priceMax: null });
+      assert.notEqual(native.url, broad.url);
+      const calls = [];
+      const transport = reeceTransport(native, null, url => {
+        calls.push(url);
+        return new Response(reecePage(c), { headers: { 'Content-Type': 'text/html' } });
+      });
+      const args = { deadline: Date.now() + 5000, maxBytes: 8192 };
+      await assert.rejects(transport({ ...args, url: broad.url }), /invalid-dispatch/);
+      const response = await transport({ ...args, url: native.url });
+      assert.deepEqual(calls, [broad.url]);
+      const facts = classifyReece(response.body, c);
+      assert.equal(facts.count, 0);
+      assert.equal(facts.countComplete, true);
+      assert.equal(facts.fidelity, c.certification === 'any' ? 'broadened' : 'partial');
+      assert.deepEqual(facts.omitted, [...Object.keys(bounds), ...(c.certification === 'raw' ? ['certification'] : [])]);
+      assert.throws(() => reeceTransport({ ...native, url: native.url + '&price_min=1' }), /invalid-route/);
+    }
+  }
+  const zero = reecePage(batmanRaw);
+  for (const page of [zero.slice(0, -1), zero.replace('130', '131'), zero.replace('did not', 'did'),
+    zero.replace('price_max" value=""', 'price_max" value="99.99"'),
+    zero.replace('</html>', 'Page 1 of 2</html>'), zero.replace('</html>', '<article></article></html>')])
+    assert.equal(classifyReece(page, batmanRaw), null);
+  const mixed = reecePage(batmanRaw, ['BATMAN #130 4.5', 'BATMAN #130 CGC 4.5',
+    'BATMAN RELATED #130 4.5', 'BATMAN #130 VARIANT']);
+  for (const text of ['', '$99.98', '$99.99', '$100.00', '$100.01', '$99 $125'])
+    assert.equal(classifyReece(mixed.replaceAll('</article>', text + '</article>'), batmanRaw), null);
+  assert.equal(classifyReece(mixed, { ...batmanRaw, priceMax: null }).fidelity, 'partial');
+});
+
+test('094-B2 price-only broadening proves an unrestricted empty and preserves the original grant', async () => {
+  const c = normalizeCriteria({ ...searches[0], priceMin: '74.99', priceMax: '75.01' }).criteria;
+  const target = planner.plan(c).dealers.find(d => d.dealerId === dealerId);
+  const f = httpSetup({}, { now: Date.now });
+  await boot(f);
+  const sent = [];
+  const handle = reecesGateway({ planner, criteria: c, authority: f.port, request(url) {
+    sent.push(url);
+    return new Response(reecePage(c), { headers: { 'Content-Type': 'text/html' } });
+  } });
+  const answer = await verifyDealer(target, c, { plannerRevision: planner.revision,
+    challenge: start => 'fixture-' + start, send(envelope) {
+      if (envelope.body) assert.deepEqual(JSON.parse(envelope.body).criteria, c);
+      return handle(envelope);
+    } }, new AbortController().signal);
+  assert.equal(answer.outcome, 'confirmed-zero');
+  assert.deepEqual(sent, [target.links[0].url.replace('74.99', '').replace('75.01', '')]);
+});
+
+// Reduced direct GET articles inside the existing reflected-form fixture.
+function reeceCapture(c, articles = read('tests/reeces-' + c.issue + '.txt').toString().trim().split('\n')) {
+  return reecePage(c, articles.map(() => 'placeholder'))
+    .replace(/<article[\s\S]*<\/article>/, () => articles.join('\n'));
+}
+
+test('094-B2 complete direct Reece captures, price boundaries and partial fidelity', () => {
+  const thor = normalizeCriteria({ title: 'thor', issue: '148' }).criteria;
+  const action = normalizeCriteria(searches[0]).criteria;
+  const check = (c, bounds) => classifyReece(reeceCapture(c), { ...c, ...bounds });
+  for (const [c, prices] of [[thor, [450, 350, 75, 85, 50, 40]], [action, [150, 150]]]) {
+    assert.equal(check(c, {}).count, prices.length);
+    for (const price of new Set(prices)) {
+      const below = (price - 1) + '.99', at = price + '.00', above = price + '.01';
+      for (const [bounds, n] of [
+        [{ priceMin: at }, prices.filter(p => p >= price).length],
+        [{ priceMax: at }, prices.filter(p => p <= price).length],
+        [{ priceMin: above }, prices.filter(p => p > price).length],
+        [{ priceMax: below }, prices.filter(p => p < price).length],
+        [{ priceMin: below, priceMax: above }, prices.filter(p => p === price).length],
+        [{ priceMin: at, priceMax: at }, prices.filter(p => p === price).length],
+      ]) {
+        const facts = check(c, bounds);
+        assert.equal(facts.count, n);
+        assert.equal(facts.countComplete, true);
+        assert.equal(facts.evidence, n ? 'positive' : 'empty');
+        assert.deepEqual(facts.omitted, []);
+      }
+    }
+  }
+  const batmanRow = read('tests/reeces-148.txt').toString().split('\n')[2]
+    .replaceAll('THOR #148 6.5', 'BATMAN #130 4.5').replaceAll('thor-148-65', 'batman-130-45')
+    .replace('$75.00', '$99.99');
+  const batmanPage = reeceCapture(batmanRaw, [batmanRow]);
+  assert.equal(classifyReece(batmanPage, batmanRaw).count, 1);
+  assert.equal(classifyReece(batmanPage.replace('$99.99', '$100.00'), batmanRaw).count, null);
+  const raw = { ...thor, certification: 'raw' };
+  assert.deepEqual(check(raw, { priceMax: '350' }), { evidence: 'positive', fidelity: 'partial',
+    omitted: ['certification'], count: 5, countComplete: true });
+  assert.equal(check(raw, { priceMax: '39.99' }).count, null);
+  const certified = normalizeCriteria(searches[4]).criteria;
+  assert.equal(check(certified, { priceMin: '150' }).fidelity, 'exact');
+  assert.equal(check(certified, { priceMin: '150.01' }).count, 0);
+  assert.equal(check({ ...certified, companies: ['CGC'] }, { priceMax: '150' }).fidelity, 'partial');
+  const c = { ...action, priceMax: '149.99' }, page = reeceCapture(c);
+  assert.equal(classifyReece(page.replace('$150.00', '$149.99'), c).count, 1);
+  for (const bad of [page.replace('entry-price', 'shipping'), page.replace('entry-price', 'old-price'),
+    page.replace('$150.00', '$149.99 $150.00'), page.replace('$150.00', '<del>$150.00</del>'),
+    page.replace('$150.00', '$150'), page.replace('$150.00', ''), page.replace('2</strong>', '3</strong>'),
+    page.replace('data-product-id="67982"', 'data-product-id="0"'), page.replace('product/action', 'product/other'),
+    page.replace('</html>', 'Page 1 of 2</html>'), page.replace('</article>', ''),
+    page.replace('</article>', '<p class="entry-price"><strong>$1.00</strong></p></article>')])
+    assert.equal(classifyReece(bad, c), null);
+  for (const title of ['ACTION COMICS ANNUAL', 'ACTION COMICS VARIANT'])
+    assert.notEqual(classifyReece(page.replaceAll('ACTION COMICS', title), c)?.count, 0);
 });

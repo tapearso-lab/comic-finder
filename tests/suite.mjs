@@ -649,6 +649,11 @@ for (const width of [1024, 390]) {
       const certified = { certification: 'certified', companies: ['CGC'], gradeMode: 'exact', gradeMin: '9.8' };
       for (const [filters, outcome, count, label] of [
         [raw, 'partial', 0, '0 results'],
+        [{ title: 'Batman', issue: '130', certification: 'raw', gradeMode: 'exact', gradeMin: '4.5',
+          priceMax: '99.99', includeForeign: true }, 'partial', 0, '0 results'],
+        [{ title: 'thor', issue: '148', certification: 'raw', priceMin: '50.00', priceMax: '84.99' },
+          'potential-positive', 2, 'Dealer reported 2 results · Raw grade filtering not fully supported'],
+        [{ ...certified, priceMax: '149.99' }, 'confirmed-zero', 0, '0 results'],
         [certified, 'partial', 0, '0 results'],
         [{}, 'confirmed-zero', 0, '0 results'],
         [raw, 'potential-positive', 1, 'Dealer reported 1 result · Raw grade filtering not fully supported'],
@@ -670,6 +675,7 @@ for (const width of [1024, 390]) {
         equal(status(), label);
         assert(doc.activeElement === open && open.href === target.links[0].url);
         equal(card.querySelector('button').textContent, 'Copy URL');
+        if (filters.priceMax) equal(new URL(open.href).searchParams.get('price_max'), filters.priceMax);
         if (count === 0) assert(!card.querySelector('.limitation, .cautions, details'));
         if (outcome === 'potential-positive') {
           assert(!card.querySelector('.limitation, .cautions'));

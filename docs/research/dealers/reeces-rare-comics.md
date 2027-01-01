@@ -211,3 +211,16 @@ These are native article totals. The responses do not establish a raw-only filte
 December 22, 2026, [OP20](../../TESTING.md#op20-functional-qualification). Nine advanced GETs through the private Worker and SQLite writer, one outbound 200 per search. Action Comics #520 unrestricted returned two exact listings. #999999 unrestricted yielded an explicit confirmed zero. #520 exact 9.8 CGC, CBCS and both returned one, one and two exact matches respectively. These scope checks use listing labels and grade reflection. Counts alone cannot prove identity or completeness across changing inventories.
 
 Raw intent repeated the four [local cases](#raw-intent-follow-up) in order. Thor #148 unrestricted, exact 6.5 and range 4.0–6.5 yielded potential positives (6, 2, 4). #999999 range 4.0–6.5 yielded partial empty (0). All four reported incomplete coverage. No strict raw-only, interval overlap or broader filter qualification follows.
+
+## 094-B2 direct asking prices
+
+December 31, 2026 Central. Two owner-authorized direct HTTPS GETs used the accepted advanced adapter, blank grade and price bounds, no grading company, foreign included. Bounded identity transport, no credentials, redirects, retries, linked requests or gateway invocation. Both HTTP 200 with complete totals, reflected inputs and no restriction encountered. No native decimal submission.
+
+| Search | Decoded bytes | Observed labels and displayed USD asking prices |
+| --- | ---: | --- |
+| [thor #148](../../../tests/reeces-148.txt) | 78,262 | CGC 9.4 $450.00, CGC 9.2 $350.00, separate 6.5 copies $75.00 and $85.00, 5.0 $50.00, 4.0 $40.00 |
+| [Action Comics #520](../../../tests/reeces-520.txt) | 74,160 | CBCS 9.8 and CGC 9.8, $150.00 each |
+
+The second request checked CBCS and cross-title consistency. Each article had a distinct SKU matching its cart product ID. Outer link, thumbnail and heading link agreed. The heading repeated the accessible label. The heading link contained one empty description and one `p.entry-price` with a single strong dollar amount and two fractional digits. Product paths distinguished copies even at identical grades. Grade-only labels agree with [earlier owner observations](#december-6-owner-acceptance) but cannot authenticate raw status generally. No alternative sale, discount or thousands-separator structure was qualified.
+
+Fixtures preserve only product article text and structure after image and script removal and whitespace normalization. All eight saved articles matched the corresponding normalized capture strings. The full pages were not retained. [Qualification scope](../../HTTP_BETA_READINESS.md#094-b2-reeces-price-evidence).

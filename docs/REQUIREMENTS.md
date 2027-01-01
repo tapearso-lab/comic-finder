@@ -37,6 +37,8 @@ V1 recognizes a valid dealer search response. V2 distinguishes positive results 
 
 **Reece’s result card.** Show only “0 results” as the inventory status for a confirmed zero or when every generated dealer link returns a validated, complete, explicit zero count. Apply this to raw, certified and unrestricted searches. Omit filter qualifications and details on that card while retaining native actions. Missing, excluded, failed, challenged, ambiguous and stale responses cannot supply a zero.
 
+For otherwise eligible Reece’s searches with [USD bounds](#price-criteria), preserve the original inclusive prices in authorization, Activity, displayed criteria and native actions. Apply them locally to the [complete price-unrestricted response](HTTP_BETA_READINESS.md#094-b2-reeces-price-evidence). Report only price-qualified rows with existing matching or potential fidelity. Confirm local exclusion of every listing only with reliable coverage. A locally exhausted partial set remains uncertain without a dealer zero. Missing or conflicting price evidence leaves verification unavailable. The explicit native zero exception above still applies.
+
 For positive raw-only requests, show “Dealer reported 1 result” or “Dealer reported N results” when counted, otherwise “Dealer reported results”. Append “Raw grade filtering not fully supported”. Keep detailed assessments available on demand. A certified listing cannot prove raw availability. Preserve existing matching and potential counts for certified and unrestricted searches.
 
 Distinguish an explicitly disabled shell (“Verification off”) from an unavailable check and uncertain partial coverage. Automatic security checks reserve no space. Show a usable keyboard-accessible challenge whenever interaction is required.

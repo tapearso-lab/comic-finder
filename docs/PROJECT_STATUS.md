@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-**[#094-B1 pending owner review](TEST_EVIDENCE.md#094-b1-high-grade-prices).** Shared $1.00 price minimum, High Grade outward bounds and exact local filtering implemented offline. Hosted acceptance and coordinated release remain open. HipComic deferred until the next weekly reset.
+**[#094-B2 pending owner review](TEST_EVIDENCE.md#094-b2-reeces-price-checks).** Reece’s local filtering implemented against two direct captures. [Root diagnostic passed 17/17](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic). Original failure did not reproduce and its cause remains unconfirmed. [#094-B1](TEST_EVIDENCE.md#094-b1-high-grade-prices) committed with Hosted Regression #40 passing. Combined release, revision coordination and Activity median-of-five remain open. HipComic deferred until the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 

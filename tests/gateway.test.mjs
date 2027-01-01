@@ -1195,12 +1195,16 @@ test('FE-3 anonymous edge identity, TEST restriction and exact JSON preflight', 
   }
 });
 
-test('FE-3 reviewed shapes, independent titles and issues, no price or grade-only expansion', () => {
+test('FE-3 reviewed shapes, independent titles and issues, price bounds within existing grade scope', () => {
   const permit = input => permitted({ method: 'POST', path: '/v1/authorize',
     body: JSON.stringify({ ...issue, plannerRevision: 'http-1c', criteria: normalizeCriteria(input).criteria }) }, true);
+  for (const input of [...qualified, ...rawQualified])
+    for (const bounds of [{ priceMin: '1' }, { priceMax: '99.99' },
+      { priceMin: '74.99', priceMax: '75.01' }, { priceMin: '75', priceMax: '75.00' }])
+      assert(permit({ ...input, ...bounds }));
   for (const input of [...qualified, ...rawQualified, { title: 'Batman', issue: '412' }]) assert(permit(input));
   for (const change of [{ issue: '' }, { issue: '1A' }, { title: '' }, { includeForeign: false },
-    { priceMin: '10' }, { certification: 'certified' }, { gradeMode: 'exact', gradeMin: '9.8' }])
+    { certification: 'certified' }, { gradeMode: 'exact', gradeMin: '9.8' }])
     assert(!permit({ ...qualified[0], ...change }));
 });
 

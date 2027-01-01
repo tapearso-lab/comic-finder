@@ -1,10 +1,16 @@
 import { compareDecimals } from './criteria.mjs';
 
+function validPrices(c) {
+  return [c.priceMin, c.priceMax].every(v => v === null ||
+      (typeof v === 'string' && /^[1-9]\d*(?:\.\d+)?$/.test(v) && Number.isFinite(Number(v)))) &&
+    (!c.priceMin || !c.priceMax || compareDecimals(c.priceMin, c.priceMax) <= 0);
+}
+
 // FE-3. Generalize the qualified advanced form shapes, never the observed inventories.
 // Raw searches omit certification upstream and remain partial even on empty pages.
 export function reecesScope(c) {
   if (!c || !/^[a-z0-9 ]+$/i.test(c.title) || !/^[1-9]\d*$/.test(c.issue) ||
-      c.priceMin || c.priceMax || !c.includeForeign) return false;
+      !validPrices(c) || !c.includeForeign) return false;
   if (c.certification === 'raw') return !c.companies.length;
   if (c.certification === 'any') return !c.companies.length && !c.gradeMin && !c.gradeMax;
   return c.certification === 'certified' && c.companies.length > 0 &&
@@ -15,9 +21,7 @@ export function reecesScope(c) {
 // #090-C. One advanced GET, with outward whole-dollar bounds for displayed prices.
 export function highGradeSearch(c) {
   if (!c || !/^[a-z0-9][a-z0-9 -]*$/i.test(c.title) || !/^[1-9]\d*$/.test(c.issue) ||
-      !c.includeForeign || ![c.priceMin, c.priceMax].every(v => v === null ||
-        (typeof v === 'string' && /^[1-9]\d*(?:\.\d+)?$/.test(v) && Number.isFinite(Number(v)))) ||
-      (c.priceMin && c.priceMax && compareDecimals(c.priceMin, c.priceMax) > 0)) return false;
+      !c.includeForeign || !validPrices(c)) return false;
   if (c.certification === 'raw' || c.certification === 'any') return !c.companies.length;
   return c.certification === 'certified' && c.companies.length <= 1 &&
     c.companies.every(name => ['CGC', 'CBCS', 'PGX'].includes(name));
