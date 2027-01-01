@@ -1,5 +1,9 @@
 # Changelog
 
+## January 1, 2027 · Dale Roberts verification
+
+- [Dale Roberts verification](docs/PUBLIC_BETA.md#094-b6b-dale-worker-activation) now recognizes more filtered pages with no matching listings while keeping inventory uncertainty visible.
+
 ## January 1, 2027 · Beta pricing
 
 - Search prices start at $1.00. High Grade rounds native bounds outward to whole dollars. Verification checks exact price limits for High Grade and Reece’s. [Publication](docs/PUBLIC_BETA.md#094-b5-coordinated-pricing).

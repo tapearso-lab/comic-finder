@@ -560,6 +560,7 @@ export function createAdmission({ store, limits: input, now, protect, validate, 
         next = hop + 1;
         return true;
       },
+      recordFailure: observation => store.recordFailure?.(dealerId, now(), observation),
       restrict: cause => switchDealer(dealerId, true, true, cause),
     });
   }

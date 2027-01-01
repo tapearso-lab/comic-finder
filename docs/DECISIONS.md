@@ -1,5 +1,9 @@
 # Decisions
 
+## 094-B6e private failure diagnostics
+
+Owner approved permanent private verification failure evidence, initially Dale only. Use [one bounded record](GATEWAY_COORDINATION.md#private-verification-failures) in the existing SQLite writer. Aggregate analytics cannot identify the failed check. Worker settings showed no configured observability and Logpush false. Structured logging would require configuration, privacy review of associated request metadata and separate retention controls. Process memory disappears on eviction and lacks independent inspection. Existing restriction evidence covers holds only. Preserve it independently. No new resource, public route, production logging, change to D45 or inventory decision. Activation remains separate.
+
 ## 095-A frontend performance policy
 
 January 1, 2027. Owner approved permanent revision. The primary frontend gate remains submission and rendering **under 100 ms** under [established workload and measurement conditions](PERFORMANCE.md#scope-and-reproduction). At 75 ms or more, review current performance, scalability as dealers increase and remaining headroom. Review alone neither mandates redesign nor blocks release below 100 ms. Preserve independent startup, accessibility, reliability, planning and other application requirements.

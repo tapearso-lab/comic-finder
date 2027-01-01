@@ -1,5 +1,30 @@
 # Public beta publication and hosted checks
 
+## 094-B6e private inspection
+
+Local candidate only. For separately authorized Worker activation, verify B6b hashes, settings, bindings, WRITER identity, ledger and holds first. Keep Pages, SQLite v1 and the namespace unchanged. For authorized rollback route 100% back to verified B6b `53eb7f1e-cd59-4ca7-984f-8b14278ac410` on the same script, check modules, settings, usage, holds and errors. Old wake reads only its ledger tables. Leave the optional table intact. No install, reset or migration.
+
+Under private read authorization use Cloudflare MCP search and execute. Confirm active deployment of comic-finder-d48-test and resolve WRITER Coordinator from settings and GET /accounts/{account_id}/workers/durable_objects/namespaces. Stop on drift. Use POST /accounts/{account_id}/workers/durable_objects/namespaces/{id}/query/v2 with durable_object_name shared-http-v1, jurisdiction none and queries containing only read-only SQL. Check sqlite_master for the exact table name first. Absence before first recorded failure is normal. Bind UTC epoch milliseconds for the later of inspection time minus 24 hours and the start of the authorized observation window, then inspection time. Use the first parameter as an exclusive lower bound.
+
+```sql
+SELECT dealer, observed_ms, status, body_bytes, stage, category, reason, implementation
+FROM last_verification_failure
+WHERE dealer='dale-roberts-comics' AND observed_ms > ? AND observed_ms <= ?
+LIMIT 1
+```
+
+Check implementation dale-b6e-1 and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
+
+After separate approval and deployment checks, allow one owner Firefox C only after quota spacing and a clear diagnostic window (one hour since prior row if identical suppression is possible). Use [B6b criteria](#094-b6b-dale-worker-activation), record UTC and public outcome, inspect privately, then stop. No A or Batman repeat or dealer navigation. Success or missing evidence cannot explain the earlier failure.
+
+## 094-B6b Dale Worker activation
+
+January 1, 2027 at 21:09:02 UTC. Owner-authorized deployment `e4cd3b7b-51d3-403c-ac63-7230c1805e08` routed 100% to `53eb7f1e-cd59-4ca7-984f-8b14278ac410`. [Integrity and operational evidence](TEST_EVIDENCE.md#094-b6b-worker-checks). B5 Pages unchanged.
+
+**Recovery for material regression.** Confirm the above deployment is still current and compare bindings and runtime settings again. Verify [B5 hashes](TEST_EVIDENCE.md#094-b5-publication-checks) against build/094B6b/rollback and the retained version. Route 100% to `c40723f8-d098-41ff-95ea-f0b8671cf5de` on the same script without migration, reset or Pages change. Recheck routing, both modules, settings, capabilities, ledger, holds and errors. Recovery restores the earlier Dale limitation.
+
+**Owner Firefox only.** Include foreign editions both times. A uses Thor #148, any certification and grade, $49.99–$84.99. C uses Thor #999999, raw only, 4.0–6.5, both prices blank. Record each outcome, respect quota spacing and stop on unexpected behavior. Qualified empty evidence should show “0 results for this keyword search · Inventory uncertain” with Open Search and Copy URL available. Do not follow dealer links. Batman #130 passed. No repeats.
+
 ## 094-B5 coordinated pricing
 
 January 1, 2027 UTC. [Owner decision and #095](DECISIONS.md#094-b5-pricing-release-decision) supersede the [B4 hold](#094-b4-pricing-release-hold). [Regression #41](https://github.com/tapearso-lab/comic-finder/actions/runs/53071066006) succeeded on main `e4c1bff2d3b0b13c76f9dbbb7373de05712ae441`. Both packages prepared before routing. Deployment `b93e035f-d75c-474a-bc00-b4efdb62f44c` routed 100% to `c40723f8-d098-41ff-95ea-f0b8671cf5de`. Verified modules and bindings before and after routing, then pushed [pages-beta 0e10ea1a08eb71280f0e58b798c254062c60586b](https://github.com/tapearso-lab/comic-finder/commit/0e10ea1a08eb71280f0e58b798c254062c60586b). [Pages deployment](https://github.com/tapearso-lab/comic-finder/actions/runs/53166018751) succeeded at 16:28:55 UTC.

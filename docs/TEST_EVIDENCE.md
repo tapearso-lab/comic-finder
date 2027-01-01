@@ -1,5 +1,21 @@
 # Acceptance and operational evidence
 
+## 094-B6e offline evidence
+
+Owner reports A and B accepted. C remains unresolved. Two deployed HTTP 200 responses measured 177,869 bytes each versus the offline-classifiable direct 130,836-byte capture. Earlier observations did not indicate suspension, quota exhaustion, dispatch failure or Worker errors. No evidence identifies the rejected guard. Preserve [B6b checks](#094-b6b-worker-checks) and [B6a evidence](#094-b6a-dale-investigation).
+
+GitHub main matched 458be7b. Read-only MCP confirmed 100% B6b, no configured observability returned, Logpush false and named-object query schema. No production SQL, live invocation, configuration change or deployment. Focused 4/4 in 0.14 s. Gateway 324 passed in 4.15 s with three loopback startup EPERM errors. Only those three infrastructure-blocked Worker fixtures ran with loopback permission, 3/3 in 12.69 s (D48, B2 and OP11–17). Logs in ignored build/094B6e. Grants coverage includes Thor A/C/A0 and Batman, 24 induced Thor rejections, malformed transport and normalization, private marker exclusion, broken storage with and without hold, SQLite throttling and restart. Static functional import graph counting nonblank, non-comment lines once places 155 provider lines against 2,849 portable gateway and 2,092 shared lines, over 94% portable in both scopes.
+
+Five docs, metadata and repository jobs passed in 2.41 s including privacy, portability, handoff, whitespace, directory and asset freshness, 345 CLI passes with 26 skips, 1,843 model comparisons and 289/289 traces. Auto plan widened to full. Owner limited execution to affected components. T21 retains [unaffected frontend evidence](#095-a-release-review), no Activity inputs changed. No full local run, hosted run or live qualification.
+
+## 094-B6b Worker checks
+
+January 1, 2027 UTC. Initially clean main matched GitHub `458be7b3c996be9b9bfe0d59fa3afdb2d1d3161e`. #095-A committed eight documentation files only. Reconfirmed [#42](https://github.com/tapearso-lab/comic-finder/actions/runs/53168891277) on b27f593 and [#43](https://github.com/tapearso-lab/comic-finder/actions/runs/53170174404) on 5fa96c2. Reused both and [focused B6a](#094-b6a-dale-investigation) under T21. Full plan inspected only. [#095-A exemption](#095-a-release-review) applies against e4c1bff. Only gateway/dale.mjs changed at runtime. Asset and directory freshness passed. B5 pages-beta 0e10ea1 unchanged before and after, same shell overlay and directory pin. No new benchmark or local full run.
+
+Two isolated Wrangler 4.176.0 dry runs of the Git archive with B4’s 092F.json packaging overlay agreed. Verified old download against B5 recovery before upload. Uploaded only JS and Data inheriting all 19 bindings. Both downloads before and after [activation](PUBLIC_BETA.md#094-b6b-dale-worker-activation) matched byte for byte. SHA-256 functional.js `c6a526d6535a51a76a9581615a3eb451b6eed8d53d91561400d8f9eab726d110`, Data `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`. Ignored build/094B6b holds both builds and recovery.
+
+Bindings including secret references and WRITER namespace, runtime settings, BETA origins, expired management window, Invisible widget and migration v1 retained. Read-only SQLite v1 comparisons before and after showed identical stored entries (global 9, Reece’s 3, High Grade 3, Dale 3, Superworld 2), respective dealer epochs 1/0/0/2, no manual holds, only Superworld automatically held with HTTP 403 diagnostic. Resource envelopes 5, stop false. No changes to rolling limits, accounting or D45. One public capabilities GET confirmed unsuspended reeces-1a API v1 http-1c and first three dealers available. Cloudflare aggregate analytics for 21:09 UTC showed one successful invocation and zero errors at inspection. No searches or dealer access. Owner Firefox pending.
+
 ## 095-A release review
 
 January 1, 2027 Central. GitHub main, origin/main and clean local main matched `5fa96c2d14d19d98bc78b3aa06306000497766e4`. [Hosted Regression #43](https://github.com/tapearso-lab/comic-finder/actions/runs/53170174404) succeeded for #095.

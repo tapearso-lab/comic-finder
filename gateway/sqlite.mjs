@@ -1,3 +1,4 @@
+import { failureRecord } from './failures.mjs';
 // SQLite dialect only. The host supplies synchronous statements and rollback,
 // followed by a separate durability barrier. One store per exclusive writer.
 import { validateAuthorization } from './admission.mjs';
@@ -198,7 +199,25 @@ export function sqliteStore(db, profile, install = false) {
     });
     await db.sync();
   }
-  return { recordRestriction, transact(change) {
+  // Independent synchronous transaction. No ledger mutation or extra remote call.
+  function recordFailure(dealer, time, observation) {
+    const record = failureRecord(dealer, time, observation);
+    if (!record) return;
+    db.atomic(() => {
+      db.exec(`CREATE TABLE IF NOT EXISTS last_verification_failure (
+        dealer TEXT PRIMARY KEY, observed_ms INTEGER NOT NULL, status INTEGER, body_bytes INTEGER,
+        stage TEXT NOT NULL, category TEXT NOT NULL, reason TEXT NOT NULL, implementation TEXT NOT NULL)`);
+      const [previous] = db.exec('SELECT observed_ms,status,body_bytes,reason,implementation FROM last_verification_failure WHERE dealer=?', dealer);
+      if (previous) {
+        const same = previous.reason === record[6] && previous.implementation === record[7] &&
+          previous.status === record[2] && previous.body_bytes === record[3];
+        if (time - previous.observed_ms < (same ? 3600000 : 60000)) return;
+      }
+      db.exec(`INSERT OR REPLACE INTO last_verification_failure
+        (dealer,observed_ms,status,body_bytes,stage,category,reason,implementation) VALUES(?,?,?,?,?,?,?,?)`, ...record);
+    });
+  }
+  return { recordFailure, recordRestriction, transact(change) {
     const pending = tail.then(() => execute(change));
     tail = pending.then(() => undefined);
     return pending;

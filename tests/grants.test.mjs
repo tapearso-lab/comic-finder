@@ -3737,8 +3737,9 @@ test('092-D distinct copies, partial keyword counts, uncounted inventory and exp
 test('092-D one challenge, opt-in ingress, independent holds and charged canonical dispatch', async t => {
   const release = await loadPlanner('http-1c', read('data/dealers.runtime.json'), pin);
   const { c, page, link } = daleCase(3);
-  for (const mode of ['disabled', 'enabled', 'restricted', 'redirect', 'held']) {
+  for (const mode of ['disabled', 'enabled', 'restricted', 'redirect', 'held', 'invalid', 'broken-store', 'blocked-store']) {
     const db = database(t);
+    if (mode.endsWith('-store')) db.exec('CREATE TABLE last_verification_failure (broken TEXT)');
     const f = httpSetup({ search: 1 }, { store: sqliteStore(db,
       { ...sqlProfile, http: { delayMs: 100, search: 1 } }, true), now: Date.now });
     await boot(f);
@@ -3749,8 +3750,9 @@ test('092-D one challenge, opt-in ingress, independent holds and charged canonic
       superworld: true, dale: mode !== 'disabled', request(url) {
         sent.push(url);
         const headers = drcHeaders;
-        if (url.includes('dalerobertscomics.com')) return new Response(page, { headers,
-          status: mode === 'restricted' ? 403 : mode === 'redirect' ? 308 : 200 });
+        if (url.includes('dalerobertscomics.com')) return new Response(
+          ['invalid', 'broken-store'].includes(mode) ? page.replace('Best match', 'PRIVATE-MARKER') : page, { headers,
+          status: ['restricted', 'blocked-store'].includes(mode) ? 403 : mode === 'redirect' ? 308 : 200 });
         return new Response(url.includes('highgradecomics.com') ?
           read('tests/high-grade-999999.txt').toString().replaceAll('999999', c.issue).replaceAll('Batman', 'batman') :
           reecePage(c), { headers });
@@ -3772,7 +3774,16 @@ test('092-D one challenge, opt-in ingress, independent holds and charged canonic
     assert.equal((await f.service.status(superworldId)).dealerUsed, 0);
     const state = await f.service.status(daleId);
     assert.equal(state.dealerUsed, Number(charged));
-    assert.equal(state.automatic, mode === 'restricted');
+    assert.equal(state.automatic, ['restricted', 'blocked-store'].includes(mode));
+    if (mode === 'invalid') {
+      const [row] = db.exec('SELECT * FROM last_verification_failure');
+      assert.deepEqual({ ...row }, { dealer: daleId, observed_ms: row.observed_ms, status: 200,
+        body_bytes: Buffer.byteLength(page.replace('Best match', 'PRIVATE-MARKER')),
+        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6e-1' });
+      assert.doesNotMatch(JSON.stringify(results.get(daleId)), /PRIVATE-MARKER|sort|extraction|dale-b6e/);
+    }
+    if (!charged || mode === 'enabled')
+      assert.equal(db.exec("SELECT name FROM sqlite_master WHERE name='last_verification_failure'").length, 0);
     if (state.automatic) assert.deepEqual({ ...db.exec('SELECT dealer,status,signal FROM last_restriction')[0] },
       { dealer: daleId, status: 403, signal: 'http-status' });
   }
@@ -4028,5 +4039,84 @@ test('094-B6a Dale distinguishes recommendations from qualifying and contradicto
     ['right now.', 'right now. in stock right now.']]) {
     assert.ok(page.includes(from), from);
     assert.equal(classifyDale(page.replaceAll(from, to), c), null, from);
+  }
+});
+
+import { failureRecord } from '../gateway/failures.mjs';
+import { dispatch as dispatchObservation } from '../gateway/dispatch.mjs';
+
+test('094-B6e private rejection vocabulary on authentic Thor variations', () => {
+  for (const [id, changes] of Object.entries({
+    c: [['</html>', '', 'termination'], ['value="thor #', 'value="private', 'form-query'],
+      ['for thor #', 'for private', 'title-query'], ['value="raw"', 'value="other"', 'certification'],
+      ['value="4.0" selected', 'value="other" selected', 'grade-min'],
+      ['value="6.5" selected', 'value="other" selected', 'grade-max'],
+      ['</body>', 'page=2</body>', 'pagination'], ['</body>', 'Add to Cart</body>', 'empty-conflict']],
+    a: [['49.99"', '50.00"', 'price-min'], ['84.99"', '84.98"', 'price-max'],
+      ['#148</b>', '#147</b>', 'notice-identity'], ['right now.', 'right now!', 'notice-format'],
+      ['1962-1996', '1996-1962', 'series-years'], ['1962-1996) in stock', '1962) in stock', 'series-heading'],
+      ['data-height="sml"', 'data-height="other"', 'shelf-structure'],
+      ['Add to Cart', 'Sold', 'recommendation-count'], ['18940', '18915', 'duplicate-id'],
+      ['Thor #148', 'Thor #148 Variant', 'variant'], ['Thor #148', 'Other #148', 'recommendation-identity'],
+      ['VF- (7.5)', 'private', 'recommendation-grade'], ['149.99', 'private', 'recommendation-price'],
+      ['<img alt="Thor', '<img alt="private', 'recommendation-image'],
+      ['thor-148-vf-7-5', 'BAD', 'recommendation-links'], ['$149.99', '$49.99', 'matching-stock']],
+  })) {
+    const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases[id] }).criteria;
+    const page = read('tests/dale-' + id + '.txt').toString();
+    for (const [from, to, reason] of changes) {
+      const observation = {};
+      assert.equal(classifyDale(page.replaceAll(from, to), c, null, observation), null, from);
+      assert.deepEqual(observation, { reason }, from);
+      assert.equal(failureRecord(daleId, 1, observation)[6], reason);
+    }
+  }
+});
+
+test('094-B6e bounded private SQLite writes survive restart and v1 wake', async t => {
+  const db = database(t);
+  const store = sqliteStore(db, sqlProfile, true);
+  const f = httpSetup({}, { store, now: Date.now });
+  await boot(f);
+  const event = { reason: 'sort', status: 200, size: 42, extra: 'PRIVATE' };
+  const start = Date.now();
+  store.recordFailure(dealerId, start, event);
+  store.recordFailure(daleId, start, { reason: 'PRIVATE' });
+  assert.equal(db.exec("SELECT name FROM sqlite_master WHERE name='last_verification_failure'").length, 0);
+  store.recordFailure(daleId, start, event);
+  const before = db.writes;
+  const restart = sqliteStore(db, sqlProfile);
+  for (const delta of [-1, 0, 59999, 60000, 3599999]) restart.recordFailure(daleId, start + delta, event);
+  assert.equal(db.writes, before);
+  restart.recordFailure(daleId, start + 3600000, event);
+  for (const delta of [59999, 60000, 60001])
+    restart.recordFailure(daleId, start + 3600000 + delta, { reason: 'termination', status: 'PRIVATE', size: -1 });
+  assert.equal(db.writes, before + 2);
+  const rows = db.exec('SELECT * FROM last_verification_failure');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].observed_ms, start + 3660000);
+  assert.equal(rows[0].status, null);
+  assert.equal(rows[0].body_bytes, null);
+  assert.doesNotMatch(JSON.stringify(rows), /PRIVATE/);
+  assert.equal((await httpSetup({}, { store: restart, now: Date.now }).service.status(daleId)).dealerUsed, 0);
+});
+
+test('094-B6e transport, normalization and thrown errors stay private', async () => {
+  const { c, link } = daleCase(3);
+  for (const [reason, body, headers, classify] of [
+    ['content-encoding', 'x', { 'content-encoding': 'gzip' }],
+    ['length', 'x', { 'content-length': '9' }], ['utf8', Uint8Array.of(255)],
+    ['result', 'x', {}, () => ({})], ['internal', 'x', {}, () => { throw Error('PRIVATE'); }],
+  ]) {
+    const route = daleRoute(link, c, undefined, () => new Response(body,
+      { headers: { 'content-type': 'text/html', ...headers } }));
+    const ports = { now: Date.now, available: () => true, current: () => true,
+      budget: { reserve: () => true }, sendOnce: route.send };
+    const run = dispatchObservation({ ...route.policy, ...(classify && { classify }) }, link, c,
+      { method: 'html' }, ports, Date.now() + 5000);
+    if (['utf8', 'internal'].includes(reason)) await assert.rejects(run);
+    else assert.equal((await run).outcome, 'unverified');
+    assert.equal(ports.observation.reason, reason);
+    assert.doesNotMatch(JSON.stringify(ports.observation), /PRIVATE/);
   }
 });

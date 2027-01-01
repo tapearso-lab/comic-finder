@@ -153,14 +153,14 @@ export function createGateway({ release, planners, policies: routes = [], author
         return availability(next, false) ?? (next.suspended ? denial('suspended') : undefined);
       };
       const deadline = Math.min(started + verificationMs, scope.deadline);
-      let result;
+      let result, ports;
       try {
         const stopped = await recheck();
         if (stopped || !current()) {
           if (!opened) return stopped ?? denial('unavailable');
           result = unknown(method, 'unavailable');
         } else {
-          const ports = { budget: opened ? authority.budget() : external, sendOnce, now: clock,
+          ports = { budget: opened ? authority.budget() : external, sendOnce, now: clock,
             current, available: async () => !await recheck() };
           result = await dispatch(policy, link, snapshot(request.criteria), scope, ports, deadline);
         }
@@ -170,7 +170,16 @@ export function createGateway({ release, planners, policies: routes = [], author
       } catch {
         result = unknown(policy.method, 'unavailable');
       }
-      if (result.outcome === 'unverified') diagnostic(result.reason);
+      if (result.outcome === 'unverified') {
+        diagnostic(result.reason);
+        if (ports?.observation) {
+          try {
+            if (result.reason === 'timeout' && ports.observation.reason === 'recheck')
+              ports.observation.reason = 'timeout';
+            Promise.resolve(ports.budget.recordFailure?.(ports.observation)).catch(() => {});
+          } catch { /* Best effort only. */ }
+        }
+      }
       return reply(200, { binding, ...result });
     } catch {
       return reject(503, 'unavailable');

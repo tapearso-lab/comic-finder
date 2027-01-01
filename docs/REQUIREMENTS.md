@@ -88,6 +88,8 @@ Validate the JSON schema, URLs and search templates before previewing the propos
 
 ## Security and privacy
 
+Limit [private gateway failure evidence](GATEWAY_COORDINATION.md#private-verification-failures) to approved dealer and implementation identifiers, UTC time, numeric response status and size, and fixed stage, category and reason codes. Exclude criteria, URLs, client and listing data, headers, bodies, arbitrary text, errors, tokens and secrets. Never surface this record in browser data, headers, capabilities, verification replies, Activity or public diagnostics.
+
 Treat application source, static assets and shared configuration as public. Keep credentials, personal want lists, collection data and private exports out of the repository. Store Phase 1 preferences and saved searches locally and keep user exports under user control. Review files and staged diffs before committing, even when ignore rules are in place.
 
 Respect dealer terms of service and access restrictions. Investigate search mechanisms individually for all dealers in the [active Phase 1 scope](DECISIONS.md#active-dealer-scope) before release. Document verified, unavailable and unsupported methods, including limits. Never bypass security or anti-bot protections.

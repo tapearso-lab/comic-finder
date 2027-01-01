@@ -1,3 +1,4 @@
+import { observationFor } from './failures.mjs';
 import { restriction } from './restrictions.mjs';
 import { htmlLimits } from './configuration.mjs';
 import { bytes, identifier } from './contracts.mjs';
@@ -74,22 +75,37 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
     if (!ports.current()) return fail('unavailable');
     if (ports.budget.take && !ports.budget.take(hop)) return fail('budget');
     // The transport must disable automatic redirects and retries, and enforce streaming limits.
+    const observation = observationFor(dealerId);
+    if (observation) ports.observation = observation;
     const response = await ports.sendOnce({
+      ...(observation && { observation }),
       dealerId, url, method: 'GET', authentication: api ? 'header' : 'none',
       redirect: 'manual', credentials: 'omit', deadline, maxBytes,
     });
+    if (observation) {
+      observation.status = response.status;
+      observation.size ??= response.transferred;
+      if (observation.reason === 'request') observation.reason = 'incomplete';
+    }
     const cause = ports.budget.restrict && restriction(response);
     if (cause) {
+      if (observation) observation.reason = 'restricted';
       await ports.budget.restrict(cause);
       return fail('restricted-or-failed');
     }
-    if (ports.now() >= deadline) return fail('timeout');
+    if (ports.now() >= deadline) {
+      if (observation) observation.reason = 'timeout';
+      return fail('timeout');
+    }
     if (policy.quotaQualified === true && response.remaining !== undefined) {
       if (!Number.isSafeInteger(response.remaining) || response.remaining < 0 ||
           await ports.budget.feedback({ dealerId, method, remaining: response.remaining }) !== true)
         return fail('quota');
     }
-    if (ports.now() >= deadline) return fail('timeout');
+    if (ports.now() >= deadline) {
+      if (observation) observation.reason = 'timeout';
+      return fail('timeout');
+    }
     if (![response.transferred, response.decoded].every(n => Number.isSafeInteger(n) && n >= 0 && n <= maxBytes) ||
         response.complete !== true) return fail('incomplete');
     if ([301, 302, 303, 307, 308].includes(response.status)) {
@@ -100,9 +116,13 @@ export async function dispatch(policy, link, criteria, scope, ports, deadline) {
     }
     if (response.status !== 200) return fail('restricted-or-failed');
     if (typeof response.body !== 'string' || bytes(response.body) !== response.decoded) return fail('incomplete');
-    const facts = policy.classify(response.body, criteria, link);
+    if (observation) observation.reason = 'internal';
+    const facts = policy.classify(response.body, criteria, link, observation);
+    if (observation && !facts && observation.reason === 'internal') observation.reason = 'rejected';
     const proven = facts?.fidelity === 'broadened' &&
       policy.provesSuperset?.({ criteria, link, url, facts, method }) === true;
-    return normalizeResult(method, facts, proven);
+    const result = normalizeResult(method, facts, proven);
+    if (observation && facts) observation.reason = result.outcome === 'unverified' ? 'result' : 'recheck';
+    return result;
   }
 }

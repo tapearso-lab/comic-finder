@@ -4,11 +4,11 @@ January 1, 2027 (US Central)
 
 ## Most recent working session
 
-Main 5fa96c2d14d19d98bc78b3aa06306000497766e4 passed Regression #43. [#095-A documentation](TEST_EVIDENCE.md#095-a-release-review) uncommitted. #095 closed using retained evidence. B5 live, B6a unpublished. Preserve ignored build/095, build/094B4 and build/094B6a including recovery artifacts and both failures.
+Main 458be7b3c996be9b9bfe0d59fa3afdb2d1d3161e includes #095-A documentation. [B6b deployed and checked](TEST_EVIDENCE.md#094-b6b-worker-checks). Release documentation and [B6e candidate](TEST_EVIDENCE.md#094-b6e-offline-evidence) uncommitted. Preserve build/094B6e logs. Preserve ignored build/095, build/094B4, build/094B6a and build/094B6b including recovery and historical failures.
 
 ## Next assignment
 
-Stop for owner review of documentation and separate Worker release authorization. No Activity blocker. No repeat, commit, push, deployment or live requests authorized. Verify hosted Regression after any authorized push. [#096 deferred](ROADMAP.md#086b-3-portable-gateway-architecture). Keep B5/B6 open and Firefox checks paused. All three Dale requests and both [B2 diagnostic](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) requests consumed. Original B2 failure unresolved. See [current scope](PROJECT_STATUS.md#current-engineering-milestone).
+Stop for owner review. A and B accepted. C unresolved. [Single C qualification](PUBLIC_BETA.md#094-b6e-private-inspection) only after separate authorization and deployment. B5/B6 open. No further agent deployment, live checks, commit or push authorized. All three Dale and both B2 direct requests consumed. [B2 failure](TEST_EVIDENCE.md#094-b2-root-verification-diagnostic) unresolved. #095 closed. #096 deferred. Verify hosted Regression after any authorized push.
 
 ## Continuity
 

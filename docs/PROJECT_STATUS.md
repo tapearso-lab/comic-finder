@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-**[#094-B5 pricing live](PUBLIC_BETA.md#094-b5-coordinated-pricing).** B5/B6 remain open. Firefox acceptance paused pending separate [Dale Worker release review](TEST_EVIDENCE.md#095-a-release-review). B6a remains unpublished. #095 and its prerequisite closed under [#095-A](DECISIONS.md#095-a-frontend-performance-policy). No Activity blocker. HipComic deferred until the next weekly reset.
+**[#094-B6b Worker live](PUBLIC_BETA.md#094-b6b-dale-worker-activation).** B5 pricing frontend unchanged. A and B accepted. C unresolved. B5/B6 remain open. [B6e offline diagnostics](TEST_EVIDENCE.md#094-b6e-offline-evidence) await owner review. #096 deferred. Batman passed. #095 closed under committed [#095-A](DECISIONS.md#095-a-frontend-performance-policy). No Activity blocker. HipComic deferred until the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 

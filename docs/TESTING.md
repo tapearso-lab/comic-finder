@@ -1,5 +1,9 @@
 # Testing and release acceptance
 
+## 094-B6e private verification checks
+
+Use the grants target including 094-B6e, 092-D, 094-B6a and OP11–17 plus gateway-core and authorization for changed shared dispatch. Require unchanged authentic results, isolated fixed codes on offline variations, identical fallback and charges under SQL faults, hold preservation, bounded replacement and v1 wake. Run repository, metadata and docs checks. [Evidence](TEST_EVIDENCE.md#094-b6e-offline-evidence).
+
 ## 092-G Firefox acceptance
 
 December 31, 2026. The owner confirmed Firefox acceptance of Dale Roberts after [#092-F](PUBLIC_BETA.md#092-f-dale-roberts-activation) and approved continuous public Beta operation. The acceptance cases were Batman #130 and #999999 unrestricted, then #130 raw only, exact 4.5, maximum $99.99.

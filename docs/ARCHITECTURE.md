@@ -87,6 +87,8 @@ Pass the checkbox state as one search criterion. Keep dealer-specific edition ru
 
 ## Portable verification gateway
 
+[Private failure observations](GATEWAY_COORDINATION.md#private-verification-failures) follow the authorized dispatch through transport, extraction and normalization. Only the gateway sees the observation. Core isolates persistence after deciding an unverified outcome. Admission supplies trusted dealer identity and writer time. No change to browser Activity, verification wire, planner, native fallback, holds or accounting.
+
 [Approved design](DECISIONS.md#086d-gateway-baseline), pending [qualification](TESTING.md#gateway-qualification). GitHub Pages owns local link generation and Activity. Verification runs separately on Workers Free. Keep gateway-only code outside the frontend asset and publication graph. Apply the [two 90% portability gates](TESTING.md#gateway-qualification) to the whole application scope of the gateway and separately to gateway-only source. Isolate provider transport, security including Turnstile, quota storage, secrets and monitoring behind provider-independent interfaces.
 
 ### Local SQLite coordinator
