@@ -1,5 +1,9 @@
 # Decisions
 
+## 094-B6k primary inventory
+
+Owner decision. To spare users unnecessary dealer visits, evaluate the primary response to the submitted search. Exclude clearly separate recommendations, suggestions and merchandising. Apply this change only to [Dale Roberts](REQUIREMENTS.md#dealer-result-verification). The [Thor controls](HTTP_BETA_READINESS.md#094-b6a-dale-filtered-inventory) show that unfiltered copies can coexist with a filtered stock notice. B6a through B6h treated shelf content as possible counterevidence. That produced avoidable uncertainty and made results depend on unrelated product labels. Preserve those findings as history. Ambiguous primary evidence still means unknown coverage.
+
 ## 094-B6e private failure diagnostics
 
 Owner approved permanent private verification failure evidence, initially Dale only. Use [one bounded record](GATEWAY_COORDINATION.md#private-verification-failures) in the existing SQLite writer. Aggregate analytics cannot identify the failed check. Worker settings showed no configured observability and Logpush false. Structured logging would require configuration, privacy review of associated request metadata and separate retention controls. Process memory disappears on eviction and lacks independent inspection. Existing restriction evidence covers holds only. Preserve it independently. No new resource, public route, production logging, change to D45 or inventory decision. Activation remains separate.

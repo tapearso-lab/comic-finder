@@ -1,5 +1,13 @@
 # Public beta publication and hosted checks
 
+## 094-B6k release pending
+
+After separate authorization and hosted regression, qualify and roll out the Worker classifier with private tag dale-b6k-1, then publish the versioned frontend for “0 results”. Both are needed for the complete change. Existing wire results allow independent rollback to B6h and B5 respectively. Retain http-1c, API v1, bindings, quotas, holds and Invisible Turnstile. The B6b label below is historical. Only a separately authorized [owner C](#094-b6e-private-inspection) can settle live acceptance.
+
+## 094-B6h recommendation activation
+
+January 2, 2027 at 02:34:33 UTC. Owner-authorized deployment `50c74161-b198-46df-864b-9c12b6ccdc66` routed 100% of comic-finder-d48-test to `dd2f4b07-8504-409c-98ba-7ca052068cf8`. [Checks and observation window](TEST_EVIDENCE.md#094-b6h-worker-checks). For authorized recovery route 100% back to [B6f](#094-b6f-diagnostic-activation) on the same script after checking both retained modules and settings. Recheck traffic, modules, capabilities, accounting, holds and errors. Preserve namespace and tables.
+
 ## 094-B6f diagnostic activation
 
 January 1, 2027 at 21:31:01 UTC. Owner-authorized deployment `da07934f-fbe6-4551-8713-bc4772dd830f` routed 100% of comic-finder-d48-test to `08c98336-a212-404f-a0d1-dd91c1908cb8`. [Verification and pre-search snapshot](TEST_EVIDENCE.md#094-b6f-worker-checks). Pages unchanged.
@@ -19,7 +27,7 @@ WHERE dealer='dale-roberts-comics' AND observed_ms > ? AND observed_ms <= ?
 LIMIT 1
 ```
 
-Check implementation against the active version (B6f dale-b6e-1, local B6g candidate dale-b6g-1) and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
+Check implementation against the active version (B6f dale-b6e-1, B6h active dale-b6g-1) and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
 
 The [B6f owner C was consumed](TEST_EVIDENCE.md#094-b6g-dale-shelf-qualification). For any later qualification, after separate approval and deployment checks, allow one owner Firefox C only after quota spacing and a clear diagnostic window (one hour since prior row if identical suppression is possible). Use [B6b criteria](#094-b6b-dale-worker-activation), record UTC and public outcome, inspect privately, then stop. No A or Batman repeat or dealer navigation. Success or missing evidence cannot explain the earlier failure.
 

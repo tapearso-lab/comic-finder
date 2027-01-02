@@ -17,6 +17,10 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 094-B6k evidence scope
+
+[Primary inventory](DECISIONS.md#094-b6k-primary-inventory) supersedes the recommendation and mandatory issue-notice filter checks in B6g, B6a and 092-D below. Preserve the historical responses and controls. The authentic C file contains generic emptiness. The later live shelf contents remain unknown. [Offline checks](TEST_EVIDENCE.md#094-b6k-offline-checks).
+
 ## 094-B6g shelf identity
 
 Owner approved a narrow exception for clearly unrelated recommendations. [Live finding and synthetic matrix](TEST_EVIDENCE.md#094-b6g-dale-shelf-qualification). For the separate shelf only, validate the same series, complete card and unique ID. Require a canonical issue with either no suffix or one complete [recognized label](../gateway/dale.mjs), optionally parenthesized. Unknown tails, ranges, fractions and additional issue references remain unavailable. A different issue with a recognized variant label contributes no inventory evidence. Same-issue variants still invalidate the shelf. Preserve the [stock and pricing rules](#094-b6a-dale-filtered-inventory) and ordinary grid classification. The observed Newsstand spelling comes from an ordinary Batman fixture. Other synthetic labels establish parser behavior only.

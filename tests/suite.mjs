@@ -723,14 +723,18 @@ for (const width of [1024, 390]) {
       assert(notice.textContent.includes('Dale Roberts Comics'));
       for (const [outcome, count, label] of [
         ['potential-positive', null, 'Potential inventory available'],
-        ['partial', 0, '0 results for this keyword search · Inventory uncertain'],
+        ['partial', 0, '0 results'],
         ['potential-positive', 2, '2 potential matches reported · Partial coverage'],
         ['exact-positive', 2, '2 matching listings reported'],
         ['unverified', null, 'Verification unavailable'],
       ]) {
-        await renderResults(container, built, { gateway: fixtureGateway(dale, outcome, count, count !== null),
+        const pending = renderResults(container, built, { gateway: fixtureGateway(dale, outcome, count, count !== null),
           signal: new AbortController().signal });
-        equal(cardFor(container, dale.dealerId).querySelector('.verification').textContent, label);
+        const card = cardFor(container, dale.dealerId);
+        assert(card.querySelector('a').href && !card.querySelector('button').disabled);
+        await pending;
+        equal(card.querySelector('.verification').textContent, label);
+        assert(card.querySelector('details').textContent.includes('as keywords'));
         equal(links(), original);
       }
       // FE-2. Exercise the actual browser port without loading any external frame or URL.

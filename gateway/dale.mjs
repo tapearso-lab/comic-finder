@@ -44,7 +44,7 @@ export function daleRoute(link, c, signal, request) {
 const empty = '<p>There are currently no products available using your search criteria - please try searching again.</p>';
 const once = (s, part) => s.includes(part) && s.indexOf(part) === s.lastIndexOf(part);
 
-function reflected(form, f, reject) {
+function reflected(form, f, reject, notice = false) {
   if (!once(form, 'name="q"') || !form.includes('name="q" value="' + f.q + '"')) return reject('form-query');
   const selections = new Map();
   for (const [, attrs, options] of form.matchAll(/<select([^>]*)>([^]*?)<\/select>/g)) {
@@ -52,6 +52,7 @@ function reflected(form, f, reject) {
       (options.includes('Any grade') ? 'condition_max' : '');
     const mismatch = key === 'label' ? 'certification' : key === 'condition' ? 'grade-min' :
       key === 'condition_max' ? 'grade-max' : 'other-select';
+    if (notice && !options.includes(' selected')) continue;
     if (!once(options, ' selected=""')) return reject(mismatch);
     const selected = /<option value="([^"]*)" selected="">([^<>]+)<\/option>/.exec(options);
     if (!selected || (key && selections.has(key))) return reject(mismatch);
@@ -60,21 +61,27 @@ function reflected(form, f, reject) {
         !['condition', 'condition_max'].includes(key) || raw.get(text) !== value)) return reject(mismatch);
     if (key) selections.set(key, value);
   }
-  if (selections.get('label') !== f.label) return reject('certification');
-  if (selections.get('condition') !== f.condition) return reject('grade-min');
-  if ((selections.get('condition_max') ?? '') !== f.condition_max) return reject('grade-max');
+  function conflicts(key, fallback) {
+    const value = selections.get(key) ?? fallback;
+    return (value || !notice) && value !== f[key];
+  }
+  if (conflicts('label')) return reject('certification');
+  if (conflicts('condition')) return reject('grade-min');
+  if (conflicts('condition_max', '')) return reject('grade-max');
   for (const [key, bound] of [['price', 'from'], ['price_max', 'to']]) {
     const marker = 'aria-label="Price ' + bound + '"';
-    if (!f[key] && !form.includes(marker)) continue;
-    if (!once(form, marker) || !form.includes(marker + ' value="' + f[key] + '"')) return reject(key === 'price' ? 'price-min' : 'price-max');
+    if ((notice || !f[key]) && !form.includes(marker)) continue;
+    const blank = notice && form.includes(marker + ' value=""');
+    if (!once(form, marker) || (!blank && !form.includes(marker + ' value="' + f[key] + '"')))
+      return reject(key === 'price' ? 'price-min' : 'price-max');
   }
   return true;
 }
 
 const holders = { raw: 'Unslabbed Only', cgc: 'CGC Only', cbcs: 'CBCS Only', cgc_cbcs: 'CGC &amp; CBCS Only' };
 const raw = new Map(grades.map(([n, short]) => [short.replace('FN', 'F').replace('GD', 'G').replace('FR', 'Fair').replace('PR', 'Poor') + ' (' + n + ')', n]));
-function readCard(card, f, reject, suggestion = false) {
-  const invalid = detail => reject((suggestion ? 'recommendation-' : 'listing-') + detail);
+function readCard(card, f, reject) {
+  const invalid = detail => reject('listing-' + detail);
   const links = [...card.matchAll(/<a href="(\/itm\/([1-9]\d*)\/[a-z0-9-]+)">/g)];
   if (links.length !== 2 || links[0][1] !== links[1][1]) return invalid('links');
   const info = /<h5><a href="[^"]+">([^<>]+)<\/a><\/h5><div>([^<>]+)<\/div><\/div>(?:<span>(?:Single )?Highest Certified<\/span>)?(?:<div>([^<>]*)<\/div>)?<div><div>\$([\d,]+\.\d\d)<\/div><button type="button">Add to Cart<\/button>/.exec(card);
@@ -83,7 +90,7 @@ function readCard(card, f, reject, suggestion = false) {
     if (!/<\/h5><div>[^<>]+<\/div>/.test(card)) return invalid('grade');
     return invalid('markup');
   }
-  if ((info[3] === undefined) !== suggestion || !once(card, '<h5>')) return invalid('markup');
+  if (info[3] === undefined || !once(card, '<h5>')) return invalid('markup');
   if (!once(card, '<img ') || !card.includes('<img alt="' + info[1] + ' ' + info[2] + '"'))
     return invalid('image');
   const [, title, grade, note, price] = info;
@@ -97,8 +104,7 @@ function readCard(card, f, reject, suggestion = false) {
       (f.condition && +n < +f.condition) || (f.condition_max && +n > +f.condition_max)) return invalid('grade');
   if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)\.\d\d$/.test(price) || !Number.isFinite(amount) ||
       (f.price && amount < +f.price) || (f.price_max && amount > +f.price_max)) return invalid('price');
-  return { id: links[0][2], amount, title: identity[1], issue: identity[2],
-    ambiguous: suggestion && Boolean(identity[3]) && !shelfLabel(identity[3]),
+  return { id: links[0][2], title: identity[1], issue: identity[2],
     variant: Boolean(identity[3]) || /variant|edition|printing|newsstand|cover [a-z]\b/i.test(note) };
 }
 
@@ -106,56 +112,29 @@ const potential = () => ({ evidence: 'positive', fidelity: 'partial', omitted: [
 
 const keywordEmpty = () => ({ evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] });
 
-// Only complete, standalone shelf labels establish a single issue. Never
-// infer a different issue from a numeric prefix followed by arbitrary text.
-function shelfLabel(suffix) {
-  if (!suffix.startsWith(' ')) return false;
-  const label = suffix.startsWith(' (') && suffix.endsWith(')') ? suffix.slice(2, -1) : suffix.slice(1);
-  return /^(?:newsstand|variant(?: cover(?: [a-z])?)?|cover [a-z])$/i.test(label) ||
-    /^(?:(?:direct|limited|newsstand|special) )?edition$/i.test(label) ||
-    /^(?:(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th) )?printing$/i.test(label);
+// Only a separate trailing shelf can be ignored. Preserve everything outside
+// it for document, pagination and competing inventory checks.
+function primaryResponse(html) {
+  const header = '<article data-box="default"><header><h4>';
+  const start = html.indexOf(header);
+  const end = html.indexOf('</article>');
+  if (start < 0 || end < start || !html.startsWith('</article></article>', end)) return html;
+  const intro = html.slice(0, start);
+  const shelf = html.slice(start + header.length, end);
+  if (!intro.includes('<div data-intro="default">') || !intro.endsWith('</div>') ||
+      shelf.includes('<article') || !/^(?:<a [^>]*>)?[^<>]+ in stock(?:<\/a>)?<\/h4><\/header>/.test(shelf))
+    return html;
+  return intro + html.slice(end + '</article>'.length);
 }
 
-// The stock notice describes the filtered search. The separate shelf is unfiltered.
-// A matching recommendation can contradict the notice but cannot prove a listing.
-function suggestions(results, c, html, reject) {
-  const notice = /<p><b>([^<>]+) \((\d{4})(?:-(\d{4}))?\) #(\d+)<\/b> isn&#x27;t in stock right now\.<\/p>/.exec(results);
-  if (!notice || !once(html, 'in stock right now')) return reject('notice-format');
+function stockNotice(results, c, html, reject) {
+  const notice = /<div data-intro="default"><p><b>([^<>]+) \((\d{4})(?:-(\d{4}))?\) #(\d+)<\/b> isn&#x27;t in stock right now\.<\/p><div><p><\/p><\/div><\/div>$/.exec(results);
+  if (!notice || !once(html, 'in stock right now') || !once(results, 'data-intro=')) return reject('notice-format');
   if (notice[1].toLowerCase() !== c.title.toLowerCase() || notice[4] !== c.issue) return reject('notice-identity');
   if (notice[3] && notice[3] < notice[2]) return reject('series-years');
-  if (!once(results, '<article data-box="default"><header><h4>') ||
-      !once(results, '<div data-height="sml">') || !once(html, 'data-height=') ||
-      !results.endsWith('</button>' + '</div>'.repeat(5) + '</article>')) return reject('shelf-structure');
-  if (/\d+ books?\b|Comics matching &quot;/.test(html)) return reject('stock-conflict');
-  const series = notice[1] + ' (' + notice[2] + (notice[3] ? '-' + notice[3] : '') + ')';
-  const heading = '>' + series + ' in stock</a></h4></header><div data-height="sml">';
-  if (!once(results, heading)) return reject('series-heading');
-  if (results.indexOf('<article') < notice.index ||
-      results.indexOf(heading) < results.indexOf('<article')) return reject('shelf-order');
-  const cards = results.split('<div data-height="sml">')[1].split('<div><div><div><div><a href="/itm/');
-  if (cards.shift() !== '<div>') return reject('shelf-structure');
-  if (!cards.length || cards.length > 6 || html.split('Add to Cart').length !== cards.length + 1)
-    return reject('recommendation-count');
-  if (html.split('/itm/').length !== 2 * cards.length + 1) return reject('recommendation-links');
-  const ids = new Set();
-  let related = false;
-  for (const card of cards) {
-    const row = readCard('<a href="/itm/' + card, {}, reject, true);
-    if (!row) return null;
-    if (!once(card, '$')) return reject('recommendation-price');
-    if (ids.has(row.id)) return reject('duplicate-id');
-    if (row.title.toLowerCase() !== c.title.toLowerCase()) return reject('recommendation-identity');
-    ids.add(row.id);
-    if (row.ambiguous) return reject('variant-ambiguous');
-    if (row.issue !== c.issue) continue;
-    if (row.variant) return reject('variant');
-    related = true;
-    if (c.certification === 'any' && (!c.priceMin || row.amount >= +c.priceMin) &&
-        (!c.priceMax || row.amount <= +c.priceMax)) return reject('matching-stock');
-  }
-  // Only the price-only exclusion has an unfiltered control. Keep the prior
-  // uncertainty for same-issue recommendations with holder or grade filters.
-  return related && c.certification !== 'any' ? potential() : keywordEmpty();
+  if (html.includes(empty) || /\/itm\/|Add to Cart|data-height=|\d+ books?\b|Comics matching &quot;/.test(html))
+    return reject('stock-conflict');
+  return keywordEmpty();
 }
 
 export function classifyDale(page, c, _link, observation) {
@@ -167,7 +146,7 @@ export function classifyDale(page, c, _link, observation) {
   if (typeof page !== 'string') return reject('body-type');
   if (!page.trimEnd().endsWith('</body></html>')) return reject('termination');
   const f = filters(c);
-  const html = page.replace(/<script\b[^>]*>[^]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '')
+  let html = page.trimEnd().replace(/<script\b[^>]*>[^]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '')
     .replace(/ (?:class|style|id|srcSet|src|sizes|loading|width|height|decoding|data-nimg)="[^"]*"/g, '');
   // Dale also echoes the entire ASCII query in lowercase. Require the form
   // and listing metadata to use the same spelling as the page title.
@@ -177,19 +156,20 @@ export function classifyDale(page, c, _link, observation) {
   if (!once(html, '<title>') ||
       !once(html, 'Filter Results') ||
       /<script\b|<template\b|<noscript\b/i.test(html)) return reject('markup');
+  if (!once(html, '<meta name="description"') ||
+      !once(html, '</html>') || !once(html, '</body>')) return reject('markup');
+  html = primaryResponse(html);
   if (/page=\d/.test(html)) return reject('pagination');
   const start = html.indexOf('<article data-box="default">');
   const article = start < 0 ? '' : html.slice(start, html.lastIndexOf('</article>'));
   if (!article || !once(article, 'action="/search" method="get"')) return reject('search-form');
   const [form, results] = article.split('Filter Results');
   if (!results) return reject('results');
-  if (!reflected(form, f, reject)) return null;
+  const notice = results.includes('in stock right now');
+  if (!reflected(form, f, reject, notice)) return null;
   if (!once(results, '>Best match</option>')) return reject('sort');
-  if (!once(html, '<meta name="description"') ||
-      !once(html, '</html>') || !once(html, '</body>')) return reject('markup');
-  if (html.split('<article').length === 3 && html.split('</article>').length === 3 &&
-      results.endsWith('</article>') && !results.includes(empty)) return suggestions(results, c, html, reject);
-  if (!once(html, '<article') || !once(html, '</article>') || results.includes('in stock right now')) return reject('articles');
+  if (!once(html, '<article') || !once(html, '</article>')) return reject('articles');
+  if (notice) return stockNotice(results, c, html, reject);
   const count = /<\/button><div><p>([1-9]\d*) (books?)<\/p>/.exec(results);
   if (results.includes(empty)) {
     return !count && once(results, empty) && results.endsWith(empty + '</div>') &&

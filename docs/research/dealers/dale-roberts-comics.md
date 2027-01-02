@@ -6,6 +6,10 @@
 - Initial direct homepage response: HTTP 200.
 - External fallback candidate: `site:www.dalerobertscomics.com` with title, issue and supported keyword approximations. Index coverage and search behavior were untested.
 
+## Primary search evidence
+
+[B6k](../../HTTP_BETA_READINESS.md#094-b6k-evidence-scope) treats the separate shelf in Thor A and Batman capture 12 as merchandising. Batman’s matching issue on that shelf no longer implies potential inventory. No new dealer observation.
+
 ## Filtered inventory follow-up
 
 [January 1 Thor captures](../../HTTP_BETA_READINESS.md#094-b6a-dale-filtered-inventory) distinguish an explicitly empty keyword search, a filtered issue stock notice with unfiltered recommendations and an ordinary three-copy listing grid. No change to native search mappings or foreign-edition coverage.

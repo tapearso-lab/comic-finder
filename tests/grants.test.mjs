@@ -3696,7 +3696,7 @@ test('092-D bounded native grant and canonical GET preserve all mapped criteria'
 
 test('092-D distinct copies, partial keyword counts, uncounted inventory and explicit empty', () => {
   for (const [n, count, fidelity] of [[1, 4, 'partial'], [3, 2, 'exact'], [4, 0, 'partial'],
-    [6, 2, 'exact'], [8, 6, 'partial'], [9, undefined, 'partial'], [12, undefined, 'partial']]) {
+    [6, 2, 'exact'], [8, 6, 'partial'], [9, undefined, 'partial'], [12, 0, 'partial']]) {
     const { page, c } = daleCase(n);
     const facts = classifyDale(page, c);
     assert.equal(facts.evidence, count === 0 ? 'empty' : 'positive', n);
@@ -3725,7 +3725,7 @@ test('092-D distinct copies, partial keyword counts, uncounted inventory and exp
   assert.equal(classifyDale(mixed.page.replaceAll('CGC 9.6', 'CGC 9.4'), mixed.c), null);
   assert.equal(classifyDale(mixed.page.replaceAll('CGC 9.6', 'PGX 9.6'), mixed.c), null);
   const rec = daleCase(12);
-  assert.equal(classifyDale(rec.page.replace('Add to Cart', 'Sold'), rec.c), null);
+  assert.equal(classifyDale(rec.page.replace('Add to Cart', 'Sold'), rec.c)?.count, 0);
   const empty = daleCase(4);
   for (const altered of [empty.page.replace('no products', 'some products'),
     empty.page.replace('</article>', 'Add to Cart</article>'), empty.page.replace('999999', '130')])
@@ -3779,7 +3779,7 @@ test('092-D one challenge, opt-in ingress, independent holds and charged canonic
       const [row] = db.exec('SELECT * FROM last_verification_failure');
       assert.deepEqual({ ...row }, { dealer: daleId, observed_ms: row.observed_ms, status: 200,
         body_bytes: Buffer.byteLength(page.replace('Best match', 'PRIVATE-MARKER')),
-        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6g-1' });
+        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6k-1' });
       assert.doesNotMatch(JSON.stringify(results.get(daleId)), /PRIVATE-MARKER|sort|extraction|dale-b6e/);
     }
     if (!charged || mode === 'enabled')
@@ -4030,12 +4030,11 @@ test('094-B6a Dale distinguishes recommendations from qualifying and contradicto
   const page = read('tests/dale-a.txt').toString();
   const unrelated = page.replaceAll('Thor #148', 'Thor #146').replaceAll('thor-148-', 'thor-146-');
   assert.equal(classifyDale(unrelated, c)?.count, 0);
-  for (const [from, to] of [['$149.99', '$49.99'], ['$119.99', '$84.99'], ['149.99', 'invalid'],
-    ['$149.99', '$74.99</div><div>$149.99'], ['Thor #148', 'Thor #148 Variant'],
-    ['49.99"', '50.00"'], ['#148</b>', '#147</b>'], ['1962-1996) in stock', '1962) in stock'],
-    ['Add to Cart', 'Sold'], ['18940', '18915'], ['data-height="sml"', 'data-height="default"'],
+  for (const [from, to] of [['49.99"', '50.00"'], ['#148</b>', '#147</b>'],
+    ['Thor (1962-1996) #148', 'Other (1962-1996) #148'],
+    ['<div data-intro="default">', '<div>Add to Cart</div><div data-intro="default">'],
+    ['</article></article>', '</article>'],
     ['</body>', '1 book</body>'], ['Vintage comic', 'Comics matching &quot;thor #148&quot;: 2 books'],
-    ['</article></article>', '<div>more</div></article></article>'],
     ['right now.', 'right now. in stock right now.']]) {
     assert.ok(page.includes(from), from);
     assert.equal(classifyDale(page.replaceAll(from, to), c), null, from);
@@ -4054,13 +4053,8 @@ test('094-B6e private rejection vocabulary on authentic Thor variations', () => 
       ['</body>', 'page=2</body>', 'pagination'], ['</body>', 'Add to Cart</body>', 'empty-conflict']],
     a: [['49.99"', '50.00"', 'price-min'], ['84.99"', '84.98"', 'price-max'],
       ['#148</b>', '#147</b>', 'notice-identity'], ['right now.', 'right now!', 'notice-format'],
-      ['1962-1996', '1996-1962', 'series-years'], ['1962-1996) in stock', '1962) in stock', 'series-heading'],
-      ['data-height="sml"', 'data-height="other"', 'shelf-structure'],
-      ['Add to Cart', 'Sold', 'recommendation-count'], ['18940', '18915', 'duplicate-id'],
-      ['Thor #148', 'Thor #148 Variant', 'variant'], ['Thor #148', 'Other #148', 'recommendation-identity'],
-      ['VF- (7.5)', 'private', 'recommendation-grade'], ['149.99', 'private', 'recommendation-price'],
-      ['<img alt="Thor', '<img alt="private', 'recommendation-image'],
-      ['thor-148-vf-7-5', 'BAD', 'recommendation-links'], ['$149.99', '$49.99', 'matching-stock']],
+      ['1962-1996', '1996-1962', 'series-years'],
+      ['</body>', '1 book</body>', 'stock-conflict']],
   })) {
     const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases[id] }).criteria;
     const page = read('tests/dale-' + id + '.txt').toString();
@@ -4138,32 +4132,59 @@ test('094-B6g unrelated shelf variants never count or change filtered evidence',
       fidelity: 'partial', omitted: [] }, suffix);
     assert.deepEqual(classifyDale(filtered.replaceAll('Thor #147', 'Thor #147 ' + suffix), raw),
       { evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] });
-    assert.deepEqual(classifyDale(batman.page.replaceAll('Batman #131', 'Batman #131 ' + suffix), batman.c),
-      { evidence: 'positive', fidelity: 'partial', omitted: [] });
+    assert.equal(classifyDale(batman.page.replaceAll('Batman #131', 'Batman #131 ' + suffix), batman.c)?.count, 0);
   }
 });
 
-test('094-B6g shelf variants retain ambiguity, stock and integrity guards with private codes', () => {
+test('094-B6k synthetic Thor #999999 notice needs no recommendation or filter controls', () => {
+  const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases.c }).criteria;
+  const generic = read('tests/dale-c.txt').toString();
+  const thor = read('tests/dale-a.txt').toString();
+  const marker = '<div data-intro="default">';
+  const page = generic.split(marker)[0] + marker + thor.split(marker)[1].replace('#148</b>', '#999999</b>');
+  const odd = page.replaceAll('Thor #147', 'Thor #999999 Mystery Edition X');
+  assert.equal(classifyDale(odd, c)?.count, 0);
+  const bare = page.slice(0, page.lastIndexOf('<article')) + '</article></body></html>';
+  assert.equal(classifyDale(bare, c)?.count, 0);
+  const omit = html => html.replace(/<select[^>]*>[^]*?<\/select>/g, block => block.includes('Best match') ? block : '');
+  assert.equal(classifyDale(omit(bare), c)?.count, 0);
+  assert.equal(classifyDale(bare.replace('Thor (1962-1996)', 'THOR (1962)'), c)?.count, 0);
+  assert.equal(classifyDale(bare.replace('#999999</b>', '#0999999</b>'), c), null);
+  assert.equal(classifyDale(bare.replace('right now.', 'right now. in stock right now.'), c), null);
+  assert.equal(classifyDale(omit(generic), c), null);
+  const defaults = html => html.replaceAll(' selected=""', '');
+  assert.equal(classifyDale(defaults(bare), c)?.count, 0);
+  assert.equal(classifyDale(defaults(generic), c), null);
+  const shelf = page.slice(page.lastIndexOf('<article'), page.lastIndexOf('</article>'));
+  const different = shelf.replace(/<h4>[^]*?<\/h4>/, '<h4>Other comics in stock</h4>')
+    .replace(/<div data-height="sml">[^]*?<\/article>/, '<aside>More</aside></article>');
+  assert.notEqual(shelf, different);
+  assert.equal(classifyDale(page.replace(shelf, different), c)?.count, 0);
+  assert.equal(classifyDale(generic.replace('</article>', different + '</article>'), c)?.count, 0);
+  assert.equal(classifyDale(bare.replace('value="6.5" selected', 'value="6.0" selected'), c), null);
+  assert.equal(classifyDale(bare.replace('</article>', '/itm/123</article>'), c), null);
+  assert.equal(classifyDale(bare.replace('</article>', generic.split(marker)[1]), c), null);
+});
+
+test('094-B6k shelf changes leave primary zero intact without private failures', () => {
   const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases.a }).criteria;
   const thor = read('tests/dale-a.txt').toString();
-  const page = thor.replaceAll('Thor #147', 'Thor #147 (Newsstand)');
-  function reject(body, reason) {
-    assert.notEqual(body, thor);
+  for (const [from, to] of [
+    ['1962-1996) in stock', '1962) in stock'],
+    ['Price from" value="49.99"', 'Price from" value=""'],
+    ['data-height="sml"', 'data-height="other"'],
+    ['Add to Cart', 'Sold'], ['18940', '18915'],
+    ['Thor #148', 'Thor #148 Variant'], ['Thor #148', 'Other #148'],
+    ['VF- (7.5)', 'private'], ['149.99', 'private'],
+    ['<img alt="Thor', '<img alt="private'],
+    ['thor-148-vf-7-5', 'BAD'], ['$149.99', '$49.99'],
+    ['Thor #147', 'Thor #147A'], ['Thor #147', 'Thor #147/148'], ['Thor #148', 'Thor #148 (Newsstand)'],
+    ['$119.99', '$84.99'], ['$149.99', '$74.99</div><div>$149.99'],
+    ['</article></article>', '<div>more</div></article></article>'],
+  ]) {
+    assert.ok(thor.includes(from), from);
     const observation = {};
-    assert.equal(classifyDale(body, c, null, observation), null);
-    assert.deepEqual(observation, { reason });
-    const record = failureRecord(daleId, 1, observation);
-    assert.deepEqual(record.slice(6), [reason, 'dale-b6g-1']);
-    assert.doesNotMatch(JSON.stringify(record), /Thor|147|148|PRIVATE|Newsstand|22702|https|149\.99/);
+    assert.equal(classifyDale(thor.replaceAll(from, to), c, null, observation)?.count, 0, from);
+    assert.deepEqual(observation, {});
   }
-  for (const suffix of ['A', '.5', '/148', '-148', ' 1/2', ' &amp; #148', ' (Variant #148)',
-    ' (Newsstand) #148', ' (Cover A', ' PRIVATE', ' Variant Cover A and B', ' Edition 148'])
-    reject(thor.replaceAll('Thor #147', 'Thor #147' + suffix), 'variant-ambiguous');
-  reject(page.replaceAll('Thor #148', 'Thor #148 (Newsstand)'), 'variant');
-  reject(page.replaceAll('Thor #147', 'Other #147'), 'recommendation-identity');
-  reject(page.replaceAll('22702', '18915'), 'duplicate-id');
-  reject(page.replace('<img alt="Thor #147', '<img alt="PRIVATE'), 'recommendation-image');
-  reject(page.replace('thor-147-vf-plus-8-5', 'bad'), 'recommendation-links');
-  reject(page.replaceAll('VF+ (8.5)', 'PRIVATE'), 'recommendation-grade');
-  reject(page.replace('$149.99', '$49.99'), 'matching-stock');
 });

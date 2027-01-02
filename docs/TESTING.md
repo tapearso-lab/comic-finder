@@ -1,5 +1,9 @@
 # Testing and release acceptance
 
+## 094-B6k primary response checks
+
+Run grants matching 092-D, 094-B6 and OP11–17 offline. Vary absent and contradictory controls separately. Require shelf independence, unchanged positive counts and primary rejection diagnostics. Run original and verification browser groups at both mounts with local fixtures, plus CLI, repository and asset checks. [Results](TEST_EVIDENCE.md#094-b6k-offline-checks). The B6g shelf expectations below are historical.
+
 ## 094-B6g recommendation checks
 
 Run the [B6e targets](#094-b6e-private-verification-checks) including 094-B6g in grants. Combine the C form with the A shelf only as a synthetic control. Check unrelated recognized labels against both zero and uncounted potential outcomes. Reject ambiguous suffixes, same-issue variants, invalid cards and contradictory prices. Verify fixed private reasons, unchanged authentic fixtures and offline Worker integration. [Results](TEST_EVIDENCE.md#094-b6g-dale-shelf-qualification).

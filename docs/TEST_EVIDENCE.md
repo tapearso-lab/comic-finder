@@ -1,5 +1,37 @@
 # Acceptance and operational evidence
 
+## 094-B6k offline checks
+
+January 1, 2027 Central. GitHub main, origin/main and HEAD matched 3b5402294b86976e57d0983c2cc8be0b15718e64. Preserve [B6h](#094-b6h-worker-checks) records and recovery artifacts. [Decision](DECISIONS.md#094-b6k-primary-inventory) and [trace](REGRESSION_TRACEABILITY.md#dale-verification-evidence).
+
+| Primary evidence | B6g | B6k |
+| --- | --- | --- |
+| Authentic Thor A filtered notice, C generic empty | Both partial zero | Both partial zero |
+| Authentic Thor A0 and Batman 3 | 3 and 2 exact | Unchanged |
+| Batman 12 filtered notice with same issue on shelf | Uncounted potential | Partial zero |
+| Synthetic C form with A notice edited to #999999 and unknown suffix | Unknown | Partial zero |
+| A with in-range price, same-issue variant, changed shelf series, malformed cards or absent shelf | Unknown | Partial zero |
+| Matching notice without separate filter echoes | Unknown | Partial zero |
+| Wrong issue or title, competing primary inventory, broken document, conflicting filters or mismatched generic empty | Unknown | Unknown |
+
+The display for partial zero changes to “0 results”. 092-D, B6a, B6e and B6g expectations intentionally retire shelf identity, suffix, price, grade, image, link, quantity, duplicate and variant rejection and diagnostic codes. Ordinary listing validation remains. No new live evidence. Synthetic C cannot identify the actual owner response.
+
+Ignored build/094B6k retains logs and exits. Three baseline failures reproduced Batman potential and synthetic C and shelf heading rejections. Intermediate core 12/13 identified article rejection masking an out-of-shelf stock conflict. Preserving the outer content corrected attribution. Two additional failing missing-selection and blank-price controls passed after distinguishing absent from contrary echoes. Final 092-D, 094-B6 and OP11–17 passed 14/14 in 11.74 s including offline Miniflare, diagnostic isolation and accounting. Browser launch approval timed out before execution. Authorized retry started once. Original and verification passed 18/18 per mount (0.984 and 0.914 s), 78 comparisons each. CLI passed 345 with 26 skipped, 1843 comparisons and 289/289 local traces. Asset versions and directory freshness passed.
+
+Automatic selection recommended full for shared files. Owner limited local work to focused coverage. Reuse [Regression #45](#094-b6h-worker-checks) under T21 for unchanged planner, storage, crypto and unrelated dealers. Relative to main, Dale classification and private diagnostic vocabulary shrink by 23 lines net. The sole browser source change is an asynchronous Dale status string. Generated asset versions refresh together. No manifest input, planner, directory, benchmark rendering, Submit, Open, Copy, Activity or persistence path changed. [095-A](DECISIONS.md#095-a-frontend-performance-policy) requires no new timing qualification. [Release and owner checks](PUBLIC_BETA.md#094-b6k-release-pending) remain pending.
+
+## 094-B6h Worker checks
+
+January 2, 2027 UTC. GitHub main, origin/main and clean HEAD agreed on `3b5402294b86976e57d0983c2cc8be0b15718e64`. [Regression #45](https://github.com/tapearso-lab/comic-finder/actions/runs/53203828541) succeeded. Reused [B6g evidence](#094-b6g-dale-shelf-qualification) under T21 and #095-A. No comprehensive local run, Activity measurement or live search.
+
+Two Wrangler 4.176.0 dry runs from the Git archive with B4 092F.json agreed. Existing Coordinator export warning. SHA-256 functional.js (298051 bytes) `2d2f6d798b0b8bcc43e31cadf10b50e79072a3350a973b32cbcb12b31505f321`, Data (101031 bytes) `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`. Verified [B6f recovery bytes](#094-b6f-worker-checks) against active download and candidate bytes before and after [activation](PUBLIC_BETA.md#094-b6h-recommendation-activation). Ignored build/094B6h retains both packages and routing helper. All 19 inherited bindings including four secret references and WRITER, runtime and migration v1 matched. Invisible widget, expired management window, quotas, D45 and protections unchanged.
+
+GitHub pages-beta remained `0e10ea1a08eb71280f0e58b798c254062c60586b`. Public shell BETA origin and runtime pin matched. Originless capabilities GET returned 403 as required by ingress. App Origin GET succeeded, unsuspended API v1, http-1c, reeces-1a, Reece’s, High Grade and Dale available. Two aggregate analytics reads returned no rows, so error totals remain unconfirmed.
+
+Read-only Cloudflare MCP shared-http-v1 at 02:34:10.213 and 02:34:52.521 confirmed SQLite v1, zero writes, unchanged counts and latest timestamps. Global 18, Reece’s 6, High Grade 6, Dale 6, Superworld 2. Epochs respectively 1/0/0/2. No manual holds, only Superworld automatically held with prior HTTP 403 restriction. Five resource envelopes, no stop or global suspension.
+
+Both snapshots retained the [January 1 Dale observation](#094-b6g-dale-shelf-qualification) at 21:34:20.283 UTC, HTTP 200, 177869 bytes, classification / conflict / variant, dale-b6e-1. The verified bundle identifies dale-b6g-1 and [separates variant from variant-ambiguous](GATEWAY_COORDINATION.md#private-verification-failures). Implementation differs, so the 60-second replacement floor elapsed January 1 at 15:35:20.283 CST. Even the identical-record hour elapsed. Quota spacing clear. Ready from the checked snapshot January 1 at 20:34:52.521 CST. Record one owner Firefox C time and outcome, then inspect only the new window under the [private procedure](PUBLIC_BETA.md#094-b6e-private-inspection). An unchanged row cannot establish success.
+
 ## 094-B6g Dale shelf qualification
 
 **Live B6f observation, January 1, 2027 UTC.** After the [clear snapshot](#094-b6f-worker-checks) the owner ran exactly one Firefox C with [the specified filters](PUBLIC_BETA.md#094-b6b-dale-worker-activation). Dale displayed Verification unavailable. At 21:34:20.283 (15:34:20.283 CST) the newly created private table recorded Dale HTTP 200, 177869 identity body bytes, classification / conflict / variant, dale-b6e-1. The charge at 21:34:19.818 preceded it by 465 ms. Cloudflare recorded one completed Dale 200 at 21:34:19 on the active B6f version. Analytics responseBodySize also read 177869, a separate measurement. Ten successful invocations, zero errors. By 21:35:10 global entries rose from 15 to 18 and each available dealer from 5 to 6. Superworld stayed at 2 with its epoch 2 automatic 403 hold. No other holds, resource stop or evidence of competing searches. Attribution is strong. The failing card, issue and suffix are unknown. The row cannot establish that it was unrelated or explain earlier responses conclusively.
