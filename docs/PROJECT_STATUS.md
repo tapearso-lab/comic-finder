@@ -1,10 +1,10 @@
 # Project status
 
-**As of January 1, 2027 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
+**As of January 2, 2027 (US Central).** This is the project’s status summary. The linked requirements, decisions, test records and dealer reports hold the detailed evidence. Use the [session handoff](SESSION_HANDOFF.md) for the next action and current checkout state.
 
 ## Current engineering milestone
 
-**[#094-B6n offline candidate](TEST_EVIDENCE.md#094-b6n-paragraph-checks)** awaiting review. [B6l live](PUBLIC_BETA.md#094-b6l-coordinated-activation). A and B accepted. Regular and private Firefox C unavailable. C and B5/B6 remain open. #095 closed. #096 deferred. HipComic deferred until the next weekly reset.
+**[#094-B5 and #094-B6 closed](PUBLIC_BETA.md#094-b6p-release-closeout)** including all remediation increments. The owner accepted Firefox A, B and C. Next priority is #094-C visual design exploration. #095 remains closed. #096 remains deferred and does not block HipComic. HipComic remains scheduled after the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 

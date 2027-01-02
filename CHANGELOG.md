@@ -1,5 +1,9 @@
 # Changelog
 
+## January 2, 2027 · Dale Roberts stock notices
+
+- [Dale Roberts verification](docs/PUBLIC_BETA.md#094-b6o-worker-activation) now recognizes the primary out-of-stock paragraph across more page layouts. Clearly separate recommendations do not affect availability. [Firefox acceptance passed](docs/TEST_EVIDENCE.md#094-b6p-owner-acceptance).
+
 ## January 1, 2027 · Dale Roberts inventory
 
 - [Dale Roberts](docs/PUBLIC_BETA.md#094-b6l-coordinated-activation) now shows “0 results” when the primary search confirms no matches. Separate recommendations do not affect that result. Expand details for keyword limitations.

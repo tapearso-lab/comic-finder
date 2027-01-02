@@ -1,5 +1,23 @@
 # Acceptance and operational evidence
 
+## 094-B6p owner acceptance
+
+January 2, 2027. The owner confirmed Firefox Search C passed after [B6o](#094-b6o-worker-checks). The check covered Thor #999999, Raw only, grades 4.0–6.5, both price fields blank and foreign editions included. The expected Dale Roberts result was “0 results”. Together with [prior A and B acceptance](#094-b6e-offline-evidence), this closes #094-B5 and #094-B6 including all remediation increments.
+
+The owner confirmed the visible outcome. No new diagnostic inspection or response capture was performed. The [earlier Firefox failures](#094-b6n-paragraph-checks) and limitations on attributing their causes remain part of the record.
+
+## 094-B6o Worker checks
+
+January 2, 2027 UTC. Clean main, origin/main and GitHub main matched `2439b33d7668d8511a1fb5c1a71ef31352b4f889`. Reused [Regression #47](https://github.com/tapearso-lab/comic-finder/actions/runs/53241307864) and [B6n focused evidence](#094-b6n-paragraph-checks) under T21. Inspected full plan only. Worker-only #095-A exemption. No dealer requests.
+
+Two Wrangler 4.176.0 dry runs from git archive with B4 092F.json matched. Verified [B6l](#094-b6l-release-checks) recovery against active bytes first. Ignored build/094B6o retains builds, rollback modules and routing helper. Staged and [active](PUBLIC_BETA.md#094-b6o-worker-activation) downloads matched SHA-256 functional.js (297526 bytes) `9d4282e1916096d83c45726b6b7b59fd7673e65d56cc508628411349c4811f25` and unchanged Data (101031 bytes) `13faff19205321e35973b23950a1232fdddb949f0ee6502e57e6b512b8e2d245`. Bundle differences confined to Dale recognition and diagnostics including dale-b6n-1, notice-context, notice-format and notice-multiple.
+
+Runtime and all 19 inherited bindings matched, including four secret references and WRITER Coordinator namespace. Migration v1, Invisible widget, expired management window, D45 and quotas preserved. GitHub pages-beta remained `51943c19c483b340f646587e95a1536a4421f2e5`. Public shell matched B6l. One app-Origin capabilities GET at 15:50:44 returned 200 with matching CORS, reeces-1a, API v1, http-1c, unsuspended, Reece’s, High Grade and Dale available. Two aggregate error queries returned no rows, so totals remain unknown. No rollback required.
+
+Private shared-http-v1 SQLite v1 reads at 15:50:16.752 and 15:50:53.042 UTC wrote zero rows. Stored counts and latest timestamps unchanged, global 27, Reece’s, High Grade and Dale 9 each, Superworld 2. Epochs 1/0/0/2 respectively. No manual holds. Only Superworld automatically held with HTTP 403. Five resource envelopes, no stop.
+
+Pre-search baseline at 09:50:53.042 Central retained the [B6l failure](#094-b6n-paragraph-checks) at 03:09:52.145 UTC, HTTP 200, 177869 bytes, extraction / stock / notice-format, dale-b6k-1. Changed implementation requires 60 seconds, elapsed at 03:10:52.145 UTC. Identical tuple hour also elapsed. Ready immediately. Keep 24-hour logical retention. Compare [private observations](PUBLIC_BETA.md#094-b6e-private-inspection) against owner time and competing traffic. An unchanged row is inconclusive.
+
 ## 094-B6n paragraph checks
 
 January 1, 2027 Central. Owner confirmed two intentional Search C submissions after [B6l](#094-b6l-release-checks), regular and private Firefox to check caching. Both showed Verification unavailable. No duplicate investigation needed. Prior read-only inspection at 03:11:23.708 UTC January 2 found global 27, Reece’s, High Grade and Dale 9 each, Superworld 2, unchanged holds and protections. Dale charges 03:09:51.493 and 03:10:25.908 UTC matched two completed HTTP 200 outbound responses of 177869 bytes on f564a316. Twenty invocations, zero errors in 03:09:45–03:11:00 UTC. At 03:09:52.145 dale-b6k-1 recorded extraction / stock / notice-format. The second transaction fell inside the 60-second floor. Its precise reason is unknown. Equal sizes across versions do not prove equal bodies. No historical Worker HTML retained.

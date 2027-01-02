@@ -1,8 +1,20 @@
 # Public beta publication and hosted checks
 
+## 094-B6p release closeout
+
+January 2, 2027. [Owner acceptance of Firefox A, B and C](TEST_EVIDENCE.md#094-b6p-owner-acceptance) closes #094-B5, #094-B6 and their remediation increments. The [B6o Worker](#094-b6o-worker-activation) and [B6l frontend](#094-b6l-coordinated-activation) remain live with their existing recovery paths.
+
+For Dale Roberts, an independently recognized [primary inventory response](DECISIONS.md#094-b6k-primary-inventory) determines availability for the submitted search. Exclude clearly separate merchandising. Ambiguous or contradictory primary evidence leaves coverage unknown.
+
+## 094-B6o Worker activation
+
+January 2, 2027 at 15:50:34 UTC. Owner-authorized deployment `08a01297-2691-4fcb-a15f-67f7a5fb559d` routed 100% of comic-finder-d48-test to `9cca923d-acad-459f-981d-998f6b1e1a0a`. [Source, verification and C baseline](TEST_EVIDENCE.md#094-b6o-worker-checks). Pages remains at [B6l](#094-b6l-coordinated-activation).
+
+For material regression verify the retained B6l modules and settings and route 100% back to `f564a316-e937-494e-8e6a-dcb34513bf81` on the same script. Recheck routing, bytes, bindings, capabilities, ledger, diagnostics, holds and errors. Preserve namespace and tables.
+
 ## 094-B6l coordinated activation
 
-January 2, 2027 UTC. Owner authorized the accepted B6k pair. At 03:02:48 deployment `c7fac7d1-8695-427a-b74e-d616ae40a159` routed 100% of comic-finder-d48-test to `f564a316-e937-494e-8e6a-dcb34513bf81`. Published [pages-beta 51943c19c483b340f646587e95a1536a4421f2e5](https://github.com/tapearso-lab/comic-finder/commit/51943c19c483b340f646587e95a1536a4421f2e5) after Worker verification. [Pages succeeded](https://github.com/tapearso-lab/comic-finder/actions/runs/53239445251). [Integrity and C baseline](TEST_EVIDENCE.md#094-b6l-release-checks). This completes the release plan below. Owner acceptance remains open.
+January 2, 2027 UTC. Owner authorized the accepted B6k pair. At 03:02:48 deployment `c7fac7d1-8695-427a-b74e-d616ae40a159` routed 100% of comic-finder-d48-test to `f564a316-e937-494e-8e6a-dcb34513bf81`. Published [pages-beta 51943c19c483b340f646587e95a1536a4421f2e5](https://github.com/tapearso-lab/comic-finder/commit/51943c19c483b340f646587e95a1536a4421f2e5) after Worker verification. [Pages succeeded](https://github.com/tapearso-lab/comic-finder/actions/runs/53239445251). [Integrity and C baseline](TEST_EVIDENCE.md#094-b6l-release-checks). This completes the release plan below. Owner acceptance was pending at B6l and [closed at B6p](#094-b6p-release-closeout).
 
 For material regression restore either component independently. Check routing, settings and retained module hashes before returning 100% to [B6h](#094-b6h-recommendation-activation). For Pages check the tip and recovery manifest then forward-publish the complete [B5 tree](#094-b5-coordinated-pricing). Repeat the applicable integrity, capabilities, accounting and error checks. Preserve WRITER and diagnostic history.
 
@@ -33,7 +45,7 @@ WHERE dealer='dale-roberts-comics' AND observed_ms > ? AND observed_ms <= ?
 LIMIT 1
 ```
 
-Check implementation against the active version (B6f dale-b6e-1, B6h dale-b6g-1, B6l active dale-b6k-1) and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
+Check implementation against the active version (B6f dale-b6e-1, B6h dale-b6g-1, B6l dale-b6k-1, B6o active dale-b6n-1) and [replacement rules](GATEWAY_COORDINATION.md#private-verification-failures). Compare a pre-check snapshot and UTC window. Exclude competing traffic before attributing a row. For restricted events check [hold evidence](GATEWAY_COORDINATION.md#private-restriction-evidence) separately. Do not export object contents or invoke the public gateway for inspection.
 
 The [B6f owner C was consumed](TEST_EVIDENCE.md#094-b6g-dale-shelf-qualification). For any later qualification, after separate approval and deployment checks, allow one owner Firefox C only after quota spacing and a clear diagnostic window (one hour since prior row if identical suppression is possible). Use [B6b criteria](#094-b6b-dale-worker-activation), record UTC and public outcome, inspect privately, then stop. No A or Batman repeat or dealer navigation. Success or missing evidence cannot explain the earlier failure.
 
