@@ -42,7 +42,7 @@ def diagnostic_source(request_path, file):
             "  logger.emit('metadata.failed',": 'initialization-rejected',
             '    result = generateSearch(criteria, directory);': 'first-plan-start',
             '  renderResults(': 'first-render-start',
-            '  heading.textContent = describeCoverage(result);': 'render-complete',
+            "  form.classList.remove('editing');": 'render-complete',
         }
         for anchor, stage in phases.items():
             source = insert(source, anchor, prefix=mark(stage) + '\n')

@@ -33,6 +33,11 @@ if (captureMode) {
     baseline.set(name, execFileSync('git', ['show', 'cd5ea5ebf84cd605bb4b1c1f56ccbc1b5243d907:' + name]));
   }
 }
+// #094-C1. Serve the verification imports even with verification OFF.
+// These modules were absent from the historical capture baseline.
+for (const name of ['browser-gateway', 'reeces-scope', 'verification', 'verification-results', 'verification-wire']) {
+  resources.set('js/' + name + '.mjs', 'text/javascript');
+}
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   const name = pathname.startsWith(mount) ? (pathname.slice(mount.length) || 'index.html') : null;

@@ -1,6 +1,6 @@
 import { validateRuntimeContract } from '../js/runtime-directory.mjs';
 import { createLogger, logger } from '../js/logger.mjs';
-import { operationalNotes } from '../js/disclosures.mjs';
+import { linkLimitations, operationalNotes } from '../js/disclosures.mjs';
 import { grades, normalizeCriteria, normalizeGrade, overlapsGrade } from '../js/criteria.mjs';
 import { generateSearch as planCore } from '../js/planner-core.mjs';
 import { generateSearch as planSearch, plannedDestination, planCompanyLinks, validateDirectory } from '../js/search.mjs';
@@ -607,9 +607,12 @@ for (const width of [1024, 390]) {
   await test(`087C-FE-1 immediate native links and verification at ${width}px`, async () => {
     const { fixtureGateway } = await import('./verification-fixture.mjs');
     await withLocalApp(width, async ({ doc, form, update }) => {
+      assert(doc.querySelector('footer #verification-notice').hidden);
       update('title', 'Action Comics');
       update('issue', '520');
       form.requestSubmit();
+      equal(doc.querySelector('#query-title').innerText, 'Action Comics #520');
+      equal(Boolean(form.offsetWidth), width >= 864);
       const container = doc.querySelector('#result-content');
       const built = result({ title: 'Action Comics', issue: '520' });
       const dealer = built.dealers.find(d => d.dealerId === 'reeces-rare-comics');
@@ -620,12 +623,25 @@ for (const width of [1024, 390]) {
       equal(status(), 'Verification off');
       const links = () => [...container.querySelectorAll('a')].map(a => a.href);
       const original = links();
+      // #094-C1. Only the outcome partition may change dealer and action order.
+      const orderedRows = () => [...container.querySelectorAll('article')].map(row =>
+        [row.querySelector('h3').textContent, [...row.querySelectorAll('a')].map(a => a.href)]);
+      const initial = orderedRows();
+      function checkGroups() {
+        const keys = ['matches', 'potential', 'direct', 'zero'];
+        const groups = [...container.querySelectorAll('.result-group')];
+        const present = groups.map(group => group.dataset.group);
+        equal(present, keys.filter(key => present.includes(key)));
+        const ranks = new Map([...container.querySelectorAll('article')].map(row =>
+          [row.querySelector('h3').textContent, keys.indexOf(row.parentElement.dataset.group)]));
+        equal(orderedRows(), [...initial].sort(([a], [b]) => ranks.get(a) - ranks.get(b)));
+      }
       for (const [outcome, label, count] of [
-        ['exact-positive', '87 matching listings reported'],
-        ['exact-positive', '1 matching listing reported', 1],
+        ['exact-positive', '87 matching listings'],
+        ['exact-positive', '1 matching listing', 1],
         ['exact-positive', 'Verified matches', null],
-        ['potential-positive', '87 potential matches reported · Partial coverage'],
-        ['potential-positive', '1 potential match reported · Partial coverage', 1],
+        ['potential-positive', '87 potential matches · Partial coverage'],
+        ['potential-positive', '1 potential match · Partial coverage', 1],
         ['potential-positive', 'Potential matches · Partial coverage', null],
         ['confirmed-zero', '0 results'],
         ['partial', 'Partial check · Inventory uncertain'],
@@ -637,11 +653,23 @@ for (const width of [1024, 390]) {
         equal(links(), original);
         equal(container.querySelectorAll('.verification').length, 1);
         const anchor = cardFor(container, dealer.dealerId).querySelector('a');
+        const detail = anchor.closest('section').querySelector('details');
+        detail.open = true;
         anchor.focus();
         await pending;
         equal(status(), label);
         equal(links(), original);
         assert(doc.activeElement === anchor);
+        const copy = anchor.nextElementSibling;
+        copy.focus();
+        await Promise.resolve();
+        assert(doc.activeElement === copy && !container.querySelector('.result-group'));
+        doc.querySelector('#results-heading').focus();
+        await Promise.resolve();
+        assert(container.querySelector('.result-group'));
+        checkGroups();
+        if (outcome === 'confirmed-zero') assert(!detail.isConnected);
+        else assert(detail.open && detail.isConnected, 'Lost expanded details for ' + outcome);
         assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
       }
       // #088 owner clarification. The native total and requested filter fidelity are independent.
@@ -659,7 +687,7 @@ for (const width of [1024, 390]) {
         [raw, 'potential-positive', 1, 'Dealer reported 1 result · Raw grade filtering not fully supported'],
         [raw, 'potential-positive', 6, 'Dealer reported 6 results · Raw grade filtering not fully supported'],
         [raw, 'potential-positive', null, 'Dealer reported results · Raw grade filtering not fully supported'],
-        [certified, 'exact-positive', 2, '2 matching listings reported'],
+        [certified, 'exact-positive', 2, '2 matching listings'],
         [raw, 'unverified', null, 'Verification unavailable'],
       ]) {
         const search = result({ title: 'Action Comics', issue: '520', ...filters });
@@ -687,7 +715,7 @@ for (const width of [1024, 390]) {
       // 091-A. Three dealer cards share a challenge and keep native actions.
       const high = built.dealers.find(d => d.dealerId === 'high-grade-comics');
       for (const [outcome, expected] of [
-        ['potential-positive', '2 potential matches reported · Partial coverage'],
+        ['potential-positive', '2 potential matches · Partial coverage'],
         ['partial', 'Dealer reported 0 results · Partial coverage'],
         ['confirmed-zero', '0 results'], ['unverified', 'Verification unavailable'],
       ]) {
@@ -710,22 +738,25 @@ for (const width of [1024, 390]) {
         await renderResults(container, built, { gateway, signal: new AbortController().signal });
         equal(challenges, 1);
         equal(cardFor(container, dealer.dealerId).querySelector('.verification').textContent,
-          '1 matching listing reported');
+          '1 matching listing');
         const sw = cardFor(container, world.dealerId);
-        equal(sw.querySelector('.verification').textContent, '0 results');
+        equal(cardFor(container, dealer.dealerId).parentElement.dataset.group, 'matches');
+        equal(sw.parentElement.dataset.group, 'zero');
+        equal(sw.querySelector('.verification').innerText, '0 results');
+        assert(sw.querySelector('.verification').offsetWidth);
         assert(sw.querySelector('details') && sw.querySelector('button'));
         const card = cardFor(container, high.dealerId);
         equal(card.querySelector('.verification').textContent, expected);
         assert(card.querySelector('details') && card.querySelector('button'));
-        equal(links(), original);
+        checkGroups();
       }
       const dale = built.dealers.find(d => d.dealerId === 'dale-roberts-comics');
       assert(notice.textContent.includes('Dale Roberts Comics'));
       for (const [outcome, count, label] of [
         ['potential-positive', null, 'Potential inventory available'],
         ['partial', 0, '0 results'],
-        ['potential-positive', 2, '2 potential matches reported · Partial coverage'],
-        ['exact-positive', 2, '2 matching listings reported'],
+        ['potential-positive', 2, '2 potential matches · Partial coverage'],
+        ['exact-positive', 2, '2 matching listings'],
         ['unverified', null, 'Verification unavailable'],
       ]) {
         const pending = renderResults(container, built, { gateway: fixtureGateway(dale, outcome, count, count !== null),
@@ -735,7 +766,9 @@ for (const width of [1024, 390]) {
         await pending;
         equal(card.querySelector('.verification').textContent, label);
         assert(card.querySelector('details').textContent.includes('as keywords'));
-        equal(links(), original);
+        equal(card.parentElement.dataset.group, count === 0 ? 'zero' :
+          outcome === 'exact-positive' ? 'matches' : outcome === 'potential-positive' ? 'potential' : 'direct');
+        checkGroups();
       }
       // FE-2. Exercise the actual browser port without loading any external frame or URL.
       const { testGateway } = await import('../js/test-gateway.mjs');
@@ -767,7 +800,7 @@ for (const width of [1024, 390]) {
       await renderResults(container, psa, { gateway: fixtureGateway(psaDealer, 'potential-positive', 1, true),
         signal: new AbortController().signal });
       const psaCard = cardFor(container, psaDealer.dealerId);
-      equal(psaCard.querySelector('.verification').textContent, '1 potential match reported · Partial coverage');
+      equal(psaCard.querySelector('.verification').textContent, '1 potential match · Partial coverage');
       equal(psaCard.querySelector('a').href, psaDealer.links[0].url);
       assert(browserGateway({ ...priced.requested, priceMax: '1350.50' }, meta, page));
       assert(!browserGateway({ ...priced.requested, priceMax: '1350.50', includeForeign: false }, meta, page));
@@ -775,9 +808,20 @@ for (const width of [1024, 390]) {
       await renderResults(container, priced, { gateway: fixtureGateway(pricedHigh, 'exact-positive', 1),
         signal: new AbortController().signal });
       const pricedCard = cardFor(container, high.dealerId);
-      equal(pricedCard.querySelector('.verification').textContent, '1 matching listing reported');
+      equal(pricedCard.querySelector('.verification').textContent, '1 matching listing');
       equal(pricedCard.querySelector('a').href, pricedHigh.links[0].url);
       assert(pricedCard.querySelector('details') && pricedCard.querySelector('button'));
+      const thor = result({ title: 'Thor', issue: '148', priceMin: '49.99', priceMax: '84.99' });
+      const thorHigh = thor.dealers.find(d => d.dealerId === high.dealerId);
+      await renderResults(container, thor, { gateway: fixtureGateway(thorHigh, 'exact-positive', 1),
+        signal: new AbortController().signal });
+      const thorCard = cardFor(container, high.dealerId);
+      equal(thorCard.querySelector('.verification').innerText, '1 matching listing');
+      equal(thorCard.querySelector('a').href, thorHigh.links[0].url);
+      assert(thorCard.innerText.includes('Native link · Wider price bounds'));
+      assert(!thorCard.innerText.includes('Verified counts use your original limits'));
+      thorCard.querySelector('summary').click();
+      assert(thorCard.innerText.includes('Verified counts use your original limits'));
       await renderResults(container, built, { disabled: true });
       const saved = window.fetch;
       const fixture = fixtureGateway(dealer, 'exact-positive', 3);
@@ -809,7 +853,7 @@ for (const width of [1024, 390]) {
         const pending = run();
         equal(links(), original);
         await pending;
-        equal(status(), '3 matching listings reported');
+        equal(status(), '3 matching listings');
         equal(paths, ['/v1/capabilities', '/v1/authorize', '/v1/verify']);
         assert(!challengeFrame.isConnected);
         const originalFetch = window.fetch;
@@ -830,9 +874,9 @@ for (const width of [1024, 390]) {
           const task = renderResults(container, built, { gateway, signal: new AbortController().signal });
           equal(links(), original);
           await task;
-          equal(status(), '3 matching listings reported');
+          equal(status(), '3 matching listings');
           equal(requests, paths);
-          equal(links(), original);
+          checkGroups();
         }
         window.fetch = originalFetch;
         for (const size of [2047, 2048]) {
@@ -891,7 +935,7 @@ for (const width of [1024, 390]) {
           window.fetch = failure;
           await run();
           equal(status(), 'Verification unavailable');
-          equal(links(), original);
+          checkGroups();
         }
       } finally {
         window.fetch = saved;
@@ -1031,19 +1075,23 @@ await test('Desktop search controls, link totals, disclosures and edit focus', a
     const grid = [...doc.querySelectorAll('#results article')];
     equal(grid.map(card => card.querySelector('h3').textContent), alphabetical);
     const [first, second, third] = grid.map(card => card.getBoundingClientRect());
-    assert(first.top === second.top && first.left < second.left && third.top > first.top && third.left === first.left);
+    assert(first.top < second.top && first.left === second.left && third.top > second.top && third.left === first.left);
     for (const [index, node] of destinations.entries()) {
       const link = links[index];
-      for (const item of [...link.unenforced, ...link.approximate, ...link.incomplete]) {
-        assert(node.innerText.includes(item), 'Missing visible limitation: ' + item);
-      }
+      if (link.unenforced.length) assert(node.querySelector('.limitation')?.offsetHeight ||
+        node.closest('article').querySelector(':scope > .limitation')?.offsetHeight);
+      for (const note of operationalNotes(link)) assert(!node.innerText.includes(note));
       assert(node.querySelector('a').offsetWidth && node.querySelector('button').offsetWidth);
     }
     expand.click();
     assert(!doc.querySelector('#results details:not([open])'));
     equal(expand.textContent, 'Collapse all');
     for (const [index, node] of destinations.entries()) {
-      for (const note of operationalNotes(links[index])) assert(node.innerText.includes(note));
+      const link = links[index];
+      for (const item of [...link.applied, ...link.unenforced, ...link.approximate, ...link.incomplete,
+        ...link.observed ?? [], ...operationalNotes(link)]) {
+        assert(node.innerText.includes(item), 'Missing expanded disclosure: ' + item);
+      }
       assert(node.querySelector('a').offsetWidth && node.querySelector('button').offsetWidth);
     }
     expand.click();
@@ -1070,8 +1118,14 @@ await test('Title-free grade search keeps unavailable cards and visible cautions
     const links = doc.querySelectorAll('#results article a').length;
     const coverage = available === total ? total : available + ' of ' + total;
     equal(doc.querySelector('#results-heading').textContent, links + ' search links · ' + coverage + ' dealers');
+    assert(!doc.querySelector('#results details[open]'));
+    assert(cards.at(-1).innerText.includes('Grade filter unverified'));
+    assert(!cards.at(-1).innerText.includes('In stock'));
+    const toggle = cards.at(-1).querySelector('summary');
+    toggle.click();
     assert(cards.at(-1).innerText.includes('inferred grade'));
     assert(cards.at(-1).innerText.includes('In stock'));
+    toggle.click();
     assert(!doc.querySelector('#results details[open]'));
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
   });
@@ -1122,6 +1176,10 @@ await test('All twelve mobile cards copy their own exact URLs and reset cleanly'
       assert(card.textContent.includes('URL copied.'));
     }
     equal(writes, cards.map(card => card.querySelector('a').href));
+    doc.querySelector('#edit').click();
+    assert(form.offsetWidth && doc.activeElement === form.elements.title);
+    equal(form.elements.title.value, 'Batman');
+    equal(form.elements.issue.value, '130');
     form.elements.priceMin.value = '-1';
     form.requestSubmit();
     assert(doc.querySelector('#results').hidden && !doc.querySelector('#result-content a, #result-content button'));
@@ -1129,6 +1187,32 @@ await test('All twelve mobile cards copy their own exact URLs and reset cleanly'
     form.reset();
     await Promise.resolve();
     assert(!doc.querySelector('#results article, #error-priceMin'));
+  });
+}, true);
+
+// #094-C2. Link limits must remain separate from inventory assessments.
+await test('Compact link limits and full dealer details at 320px', async () => {
+  await withLocalApp(320, async ({ doc, form, update }) => {
+    for (const [key, value] of Object.entries({ title: 'Batman', issue: '130', certification: 'raw',
+      gradeMode: 'exact', gradeMin: '4.5', priceMax: '99.99' })) update(key, value);
+    form.requestSubmit();
+    const cc = cardFor(doc, 'comicconnect');
+    assert(cc.innerText.includes('Link only') && cc.innerText.includes('Price limits not applied'));
+    assert(cardFor(doc, 'worldwide-comics').innerText.includes('Grade limits not applied'));
+    assert(cardFor(doc, 'mycomicshop').innerText.includes('Raw only not applied'));
+    const multi = cardFor(doc, 'comiclink');
+    equal([...multi.querySelectorAll('section > h4')].map(h => h.innerText),
+      ['Exchange', 'Auctions']);
+    for (const section of multi.querySelectorAll('section')) {
+      const [open, copy] = section.querySelectorAll('.actions > *');
+      assert(open.offsetHeight >= 44 && copy.offsetHeight >= 44 && open.offsetTop === copy.offsetTop);
+      assert(section.querySelector('summary').getBoundingClientRect().bottom <= copy.getBoundingClientRect().top,
+        'Expansion target overlaps Copy URL');
+    }
+    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+    doc.querySelector('#expand').click();
+    assert(cc.innerText.includes('no documented native maximum price filter'));
+    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
   });
 }, true);
 
@@ -1729,7 +1813,14 @@ await test('High Grade grouped card copies both independent destinations without
     const card = cardFor(doc, 'high-grade-comics');
     equal(card.querySelector('h3').textContent, 'High Grade Comics');
     assert(card.querySelector('details').textContent.includes('rounds prices outward'));
-    assert(!card.querySelector('.cautions').textContent.includes('rounds prices outward'));
+    assert(!card.innerText.includes('rounds prices outward'));
+    equal(card.innerText.split('Wider price bounds').length, 2);
+    assert(card.innerText.includes('Some graders omitted'));
+    for (const section of card.querySelectorAll('section')) {
+      const label = section.querySelector('h4').innerText;
+      assert(label && section.querySelector('summary').textContent.includes(label));
+      assert(section.querySelector('button').getAttribute('aria-label').includes(label));
+    }
     assert(doc.body.textContent.includes('Price ≥ $49.99 USD') && doc.body.textContent.includes('Price ≤ $99.99 USD'));
     assert(card.querySelector('a').href.includes('min_price=49&max_price=100'));
     assert(card.textContent.includes('Unsupported grading companies on this method: Other.'));
@@ -2638,7 +2729,11 @@ await test('ComicLink withholds only Exchange independent CBCS prices when both 
     [['CGC', 'CBCS'], range, { priceMin: '2000', priceMax: '2500' }, false],
     [[], range, { priceMax: '2500' }, false], [['CBCS'], range, {}, false],
   ]) {
-    const [exchange, auction] = comicLinkCard({ title: 'batman', certification: 'certified', companies, ...grade, ...prices }).links;
+    const input = { title: 'batman', certification: 'certified', companies, ...grade, ...prices };
+    const dealer = comicLinkCard(input);
+    const [exchange, auction] = dealer.links;
+    equal([exchange, auction].map(link =>
+      linkLimitations(link, dealer, criteria(input)).includes('Price limits not applied')), [omit, false]);
     const [exParams, auParams] = [exchange, auction].map(link => new URL(link.url).searchParams);
     equal(gradeBounds(exchange, clFields), gradeBounds(auction, clFields));
     equal([exParams.get('PRICEF'), exParams.get('PRICET')], omit ? ['', ''] : [prices.priceMin ?? '', prices.priceMax ?? '']);

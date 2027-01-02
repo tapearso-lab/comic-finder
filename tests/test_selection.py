@@ -30,7 +30,10 @@ def main():
                             for width in (390, 1024)}
     assert verification <= browser
     assert 'High Grade outward prices preserve requested decimals and exact native bounds' in cases
-    assert len(cases) == 371 and len(browser) == 26 and len(sentinels) == 4
+    # #094-C2. Both mounts and dealer feedback include the narrow disclosure check.
+    compact = 'Compact link limits and full dealer details at 320px'
+    assert compact in browser and cases[compact]['group'] == 'shared'
+    assert len(cases) == 372 and len(browser) == 27 and len(sentinels) == 4
     assert set(selections['ui']) == browser | sentinels
     assert len(selections['smoke']) == 1 and selections['smoke'][0].startswith('Desktop search controls')
     assert {name.split()[0] for name in selections['startup']} == {'CF-006', 'Runtime'}

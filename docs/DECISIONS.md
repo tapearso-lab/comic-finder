@@ -1,5 +1,9 @@
 # Decisions
 
+## 094-C2 progressive disclosure
+
+The owner approved the C1 visual direction and moving detailed explanations into expandable controls. Keep the [collector’s decision and immediate actions](REQUIREMENTS.md#approved-phase-1-requirements) visible. Shorten counted matching and potential labels while retaining classification and coverage. The [shared catalog](../js/disclosures.mjs) uses reviewed codes, dealer capability distinctions, requested fields and company coverage. Use a general limitation when the planner supplies only prose. Never parse evidence or infer inventory from native link limitations. Existing verification exceptions, affiliate and privacy disclosures stand. [Local evidence](TEST_EVIDENCE.md#094-c2-results-density).
+
 ## 094-B6n stock paragraph
 
 Owner approved recognizing the primary issue-specific stock paragraph independently of presentation wrappers, empty filler, trailing layout and recommendation details. Retain [B6k identity and contradiction safeguards](#094-b6k-primary-inventory). Limit recognition to the dealer’s primary result context. Separate merchandising must not supply absence evidence. [Evidence and limitations](TEST_EVIDENCE.md#094-b6n-paragraph-checks).
