@@ -1,5 +1,9 @@
 # Changelog
 
+## January 2, 2027 · Responsive search and compact results
+
+- The [public Beta](docs/PUBLIC_BETA.md#094-c4-frontend-publication) now fits search controls to the available width. Scan compact dealer summaries by inventory, open or copy native links directly, and expand individual details or all results. Activity remains available in the banner.
+
 ## January 2, 2027 · Dale Roberts stock notices
 
 - [Dale Roberts verification](docs/PUBLIC_BETA.md#094-b6o-worker-activation) now recognizes the primary out-of-stock paragraph across more page layouts. Clearly separate recommendations do not affect availability. [Firefox acceptance passed](docs/TEST_EVIDENCE.md#094-b6p-owner-acceptance).

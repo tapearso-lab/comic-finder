@@ -21,6 +21,13 @@ The [online public beta](PUBLIC_BETA.md) launched on GitHub Pages on December 13
 
 [Published](PUBLIC_BETA.md#087a-p-publication) and [accepted](TESTING.md#087a-affiliate-acceptance) December 17, 2026. Actual commission attribution remains unverified.
 
+### Deferred usability improvements
+
+Both enhancements are optional and do not block the [accepted #094-C release](TEST_EVIDENCE.md#094-c5-owner-acceptance).
+
+- **#094-D1 — Desktop information density.** Evaluate tighter spacing, smaller controls and modest font-size reductions on desktop. Retain the current visual identity, readability and accessibility. Evaluate mobile layouts independently.
+- **#094-D2 — Multiple-destination visual hierarchy.** Make it easier to see which destinations belong to each dealer. Start with ComicLink Exchange and Auctions. Compare indentation, subtle vertical guides and shared containers. Apply a consistent treatment across multi-destination dealers, including grading-specific destinations. Keep independent Open Search and Copy URL actions for each destination.
+
 ### #086B-3 portable gateway architecture
 
 **After [#092-G](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Prioritize development tooling and efficiency, then UI and usability, then usage analytics and monitoring. Defer HipComic until the next weekly reset.

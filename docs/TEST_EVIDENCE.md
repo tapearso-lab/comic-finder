@@ -1,5 +1,21 @@
 # Acceptance and operational evidence
 
+## 094-C5 owner acceptance
+
+January 2, 2027. The owner accepted the [published #094-C redesign](PUBLIC_BETA.md#094-c4-frontend-publication) for the current public Beta. This closes all #094-C implementation, remediation and publication increments. Acceptance covers the release as a whole. No individual Firefox checklist results were supplied. C5 was documentation only.
+
+The [C4 checks](#094-c4-publication-checks) retain the regression, performance and diagnostic evidence. The GitHub Pages Node 20 deprecation warning remains a maintenance observation. [#094-D1 and #094-D2](ROADMAP.md#deferred-usability-improvements) are deferred enhancements. None blocks release.
+
+## 094-C4 publication checks
+
+January 2, 2027. Clean main and remote main matched [Regression #49](https://github.com/tapearso-lab/comic-finder/actions/runs/53329499960) at e847d4e2a49cedee2098c63cc14252966a257230. All 16 deterministic jobs passed. Live and acceptance jobs skipped. Inspected full plan only. T21 reuses [C1](#094-c1-responsive-search-review), [C2](#094-c2-results-density) performance and [C3a corrections](#094-c3a-hosted-browser-remediation). Since 48d0f14 only tests and docs changed. No new runtime or benchmark dependency, comprehensive local run or timing round.
+
+Before push verified [B6l](#094-b6l-release-checks) remote tip, retained manifest, Git bytes, live root and 40 assets. Prepared recovery instructions and independent copy under ignored build/094C4. Applied only B6l production gateway meta to accepted shell, retained both markers. Compared with B6l only index.html, styles.css and js/app.mjs, js/disclosures.mjs and js/view.mjs changed. Both 43-file manifests passed. Candidate and [published tree](PUBLIC_BETA.md#094-c4-frontend-publication) match BETA.sha256 digest `5dffe1dc38437fc44d078390a2e37bf028ef9709552ab996e643ebee9fdb0528`. Asset and runtime directory freshness passed.
+
+Pages reported built for C4. Canonical HTTPS root returned 200, Age 0. Exact bytes matched for shell, 37 modules, stylesheet and icon using shell version `8498b39df7e9739d76dc5c78` and separately revalidated pinned directory. All max-age 600. Disposable Chrome cold at 1440 and warm reloads at 390, 320 and 864 CSS pixels showed Comic Finder heading, Activity, enabled title input, Search and visible footer with IP-derived temporary ID disclosure and Turnstile addendum link. No horizontal overflow. Zero-transfer resource counts were 0 cold and 34 per warm load. Pages warned about Node 20 targeting in upload-artifact v4 running on Node 24.
+
+[B6o](#094-b6o-worker-checks) at 100% before and after. Preflight app-Origin capabilities confirmed reeces-1a, API v1, http-1c, global availability, Reece’s, High Grade and Dale enabled and Superworld unavailable. Retained epoch 2 and Invisible Turnstile by unchanged deployment. No Worker or configuration writes, management renewal, credentials, quota or accounting changes. No searches or dealer requests. At publication, owner review of Firefox results, native actions and Activity was pending. See [C5 closeout](#094-c5-owner-acceptance).
+
 ## 094-C3a hosted browser remediation
 
 [Hosted Regression #48](https://github.com/tapearso-lab/comic-finder/actions/runs/53328365002) at `48d0f144dd38da4ebf4af6663daa5421c77498da` reached both suites on attempt one. Each registered 370 browser tests, passed 368 and failed two with zero reported network failures or exceptions. The job stopped after eight successful jobs. The original artifact reported no summary or assertion IDs because restricted output suppressed failed summaries and raw error details. Preserved its regression.json and local diagnostic results under ignored build/094C3a.

@@ -1,5 +1,11 @@
 # Public beta publication and hosted checks
 
+## 094-C4 frontend publication
+
+January 2, 2027. Owner authorized frontend publication only. [Pages succeeded](https://github.com/tapearso-lab/comic-finder/actions/runs/53330151790) for [pages-beta 82624e47e0773d5f732594b2728c313c90e5021a](https://github.com/tapearso-lab/comic-finder/commit/82624e47e0773d5f732594b2728c313c90e5021a) on [continuous Beta](https://mycomicfinder.com/). [Integrity and compatibility checks](TEST_EVIDENCE.md#094-c4-publication-checks) passed. [Owner acceptance at C5](TEST_EVIDENCE.md#094-c5-owner-acceptance) closes #094-C.
+
+For separately authorized recovery, confirm the remote tip still matches C4. Verify all 43 files in build/094C4/recovery against the [B6l tree](#094-b6l-coordinated-activation) and [manifest](TEST_EVIDENCE.md#094-b6l-release-checks). Forward-publish that complete tree with the verified tip as parent, including CNAME and .nojekyll. Monitor Pages and repeat B6l shell, versioned asset, directory, privacy and capabilities checks. Preserve Worker routing, accounting and Activity.
+
 ## 094-B6p release closeout
 
 January 2, 2027. [Owner acceptance of Firefox A, B and C](TEST_EVIDENCE.md#094-b6p-owner-acceptance) closes #094-B5, #094-B6 and their remediation increments. The [B6o Worker](#094-b6o-worker-activation) and [B6l frontend](#094-b6l-coordinated-activation) remain live with their existing recovery paths.
