@@ -40,6 +40,8 @@ FAILURE_LINE = re.compile(
     r'^/(?:comic-finder/)?tests/ browser evidence: (?:exit|driverExit)=(?:-?\d+|timeout|os-error) '
     r'document=\d+ module=\d+ metadata=\d+ dom=(?:empty|other|pending|failed|passed) '
     r'stdout=\d+ stderr=\d+ signature=(?:none|unknown|' + '|'.join(SIGNATURES) + r')$', re.M)
+CASE_LINE = re.compile(
+    r'^/(?:comic-finder/)?tests/ failed case=[1-9][0-9]{0,5} suiteLine=(?:0|[1-9][0-9]{0,5})$', re.M)
 LIFECYCLE_LINE = re.compile(
     r'^/(?:comic-finder/)?tests/ lifecycle: stage=(?:devtools-launch|cdp-attach|navigation|suite|deadline|driver) '
     r'chrome=(?:-?\d+|signal|running|unknown) ready=(?:loading|interactive|complete|unknown) '
@@ -105,10 +107,21 @@ def completion_result(server, completed, observe=False, *, data=None, restricted
 
     status = data.get('status')
     dom = status if status in ('passed', 'failed') else 'pending' if summary else 'empty'
-    if (observe or restricted) and not totals:
+    failed_totals = dom == 'failed' and re.fullmatch(
+        r'[0-9]{1,6} passed, [1-9][0-9]{0,5} failed, 0 skipped\. '
+        r'[0-9]{1,8} exact model comparisons, [0-9]{1,8} distinct inputs\.', summary)
+    if (observe or restricted) and not (totals or failed_totals):
         summary = 'Running…' if summary == 'Running…' else ''
     print(f'{path} {summary or "No test summary"}', flush=True)
     print(browser_evidence(server, completed.returncode, completed.stdout, completed.stderr, dom), flush=True)
+    # #094-C3a. Resolve these numbers against the same revision's --list-browser-tests.
+    cases = progress.get('failureCases')
+    registered = progress.get('registered')
+    if dom == 'failed' and isinstance(cases, list) and type(registered) is int:
+        for item in cases[:10]:
+            if (isinstance(item, list) and len(item) == 2 and all(type(n) is int for n in item)
+                    and 1 <= item[0] <= min(registered, 999999) and 0 <= item[1] <= 999999):
+                print(f'{path} failed case={item[0]} suiteLine={item[1]}', flush=True)
     events = Counter(event['event'] for event in data.get('events', []))
     controls = {True: 'disabled', False: 'enabled'}.get(progress.get('controls'), 'unknown')
     stderr = completed.stderr.splitlines()

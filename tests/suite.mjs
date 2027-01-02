@@ -39,10 +39,11 @@ const testIds = new Set();
 let passed = 0;
 let skipped = 0;
 const failures = [];
-// Only the hosted completion driver reads these counters. No test inputs or messages.
+// The completion driver reads counters and numeric locations only.
+const failureCases = [];
 if (diagnosticQuery.has('completion')) {
   globalThis.__cfSuiteProgress = () => ({
-    registered: testIds.size, passed, failed: failures.length, skipped,
+    registered: testIds.size, passed, failed: failures.length, skipped, failureCases,
     width: parseInt(document.querySelector('iframe')?.style.width, 10) || 0,
     controls: document.querySelector('iframe')?.contentDocument?.querySelector('#controls')?.disabled
   });
@@ -52,7 +53,8 @@ const equal = (actual, expected) => assert(JSON.stringify(actual) === JSON.strin
   `Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
 // Development groups never affect the unfiltered CLI or qualification commands.
 const listTests = !browser && process.argv.includes('--list-tests');
-const inventory = listTests || (!browser && process.argv.includes('--development-inventory'));
+const browserList = !browser && process.argv.includes('--list-browser-tests');
+const inventory = browserList || listTests || (!browser && process.argv.includes('--development-inventory'));
 const development = diagnosticQuery.getAll('development');
 const groups = new Map();
 function selectedForDevelopment(group, targets) {
@@ -89,6 +91,13 @@ const test = async (name, run, browserOnly = false, group = browserOnly ? 'share
     await run();
     passed++;
   } catch (error) {
+    if (diagnosticQuery.has('completion') && failureCases.length < 10) {
+      // Chromium stack frames only. Never send the message, URL or stack to CI.
+      const frame = String(error?.stack ?? '').split('\n').find(line =>
+        /^ +at (?!assert |equal ).*\/tests\/suite\.mjs:\d+:\d+\)?$/.test(line));
+      const line = frame?.match(/suite\.mjs:(\d+):\d+\)?$/);
+      failureCases.push([testIds.size, Number(line?.[1] ?? 0)]);
+    }
     failures.push(`${name}: ${error.message}`);
   }
 };
@@ -655,18 +664,24 @@ for (const width of [1024, 390]) {
         const anchor = cardFor(container, dealer.dealerId).querySelector('a');
         const detail = anchor.closest('section').querySelector('details');
         detail.open = true;
+        // #094-C3a. Changing activeElement in an unfocused CDP tab emits no focusout.
+        let leftList = false;
+        anchor.closest('.dealer-cards').addEventListener('focusout', event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) leftList = true;
+        });
         anchor.focus();
         await pending;
         equal(status(), label);
         equal(links(), original);
-        assert(doc.activeElement === anchor);
+        assert(doc.activeElement === anchor, 'Verification moved focus off Open Search');
         const copy = anchor.nextElementSibling;
         copy.focus();
         await Promise.resolve();
-        assert(doc.activeElement === copy && !container.querySelector('.result-group'));
+        assert(!leftList && doc.activeElement === copy && !container.querySelector('.result-group'));
         doc.querySelector('#results-heading').focus();
         await Promise.resolve();
-        assert(container.querySelector('.result-group'));
+        assert(leftList && doc.activeElement === doc.querySelector('#results-heading'), 'Missing focusout to heading');
+        assert(container.querySelector('.result-group'), 'Deferred grouping did not run after leaving results');
         checkGroups();
         if (outcome === 'confirmed-zero') assert(!detail.isConnected);
         else assert(detail.open && detail.isConnected, 'Lost expanded details for ' + outcome);
@@ -2860,7 +2875,7 @@ await test('ComicLink owner replay records retain exact application URLs and cri
     Object.entries(acceptedCases).flatMap(([method, cases]) => cases.map(id => `cl-a${id}-${method}`)).sort());
 });
 
-if (!browser) {
+if (!browser && !browserList) {
   await test('Generated directory freshness and deterministic generation', async () => {
     const { generate, run } = await import('../tools/generate-runtime-directory.mjs');
     const { mkdtemp, mkdir, readFile, rm, writeFile, unlink } = await import('node:fs/promises');
@@ -2921,7 +2936,7 @@ await test('Runtime schema rejects incompatible contract envelopes', () => {
   }
 });
 
-if (!browser) {
+if (!browser && !browserList) {
   await test('Runtime generator rejects invalid source and planning evidence', async () => {
     const { generate } = await import('../tools/generate-runtime-directory.mjs');
     const shell = await readText('../index.html');
@@ -3846,7 +3861,9 @@ await test('Runtime startup uses only the pinned projection and recovers after r
   });
 }, true, 'startup');
 
-if (listTests) {
+if (browserList) {
+  [...testIds].forEach((name, index) => console.log(index + 1, name));
+} else if (listTests) {
   console.log(JSON.stringify([...testIds]));
 } else if (inventory) {
   const targets = new Set(['ui', ...[...groups.values()].map(item => item.group).filter(Boolean)]);

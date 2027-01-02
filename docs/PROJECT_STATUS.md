@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-**[#094-B5 and #094-B6 closed](PUBLIC_BETA.md#094-b6p-release-closeout)** including all remediation increments. The owner accepted Firefox A, B and C. The owner approved the [C1 visual direction](TEST_EVIDENCE.md#094-c1-responsive-search-review). [#094-C2 compact results](TEST_EVIDENCE.md#094-c2-results-density) await owner visual review and Hosted Regression. Public Beta is unchanged. #095 remains closed. #096 remains deferred and does not block HipComic. HipComic remains scheduled after the next weekly reset.
+**[#094-B5 and #094-B6 closed](PUBLIC_BETA.md#094-b6p-release-closeout)** including all remediation increments. The owner accepted Firefox A, B and C. The owner approved the [C1 visual direction](TEST_EVIDENCE.md#094-c1-responsive-search-review). [#094-C2 compact results](TEST_EVIDENCE.md#094-c2-results-density) are on main. Hosted #48 failed. The [#094-C3a browser correction](TEST_EVIDENCE.md#094-c3a-hosted-browser-remediation) passed locally and awaits owner review and hosted acceptance. Public Beta is unchanged. #095 remains closed. #096 remains deferred and does not block HipComic. HipComic remains scheduled after the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 

@@ -145,6 +145,27 @@ def check_completion(folder):
             pause.assert_not_called()
         return log.getvalue()
 
+    # #094-C3a. Only bounded browser inventory numbers and source lines may
+    # accompany a failed run. Do not publish the error, test inputs or stack.
+    private = 'PRIVATE_FIXTURE'
+    failure = dict(failed, failures=private, summary=private,
+                   progress=dict(progress, failed=2, passed=364, failureCases=[
+                       [8, 672], [9, 0], [True, 1], [0, 10], [367, 5], [1, -1],
+                       [10, private], [1, 1000000], private, [42]]))
+    output = simulate([failure], False, 1)
+    totals = '364 passed, 2 failed, 0 skipped. 1848 exact model comparisons, 813 distinct inputs.'
+    assert totals in simulate([dict(failure, summary=totals)], False, 1)
+    assert private not in simulate([dict(failure, summary=totals + private)], False, 1)
+    expected = [f'{MOUNTS[0]} failed case={case} suiteLine={line}' for case, line in [(8, 672), (9, 0)]]
+    assert [line for line in output.splitlines() if 'failed case=' in line] == expected
+    assert private not in output
+    assert 'failed case=' not in simulate([dict(failed, progress=dict(progress, failureCases=private))], False, 1)
+    with redirect_stderr(TextIOWrapper(BytesIO())):
+        raw = output + expected[0] + ' ' + private
+        child = [sys.executable, '-c', f'print({raw!r}); raise SystemExit(1)']
+        assert execute([('browser', child)], artifact=report) == 1
+    assert [line for line in json.loads(report.read_text())['browserEvidence'] if 'failed case=' in line] == expected
+    assert private not in report.read_text()
     simulate([success], True, 1)
     recovered = simulate([stalled, success], True, 2)
     assert 'PRIVATE_FIXTURE' not in recovered and 'signature=dbus' in recovered

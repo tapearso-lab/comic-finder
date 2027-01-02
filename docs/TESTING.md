@@ -1213,6 +1213,12 @@ The log shows `STARTUP_ONLY: false`, `ci regression — full` and Chrome 158.0.8
 
 Earlier run 49346095916 at `7887407` failed at root DevTools launch before document loading. Nested passed 366 checks. The intermittent startup failure did not recur and remains unexplained. Preserve the [earlier incidents](#084h-hosted-browser-lifecycle) and retain the #084I-2A instrumentation. The optional manual startup diagnostic observes up to 15 seconds while retaining failure at nine seconds. Ordinary discovery still has nine seconds. A diagnostic pair cannot replace full regression. This hosted pass leaves the [local reliability protocol](PERFORMANCE.md#disposition-and-bounded-release-gate) and all production gates unchanged.
 
+### #094-C3a browser failure identification
+
+The real-clock completion driver enables Chromium focus emulation before navigation so keyboard focus changes in the headless test page dispatch native events. The application still moves focus and handles those events. Keep the [startup and retry limits](#087c-test-1-hosted-browser-startup) unchanged.
+
+For a failed suite, inspect the job log or the artifact’s `browserEvidence` for up to ten `failed case=N suiteLine=L` records per mount. At the failing revision run `node tests/suite.mjs --list-browser-tests` and match N to the first column. This command lists registrations without executing tests. The one-based numbers exclude both Node-only cases and can change between revisions. L is a best-effort line in tests/suite.mjs from a Chromium stack frame, or zero if unavailable. Keep test names, inputs, exception text, DOM and stacks out of shared reports. Numeric failure summaries are diagnostic only. [Local evidence](TEST_EVIDENCE.md#094-c3a-hosted-browser-remediation).
+
 ### #084H hosted browser lifecycle
 
 December 14, 2026. **Second hosted regression failed before terminal results.** Run 49343936246 on `83842c958f763ab40b2d28246efcfe3f54a69ad5` used the explicit Google Chrome 158.0.8127.88 on Ubuntu 24.04 image 20261129.29. The [original failure artifact](084H_HOSTED_FAILURE.json) is preserved byte for byte. Its file SHA-256 is `1f0d94f7f6afdc3452114d316fa67bbc3dbf9c4662b9a9dc5e4da8b4256f8542`. The digest inside it covers the runner's 10,019 bytes of combined output. The downloaded Actions log and artifact are also in ignored build/084h. Chrome's raw stderr and DOM were never uploaded.

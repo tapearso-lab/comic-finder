@@ -152,6 +152,9 @@ try {
   if (startup) startup.attachedMs = elapsed();
   const { call } = client;
   await call('Page.enable');
+  // #094-C3a. Headless completion has no foreground window. Let Chromium
+  // deliver native focus transitions when the suite moves keyboard focus.
+  if (completion) await call('Emulation.setFocusEmulationEnabled', { enabled: true });
   await call('Runtime.enable');
   await call('Network.enable');
   await call('Page.addScriptToEvaluateOnNewDocument', { source: `if (window !== top) {

@@ -21,6 +21,14 @@ def main():
     listed = json.loads(subprocess.check_output([args.node, 'tests/suite.mjs', '--list-tests'], cwd=ROOT))
     cases = data['cases']
     assert listed == list(cases) and data['executed'] == 0
+    # #094-C3a. Failure IDs follow the unfiltered browser order, excluding Node-only cases.
+    numbered = subprocess.check_output([args.node, 'tests/suite.mjs', '--list-browser-tests'],
+                                       cwd=ROOT, text=True).splitlines()
+    node_only = {'Generated directory freshness and deterministic generation',
+                 'Runtime generator rejects invalid source and planning evidence'}
+    browser_order = [name for name in listed if name not in node_only]
+    assert len(browser_order) == 370
+    assert numbered == [f'{number} {name}' for number, name in enumerate(browser_order, 1)]
     selections = data['selections']
     browser = {name for name, item in cases.items() if item['browserOnly']}
     sentinels = {name for name, item in cases.items() if item['group'] == 'sentinel'}
