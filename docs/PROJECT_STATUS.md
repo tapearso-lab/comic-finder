@@ -4,7 +4,7 @@
 
 ## Current engineering milestone
 
-**[#094-B6k offline candidate](TEST_EVIDENCE.md#094-b6k-offline-checks)** awaiting owner review. [B6h Worker](PUBLIC_BETA.md#094-b6h-recommendation-activation) and B5 frontend remain live. A and B accepted, Batman passed. C unresolved after the earlier variant rejection. Actual shelf unknown. B5/B6 open pending coordinated release and live owner acceptance. #095 closed. #096 deferred. HipComic deferred until the next weekly reset.
+**[#094-B6n offline candidate](TEST_EVIDENCE.md#094-b6n-paragraph-checks)** awaiting review. [B6l live](PUBLIC_BETA.md#094-b6l-coordinated-activation). A and B accepted. Regular and private Firefox C unavailable. C and B5/B6 remain open. #095 closed. #096 deferred. HipComic deferred until the next weekly reset.
 
 **[#092 accepted and closed](TESTING.md#092-g-firefox-acceptance).** The initial four-dealer HTTP gateway phase is complete. Reece’s, High Grade and Dale Roberts are operational in continuous public Beta. Superworld remains automatically suspended with native search available. See [next priorities](ROADMAP.md#086b-3-portable-gateway-architecture).
 

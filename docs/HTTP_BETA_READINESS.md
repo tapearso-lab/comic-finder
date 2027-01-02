@@ -17,6 +17,10 @@
 
 Reuse accepted access qualification under D49. Do not repeat completed research, permission investigations or outreach without material new evidence. Obtain separate owner authorization for live requests. Stop on restriction or challenge. Capture permitted sanitized fixtures for listings, zero, ignored filters, pagination, unrelated content, errors, challenges, redirects and incomplete bodies. Match against manual truth for the same search. Verify edition, grade overlap and omitted-company limitations per query. Never infer inventory from HTTP 200, missing rows or a loading shell. Require separate owner acceptance before enabling each route. A missing permission blocks the four-dealer milestone unless the owner changes scope.
 
+## 094-B6n recognition scope
+
+[Offline candidate](TEST_EVIDENCE.md#094-b6n-paragraph-checks). Recognize the first primary paragraph after the sort control through neutral div wrappers. Retain the bold issue identity and dealer wording. Exclude separate article and aside regions following negative evidence while checking surrounding primary content for contradictions. Their headings, products and exact trailing layout are irrelevant. Unclear boundaries remain unqualified. The direct C generic fixture differs from the uncaptured Worker response.
+
 ## 094-B6k evidence scope
 
 [Primary inventory](DECISIONS.md#094-b6k-primary-inventory) supersedes the recommendation and mandatory issue-notice filter checks in B6g, B6a and 092-D below. Preserve the historical responses and controls. The authentic C file contains generic emptiness. The later live shelf contents remain unknown. [Offline checks](TEST_EVIDENCE.md#094-b6k-offline-checks).

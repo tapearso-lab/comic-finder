@@ -3779,7 +3779,7 @@ test('092-D one challenge, opt-in ingress, independent holds and charged canonic
       const [row] = db.exec('SELECT * FROM last_verification_failure');
       assert.deepEqual({ ...row }, { dealer: daleId, observed_ms: row.observed_ms, status: 200,
         body_bytes: Buffer.byteLength(page.replace('Best match', 'PRIVATE-MARKER')),
-        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6k-1' });
+        stage: 'extraction', category: 'document', reason: 'sort', implementation: 'dale-b6n-1' });
       assert.doesNotMatch(JSON.stringify(results.get(daleId)), /PRIVATE-MARKER|sort|extraction|dale-b6e/);
     }
     if (!charged || mode === 'enabled')
@@ -4054,6 +4054,9 @@ test('094-B6e private rejection vocabulary on authentic Thor variations', () => 
     a: [['49.99"', '50.00"', 'price-min'], ['84.99"', '84.98"', 'price-max'],
       ['#148</b>', '#147</b>', 'notice-identity'], ['right now.', 'right now!', 'notice-format'],
       ['1962-1996', '1996-1962', 'series-years'],
+      ['right now.', 'right now. in stock right now.', 'notice-multiple'],
+      ['<div data-intro="default">', '<aside>Ad</aside><div>', 'articles'],
+      ['<div data-intro="default">', '<div role="complementary">', 'notice-context'],
       ['</body>', '1 book</body>', 'stock-conflict']],
   })) {
     const c = normalizeCriteria({ title: 'Thor', includeForeign: true, ...thorCases[id] }).criteria;
@@ -4187,4 +4190,45 @@ test('094-B6k shelf changes leave primary zero intact without private failures',
     assert.equal(classifyDale(thor.replaceAll(from, to), c, null, observation)?.count, 0, from);
     assert.deepEqual(observation, {});
   }
+});
+
+test('094-B6n primary paragraph survives presentation and separate merchandising changes', () => {
+  const c = normalizeCriteria({ title: 'Thor', ...thorCases.a }).criteria;
+  const page = read('tests/dale-a.txt').toString();
+  const start = page.indexOf('<div data-intro=');
+  const shelf = page.indexOf('<article', start);
+  const paragraph = page.slice(start, shelf).match(/<p>.*?<\/p>/)[0];
+  const prefix = page.slice(0, start), tail = page.slice(page.lastIndexOf('</article>'));
+  const cases = {
+    paragraph, layout: '<div role="status">' + paragraph + '</div>', trailing: paragraph + '<div>Check back later</div>',
+    attributes: '<div data-intro="new">' + paragraph + '</div><div data-intro="extra"></div>',
+    spaces: paragraph.replace('<p><b>', '<p lang="en"> \n <b dir="ltr"> ').replace(' #148', '  #148 ')
+      .replace('in stock', 'in\n stock').replace('</p>', ' </p>'),
+    heading: paragraph + '<article><h2>More</h2><a href="/itm/1">Thor #148 Mystery X</a></article>\n',
+    nested: paragraph + '<aside><article>page=2 Add to Cart</article></aside><footer>More</footer>',
+    quantity: paragraph + '<article>1 book</article><article>2 books</article>',
+    single: paragraph.replace('1962-1996', '1962').replace('Thor', 'THOR'),
+  };
+  const failures = [];
+  for (const [name, body] of Object.entries(cases)) {
+    const observation = {};
+    if (classifyDale(prefix + body + tail, c, null, observation)?.count !== 0)
+      failures.push([name, observation.reason]);
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('094-B6n reject incidental, conflicting and incomplete primary notices', () => {
+  const c = normalizeCriteria({ title: 'Thor', ...thorCases.a }).criteria;
+  const page = read('tests/dale-a.txt').toString();
+  const prefix = page.slice(0, page.indexOf('<div data-intro='));
+  const tail = page.slice(page.lastIndexOf('</article>'));
+  const p = page.slice(prefix.length).match(/<p>.*?<\/p>/)[0];
+  for (const body of ['<article>' + p + '</article>', '<aside>' + p + '</aside>',
+    '<script>' + p + '</script>', '<!--' + p + '-->', '<p>Advertisement</p>' + p,
+    '<div class="advertisement">' + p + '</div>', p.replace('<p>', '<p hidden>'),
+    '<div role="complementary">' + p + '</div>', p.replace('</p>', ''), p.replace('Thor', 'Other'),
+    p.replace('#148', '#147'), p + p.replace('#148', '#147'), p + '<div>1 book</div>',
+    p + '<article>More</article>Add to Cart', p + '<article>unfinished'])
+    assert.equal(classifyDale(prefix + body + tail, c), null, body);
 });

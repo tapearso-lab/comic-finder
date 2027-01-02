@@ -23,6 +23,8 @@ The local denominator is full plus partial plus uncovered for implemented/shared
 
 [DRC-A, DRC-C and DRC-A0](HTTP_BETA_READINESS.md#094-b6a-dale-filtered-inventory) map to [A](../tests/dale-a.txt), [C](../tests/dale-c.txt) and [A0](../tests/dale-a0.txt) in the standalone [094-B6a Dale tests](../tests/grants.test.mjs). These check Worker response handling, separate from the unchanged native planner catalog. Retain [092-D controls](HTTP_BETA_READINESS.md#092-d-dale-roberts-inventory-evidence) and the [shared verification presentation](../tests/suite.mjs).
 
+[B6n](TEST_EVIDENCE.md#094-b6n-paragraph-checks) extends A in grants.test.mjs with paragraph and wrapper variations, missing and changed merchandising, incidental text, conflicting notices and incomplete markup. Retain the B6k mappings below.
+
 B6k maps capture 12 and A to issue-specific zero, C and capture 4 to reflected generic zero, A0 and Batman grids to unchanged positives. [Grants regressions](../tests/grants.test.mjs) vary the C form with A markup synthetically and exercise primary conflicts, shelf independence and diagnostics. Browser 087C-FE-1 checks the shared zero representation, details and actions at both widths. [Evidence](TEST_EVIDENCE.md#094-b6k-offline-checks).
 
 ## Adding a trace

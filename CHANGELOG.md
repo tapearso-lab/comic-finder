@@ -1,5 +1,9 @@
 # Changelog
 
+## January 1, 2027 · Dale Roberts inventory
+
+- [Dale Roberts](docs/PUBLIC_BETA.md#094-b6l-coordinated-activation) now shows “0 results” when the primary search confirms no matches. Separate recommendations do not affect that result. Expand details for keyword limitations.
+
 ## January 1, 2027 · Dale Roberts verification
 
 - [Dale Roberts verification](docs/PUBLIC_BETA.md#094-b6b-dale-worker-activation) now recognizes more filtered pages with no matching listings while keeping inventory uncertainty visible.

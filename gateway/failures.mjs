@@ -1,7 +1,7 @@
 import { daleId } from '../js/reeces-scope.mjs';
 
 // Only reviewed implementations may persist observations. Never persist caller objects.
-const implementations = new Map([[daleId, 'dale-b6k-1']]);
+const implementations = new Map([[daleId, 'dale-b6n-1']]);
 const vocabulary = new Map();
 function register(stage, category, reasons) {
   for (const reason of reasons.split(/\s+/)) vocabulary.set(reason, [stage, category]);
@@ -11,7 +11,7 @@ register('transport', 'encoding', 'content-encoding utf8 byte-count');
 register('validation', 'response', 'status no-body range media-type restricted incomplete redirect body-type');
 register('extraction', 'document', 'termination title-format markup search-form results sort articles');
 register('extraction', 'reflection', 'title-query form-query certification grade-min grade-max price-min price-max other-select');
-register('extraction', 'stock', 'notice-format notice-identity series-years');
+register('extraction', 'stock', 'notice-context notice-format notice-multiple notice-identity series-years');
 register('extraction', 'listing', 'listing-links listing-markup listing-image listing-identity listing-grade listing-price');
 register('classification', 'inventory', 'pagination inventory-count inventory-limit inventory-structure inventory-description inventory-incomplete');
 register('classification', 'conflict', 'duplicate-id stock-conflict empty-conflict');

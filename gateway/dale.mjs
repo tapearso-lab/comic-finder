@@ -112,24 +112,49 @@ const potential = () => ({ evidence: 'positive', fidelity: 'partial', omitted: [
 
 const keywordEmpty = () => ({ evidence: 'empty', count: 0, countComplete: true, fidelity: 'partial', omitted: [] });
 
-// Only a separate trailing shelf can be ignored. Preserve everything outside
-// it for document, pagination and competing inventory checks.
+// Scope a negative response to the search article. Skip separate merchandising
+// regions after the statement, retaining any primary content after each region.
+const stockWords = /in\s+stock\s+right\s+now/;
 function primaryResponse(html) {
-  const header = '<article data-box="default"><header><h4>';
-  const start = html.indexOf(header);
-  const end = html.indexOf('</article>');
-  if (start < 0 || end < start || !html.startsWith('</article></article>', end)) return html;
-  const intro = html.slice(0, start);
-  const shelf = html.slice(start + header.length, end);
-  if (!intro.includes('<div data-intro="default">') || !intro.endsWith('</div>') ||
-      shelf.includes('<article') || !/^(?:<a [^>]*>)?[^<>]+ in stock(?:<\/a>)?<\/h4><\/header>/.test(shelf))
-    return html;
-  return intro + html.slice(end + '</article>'.length);
+  const sort = html.indexOf('>Best match</option>');
+  if (sort < 0) return html;
+  const tags = /<(\/?)(article|aside)\b[^>]*>/gi;
+  tags.lastIndex = sort;
+  let kept = '', from = 0;
+  const stack = [];
+  for (let match; (match = tags.exec(html));) {
+    const tag = match[2].toLowerCase();
+    if (!stack.length) {
+      if (match[1]) break;
+      if (!from) {
+        const intro = html.slice(sort, match.index);
+        if (!intro.includes(empty) && !stockWords.test(intro)) return html;
+      }
+      kept += html.slice(from, match.index);
+    }
+    if (!match[1]) stack.push(tag);
+    else if (stack.pop() !== tag) return html;
+    else if (!stack.length) from = tags.lastIndex;
+  }
+  return from && !stack.length ? kept + html.slice(from) : html;
 }
 
-function stockNotice(results, c, html, reject) {
-  const notice = /<div data-intro="default"><p><b>([^<>]+) \((\d{4})(?:-(\d{4}))?\) #(\d+)<\/b> isn&#x27;t in stock right now\.<\/p><div><p><\/p><\/div><\/div>$/.exec(results);
-  if (!notice || !once(html, 'in stock right now') || !once(results, 'data-intro=')) return reject('notice-format');
+function stockNotice(results, c, html, document, reject) {
+  const sort = results.indexOf('</select>', results.indexOf('>Best match</option>'));
+  if (sort < 0) return reject('sort');
+  const body = results.slice(sort + '</select>'.length).replace(/\s+/g, ' ');
+  const start = body.search(/<p\b/);
+  // Inspect the same region before presentation cleanup hides explicit ad markers.
+  const rawStart = document.indexOf('>Best match</option>');
+  const context = document.slice(rawStart, document.indexOf('</p>', rawStart));
+  const incidental = /\brole=["']?(?:complementary|banner)|\shidden\b|\bdata-ad\b|aria-hidden=["']?true/i;
+  const decoration = /\b(?:class|id)=["'][^"']*\b(?:ad|ads|advertisement|sponsored|hidden)\b|style=["'][^"']*(?:display:\s*none|visibility:\s*hidden)/i;
+  if (start < 0 || body.slice(0, start).replace(/<\/?div\b[^>]*>/g, '').trim() ||
+      incidental.test(context) || decoration.test(context))
+    return reject('notice-context');
+  if (!once(html.replace(/\s+/g, ' '), 'in stock right now')) return reject('notice-multiple');
+  const notice = /^<p\b[^>]*> *<b\b[^>]*> *([^<>]+?) \((\d{4})(?:-(\d{4}))?\) #(\d+) *<\/b> isn&#x27;t in stock right now\. *<\/p>/.exec(body.slice(start));
+  if (!notice) return reject('notice-format');
   if (notice[1].toLowerCase() !== c.title.toLowerCase() || notice[4] !== c.issue) return reject('notice-identity');
   if (notice[3] && notice[3] < notice[2]) return reject('series-years');
   if (html.includes(empty) || /\/itm\/|Add to Cart|data-height=|\d+ books?\b|Comics matching &quot;/.test(html))
@@ -146,30 +171,31 @@ export function classifyDale(page, c, _link, observation) {
   if (typeof page !== 'string') return reject('body-type');
   if (!page.trimEnd().endsWith('</body></html>')) return reject('termination');
   const f = filters(c);
-  let html = page.trimEnd().replace(/<script\b[^>]*>[^]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '')
+  const document = page.trimEnd().replace(/<script\b[^>]*>[^]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '');
+  let html = document
     .replace(/ (?:class|style|id|srcSet|src|sizes|loading|width|height|decoding|data-nimg)="[^"]*"/g, '');
   // Dale also echoes the entire ASCII query in lowercase. Require the form
   // and listing metadata to use the same spelling as the page title.
   const query = /<title>Search Results for ([^<>]+) \| DaleRobertsComics\.com<\/title>/.exec(html)?.[1];
   if (query !== f.q && query !== f.q.toLowerCase()) return reject(query ? 'title-query' : 'title-format');
   f.q = query;
+  html = primaryResponse(html);
   if (!once(html, '<title>') ||
       !once(html, 'Filter Results') ||
       /<script\b|<template\b|<noscript\b/i.test(html)) return reject('markup');
   if (!once(html, '<meta name="description"') ||
       !once(html, '</html>') || !once(html, '</body>')) return reject('markup');
-  html = primaryResponse(html);
   if (/page=\d/.test(html)) return reject('pagination');
   const start = html.indexOf('<article data-box="default">');
   const article = start < 0 ? '' : html.slice(start, html.lastIndexOf('</article>'));
   if (!article || !once(article, 'action="/search" method="get"')) return reject('search-form');
   const [form, results] = article.split('Filter Results');
   if (!results) return reject('results');
-  const notice = results.includes('in stock right now');
+  const notice = stockWords.test(results);
   if (!reflected(form, f, reject, notice)) return null;
   if (!once(results, '>Best match</option>')) return reject('sort');
   if (!once(html, '<article') || !once(html, '</article>')) return reject('articles');
-  if (notice) return stockNotice(results, c, html, reject);
+  if (notice) return stockNotice(results, c, html, document, reject);
   const count = /<\/button><div><p>([1-9]\d*) (books?)<\/p>/.exec(results);
   if (results.includes(empty)) {
     return !count && once(results, empty) && results.endsWith(empty + '</div>') &&
