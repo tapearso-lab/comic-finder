@@ -174,7 +174,7 @@ export function renderResults(container, result, { gateway, disabled, signal, st
           if (verification.outcome === 'unverified' && !advertised) return;
           const dale = dealer.dealerId === daleId;
           if (dale && (verification.dealerZero || verification.outcome === 'confirmed-zero'))
-            status.textContent = '0 results for this keyword search · Inventory uncertain';
+            status.textContent = '0 results';
           else if (dale && verification.outcome === 'potential-positive' && !verification.potential)
             status.textContent = 'Potential inventory available';
           else status.textContent = verification.dealerZero ? 'Dealer reported 0 results · Partial coverage' :
