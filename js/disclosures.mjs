@@ -66,54 +66,54 @@ const messages = new Map([
   ['separate-grader-links', 'This dealer requires separate searches for the requested companies.'],
 ]);
 
-// Short versions for closed cards. Unlisted disclosures stay visible in full.
-const highlights = new Map([
-  ['asking-price', 'USD asking prices exclude shipping, taxes and fees.'],
-  ['reece-grader-display', 'CGC may appear unchecked on the dealer site.'],
-  ['grouped-series', 'Listings may be grouped by series.'],
-  ['high-grade-variants', 'Other volumes or variants may appear.'],
-  ['qualitycomix-pending', 'Preview-only records may be excluded.'],
-  ['qualitycomix-equal-grade-heading', 'The heading may say “and up” despite both grade bounds.'],
-  ['superworld-submit-default', 'Behavior without the standard submit setting is unverified.'],
-  ['mycomicshop-advanced-default', 'Behavior without the advanced fields is unverified.'],
-  ['mycomicshop-broadening', 'Related titles, other issues, reprints or variants may match.'],
-  ['mycomicshop-grade-stock', 'Grade bounds exclude out-of-stock items.'],
-  ['comicconnect-related-titles', 'Related series and reprints may appear.'],
-  ['comiclink-pending-exchange', 'Sale-pending listings may appear.'],
-  ['comiclink-pending-auctions', 'Pending or upcoming lots may have no current bid.'],
-  ['worldwide-verification', 'Visitor verification may be required.'],
-  ['worldwide-for-sale', 'For Sale selected. Check availability.'],
-  ['worldwide-related-titles', 'Related titles, variants or reprints may appear.'],
-  ['worldwide-grouped', 'CGC and CBCS are grouped. Individual filtering is unavailable and coverage is unverified.'],
-  ['heritage-current-auctions', 'Featured lots may fall outside current comic auctions.'],
-  ['heritage-keywords', 'Related series, variants, reprints and group lots may match.'],
-  ['hipcomic-marketplace-results', 'Sponsored listings and lots may appear. Check availability.'],
-  ['hipcomic-keywords', 'Keywords may match related series, variants or reprints.'],
-  ['wtc-availability', 'In stock requested. Check availability.'],
-  ['wtc-keywords', 'Quoted terms can match descriptions, other series or issues.'],
-  ['wtc-grader-tags', 'Grading-company tags may be incorrect.'],
-  ['wtc-market-switch', 'Changing markets can remove grade or price filters.'],
-]);
+// #094-C2. These describe only the native destination, never the verified count.
+// Where adapters supply only free text, expose the category and keep the full
+// assessment in details. Do not infer a specific missing filter from prose.
+const rawUnsupported = new Set(['reeces-rare-comics', 'mycomicshop', 'comiclink', 'wtc-comics']);
+const keywordCodes = ['heritage-keywords', 'hipcomic-keywords', 'wtc-keywords'];
+
+export function linkLimitations(link, { dealerId, companyCoverage }, request) {
+  const codes = new Set(link.disclosureCodes);
+  const limits = [];
+  const priced = request.priceMin !== null || request.priceMax !== null;
+  if (priced && (dealerId === 'comicconnect' || dealerId === 'superworld-comics' ||
+      codes.has('comiclink-cbcs-bounded-price') ||
+      (dealerId === 'heritage-auctions' && !codes.has('heritage-current-bid')))) {
+    limits.push('Price limits not applied');
+  } else if (dealerId === 'mycomicshop' && request.priceMax !== null) {
+    limits.push('Maximum price not applied');
+  } else if (codes.has('high-grade-outward-price')) limits.push('Wider price bounds');
+  if (codes.has('worldwide-raw-grade') || (dealerId === 'worldwide-comics' &&
+      (request.gradeMin || request.gradeMax) && !companyCoverage?.certificationEnforced)) limits.push('Grade limits not applied');
+  if (codes.has('wtc-inferred-grade')) limits.push('Grade filter unverified');
+  if (request.certification === 'raw' && rawUnsupported.has(dealerId)) limits.push('Raw only not applied');
+  if (codes.has('high-grade-certified-coverage') || codes.has('comiclink-combined-holders') && !request.companies.length) {
+    limits.push('Partial grader coverage');
+  } else if (request.certification === 'certified' && companyCoverage?.certificationEnforced === false) {
+    limits.push('Certification not applied');
+  } else if (companyCoverage?.omitted.length) limits.push('Some graders omitted');
+  if (link.unenforced.length && !limits.length) limits.push('Partial filter coverage');
+  if (keywordCodes.some(code => codes.has(code)) ||
+      (dealerId === 'dale-roberts-comics' && link.approximate.length)) limits.push('Keyword search');
+  else if (link.approximate.length) limits.push('Approximate search');
+  return limits;
+}
 
 const affiliateCode = 'mycomicshop-affiliate';
 export const affiliateNotice = link => link.disclosureCodes?.includes(affiliateCode)
   ? 'Affiliate link: Comic Finder may earn a commission from qualifying purchases made through MyComicShop.'
   : '';
 
-function notesFor(link, compact) {
+export function operationalNotes(link) {
   const notes = [];
   for (const code of link.disclosureCodes ?? []) {
-    if (compact && code === 'high-grade-outward-price') continue;
     if (code === 'partial-companies' && link.companies?.length) {
       notes.push(`This search includes ${link.companies.join(' or ')} only.`);
     } else if (messages.has(code)) {
-      notes.push((compact && highlights.get(code)) || messages.get(code));
+      notes.push(messages.get(code));
     }
   }
   return notes;
 }
-
-export const operationalNotes = link => notesFor(link, false);
-export const operationalHighlights = link => notesFor(link, true);
 
 export const knownDisclosure = code => code === affiliateCode || code === 'partial-companies' || messages.has(code);

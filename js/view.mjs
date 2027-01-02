@@ -1,7 +1,7 @@
 import { daleId } from './reeces-scope.mjs';
 import { eligibleDealer, verifyDealers } from './verification.mjs';
 import { recordAction } from './logger.mjs';
-import { affiliateNotice, operationalNotes, operationalHighlights } from './disclosures.mjs';
+import { affiliateNotice, operationalNotes, linkLimitations } from './disclosures.mjs';
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -53,9 +53,16 @@ export async function copyExact(url, clipboard = globalThis.navigator?.clipboard
   }
 }
 
-function showLink(link) {
+function limitationLine(prefix, limits) {
+  const line = element('p', [prefix, ...limits].join(' · '));
+  line.className = 'limitation';
+  return line;
+}
+
+function showLink(link, destination, limits) {
   const section = element('section');
   section.append(element('h4', link.label), element('p', 'Native dealer search'));
+  if (limits.length) section.append(limitationLine('Native link', limits));
   const notice = affiliateNotice(link);
   if (notice) section.append(element('p', notice));
   const open = element('a', 'Open Search');
@@ -72,6 +79,7 @@ function showLink(link) {
   copy.className = 'secondary';
   const actions = element('div');
   actions.className = 'actions';
+  for (const action of [open, copy]) action.setAttribute('aria-label', action.textContent + ' — ' + destination);
   actions.append(open, copy);
 
   const status = element('p');
@@ -100,22 +108,12 @@ function showLink(link) {
     ['Sent · filtering not fully verified', link.incomplete],
     ['Sent · matching listings observed', link.observed ?? []],
   ];
-  for (const [title, items] of assessments) {
-    if (!items.length) continue;
-    const line = element('p');
-    line.className = 'limitation';
-    line.append(element('strong', title), ' · ', items.join(' · '));
-    section.append(line);
-  }
   const notes = operationalNotes(link);
-  if (notes.length) {
-    const preview = element('p', operationalHighlights(link).join(' '));
-    preview.className = 'cautions';
-    section.append(preview);
-  }
   const detail = element('details');
   const heading = notes.length ? 'Search details and dealer notes' : 'Search details';
-  detail.append(element('summary', heading));
+  const toggle = element('summary');
+  toggle.append(element('span', heading + ' — ' + destination));
+  detail.append(toggle);
   appendList(detail, 'Applied in the supported scope', link.applied);
   for (const [title, items] of assessments) appendList(detail, title, items);
   appendList(detail, 'Dealer notes', notes);
@@ -141,19 +139,51 @@ function verificationLabel({ outcome, partial, matching, potential }, raw) {
     return 'Dealer reported ' + total + ' · Raw grade filtering not fully supported';
   }
   const parts = [];
-  if (matching) parts.push(matching + ' matching ' + (matching === '1' ? 'listing' : 'listings') + ' reported');
+  if (matching) parts.push(matching + ' matching ' + (matching === '1' ? 'listing' : 'listings'));
   else if (outcome === 'exact-positive') parts.push(statuses[outcome]);
-  if (potential) parts.push(potential + ' potential ' + (potential === '1' ? 'match' : 'matches') + ' reported');
+  if (potential) parts.push(potential + ' potential ' + (potential === '1' ? 'match' : 'matches'));
   else if (outcome === 'potential-positive') parts.push(statuses[outcome]);
   if (partial) parts.push('Partial coverage');
   return parts.join(' · ');
+}
+
+function inventoryGroup(value) {
+  if (value.dealerZero || value.outcome === 'confirmed-zero') return 'zero';
+  if (value.outcome === 'exact-positive') return 'matches';
+  if (value.outcome === 'potential-positive') return 'potential';
+  return 'direct';
+}
+
+// Move existing nodes only once, after all checks settle and outside keyboard interaction.
+function groupResults(cards, signal) {
+  if (signal?.aborted || !cards.parentNode) return;
+  if (cards.contains(cards.ownerDocument.activeElement)) {
+    cards.addEventListener('focusout', function leave(event) {
+      if (cards.contains(event.relatedTarget)) return;
+      cards.removeEventListener('focusout', leave);
+      queueMicrotask(() => groupResults(cards, signal));
+    }, { signal });
+    return;
+  }
+  const rows = [...cards.children];
+  const labels = { matches: 'Matches', potential: 'Potential Matches', direct: 'Check Directly', zero: 'No Results' };
+  for (const [key, label] of Object.entries(labels)) {
+    const members = rows.filter(row => (row.dataset.group || 'direct') === key);
+    if (!members.length) continue;
+    const group = element('div');
+    group.dataset.group = key;
+    group.className = 'result-group';
+    group.append(element('h2', label), ...members);
+    cards.append(group);
+  }
 }
 
 export function renderResults(container, result, { gateway, disabled, signal, started } = {}) {
   const checks = new Map();
 
   const summary = element('p');
-  summary.append(element('strong', 'Requested '), document.createTextNode(describeRequest(result.requested)));
+  // The heading already identifies the title and issue.
+  summary.textContent = describeRequest({ ...result.requested, title: '', issue: '' });
   const cards = element('div');
   cards.className = 'dealer-cards';
   container.replaceChildren(summary, cards);
@@ -162,16 +192,27 @@ export function renderResults(container, result, { gateway, disabled, signal, st
   for (const dealer of [...result.dealers].sort((a, b) => compareDealerNames(a.dealerName, b.dealerName))) {
     const card = element('article');
     card.append(element('h3', dealer.dealerName));
-    if (eligibleDealer(dealer)) {
+    const eligible = eligibleDealer(dealer);
+    const limits = dealer.links.map(link => linkLimitations(link, dealer, result.requested));
+    const shared = limits[0]?.filter(label => limits.every(list => list.includes(label))) ?? [];
+    const nativeOnly = !eligible || (!gateway && dealer.dealerId !== 'reeces-rare-comics');
+    const preview = limitationLine(nativeOnly ? 'Link only' : 'Native link', shared);
+    if (eligible) {
       const status = element('p', gateway ? 'Checking inventory…' : disabled ? 'Verification off' : statuses.unverified);
       status.setAttribute('role', 'status');
       status.className = 'verification';
       const reece = dealer.dealerId === 'reeces-rare-comics';
       if (reece) card.append(status);
+
       if (gateway) checks.set(dealer, (verification, advertised) => {
         if (signal.aborted) return;
+        card.dataset.group = inventoryGroup(verification);
         if (!reece) {
-          if (verification.outcome === 'unverified' && !advertised) return;
+          if (verification.outcome === 'unverified' && !advertised) {
+            preview.textContent = ['Link only', ...shared].join(' · ');
+            card.firstChild.after(preview);
+            return;
+          }
           const dale = dealer.dealerId === daleId;
           if (dale && (verification.dealerZero || verification.outcome === 'confirmed-zero'))
             status.textContent = '0 results';
@@ -187,7 +228,7 @@ export function renderResults(container, result, { gateway, disabled, signal, st
         status.textContent = zero ? statuses['confirmed-zero'] : verificationLabel(verification, raw);
         if (zero || (raw && verification.outcome.endsWith('-positive'))) {
           // Keep the original actions and copy fallback. Preserve assessments in the plan.
-          for (const line of card.querySelectorAll('.limitation, .cautions')) line.remove();
+          for (const line of card.querySelectorAll('.limitation')) line.remove();
           if (zero) {
             for (const detail of card.querySelectorAll('details')) {
               if (detail.contains(detail.ownerDocument.activeElement))
@@ -200,11 +241,22 @@ export function renderResults(container, result, { gateway, disabled, signal, st
     }
     if (dealer.status === 'unavailable') {
       card.append(element('p', dealer.reason));
-      appendList(card, 'Unenforced', dealer.unenforced ?? []);
+      if (dealer.unenforced?.length) {
+        const detail = element('details');
+        detail.append(element('summary', 'Search limitations'));
+        appendList(detail, 'Unenforced', dealer.unenforced);
+        card.append(detail);
+      }
     }
-    for (const link of dealer.links) card.append(showLink(link));
+    if (dealer.links.length && (nativeOnly || shared.length)) card.append(preview);
+    for (const [index, link] of dealer.links.entries()) {
+      const destination = dealer.links.length > 1 ? dealer.dealerName + ' · ' + link.label : dealer.dealerName;
+      card.append(showLink(link, destination, limits[index].filter(label => !shared.includes(label))));
+    }
     cards.append(card);
   }
   if (checks.size) return Promise.resolve().then(() => verifyDealers([...checks.keys()],
-    result.requested, gateway, signal, (dealer, value, advertised) => checks.get(dealer)(value, advertised), started));
+    result.requested, gateway, signal, (dealer, value, advertised) => checks.get(dealer)(value, advertised), started))
+    .then(() => groupResults(cards, signal));
+  groupResults(cards, signal);
 }

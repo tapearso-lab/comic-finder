@@ -121,6 +121,7 @@ expand.addEventListener('click', () => {
   syncExpansion();
 });
 document.querySelector('#edit').addEventListener('click', () => {
+  form.classList.add('editing');
   form.elements.title.focus({ preventScroll: true });
   form.scrollIntoView({ block: 'start' });
 });
@@ -165,12 +166,16 @@ form.addEventListener('submit', event => {
   verification = new AbortController();
   const gateway = browserGateway(result.requested, gatewayConfig);
   renderResults(content, result, { gateway, disabled: gatewayConfig?.dataset.stage === 'OFF', signal: verification.signal, started: start });
+  form.classList.remove('editing');
+  const { title, issue } = result.requested;
+  document.querySelector('#query-title').textContent =
+    [title, issue && '#' + issue].filter(Boolean).join(' ') || 'Search results';
   heading.textContent = describeCoverage(result);
   expand.hidden = !content.querySelector('details');
   syncExpansion();
   results.hidden = false;
   heading.focus({ preventScroll: true });
-  results.scrollIntoView({ block: 'start' });
+  form.closest('main').scrollIntoView({ block: 'start' });
 });
 
 let stage;
